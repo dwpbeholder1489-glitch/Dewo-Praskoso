@@ -27,9 +27,9 @@ const Layar: React.FC<{ gambar: string; potong: string; mulai: number; potongY?:
   const o = keluar === null ? 1 : interpolate(frame, [keluar, keluar + 10], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <div style={{ position: "absolute", inset: 0, opacity: Math.min(1, p * 1.4) * o, transform: `translateY(${(1 - p) * 120}px)` }}>
-      <LayarHP gambar={[gambar]} posisi={0} lebar={340} x={290} y={420} miring={-3} />
+      <LayarHP gambar={[gambar]} posisi={0} lebar={300} x={290} y={360} miring={-3} />
       <KartuPotong gambar={potong} lebar={potongLebar} x={potongX} y={potongY} mulai={mulai + 14} miring={3} />
-      <DataContoh x={720} y={390} />
+      <DataContoh x={720} y={330} />
     </div>
   );
 };
@@ -92,7 +92,7 @@ export const Adegan4: React.FC = () => {
       {frame >= layar && frame < tunggu + 6 ? (
         <>
           <Layar gambar="prasara/kasbon.png" potong="prasara/potong-saldo.png" mulai={layar} keluar={tunggu - 4} potongY={540} />
-          <Istilah teks="Sistem manajemen bisnis terintegrasi" y={1010} mulai={t(8)} />
+          <Istilah teks="Sistem manajemen bisnis terintegrasi" y={1050} mulai={t(8)} />
         </>
       ) : null}
       {frame >= tunggu ? (
@@ -183,9 +183,9 @@ export const Adegan5: React.FC = () => {
               <div style={{ fontSize: 120, fontWeight: 900, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{sisa}</div>
               <div style={{ fontSize: 32, fontWeight: 800, color: "#A7F3CB" }}>bungkus tersisa</div>
             </div>
-            <LabelSimulasi y={440} mulai={0} />
-            <Pil teks="laku 4 / hari" x={300} y={510} mulai={t(1)} latar="#fff" ukuran={32} />
-            <Pil teks="kirim 5 hari" x={720} y={510} mulai={t(2)} latar="#93C5FD" ukuran={32} />
+            <LabelSimulasi y={426} mulai={0} />
+            <Pil teks="laku 4 / hari" x={300} y={500} mulai={t(1)} latar="#fff" ukuran={32} />
+            <Pil teks="kirim 5 hari" x={720} y={500} mulai={t(2)} latar="#93C5FD" ukuran={32} />
             <Grafik t={t} />
             <Pil teks="Pelanggan pindah ke sebelah" x={540} y={1250} mulai={t(5)} latar="#EF4444" warnaTeks="#fff" ukuran={32} />
             {rewind ? (
@@ -195,9 +195,9 @@ export const Adegan5: React.FC = () => {
         ) : (
           <>
             <Layar gambar="prasara/saran.png" potong="prasara/potong-saran.png" mulai={layar} potongY={520} potongLebar={560} potongX={400} />
-            <ChipCentang teks="Ditandai sebelum habis" x={80} y={1090} mulai={t(10)} />
-            <Istilah label="Prinsipnya" teks="Reorder point (titik pesan ulang)" y={1010} mulai={t(11)} />
-            {frame >= t(12) ? <Cap teks="DETEKSI SEBELUM TERLAMBAT" x={540} y={330} mulai={t(12)} warnaCap={warna.kuning} miring={-3} ukuran={50} /> : null}
+            {frame < t(11) ? <ChipCentang teks="Ditandai sebelum habis" x={80} y={1070} mulai={t(10)} /> : null}
+            <Istilah label="Prinsipnya" teks="Reorder point (titik pesan ulang)" y={1050} mulai={t(11)} />
+            {frame >= t(12) ? <Cap teks="DETEKSI SEBELUM TERLAMBAT" x={540} y={262} mulai={t(12)} warnaCap={warna.kuning} miring={-3} ukuran={50} /> : null}
           </>
         )}
       </LatarSelidik>
@@ -237,17 +237,21 @@ export const Adegan6: React.FC = () => {
           <AbsoluteFill style={{ transform: `rotate(${goyang * 0.15}deg)` }}>
             <Alarm x={270} y={420} label="Stok kritis" mulai={t(1)} />
             <Alarm x={810} y={420} label="Kasbon telat" mulai={t(2)} />
-            <Alarm x={540} y={720} label="Tagihan besok" mulai={t(3)} />
-            <Tokoh3D tokoh="pemilik" pose="berdiri" ganti={{ frame: t(4), pose: "bingung" }} x={540} kaki={1270} tinggi={420} masuk={t(0)} kedipGeser={5} />
+            <Alarm x={540} y={650} label="Tagihan besok" mulai={t(3)} />
+            <Tokoh3D tokoh="pemilik" pose="berdiri" ganti={{ frame: t(4), pose: "bingung" }} x={540} kaki={1270} tinggi={380} masuk={t(0)} kedipGeser={5} />
             {pusing ? <Pil teks="PUSING!" x={720} y={950} mulai={t(4)} latar="#EF4444" warnaTeks="#fff" ukuran={40} /> : null}
           </AbsoluteFill>
         ) : (
           <>
             <Pil teks="Business Monitoring" x={540} y={300} mulai={urut} latar={warna.kuning} ukuran={36} />
-            <Layar gambar="prasara/tindak.png" potong="prasara/potong-tindak.png" mulai={urut} potongY={380} potongLebar={540} potongX={430} />
-            {tindakan.map((a, i) => (
-              <ChipCentang key={a.teks} teks={`${i + 1}. ${a.teks}`} x={500} y={970 + i * 90} mulai={t(a.k)} ikon="info" />
-            ))}
+            {frame < t(9) + 10 ? (
+              <>
+                <Layar gambar="prasara/tindak.png" potong="prasara/potong-tindak.png" mulai={urut} potongY={380} potongLebar={540} potongX={430} />
+                {tindakan.map((a, i) => (
+                  <ChipCentang key={a.teks} teks={`${i + 1}. ${a.teks}`} x={500} y={970 + i * 90} mulai={t(a.k)} ikon="info" />
+                ))}
+              </>
+            ) : null}
             {frame >= t(9) ? (
               <AbsoluteFill style={{ background: "rgba(11,42,32,.9)" }}>
                 <Pil teks="Decision Support" x={540} y={300} mulai={t(9)} latar={warna.kuning} ukuran={36} />
@@ -274,13 +278,14 @@ export const Adegan7: React.FC = () => {
   const { t, potongan, durasi } = adegan(6);
   const tanya = t(7);
   const mundur = interpolate(frame, [0, t(4)], [1.35, 0.9], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const pusat: [number, number] = [540, 760];
+  const pusat: [number, number] = [540, 640];
   const titik: { l: string; x: number; y: number; k: number; w?: string }[] = [
-    { l: "STOK", x: 220, y: 470, k: 1, w: "#3B82F6" },
-    { l: "KAS", x: 860, y: 470, k: 1 },
-    { l: "PIUTANG", x: 200, y: 1080, k: 2, w: "#D97706" },
-    { l: "PELANGGAN", x: 860, y: 1080, k: 2, w: "#8B5CF6" },
-    { l: "RISIKO", x: 540, y: 330, k: 3, w: "#EF4444" },
+    // tata letak: semua simpul di atas kotak istilah (y ≥ 1050) & subtitle — tidak ada yang bertumpuk
+    { l: "STOK", x: 210, y: 400, k: 1, w: "#3B82F6" },
+    { l: "KAS", x: 870, y: 400, k: 1 },
+    { l: "PIUTANG", x: 210, y: 900, k: 2, w: "#D97706" },
+    { l: "PELANGGAN", x: 870, y: 900, k: 2, w: "#8B5CF6" },
+    { l: "RISIKO", x: 540, y: 290, k: 3, w: "#EF4444" },
   ];
   const tanyaP = spring({ frame: frame - tanya, fps, config: { damping: 16 } });
   const hitam = interpolate(frame, [durasi - 18, durasi], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -299,15 +304,15 @@ export const Adegan7: React.FC = () => {
               ))}
               {frame >= t(5)
                 ? [
-                    [120, 760],
-                    [960, 760],
-                    [540, 1250],
+                    [130, 650],
+                    [950, 650],
+                    [540, 960],
                   ].map(([x, y], i) => <Simpul key={i} x={x} y={y} label="?" mulai={t(5) + i * 6} warnaSimpul="#A7F3CB" ukuran={0.7} />)
                 : null}
             </div>
-            {frame >= t(1) && frame < t(4) ? <KartuPotong gambar="prasara/potong-skor.png" lebar={500} x={500} y={860} mulai={t(1)} miring={-3} /> : null}
-            {frame >= t(1) && frame < t(4) ? <DataContoh x={720} y={810} /> : null}
-            <Istilah teks="Business intelligence" y={1060} mulai={t(4)} />
+            {frame >= t(1) && frame < t(4) ? <KartuPotong gambar="prasara/potong-skor.png" lebar={440} x={320} y={1070} mulai={t(1)} miring={-3} /> : null}
+            {frame >= t(1) && frame < t(4) ? <DataContoh x={620} y={1020} /> : null}
+            <Istilah teks="Business intelligence" y={1080} mulai={t(4)} />
           </>
         ) : (
           <AbsoluteFill style={{ background: "#061A13" }}>

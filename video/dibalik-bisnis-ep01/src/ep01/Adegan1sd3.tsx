@@ -45,7 +45,7 @@ export const Adegan1: React.FC = () => {
             <Pil teks="Bayar supplier?  Rp0 di tangan" x={540} y={590} mulai={t(1)} latar="#EF4444" warnaTeks="#fff" ukuran={36} />
             <Gelembung teks="Ini bisnis atau sulap?" x={300} y={640} mulai={t(2)} ukuran={36} />
             {ching.map((m, i) => (
-              <Pil key={i} teks="KA-CHING!" x={500 + (i - 1) * 130} y={900 - i * 60} mulai={m} latar={warna.kuning} ukuran={34} />
+              <Pil key={i} teks="KA-CHING!" x={[510, 545, 520][i]} y={940 - i * 70} mulai={m} latar={warna.kuning} ukuran={34} />
             ))}
           </AbsoluteFill>
         ) : (
@@ -53,7 +53,7 @@ export const Adegan1: React.FC = () => {
             <Objek3D nama="mesin_kasir" lebar={820} x={540} y={760} masuk={potong - 2} masukDari="skala" zoom={[1, 1.06]} durasi={120} />
             <Objek3D nama="tagihan" lebar={480} x={760} y={1080} masuk={potong + 4} masukDari="kanan" style={{ transform: "rotate(-10deg)" }} />
             <Tokoh3D tokoh="pemilik" pose="kaget" ganti={{ frame: t(6) + 10, pose: "bingung" }} x={250} kaki={1280} tinggi={520} masuk={potong + 8} kedipGeser={10} />
-            {["÷", "×", "−", "?", "%"].map((s, i) => (
+            {frame < beku && ["÷", "×", "−", "?", "%"].map((s, i) => (
               <Pil key={s} teks={s} x={150 + i * 70} y={720 - (i % 2) * 70} mulai={t(6) + i * 4} latar="rgba(255,255,255,.95)" ukuran={44} />
             ))}
             <Cap teks="KAS: HAMPIR KOSONG" x={540} y={330} mulai={potong + 10} warnaCap={warna.kuning} miring={-4} ukuran={54} />
@@ -125,10 +125,14 @@ export const Adegan2: React.FC = () => {
           <Pil teks="Duitnya ada… tapi bukan duit" x={540} y={1215} mulai={t(2)} latar={warna.kuning} ukuran={36} />
         </div>
         {/* uang berubah bentuk */}
-        <Barang nama="dus_tertutup" label="Kardus mi" x={270} y={700} lebar={430} mulai={t(3) + 6} dari={t(3) - 4} />
-        <Barang nama="botol_minyak" label="Minyak goreng" x={790} y={700} lebar={430} mulai={t(4) + 6} dari={t(4) - 4} />
-        <Barang nama="nota_kasbon" label="Janji pelanggan" x={500} y={1030} lebar={430} mulai={t(5) + 6} dari={t(5) - 4} />
-        <Gelembung teks="“Besok saya bayar, ya.”" x={560} y={940} mulai={t(6)} ukuran={36} />
+        {frame < t(8) + 10 ? (
+          <>
+            <Barang nama="dus_tertutup" label="Kardus mi" x={270} y={700} lebar={430} mulai={t(3) + 6} dari={t(3) - 4} />
+            <Barang nama="botol_minyak" label="Minyak goreng" x={790} y={700} lebar={430} mulai={t(4) + 6} dari={t(4) - 4} />
+            <Barang nama="nota_kasbon" label="Janji pelanggan" x={500} y={1030} lebar={430} mulai={t(5) + 6} dari={t(5) - 4} />
+            <Gelembung teks="“Besok saya bayar, ya.”" x={560} y={940} mulai={t(6)} ukuran={36} />
+          </>
+        ) : null}
         {/* kalender berlari */}
         {frame >= tglMulai && frame < t(8) ? (
           <>
@@ -199,7 +203,7 @@ export const Adegan3: React.FC = () => {
   const S = 90; // px per juta
   const retak = t(10) + 6;
   const fase2 = t(12);
-  const pudar = interpolate(frame, [t(10) - 6, t(10) + 4], [1, 0.1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const pudar = interpolate(frame, [t(10) - 6, t(10) + 4], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill>
       <LatarSelidik>
@@ -233,14 +237,14 @@ export const Adegan3: React.FC = () => {
           <KartuNilai label="Modal keluar" nilai={juta(8)} x={80} y={1005} lebar={400} mulai={t(6)} aksen="#64748B" />
           <KartuNilai label="Kas masuk" nilai={juta(6)} x={510} y={1005} lebar={400} mulai={t(6) + 6} />
           <Cap teks={"KAS −" + juta(2).replace("Rp", "Rp")} x={510} y={1200} mulai={t(8)} ukuran={54} />
-          <Pil teks="…belum biaya operasional" x={760} y={1120} mulai={t(9)} ukuran={30} latar="#fff" />
+          <Pil teks="…belum biaya operasional" x={540} y={1300} mulai={t(9)} ukuran={30} latar="#fff" />
         </div>
         {/* anggapan keliru dipecah */}
         {frame >= t(10) && frame < fase2 ? (
           <>
-            <TeksBesar baris={["OMZET = UANG?"]} y={560} mulai={t(10)} ukuran={110} warnaTeks="#fff" />
+            <TeksBesar baris={["OMZET = UANG?"]} y={520} mulai={t(10)} ukuran={86} warnaTeks="#fff" />
             <Retak x={540} y={620} mulai={retak} skala={1.1} />
-            <TeksBesar baris={["OMZET ≠ KAS"]} y={760} mulai={t(11)} ukuran={110} warnaTeks={warna.kuning} getar />
+            <TeksBesar baris={["OMZET ≠ KAS"]} y={720} mulai={t(11)} ukuran={100} warnaTeks={warna.kuning} getar />
           </>
         ) : null}
         {frame >= fase2 ? (
