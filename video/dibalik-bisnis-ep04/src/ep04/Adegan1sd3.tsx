@@ -70,7 +70,7 @@ export const Adegan1: React.FC = () => {
         <AbsoluteFill style={{ background: "linear-gradient(180deg, #1E1B4B 0%, #312E81 55%, #1E1B4B 100%)" }}>
           <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.05) 2px, transparent 2px)", backgroundSize: "90px 90px" }} />
           <Objek3D nama="menara" lebar={560} x={760} y={640} masuk={game - 4} zoom={[1, 1.06]} durasi={90} />
-          <Laser dari={[770, 400]} ke={[330, 820]} mulai={t(3) + 6} sampai={kill + 26} />
+          <Laser dari={[770, 400]} ke={[330, 820]} mulai={t(3) + 6} sampai={kill + 20} />
           <Tokoh3D tokoh="bocil" pose="hp_marah" ganti={{ frame: kill + 22, pose: "kaget_kaget" }} x={300} kaki={1270} tinggi={520} masuk={game - 6} kedipGeser={20} />
           {frame >= t(3) && frame < kill + 22 ? <Pil teks="⚠ Area menara musuh" x={540} y={350} mulai={t(3)} latar={warna.merah} warnaTeks="#fff" ukuran={36} /> : null}
           {frame >= kill && frame < kill + 22 ? <Stiker teks="+1 KILL" x={330} y={520} mulai={kill} latar={warna.hijau} ukuran={64} /> : null}

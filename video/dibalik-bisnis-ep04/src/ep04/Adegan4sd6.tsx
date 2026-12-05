@@ -77,11 +77,11 @@ export const Adegan5: React.FC = () => {
     <LatarSelidik>
       {frame < banding ? (
         <>
-          <Tokoh3D tokoh="tokoA" pose="hp_mikir" x={790} kaki={1270} tinggi={360} masuk={0} kedipGeser={8} />
+          <Tokoh3D tokoh="tokoA" pose="hp_mikir" x={790} kaki={1130} tinggi={290} masuk={0} kedipGeser={8} />
           <Garis teks="Sebelum turun harga, hitung dulu:" y={290} mulai={t(1)} ukuran={46} />
           <KartuTanya no={1} teks="Berapa barang tambahan harus terjual?" y={420} mulai={t(2)} />
-          <KartuTanya no={2} teks="Berapa keuntungan yang tersisa?" y={575} mulai={t(3)} />
-          <KartuTanya no={3} teks="Biaya operasional masih tertutup?" y={730} mulai={t(4)} />
+          <KartuTanya no={2} teks="Berapa keuntungan yang tersisa?" y={570} mulai={t(3)} />
+          <KartuTanya no={3} teks="Biaya operasional masih tertutup?" y={670} mulai={t(4)} />
         </>
       ) : frame < strategi ? (
         <>
@@ -123,7 +123,7 @@ export const Adegan5: React.FC = () => {
             );
           })}
           {frame >= t(10) ? <Cap teks="BUKAN IKUT PERANG HARGA" x={480} y={970} mulai={t(10)} miring={-4} ukuran={50} /> : null}
-          <Tokoh3D tokoh="tokoA" pose="hp_senyum" x={900} kaki={1290} tinggi={210} masuk={strategi + 30} kedipGeser={44} />
+          <Tokoh3D tokoh="tokoA" pose="hp_senyum" x={920} kaki={1190} tinggi={190} masuk={strategi + 30} kedipGeser={44} />
         </>
       ) : (
         <>
@@ -157,7 +157,7 @@ export const Adegan6: React.FC = () => {
               <CatatanProduk x={90} y={320} lebar={820} mulai={4} sorot={t(2)} />
               {frame >= t(1) ? <Pil teks="🔥 Laris banget" x={540} y={760} mulai={t(1)} latar="#fff" ukuran={36} /> : null}
               {frame >= t(2) ? <Pil teks="…tapi laba hampir nol" x={540} y={850} mulai={t(2) + 6} latar={warna.merah} warnaTeks="#fff" ukuran={36} /> : null}
-              <Tokoh3D tokoh="tokoA" pose="kaget_kaget" x={540} kaki={1270} tinggi={330} masuk={t(2) + 4} kedipGeser={2} />
+              <Tokoh3D tokoh="tokoA" pose="kaget_kaget" x={540} kaki={1210} tinggi={300} masuk={t(2) + 4} kedipGeser={2} />
             </>
           ) : frame < papan ? (
             <>
@@ -171,8 +171,8 @@ export const Adegan6: React.FC = () => {
                 </div>
               ) : null}
               {frame >= t(5) ? <Cap teks="KOMPETISI YANG SALAH" x={510} y={680} mulai={t(5)} warnaCap={warna.kuning} miring={-5} ukuran={64} /> : null}
-              <Tokoh3D tokoh="tokoA" pose="bingung_sedih" ganti={null} x={300} kaki={1270} tinggi={340} masuk={tantang} kedipGeser={18} />
-              <Tokoh3D tokoh="tokoB" pose="bingung_sedih" x={760} kaki={1270} tinggi={340} masuk={tantang + 6} kedipGeser={56} />
+              <Tokoh3D tokoh="tokoA" pose="bingung_sedih" ganti={null} x={300} kaki={1200} tinggi={320} masuk={tantang} kedipGeser={18} />
+              <Tokoh3D tokoh="tokoB" pose="bingung_sedih" x={760} kaki={1200} tinggi={320} masuk={tantang + 6} kedipGeser={56} />
             </>
           ) : (
             <>
