@@ -6,6 +6,7 @@ Pemilik bekerja dari HP: semua penjelasan & instruksi dalam Bahasa Indonesia sed
 ## Skill
 - Skill resmi Remotion ada di `.claude/skills/remotion-*` (sumber: github.com/remotion-dev/skills, versi 4.0.548, disalin 5 Des 2026). Mulai dari `remotion-best-practices` bila ragu.
 - Skill **Peta** (`remotion-maps`: Mapbox/MapTiler/Cesium) SENGAJA tidak dipasang karena butuh kunci API pihak ketiga. Tautan ke `remotion-maps` di skill lain memang tidak ada berkasnya; pasang dulu (`npx skills add remotion-dev/skills`) bila pemilik meminta animasi peta.
+- Skill **3D** `3d-animation-studio` (Blender/Three.js) = buatan pemilik sendiri (diunggah 5 Des 2026). `scripts/demo.py` hanya contoh awal; satu perubahan dari aslinya: `use_denoising = False` (lihat Blender di bawah).
 - Perbarui skill hanya atas permintaan pemilik (lihat `remotion-upgrade`), lalu baca ulang isinya sebelum commit.
 
 ## Cara kerja
@@ -14,6 +15,13 @@ Pemilik bekerja dari HP: semua penjelasan & instruksi dalam Bahasa Indonesia sed
 - Render: ikuti `remotion-render`. Bila browser bawaan Remotion gagal diunduh karena jaringan, laporkan dulu ke pemilik; pemakaian Chromium lain (`/opt/pw-browsers/chromium` lewat `--browser-executable`) hanya dengan persetujuan pemilik.
 - Hasil render (`out/`, `*.mp4`) jangan di-commit kecuali pemilik meminta (ukuran besar). Kirim ke pemilik sebagai berkas.
 - Jangan memakai aset (musik, gambar, font, logo) milik orang lain tanpa lisensi jelas; sebutkan sumber setiap aset.
+
+## Blender di sesi cloud (diuji 5 Des 2026)
+- Blender TIDAK terpasang bawaan. Pasang di awal sesi: `apt-get update && apt-get install -y --no-install-recommends blender` (Ubuntu: Blender 4.0.2, ±beberapa menit).
+- Pakai **Cycles** (CPU). **Eevee tidak jalan** di sini (tidak ada GPU/libEGL → Blender berhenti), walau SKILL.md menyarankan Eevee untuk draf.
+- Build Ubuntu tanpa OpenImageDenoise: SELALU set `scene.cycles.use_denoising = False`, kalau tidak render gagal "Build without OpenImageDenoiser".
+- Kecepatan terukur: 720×1280, 16 sampel ≈ 5 detik per frame (4 CPU). 1080×1920 kira-kira 2× lebih lama → video 60–70 detik penuh 3D bisa berjam-jam. Render hanya adegan yang memang butuh 3D, sampel rendah dulu, dan beri tahu pemilik perkiraan waktunya sebelum render penuh.
+- Pembagian kerja yang disarankan: Blender merender adegan 3D (dus, rak, truk) sebagai urutan PNG; Remotion menyusun video, angka, subtitle, label "Ilustrasi harga", dan narasi. Karakter manusia 3D tidak diklaim realistis tanpa diuji (aturan skill).
 
 ## Lisensi Remotion
 Gratis untuk perorangan dan perusahaan sampai 3 orang; di atas itu perlu lisensi perusahaan. Ketentuan bisa berubah — cek `remotion-license` sebelum dipakai untuk usaha/klien.
