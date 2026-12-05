@@ -1,6 +1,6 @@
 # TOKO SUBUR — Di Balik Sebuah Bisnis · Episode 01 "Toko Rame, Kok Malah Bokek?"
 
-Video edukasi vertikal 1080×1920, 30 fps, target ±180 detik (perkiraan sekarang ±211 dtk dari jumlah kata; disesuaikan dengan rekaman).
+Video edukasi vertikal 1080×1920, 30 fps, 193 detik (rekaman narasi 188,6 dtk + 4 dtk penutup).
 Seri baru: gaya investigasi, 7 adegan, hanya identitas TOKO SUBUR — **tanpa nama/logo aplikasi**.
 
 ## Status
@@ -8,15 +8,15 @@ Seri baru: gaya investigasi, 7 adegan, hanya identitas TOKO SUBUR — **tanpa na
 - [x] Layar sistem nyata TANPA MEREK (keputusan pemilik: opsi A): Kas & kasbon, Saran Belanja, Pusat Tindak Lanjut, Analisis Bisnis — dirender dari kode asli kos-hunian (hanya dibaca) dengan DATA CONTOH, nama toko netral "Toko Contoh" (bukan TOKO SUBUR), logo disembunyikan di harness; `potret.mjs` menolak tangkapan bila ada teks/logo merek terlihat
 - [x] Objek 3D baru: mesin kasir (laci hampir kosong), nota kasbon, tagihan, tagihan listrik, botol minyak goreng, kalender, lampu alarm; pose pemilik "bingung" & "kaget"
 - [x] 7 adegan Remotion + pratinjau gambar diam
-- [ ] Rekaman narasi pemilik → isi `REKAMAN` di `src/ep01/naskah.ts`, sesuaikan teks subtitle, pasang `<Audio>` di `Ep01.tsx`
-- [ ] Render MP4
+- [x] Sinkron dengan rekaman narasi pemilik: `public/audio/narasi-ep01.m4a` (suara dari unggahan .mov CapCut 5 Des 2026, 188,6 dtk, tanpa logo penutup; fade 0,1 dtk di ujung). Kata yang diucapkan = naskah (420 kata cocok dengan teks otomatis CapCut). Waktu potongan subtitle `REKAMAN` = batas kalimat teks CapCut dirapatkan ke jeda suara (silencedetect −38 dB); adegan tidak mulai sebelum kalimat adegan sebelumnya selesai.
+- [x] Render MP4 dengan narasi
 - [ ] Musik & efek suara (kasir, record scratch, detak jam): BELUM ADA sumber berlisensi jelas
 
 ## Waktu
 `src/ep01/waktu.ts`: animasi memakai nomor potongan subtitle (`t(k)`), jadi saat waktu rekaman dipasang semuanya ikut bergeser.
 
 ## Aset
-Font Inter (OFL). Objek & tokoh 3D = skrip sendiri `blender/objek3d.py` (kemasan generik, uang generik). Layar sistem = tangkapan kode sendiri (DATA CONTOH). Tanpa musik/SFX.
+Font Inter (OFL). Objek & tokoh 3D = skrip sendiri `blender/objek3d.py` (kemasan generik, uang generik). Layar sistem = tangkapan kode sendiri (DATA CONTOH). Narasi = suara pemilik sendiri. Tanpa musik/SFX.
 
 ## Perintah
 ```bash

@@ -1,12 +1,13 @@
 import React from "react";
-import { AbsoluteFill, Sequence } from "remotion";
+import { AbsoluteFill, Sequence, staticFile } from "remotion";
+import { Audio } from "@remotion/media";
 import { Adegan1, Adegan2, Adegan3 } from "./Adegan1sd3";
 import { Adegan4, Adegan5, Adegan6, Adegan7 } from "./Adegan4sd7";
 import { DURASI_DETIK, MULAI_ADEGAN, fr } from "./waktu";
 
 /**
  * TOKO SUBUR — Di Balik Sebuah Bisnis · Episode 01 "Toko Rame, Kok Malah Bokek?"
- * Waktu adegan & subtitle dari src/ep01/waktu.ts (perkiraan; diganti waktu rekaman narasi pemilik).
+ * Waktu adegan & subtitle dari src/ep01/waktu.ts = waktu rekaman narasi pemilik (public/audio/narasi-ep01.m4a).
  */
 const ADEGAN = [Adegan1, Adegan2, Adegan3, Adegan4, Adegan5, Adegan6, Adegan7];
 export { DURASI_DETIK };
@@ -22,6 +23,6 @@ export const Ep01: React.FC = () => (
         </Sequence>
       );
     })}
-    {/* Narasi: <Audio src={staticFile("audio/narasi-ep01.m4a")} /> setelah rekaman pemilik masuk */}
+    <Audio src={staticFile("audio/narasi-ep01.m4a")} />
   </AbsoluteFill>
 );

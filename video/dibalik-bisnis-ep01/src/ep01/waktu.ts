@@ -28,8 +28,11 @@ const global: [number, number][][] = (() => {
   });
 })();
 
-/** Awal tiap adegan (detik global): adegan pertama mulai 0, lainnya di awal suara pertamanya (dikurangi sedikit). */
-export const MULAI_ADEGAN = global.map((g, i) => (i === 0 ? 0 : Math.max(0, g[0][0] - 0.35)));
+/** Awal tiap adegan (detik global): adegan pertama mulai 0, lainnya sedikit sebelum suara pertamanya,
+ *  tapi tidak sebelum kalimat terakhir adegan sebelumnya selesai (di rekaman antaradegan kadang tanpa jeda). */
+export const MULAI_ADEGAN = global.map((g, i) =>
+  i === 0 ? 0 : Math.max(global[i - 1].at(-1)![1], g[0][0] - 0.35),
+);
 const akhirSuara = global[global.length - 1].at(-1)![1];
 export const DURASI_DETIK = Math.ceil(akhirSuara + EKOR);
 
