@@ -15,6 +15,7 @@ Pemilik bekerja dari HP: semua penjelasan & instruksi dalam Bahasa Indonesia sed
 - Sesi ini berjalan di cloud tanpa browser untuk pemilik: Remotion Studio tidak bisa dibuka pemilik. Untuk pratinjau, render **gambar diam** (`npx remotion still`) atau beberapa frame, kirim ke pemilik, baru render MP4 bila pemilik meminta.
 - Render: ikuti `remotion-render`. Bila browser bawaan Remotion gagal diunduh karena jaringan, laporkan dulu ke pemilik; pemakaian Chromium lain (`/opt/pw-browsers/chromium` lewat `--browser-executable`) hanya dengan persetujuan pemilik.
 - Hasil render (`out/`, `*.mp4`) jangan di-commit kecuali pemilik meminta (ukuran besar). Kirim ke pemilik sebagai berkas.
+- Efek suara: pakai generator `sfx/gen.py` (bunyi buatan kode) dan aturan di `sfx/README.md`; tiap episode punya cue sheet di `naskah/<episode>/sfx-cue.md`. Jangan memakai efek dari `remotion.media`/suara meme.
 - Jangan memakai aset (musik, gambar, font, logo) milik orang lain tanpa lisensi jelas; sebutkan sumber setiap aset.
 
 ## Blender di sesi cloud (diuji 5 Des 2026)
