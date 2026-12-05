@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { AngkaBerhitung } from "../seri/Angka";
 import { Muncul, Pil } from "../seri/Grafis";
-import { Karakter } from "../seri/Karakter";
+import { Latar3D, Tokoh3D } from "../seri/Tokoh3D";
 import { IlustrasiHarga, LabelHarga } from "../seri/LabelHarga";
 import { Latar } from "../seri/Latar";
 import { LogoPrasara, LogoTokoSubur } from "../seri/Merek";
@@ -160,10 +160,10 @@ export const Adegan6: React.FC = () => {
         </AbsoluteFill>
         {/* pemilik menghitung & memeriksa */}
         <AbsoluteFill style={{ opacity: 1 - redup }}>
-          <Objek3D nama="rak_sembako" lebar={640} x={640} y={800} masuk={220} lantai={0.4} />
-          <Objek3D nama="uang" lebar={300} x={280} y={1080} masuk={235} />
-          <Karakter peran="pemilik" tinggi={700} tunjukMulai={250} sudutTunjuk={-18} anggukMulai={300} style={{ position: "absolute", left: 40, top: 430 }} />
-          <Pil teks="Belanja sesuai kecepatan jual" x={540} y={330} mulai={265} latar={warna.hijauTua} warnaTeks="#fff" ukuran={40} />
+          <Latar3D nama="latar_warung" skala={1.3} durasi={360} />
+          <Tokoh3D tokoh="pemilik" pose="berdiri" ganti={{ frame: 250, pose: "tunjuk" }} x={330} kaki={1270} tinggi={760} masuk={220} anggukMulai={300} />
+          <Objek3D nama="uang" lebar={420} x={760} y={1000} masuk={240} />
+          <Pil teks="Belanja sesuai kecepatan jual" x={510} y={330} mulai={265} latar={warna.hijauTua} warnaTeks="#fff" ukuran={40} />
         </AbsoluteFill>
       </Latar>
       <Subtitle
@@ -179,26 +179,20 @@ export const Adegan6: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- 7 (61–70 dtk)
-const PegangDus = (
-  <g transform="translate(-60 -30)">
-    <rect width={130} height={90} rx={8} fill="#C8925A" />
-    <rect x={18} y={24} width={94} height={40} rx={4} fill={warna.hijau} />
-  </g>
-);
-
 export const Adegan7: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = spring({ frame: frame - 150, fps, config: { damping: 14 } });
   return (
     <AbsoluteFill>
-      <Latar lantai={1150}>
+      <AbsoluteFill>
+        <Latar3D nama="latar_luar" skala={1.25} durasi={270} />
         <Objek3D nama="warung" lebar={900} x={540} y={700} masuk={0} zoom={[1.06, 1]} durasi={270} lantai={0.38} />
-        <Karakter peran="pemilik" tinggi={560} anggukMulai={40} style={{ position: "absolute", left: 420, top: 640 }} />
-        <Karakter peran="pelanggan" rambut="panjang" baju="#2F6FB0" tinggi={520} arah={-1} kedipGeser={40} pegang={<g transform="translate(-40 -10)"><rect width={80} height={55} rx={12} fill={warna.hijau} /></g>} style={{ position: "absolute", left: 700, top: 690 }} />
-        <Karakter peran="pedagang" tinggi={540} kedipGeser={70} pegang={PegangDus} style={{ position: "absolute", left: 90, top: 670 }} />
-        <Pil teks="eceran" x={820} y={650} mulai={30} ukuran={30} />
-        <Pil teks="grosir" x={210} y={630} mulai={45} ukuran={30} />
+        <Tokoh3D tokoh="pedagang" pose="pegang_dus" x={220} kaki={1270} tinggi={540} kedipGeser={70} />
+        <Tokoh3D tokoh="pemilik" pose="berdiri" x={545} kaki={1280} tinggi={560} anggukMulai={40} />
+        <Tokoh3D tokoh="pembeli2" pose="pegang_mi" x={830} kaki={1270} tinggi={520} kedipGeser={40} />
+        <Pil teks="eceran" x={840} y={700} mulai={30} ukuran={30} />
+        <Pil teks="grosir" x={220} y={680} mulai={45} ukuran={30} />
         <div
           style={{
             position: "absolute",
@@ -219,7 +213,7 @@ export const Adegan7: React.FC = () => {
           <br />
           <span style={{ color: warna.hijau }}>usaha lebih terencana.</span>
         </div>
-      </Latar>
+      </AbsoluteFill>
       <Subtitle
         potongan={[
           { dari: 0, sampai: 3.4, teks: "Itulah kenapa memahami *harga satuan* dan *harga grosir* penting," },

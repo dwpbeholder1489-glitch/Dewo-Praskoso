@@ -1,23 +1,12 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { IkonJam, JudulAdegan, KoinRp, Muncul, Panah, Pil } from "../seri/Grafis";
-import { Karakter } from "../seri/Karakter";
+import { Latar3D, Tokoh3D } from "../seri/Tokoh3D";
 import { IlustrasiHarga, LabelHarga } from "../seri/LabelHarga";
 import { Latar, TandaSeri } from "../seri/Latar";
 import { Objek3D } from "../seri/Objek3D";
 import { Subtitle } from "../seri/Subtitle";
 import { FONT, warna } from "../seri/tema";
-
-/** Bungkus mi kecil dalam koordinat SVG karakter (untuk prop `pegang`). */
-const PegangBungkus = (
-  <g transform="rotate(-18) translate(-45 -10)">
-    <rect width={90} height={62} rx={13} fill={warna.hijau} />
-    <rect x={18} y={14} width={54} height={33} rx={6} fill="#F3E7CC" />
-    <text x={45} y={37} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={17} fill={warna.hijauTua}>
-      MI
-    </text>
-  </g>
-);
 
 // ---------------------------------------------------------------- 1 (0–7 dtk)
 export const Adegan1: React.FC = () => {
@@ -26,23 +15,13 @@ export const Adegan1: React.FC = () => {
   const z = interpolate(frame, [95, 140], [1, 1.28], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
   return (
     <AbsoluteFill>
-      <Latar lantai={1150}>
+      <AbsoluteFill>
         <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "80px 330px" }}>
-          <Objek3D nama="rak_sembako" lebar={760} x={330} y={760} masuk={-30} lantai={0.4} />
-          <Objek3D nama="dus_tertutup" lebar={430} x={690} y={1040} masuk={-30} lantai={0.3} />
-          <Karakter
-            peran="pelanggan"
-            rambut="jilbab"
-            tinggi={720}
-            arah={-1}
-            baju="#E8833A"
-            senyum="kecil"
-            pegang={PegangBungkus}
-            kedipGeser={30}
-            style={{ position: "absolute", left: 610, top: 470 }}
-          />
+          <Latar3D nama="latar_warung" skala={1.3} durasi={210} />
+          <Objek3D nama="dus_tertutup" lebar={420} x={510} y={1150} masuk={-30} lantai={0.3} />
+          <Tokoh3D tokoh="pembeli" pose="pegang_mi" x={790} kaki={1275} tinggi={720} kedipGeser={30} />
           {/* melirik dus: tanda tanya */}
-          <Muncul mulai={50} dari="skala" style={{ left: 640, top: 410 }}>
+          <Muncul mulai={50} dari="skala" style={{ left: 600, top: 470 }}>
             <div style={{ width: 92, height: 92, borderRadius: 46, background: "#fff", boxShadow: "0 10px 24px rgba(0,0,0,.15)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 60, color: warna.hijau }}>
               ?
             </div>
@@ -55,10 +34,10 @@ export const Adegan1: React.FC = () => {
           </div>
         </AbsoluteFill>
         <TandaSeri episode="Bagaimana & Mengapa? · Ep 01" />
-        <Muncul mulai={105} style={{ left: 80, top: 1180 }}>
+        <Muncul mulai={105} style={{ left: 80, top: 1215 }}>
           <IlustrasiHarga />
         </Muncul>
-      </Latar>
+      </AbsoluteFill>
       <Subtitle
         potongan={[
           { dari: 0, sampai: 3.6, teks: "Pernah nggak kamu bertanya, kenapa beli mi instan *satu dus*" },
@@ -108,9 +87,9 @@ export const Adegan3: React.FC = () => (
       {/* jalur atas: dus langsung terjual */}
       <div style={{ position: "absolute", left: 50, right: 50, top: 240, height: 450, borderRadius: 40, background: "rgba(255,255,255,.7)" }} />
       <LabelJalur teks="Jual 1 dus" y={265} mulai={0} latar={warna.hijau} />
-      <Objek3D nama="dus_tertutup" lebar={360} x={290} y={500} masuk={8} />
+      <Objek3D nama="dus_tertutup" lebar={360} x={290} y={500} masuk={8} keluar={46} />
       <Panah a={[460, 500]} b={[600, 500]} mulai={30} lengkung={0} />
-      <Karakter peran="pedagang" rambut="pendek" tinggi={400} kedipGeser={50} senyum="lebar" anggukMulai={60} style={{ position: "absolute", left: 650, top: 280 }} />
+      <Tokoh3D tokoh="pedagang" pose="berdiri" ganti={{ frame: 52, pose: "pegang_dus" }} x={770} kaki={640} tinggi={340} kedipGeser={50} anggukMulai={70} />
       <Pil teks="✓ Langsung diserahkan" x={540} y={650} mulai={45} latar={warna.hijauTua} warnaTeks="#fff" ukuran={34} />
 
       {/* jalur bawah: dijual satuan */}
