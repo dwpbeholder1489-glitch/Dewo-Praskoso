@@ -18,9 +18,9 @@ export type PromoProps = {
 
 const FONT = "Inter, 'DejaVu Sans', sans-serif";
 
-// Waktu (dalam frame, 30 fps): logo 0–2,5 dtk, lalu naik; judul mulai 2,8 dtk.
+// Waktu (dalam frame, 30 fps): logo 0–2,5 dtk, lalu naik; judul mulai 3,3 dtk.
 const LOGO_NAIK = 75;
-const JUDUL_MULAI = 84;
+const JUDUL_MULAI = 100;
 
 export const PromoStory: React.FC<PromoProps> = ({
   logoText,
@@ -175,22 +175,29 @@ const JudulMemantul: React.FC<{ teks: string; warna: string }> = ({
         alignItems: "center",
         flexDirection: "column",
         gap: 10,
-        paddingTop: 260,
+        paddingTop: 200,
       }}
     >
       {kata.map((k, i) => {
-        const mulai = i * 8;
-        const jatuh = spring({
-          frame: frame - mulai,
-          fps,
-          config: { damping: 7, stiffness: 120, mass: 0.9 },
+        // Urutan dari bawah ke atas agar kata yang jatuh tidak melintasi kata lain
+        const mulai = (kata.length - 1 - i) * 10;
+        // Jatuh seperti bola: memantul di lantai, tidak pernah lewat ke bawah
+        const jatuh = interpolate(frame - mulai, [0, 30], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: Easing.bounce,
         });
         // Pantulan terus-menerus setelah mendarat
-        const t = Math.max(0, frame - mulai - 40);
+        const t = Math.max(0, frame - (kata.length - 1) * 10 - 36);
         const lompat = -Math.abs(Math.sin((t / fps) * Math.PI * 1.2)) * 40;
-        const y = interpolate(jatuh, [0, 1], [-1400, 0]) + lompat;
+        const y = interpolate(jatuh, [0, 1], [-240, 0]) + lompat;
         // Sedikit "squash" saat menyentuh lantai
-        const tekan = interpolate(lompat, [-40, -6, 0], [1, 1, 0.9], {
+        const tekan = interpolate(lompat, [-40, -6, 0], [1, 1, 0.93], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        });
+
+        const tampak = interpolate(frame - mulai, [0, 8], [0, 1], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         });
@@ -199,9 +206,10 @@ const JudulMemantul: React.FC<{ teks: string; warna: string }> = ({
           <div
             key={i}
             style={{
-              transform: `translateY(${y}px) scale(${2 - tekan}, ${tekan})`,
+              opacity: tampak,
+              transform: `translateY(${y}px) scale(${1 + (1 - tekan) * 0.6}, ${tekan})`,
               transformOrigin: "50% 100%",
-              fontSize: i === kata.length - 1 ? 210 : 170,
+              fontSize: i === kata.length - 1 ? 200 : 170,
               fontWeight: 900,
               lineHeight: 1.05,
               color: i === kata.length - 1 ? warna : "#FFFFFF",
