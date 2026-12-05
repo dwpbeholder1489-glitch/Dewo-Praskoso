@@ -7,6 +7,7 @@ Pemilik bekerja dari HP: semua penjelasan & instruksi dalam Bahasa Indonesia sed
 - Skill resmi Remotion ada di `.claude/skills/remotion-*` (sumber: github.com/remotion-dev/skills, versi 4.0.548, disalin 5 Des 2026). Mulai dari `remotion-best-practices` bila ragu.
 - Skill **Peta** (`remotion-maps`: Mapbox/MapTiler/Cesium) SENGAJA tidak dipasang karena butuh kunci API pihak ketiga. Tautan ke `remotion-maps` di skill lain memang tidak ada berkasnya; pasang dulu (`npx skills add remotion-dev/skills`) bila pemilik meminta animasi peta.
 - Skill **3D** `3d-animation-studio` (Blender/Three.js) = buatan pemilik sendiri (diunggah 5 Des 2026). `scripts/demo.py` hanya contoh awal; satu perubahan dari aslinya: `use_denoising = False` (lihat Blender di bawah).
+- Skill **`toko-subur-video`** (`.claude/skills/toko-subur-video`) = resep seri "TOKO SUBUR — Bagaimana dan Mengapa?" (acuan = Ep 01 versi pertama, pilihan pemilik 5 Des 2026). Pakai untuk setiap episode baru.
 - Perbarui skill hanya atas permintaan pemilik (lihat `remotion-upgrade`), lalu baca ulang isinya sebelum commit.
 
 ## Cara kerja
