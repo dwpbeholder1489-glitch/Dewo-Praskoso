@@ -3,7 +3,7 @@ import { FEATURES } from '@/lib/plan';
 
 export const KOS_ID = '00000000-0000-4000-8000-00000000c0de';
 const USER_ID = '00000000-0000-4000-8000-0000000000aa';
-export const NAMA_TOKO = 'Toko Contoh';
+export const NAMA_TOKO = 'TOKO SUBUR';
 
 export const SESI = {
   access_token: 'contoh', token_type: 'bearer', expires_at: 4102444800,

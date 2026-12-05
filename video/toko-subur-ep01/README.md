@@ -4,17 +4,19 @@ Video edukasi vertikal 1080×1920, 30 fps, ±88 detik: *kenapa beli satu dus bis
 Episode pertama dari seri 10 episode.
 
 ## Status
-- [x] Contoh gaya (3D dus + karakter + label harga) → menunggu persetujuan pemilik
-- [x] Tangkapan layar mentah PRASARA (Barang & stok, Kas, Analisis Bisnis) → menunggu persetujuan
-- [ ] 9 gambar pratinjau (satu per adegan)
+- [x] Contoh gaya (3D dus + karakter + label harga) → disetujui pemilik (5 Des 2026)
+- [x] Tangkapan layar PRASARA (Barang & stok, Kas, Analisis Bisnis), nama toko "TOKO SUBUR" → disetujui
+- [x] Adegan 8 bergaya motion graphic (HP kecil + potongan layar asli melayang) → disetujui
+- [x] 12 gambar 3D: dus tertutup/terbuka/potongan, bungkus mi, rak penuh/hampir kosong, tumpukan dus, truk, pabrik, gudang, warung TOKO SUBUR, uang (generik)
+- [x] 9 gambar pratinjau (satu per adegan) → menunggu persetujuan
 - [ ] Render MP4 (hanya setelah disetujui; MP4 TIDAK di-commit)
 - [ ] Sinkron dengan rekaman narasi pemilik (MP3/M4A)
 
 ## Struktur
 | Folder | Isi |
 |---|---|
-| `src/seri/` | Komponen dipakai ulang semua episode: `tema.ts` (warna, font, area aman), `Karakter.tsx` (kartun 2D: kedip, angguk, tunjuk), `Objek3D.tsx` (gerak gambar 3D), `LabelHarga.tsx` (+ penanda **Ilustrasi harga**), `Angka.tsx`, `Subtitle.tsx`, `Latar.tsx` |
-| `src/ep01/` | Adegan khusus episode 01 |
+| `src/seri/` | Komponen dipakai ulang semua episode: `tema.ts` (warna, font, area aman), `Karakter.tsx` (kartun 2D: kedip, angguk, tunjuk), `Objek3D.tsx` (gerak gambar 3D), `LabelHarga.tsx` (+ penanda **Ilustrasi harga**), `Angka.tsx`, `Subtitle.tsx`, `Latar.tsx`, `Grafis.tsx` (panah, pil, jam), `Merek.tsx` (logo TOKO SUBUR & PRASARA), `LayarHP.tsx` (bingkai HP, potongan layar, chip, label DATA CONTOH) |
+| `src/ep01/` | Adegan khusus episode 01: `Ep01.tsx` (urutan & waktu 9 adegan), `Adegan1sd3.tsx`, `Adegan4sd9.tsx`, `Adegan8.tsx` |
 | `blender/objek3d.py` | Pembuat objek 3D (satu fungsi per objek). Hasil PNG + `.blend` di `public/3d/` |
 | `prasara-layar/` | Harness render layar PRASARA dari kode **asli** repo kos-hunian (hanya dibaca) dengan DATA CONTOH |
 
@@ -22,9 +24,11 @@ Episode pertama dari seri 10 episode.
 ```bash
 npm i
 # gambar 3D (Cycles CPU, ±30 dtk per gambar 1080², 48 sampel)
-blender -b -t 4 -P blender/objek3d.py -- dus_tertutup dus_terbuka
-# gambar diam
-npx remotion still ContohGaya out/contoh-gaya.png
+blender -b -t 4 -P blender/objek3d.py            # semua objek (±2,5 menit, 4 CPU)
+# pratinjau satu frame (detik × 30)
+npx remotion still Ep01 out/pratinjau/1.png --frame=180
+# video penuh (hanya setelah disetujui)
+npx remotion render Ep01 out/ep01.mp4
 # layar PRASARA (butuh repo kos-hunian di ../../../kos-hunian atau env KOS_HUNIAN)
 cd prasara-layar && npm i && node bangun.mjs && node potret.mjs /barang /kas "/analisis?p=bulan_lalu#1540"
 ```
@@ -32,7 +36,7 @@ cd prasara-layar && npm i && node bangun.mjs && node potret.mjs /barang /kas "/a
 ## Layar PRASARA (adegan 8)
 - Dirender dari komponen asli kos-hunian (`KosProvider`, layout aplikasi, halaman, `app/globals.css`) dengan esbuild.
   Yang ditiru hanya `@/lib/supabase` (klien palsu berisi DATA CONTOH, `prasara-layar/data-contoh.js`) dan `next/*`.
-- Tidak login ke akun mana pun; semua permintaan ke luar localhost diblokir saat memotret. Toko di layar = "Toko Contoh" (fiktif).
+- Tidak login ke akun mana pun; semua permintaan ke luar localhost diblokir saat memotret. Nama toko di layar = "TOKO SUBUR" (keputusan pemilik); semua angka = DATA CONTOH.
 - Label "DATA CONTOH" ditampilkan di video di atas tangkapan layar.
 
 ## Aset & lisensi
@@ -44,7 +48,7 @@ cd prasara-layar && npm i && node bangun.mjs && node potret.mjs /barang /kas "/a
 | Logo & layar PRASARA | repo kos-hunian milik pemilik | milik pemilik |
 | Musik & efek suara | **belum ada** — belum ditemukan sumber bebas lisensi yang bisa diunduh dari sesi ini | — |
 
-Kemasan di video generik ("MI INSTAN"), tanpa merek pihak lain. Semua harga = **ilustrasi**.
+Kemasan di video generik ("MI INSTAN"), tanpa merek pihak lain. Uang kertas & koin = desain generik, bukan rupiah asli. Semua harga = **ilustrasi**.
 
 ## Lisensi Remotion
 Gratis untuk perorangan/perusahaan sampai 3 orang (cek skill `remotion-license` sebelum dipakai untuk klien).
