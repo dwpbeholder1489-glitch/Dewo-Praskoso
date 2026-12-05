@@ -40,8 +40,10 @@ export const Adegan1: React.FC = () => {
       </AbsoluteFill>
       <Subtitle
         potongan={[
-          { dari: 0, sampai: 3.6, teks: "Pernah nggak kamu bertanya, kenapa beli mi instan *satu dus*" },
-          { dari: 3.6, sampai: 7, teks: "bisa lebih murah daripada *beli satu-satu*? Padahal barangnya sama." },
+          { dari: 0, sampai: 2.0, teks: "Pernah nggak kamu bertanya," },
+          { dari: 2.0, sampai: 4.2, teks: "kenapa beli mi instan *satu dus*" },
+          { dari: 4.2, sampai: 6.3, teks: "bisa lebih murah daripada *beli satu-satu*?" },
+          { dari: 6.3, sampai: 8.2, teks: "Padahal, barangnya sama." },
         ]}
       />
     </AbsoluteFill>
@@ -66,10 +68,10 @@ export const Adegan2: React.FC = () => (
     </Latar>
     <Subtitle
       potongan={[
-        { dari: 0, sampai: 4.4, teks: "Sebelum sampai ke warung, barang melewati proses *pengiriman*," },
-        { dari: 4.4, sampai: 7.4, teks: "*penyimpanan*, dan *penjualan*." },
-        { dari: 7.4, sampai: 10, teks: "Semua proses itu *membutuhkan biaya*." },
-      ]}
+          { dari: 0, sampai: 3.8, teks: "Sebelum sampai ke warung, barang melewati proses *pengiriman*," },
+          { dari: 3.8, sampai: 6.3, teks: "*penyimpanan*, dan *penjualan*." },
+          { dari: 6.3, sampai: 8.8, teks: "Semua proses itu *membutuhkan biaya*." },
+        ]}
     />
   </AbsoluteFill>
 );
@@ -94,24 +96,24 @@ export const Adegan3: React.FC = () => (
 
       {/* jalur bawah: dijual satuan */}
       <div style={{ position: "absolute", left: 50, right: 50, top: 720, height: 520, borderRadius: 40, background: "rgba(255,255,255,.7)" }} />
-      <LabelJalur teks="Jual satuan" y={745} mulai={80} latar={warna.kuning} />
-      <Objek3D nama="dus_terbuka" lebar={330} x={230} y={960} masuk={90} />
-      <Pil teks="dibuka" x={230} y={1140} mulai={105} ukuran={30} />
-      <Panah a={[380, 960]} b={[470, 960]} mulai={120} lengkung={0} tebal={10} />
-      <Objek3D nama="rak_kosong" lebar={340} x={590} y={960} masuk={130} />
-      <Pil teks="dihitung · ditata" x={590} y={1140} mulai={145} ukuran={30} />
-      <Muncul mulai={175} dari="skala" style={{ left: 760, top: 810 }}>
-        <IkonJam ukuran={150} mulai={175} />
+      <LabelJalur teks="Jual satuan" y={745} mulai={160} latar={warna.kuning} />
+      <Objek3D nama="dus_terbuka" lebar={330} x={230} y={960} masuk={170} />
+      <Pil teks="dibuka" x={230} y={1140} mulai={185} ukuran={30} />
+      <Panah a={[380, 960]} b={[470, 960]} mulai={200} lengkung={0} tebal={10} />
+      <Objek3D nama="rak_kosong" lebar={340} x={590} y={960} masuk={210} />
+      <Pil teks="dihitung · ditata" x={590} y={1140} mulai={225} ukuran={30} />
+      <Muncul mulai={250} dari="skala" style={{ left: 760, top: 810 }}>
+        <IkonJam ukuran={150} mulai={250} />
       </Muncul>
-      <Pil teks="menunggu pembeli" x={800} y={1195} mulai={190} ukuran={30} latar={warna.kuning} />
+      <Pil teks="menunggu pembeli" x={800} y={1195} mulai={262} ukuran={30} latar={warna.kuning} />
     </Latar>
     <Subtitle
       potongan={[
-        { dari: 0, sampai: 2.6, teks: "Kalau satu dus *langsung terjual*," },
-        { dari: 2.6, sampai: 5.2, teks: "toko bisa menghemat sebagian *waktu penanganan* barang." },
-        { dari: 5.2, sampai: 7.4, teks: "Tapi kalau dijual satuan, barang perlu *ditata*" },
-        { dari: 7.4, sampai: 10, teks: "dan *menunggu pembeli* berikutnya." },
-      ]}
+          { dari: 0, sampai: 2.0, teks: "Kalau satu dus *langsung terjual*," },
+          { dari: 2.0, sampai: 5.5, teks: "toko bisa menghemat sebagian *waktu penanganan* barang." },
+          { dari: 5.5, sampai: 8.2, teks: "Tapi kalau dijual satuan, barang perlu *ditata*," },
+          { dari: 8.2, sampai: 11, teks: "lalu *menunggu pembeli* berikutnya." },
+        ]}
     />
   </AbsoluteFill>
 );

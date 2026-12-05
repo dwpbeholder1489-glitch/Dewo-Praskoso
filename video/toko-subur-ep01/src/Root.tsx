@@ -14,7 +14,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="ContohGaya" component={ContohGaya} width={VIDEO.width} height={VIDEO.height} />
       <Composition id="Ep01" component={Ep01} durationInFrames={DURASI_DETIK * VIDEO.fps} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
       <Still id="UjiGaya3D" component={UjiGaya3D} width={VIDEO.width} height={VIDEO.height} />
-      <Composition id="Adegan8" component={Adegan8} durationInFrames={360} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
+      <Composition id="Adegan8" component={Adegan8} durationInFrames={288} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
     </>
   );
 };

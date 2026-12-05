@@ -48,12 +48,12 @@ export const Adegan4: React.FC = () => {
         <IlustrasiHarga style={{ position: "absolute", left: 80, top: 250 }} />
         <Objek3D nama="dus_potongan" lebar={640} x={420} y={600} masuk={0} zoom={[1, 1.05]} durasi={360} />
         <div style={{ position: "absolute", left: 600, top: 330 }}>
-          <LabelHarga judul="1 dus · isi 40" harga={100000} mulai={20} skala={0.72} />
+          <LabelHarga judul="1 dus · isi 40" harga={100000} mulai={80} skala={0.72} />
         </div>
         {/* grid 40 bungkus */}
         <div style={{ position: "absolute", left: 120, top: 820, width: 760, display: "grid", gridTemplateColumns: "repeat(10, 1fr)", gap: 10 }}>
           {Array.from({ length: 40 }).map((_, i) => {
-            const m = 60 + i * 2;
+            const m = 30 + i * 2;
             const o = interpolate(frame, [m, m + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
             return <div key={i} style={{ height: 44, borderRadius: 10, background: warna.hijau, opacity: o, transform: `scale(${0.6 + 0.4 * o})` }} />;
           })}
@@ -67,9 +67,9 @@ export const Adegan4: React.FC = () => {
       </Latar>
       <Subtitle
         potongan={[
-          { dari: 0, sampai: 4.5, teks: "Misalnya satu dus berisi *40 bungkus*" },
-          { dari: 4.5, sampai: 7.5, teks: "harganya *seratus ribu rupiah*." },
-          { dari: 7.5, sampai: 12, teks: "Artinya, harga per bungkus cuma *dua ribu lima ratus rupiah*." },
+          { dari: 0, sampai: 2.6, teks: "Misalnya, satu dus berisi *empat puluh bungkus*," },
+          { dari: 2.6, sampai: 5.0, teks: "harganya *seratus ribu rupiah*." },
+          { dari: 5.0, sampai: 9.2, teks: "Artinya, harga per bungkus cuma *dua ribu lima ratus rupiah*." },
         ]}
       />
     </AbsoluteFill>
@@ -97,11 +97,11 @@ export const Adegan5: React.FC = () => {
             </Muncul>
           </Kartu>
         </Muncul>
-        <Muncul mulai={150} style={{ left: 80, right: 150, top: 900 }}>
+        <Muncul mulai={165} style={{ left: 80, right: 150, top: 900 }}>
           <Kartu style={{ background: warna.hijauTua, color: "#fff", display: "flex", flexDirection: "column", gap: 6 }}>
             <div style={{ fontSize: 40, fontWeight: 700, color: "#A7F3CB" }}>Rp500 × 40 bungkus</div>
             <div style={{ fontSize: 88, fontWeight: 900, letterSpacing: -2 }}>
-              <AngkaBerhitung ke={20000} mulai={165} durasi={40} />
+              <AngkaBerhitung ke={20000} mulai={200} durasi={40} />
             </div>
             <div style={{ fontSize: 34, fontWeight: 700, color: "#FDE68A" }}>selisih kotor · sebelum biaya lain</div>
           </Kartu>
@@ -109,10 +109,10 @@ export const Adegan5: React.FC = () => {
       </Latar>
       <Subtitle
         potongan={[
-          { dari: 0, sampai: 3.2, teks: "Kalau kamu jual lagi *tiga ribu rupiah* per bungkus," },
-          { dari: 3.2, sampai: 5, teks: "selisihnya *lima ratus rupiah*." },
-          { dari: 5, sampai: 7.6, teks: "Kalau semuanya terjual, selisih kotornya *dua puluh ribu rupiah*," },
-          { dari: 7.6, sampai: 10, teks: "sebelum biaya lain." },
+          { dari: 0, sampai: 2.8, teks: "Kalau kamu jual lagi *tiga ribu rupiah* per bungkus," },
+          { dari: 2.8, sampai: 5.2, teks: "selisihnya *lima ratus rupiah*." },
+          { dari: 5.2, sampai: 6.8, teks: "Kalau semuanya terjual," },
+          { dari: 6.8, sampai: 10.8, teks: "selisih kotornya *dua puluh ribu rupiah*, sebelum biaya lain." },
         ]}
       />
     </AbsoluteFill>
@@ -138,7 +138,7 @@ const Panel: React.FC<{ top: number; judul: string; tanda: string; warnaTanda: s
 
 export const Adegan6: React.FC = () => {
   const frame = useCurrentFrame();
-  const redup = interpolate(frame, [215, 235], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const redup = interpolate(frame, [172, 192], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill>
       <Latar lantai={1150}>
@@ -160,18 +160,18 @@ export const Adegan6: React.FC = () => {
         </AbsoluteFill>
         {/* pemilik menghitung & memeriksa */}
         <AbsoluteFill style={{ opacity: 1 - redup }}>
-          <Latar3D nama="latar_warung" skala={1.3} durasi={360} />
-          <Tokoh3D tokoh="pemilik" pose="berdiri" ganti={{ frame: 250, pose: "tunjuk" }} x={330} kaki={1270} tinggi={760} masuk={220} anggukMulai={300} />
-          <Objek3D nama="uang" lebar={560} x={740} y={860} masuk={240} />
-          <Pil teks="Belanja sesuai kecepatan jual" x={510} y={330} mulai={265} latar={warna.hijauTua} warnaTeks="#fff" ukuran={40} />
+          <Latar3D nama="latar_warung" skala={1.3} durasi={330} />
+          <Tokoh3D tokoh="pemilik" pose="berdiri" ganti={{ frame: 215, pose: "tunjuk" }} x={330} kaki={1270} tinggi={760} masuk={180} anggukMulai={265} />
+          <Objek3D nama="uang" lebar={560} x={740} y={860} masuk={195} />
+          <Pil teks="Belanja sesuai kecepatan jual" x={510} y={330} mulai={225} latar={warna.hijauTua} warnaTeks="#fff" ukuran={40} />
         </AbsoluteFill>
       </Latar>
       <Subtitle
         potongan={[
-          { dari: 0, sampai: 2.4, teks: "Tapi *jangan asal beli banyak*." },
-          { dari: 2.4, sampai: 6.4, teks: "Kalau barangnya susah laku, uangmu malah *tertahan di stok*." },
-          { dari: 6.4, sampai: 9, teks: "Jadi, sesuaikan jumlah belanja" },
-          { dari: 9, sampai: 12, teks: "dengan *kebutuhan* dan *kecepatan penjualan*." },
+          { dari: 0, sampai: 2.0, teks: "Tapi, *jangan asal beli banyak*." },
+          { dari: 2.0, sampai: 6.0, teks: "Kalau barangnya susah laku, uangmu malah *tertahan di stok*." },
+          { dari: 6.0, sampai: 8.4, teks: "Jadi, sesuaikan jumlah belanja" },
+          { dari: 8.4, sampai: 11, teks: "dengan *kebutuhan* dan *kecepatan penjualan*." },
         ]}
       />
     </AbsoluteFill>
@@ -182,12 +182,12 @@ export const Adegan6: React.FC = () => {
 export const Adegan7: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const t = spring({ frame: frame - 150, fps, config: { damping: 14 } });
+  const t = spring({ frame: frame - 210, fps, config: { damping: 14 } });
   return (
     <AbsoluteFill>
       <AbsoluteFill>
-        <Latar3D nama="latar_luar" skala={1.25} durasi={270} />
-        <Objek3D nama="warung" lebar={900} x={540} y={700} masuk={0} zoom={[1.06, 1]} durasi={270} lantai={0.38} />
+        <Latar3D nama="latar_luar" skala={1.25} durasi={342} />
+        <Objek3D nama="warung" lebar={900} x={540} y={700} masuk={0} zoom={[1.06, 1]} durasi={342} lantai={0.38} />
         <Tokoh3D tokoh="pedagang" pose="pegang_dus" x={220} kaki={1270} tinggi={540} kedipGeser={70} />
         <Tokoh3D tokoh="pemilik" pose="berdiri" x={545} kaki={1280} tinggi={560} anggukMulai={40} />
         <Tokoh3D tokoh="pembeli2" pose="pegang_mi" x={830} kaki={1270} tinggi={520} kedipGeser={40} />
@@ -216,9 +216,9 @@ export const Adegan7: React.FC = () => {
       </AbsoluteFill>
       <Subtitle
         potongan={[
-          { dari: 0, sampai: 3.4, teks: "Itulah kenapa memahami *harga satuan* dan *harga grosir* penting," },
-          { dari: 3.4, sampai: 5, teks: "apalagi kalau kamu punya warung." },
-          { dari: 5, sampai: 9, teks: "*TOKO SUBUR*, belanja sesuai kebutuhan, usaha lebih terencana." },
+          { dari: 0, sampai: 4.4, teks: "Itulah kenapa memahami *harga satuan* dan *harga grosir* itu penting," },
+          { dari: 4.4, sampai: 7.0, teks: "apalagi kalau kamu punya warung." },
+          { dari: 7.0, sampai: 11.4, teks: "*TOKO SUBUR*: belanja sesuai kebutuhan, usaha lebih terencana." },
         ]}
       />
     </AbsoluteFill>
@@ -230,9 +230,9 @@ export const Adegan9: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const sapu = interpolate(frame, [0, 18], [1920, 0], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const a = spring({ frame: frame - 14, fps, config: { damping: 14 } });
-  const b = spring({ frame: frame - 40, fps, config: { damping: 14 } });
-  const c = spring({ frame: frame - 70, fps, config: { damping: 14 } });
+  const a = spring({ frame: frame - 6, fps, config: { damping: 14 } });
+  const b = spring({ frame: frame - 14, fps, config: { damping: 14 } });
+  const c = spring({ frame: frame - 72, fps, config: { damping: 14 } });
   return (
     <AbsoluteFill style={{ background: "#F2F8F4" }}>
       <AbsoluteFill style={{ background: warna.hijauTua, transform: `translateY(${sapu}px)` }}>

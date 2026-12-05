@@ -9,7 +9,7 @@ import { FONT, warna } from "../seri/tema";
  * HP kecil di tengah, isi bergeser antar 3 layar; potongan kartu asli ditarik keluar & melayang.
  * Semua gambar = tangkapan harness prasara-layar (kode asli + DATA CONTOH toko fiktif).
  */
-const SLIDE = 120; // 4 detik per layar
+const SLIDE = 96; // 3,2 detik per layar (adegan 9,6 dtk mengikuti narasi)
 const GANTI = 16; // lama transisi geser
 
 const layar = [
@@ -110,9 +110,10 @@ export const Adegan8: React.FC = () => {
       <DataContoh x={730} y={430} />
       <Subtitle
         potongan={[
-          { dari: 0, sampai: 4, teks: "Karena menjalankan usaha bukan cuma soal *membeli murah*" },
-          { dari: 4, sampai: 8, teks: "dan menjual lebih mahal, tetapi juga mengelola *stok, keuangan,*" },
-          { dari: 8, sampai: 12, teks: "dan *keuntungan*." },
+          { dari: 0, sampai: 2.3, teks: "Karena menjalankan usaha bukan cuma soal *membeli murah*" },
+          { dari: 2.3, sampai: 4.6, teks: "dan menjual lebih mahal," },
+          { dari: 4.6, sampai: 7.4, teks: "tetapi juga tentang bagaimana kamu mengelola *stok*," },
+          { dari: 7.4, sampai: 9.6, teks: "*keuangan*, dan *keuntungan*." },
         ]}
         ukuran={50}
       />
