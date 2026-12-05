@@ -21,7 +21,7 @@ export const ADEGAN: { mulai: number; C: React.FC }[] = [
   { mulai: 70.4, C: Adegan8 },
   { mulai: 80.0, C: Adegan9 },
 ];
-export const DURASI_DETIK = 89;
+export const DURASI_DETIK = 86;
 const f = (detik: number) => Math.round(detik * 30);
 
 export const Ep01: React.FC = () => (

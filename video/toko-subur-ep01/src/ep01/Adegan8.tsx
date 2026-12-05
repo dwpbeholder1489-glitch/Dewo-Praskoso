@@ -5,8 +5,7 @@ import { Subtitle } from "../seri/Subtitle";
 import { FONT, warna } from "../seri/tema";
 
 /**
- * Adegan 8 (9,6 detik): layar ASLI PRASARA bergaya motion graphic — sengaja diperlihatkan SEBAGIAN
- * (judul berupa pertanyaan, sebagian layar dibuat buram) agar penonton penasaran.
+ * Adegan 8 (±12 detik): layar ASLI PRASARA bergaya motion graphic.
  * HP kecil di tengah, isi bergeser antar 3 layar; potongan kartu asli ditarik keluar & melayang.
  * Semua gambar = tangkapan harness prasara-layar (kode asli + DATA CONTOH toko fiktif).
  */
@@ -17,25 +16,22 @@ const layar = [
   {
     gambar: "prasara/barang.png",
     potong: "prasara/potong-mi.png",
-    judul: ["1 dus = 40 bungkus,", "stoknya dihitung sendiri?"],
-    chip: "Satuan dus ↔ bungkus",
-    tirai: 0.62,
+    judul: ["Stok tercatat,", "per bungkus & per dus."],
+    chip: "Stok & harga per satuan",
     kartuY: 540,
   },
   {
     gambar: "prasara/kas.png",
     potong: "prasara/potong-kas.png",
-    judul: ["Kas, bank, kasbon…", "dipisah otomatis?"],
-    chip: "Kas · bank · utang",
-    tirai: 0.5,
+    judul: ["Uang terlihat jelas,", "kas, bank, kasbon."],
+    chip: "Kas, bank & utang terpisah",
     kartuY: 620,
   },
   {
     gambar: "prasara/analisis.png",
     potong: "prasara/potong-tren.png",
-    judul: ["Untung bulan ini…", "naik atau turun?"],
-    chip: "Omzet & laba per bulan",
-    tirai: 0.4,
+    judul: ["Untung bisa dilacak,", "bulan demi bulan."],
+    chip: "Tren omzet & laba",
     kartuY: 530,
   },
 ];
@@ -100,14 +96,14 @@ export const Adegan8: React.FC = () => {
     <AbsoluteFill>
       <Latar8 />
       <div style={{ position: "absolute", inset: 0, transform: `translateY(${hpMasuk}px)`, opacity: interpolate(frame, [0, 10], [0, 1], { extrapolateRight: "clamp" }) }}>
-        <LayarHP gambar={layar.map((l) => l.gambar)} posisi={posisi} gulir={gulir} lebar={360} x={320} y={450} miring={-2} tirai={{ dari: 0.42, tingkat: interpolate(frame, [24, 40], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />
+        <LayarHP gambar={layar.map((l) => l.gambar)} posisi={posisi} gulir={gulir} lebar={360} x={320} y={450} miring={-2} />
       </div>
       {layar.map((l, i) => (
         <Sequence key={l.gambar} from={i * SLIDE} durationInFrames={SLIDE} layout="none">
           <Judul baris={l.judul} />
           <Keluar>
-            <KartuPotong gambar={l.potong} lebar={i === 2 ? 440 : 500} x={i === 2 ? 470 : 420} y={l.kartuY} mulai={22} miring={i % 2 ? 3 : -3} tirai={{ dari: l.tirai, mulai: 52 }} />
-            <ChipCentang teks={l.chip} x={80} y={1140} mulai={40} ikon="tanya" />
+            <KartuPotong gambar={l.potong} lebar={i === 2 ? 440 : 500} x={i === 2 ? 470 : 420} y={l.kartuY} mulai={22} miring={i % 2 ? 3 : -3} />
+            <ChipCentang teks={l.chip} x={80} y={1140} mulai={40} />
           </Keluar>
         </Sequence>
       ))}
