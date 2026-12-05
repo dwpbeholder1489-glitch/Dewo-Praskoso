@@ -162,7 +162,7 @@ export const Adegan6: React.FC = () => {
         <AbsoluteFill style={{ opacity: 1 - redup }}>
           <Latar3D nama="latar_warung" skala={1.3} durasi={360} />
           <Tokoh3D tokoh="pemilik" pose="berdiri" ganti={{ frame: 250, pose: "tunjuk" }} x={330} kaki={1270} tinggi={760} masuk={220} anggukMulai={300} />
-          <Objek3D nama="uang" lebar={420} x={760} y={1000} masuk={240} />
+          <Objek3D nama="uang" lebar={560} x={740} y={860} masuk={240} />
           <Pil teks="Belanja sesuai kecepatan jual" x={510} y={330} mulai={265} latar={warna.hijauTua} warnaTeks="#fff" ukuran={40} />
         </AbsoluteFill>
       </Latar>

@@ -12,16 +12,16 @@ import { FONT, warna } from "../seri/tema";
 export const Adegan1: React.FC = () => {
   const frame = useCurrentFrame();
   // "kamera" mendekat ke dua label harga
-  const z = interpolate(frame, [95, 140], [1, 1.28], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
+  const z = interpolate(frame, [95, 140], [1, 1.12], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
   return (
     <AbsoluteFill>
       <AbsoluteFill>
         <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "80px 330px" }}>
           <Latar3D nama="latar_warung" skala={1.3} durasi={210} />
-          <Objek3D nama="dus_tertutup" lebar={420} x={510} y={1150} masuk={-30} lantai={0.3} />
-          <Tokoh3D tokoh="pembeli" pose="pegang_mi" x={790} kaki={1275} tinggi={720} kedipGeser={30} />
+          <Objek3D nama="dus_tertutup" lebar={400} x={400} y={1060} masuk={-30} lantai={0.3} />
+          <Tokoh3D tokoh="pembeli" pose="pegang_mi" x={720} kaki={1190} tinggi={640} kedipGeser={30} />
           {/* melirik dus: tanda tanya */}
-          <Muncul mulai={50} dari="skala" style={{ left: 600, top: 470 }}>
+          <Muncul mulai={50} dari="skala" style={{ left: 560, top: 520 }}>
             <div style={{ width: 92, height: 92, borderRadius: 46, background: "#fff", boxShadow: "0 10px 24px rgba(0,0,0,.15)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 60, color: warna.hijau }}>
               ?
             </div>
@@ -34,7 +34,7 @@ export const Adegan1: React.FC = () => {
           </div>
         </AbsoluteFill>
         <TandaSeri episode="Bagaimana & Mengapa? · Ep 01" />
-        <Muncul mulai={105} style={{ left: 80, top: 1215 }}>
+        <Muncul mulai={105} style={{ left: 80, top: 560 }}>
           <IlustrasiHarga />
         </Muncul>
       </AbsoluteFill>
