@@ -233,11 +233,15 @@ export const Adegan9: React.FC = () => {
   const a = spring({ frame: frame - 6, fps, config: { damping: 14 } });
   const b = spring({ frame: frame - 14, fps, config: { damping: 14 } });
   const c = spring({ frame: frame - 72, fps, config: { damping: 14 } });
+  // setelah narasi selesai (±4,3 dtk): susunan naik, muncul pertanyaan + ajakan
+  const d = spring({ frame: frame - 128, fps, config: { damping: 16 } });
+  const e = (i: number) => spring({ frame: frame - 150 - i * 7, fps, config: { damping: 13 } });
+  const ajakan = ["Ikuti untuk Episode 02", "Link di bio", "Komentar “PRASARA”", "prasara-id.vercel.app"];
   return (
     <AbsoluteFill style={{ background: "#F2F8F4" }}>
       <AbsoluteFill style={{ background: warna.hijauTua, transform: `translateY(${sapu}px)` }}>
         <div style={{ position: "absolute", width: 900, height: 900, left: -300, top: 1100, borderRadius: "50%", background: "radial-gradient(circle, rgba(61,214,140,.18), transparent 65%)" }} />
-        <div style={{ position: "absolute", left: 0, right: 0, top: 520, display: "flex", flexDirection: "column", alignItems: "center", gap: 70 }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 520 - d * 280, display: "flex", flexDirection: "column", alignItems: "center", gap: 70 - d * 24, transform: `scale(${1 - d * 0.12})` }}>
           <div style={{ opacity: a, transform: `scale(${0.8 + 0.2 * a})` }}>
             <LogoTokoSubur lebar={600} />
           </div>
@@ -262,6 +266,34 @@ export const Adegan9: React.FC = () => {
             <span style={{ fontFamily: FONT, fontWeight: 700, fontSize: 36, color: "#A7F3CB" }}>Bersama</span>
             <LogoPrasara ukuran={120} gelap />
           </div>
+        </div>
+        {/* pertanyaan penutup + ajakan */}
+        <div style={{ position: "absolute", left: 80, right: 150, top: 1010, opacity: d, transform: `translateY(${(1 - d) * 40}px)`, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 64, color: warna.kuning, letterSpacing: -0.5 }}>
+          Penasaran cara kerjanya?
+        </div>
+        <div style={{ position: "absolute", left: 80, right: 150, top: 1120, display: "flex", flexDirection: "column", gap: 16 }}>
+          {ajakan.map((t, i) => (
+            <div
+              key={t}
+              style={{
+                opacity: e(i),
+                transform: `translateX(${(1 - e(i)) * 60}px)`,
+                display: "flex",
+                alignItems: "center",
+                gap: 18,
+                padding: "14px 24px",
+                borderRadius: 22,
+                background: i === 0 ? "#fff" : "rgba(255,255,255,.12)",
+                color: i === 0 ? warna.hijauTua : "#fff",
+                fontFamily: FONT,
+                fontWeight: 800,
+                fontSize: 38,
+              }}
+            >
+              <span style={{ width: 44, height: 44, borderRadius: 22, background: i === 0 ? warna.hijau : "rgba(255,255,255,.2)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, fontWeight: 900 }}>{i + 1}</span>
+              {t}
+            </div>
+          ))}
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

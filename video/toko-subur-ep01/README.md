@@ -1,6 +1,6 @@
 # TOKO SUBUR — Bagaimana dan Mengapa? · Episode 01
 
-Video edukasi vertikal 1080×1920, 30 fps, 86 detik: *kenapa beli satu dus bisa lebih murah per bungkus?*
+Video edukasi vertikal 1080×1920, 30 fps, 89 detik: *kenapa beli satu dus bisa lebih murah per bungkus?*
 Episode pertama dari seri 10 episode.
 
 ## Status
@@ -13,6 +13,7 @@ Episode pertama dari seri 10 episode.
 - [x] Render MP4 tanpa suara (88 dtk, ±2 menit render; MP4 TIDAK di-commit, dikirim ke pemilik)
 - [x] Sinkron dengan rekaman narasi pemilik: `public/audio/narasi-ep01.m4a` (suara diambil dari unggahan .mov CapCut 5 Des 2026, dipotong 84,3 dtk tanpa logo penutup CapCut). Waktu adegan & subtitle mengikuti jeda kalimat rekaman (ffmpeg silencedetect); teks subtitle = kata yang diucapkan.
 - [x] Render MP4 dengan narasi (86 dtk, ±2,2 menit render)
+- [x] Versi "bikin penasaran" (permintaan pemilik 5 Des 2026): adegan 8 judul berupa pertanyaan + sebagian layar PRASARA dibuat buram bertanda "?"; adegan 9 diperpanjang 3 dtk: "Penasaran cara kerjanya?" + ajakan (Ikuti Episode 02, Link di bio, Komentar "PRASARA", prasara-id.vercel.app = alamat situs PRASARA saat ini). PRASARA tetap hanya di adegan 8–9.
 - [ ] Musik/efek suara: belum ada (belum ada sumber bebas lisensi yang dipilih)
 
 ## Struktur

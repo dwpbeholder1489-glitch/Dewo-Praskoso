@@ -2,6 +2,48 @@ import React from "react";
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { FONT, warna } from "./tema";
 
+/** Lapisan buram (kaca es) dengan tanda "?" untuk menyembunyikan sebagian isi layar asli. */
+export const Tirai: React.FC<{ dari: number; tingkat: number; radius?: number; ukuranTanya?: number }> = ({ dari, tingkat, radius = 0, ukuranTanya = 84 }) => (
+  <div
+    style={{
+      position: "absolute",
+      left: 0,
+      right: 0,
+      top: `${dari * 100}%`,
+      bottom: 0,
+      opacity: tingkat,
+      backdropFilter: "blur(14px)",
+      WebkitBackdropFilter: "blur(14px)",
+      background: "rgba(240,248,244,.35)",
+      borderBottomLeftRadius: radius,
+      borderBottomRightRadius: radius,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
+    <div
+      style={{
+        width: ukuranTanya,
+        height: ukuranTanya,
+        borderRadius: ukuranTanya / 2,
+        background: warna.hijauTua,
+        color: "#fff",
+        fontFamily: FONT,
+        fontWeight: 900,
+        fontSize: ukuranTanya * 0.62,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        boxShadow: "0 10px 24px rgba(6,78,59,.35)",
+        transform: `scale(${0.6 + 0.4 * tingkat})`,
+      }}
+    >
+      ?
+    </div>
+  </div>
+);
+
 /**
  * Bingkai HP sederhana berisi tangkapan layar ASLI (PNG dari harness prasara-layar).
  * Isi layar bisa bergeser horizontal antar-gambar (carousel) dan digulir pelan.
@@ -16,7 +58,9 @@ export const LayarHP: React.FC<{
   x: number;
   y: number;
   miring?: number;
-}> = ({ gambar, posisi, gulir = 0, lebar = 430, x, y, miring = 0 }) => {
+  /** Tirai buram di bagian bawah layar: { dari: 0–1 tinggi layar, tingkat: 0–1 }. */
+  tirai?: { dari: number; tingkat: number } | null;
+}> = ({ gambar, posisi, gulir = 0, lebar = 430, x, y, miring = 0, tirai = null }) => {
   const skala = lebar / 780;
   const tinggi = 1688 * skala;
   const tepi = 16;
@@ -55,6 +99,7 @@ export const LayarHP: React.FC<{
             }}
           />
         ))}
+        {tirai ? <Tirai dari={tirai.dari} tingkat={tirai.tingkat} ukuranTanya={70} /> : null}
       </div>
       {/* poni kamera */}
       <div
@@ -82,7 +127,9 @@ export const KartuPotong: React.FC<{
   mulai: number;
   miring?: number;
   dari?: "kiri" | "kanan";
-}> = ({ gambar, lebar, x, y, mulai, miring = -3, dari = "kanan" }) => {
+  /** Tirai buram bagian bawah kartu (0–1 tinggi kartu) yang muncul di frame tertentu. */
+  tirai?: { dari: number; mulai: number } | null;
+}> = ({ gambar, lebar, x, y, mulai, miring = -3, dari = "kanan", tirai = null }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: frame - mulai, fps, config: { damping: 15, mass: 0.8 } });
@@ -105,6 +152,9 @@ export const KartuPotong: React.FC<{
       }}
     >
       <Img src={staticFile(gambar)} style={{ width: "100%", display: "block" }} />
+      {tirai ? (
+        <Tirai dari={tirai.dari} tingkat={interpolate(frame, [tirai.mulai, tirai.mulai + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      ) : null}
     </div>
   );
 };
@@ -115,7 +165,7 @@ export const ChipCentang: React.FC<{
   x: number;
   y: number;
   mulai: number;
-  ikon?: "centang" | "info";
+  ikon?: "centang" | "info" | "tanya";
 }> = ({ teks, x, y, mulai, ikon = "centang" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -155,7 +205,7 @@ export const ChipCentang: React.FC<{
           fontSize: 28,
         }}
       >
-        {ikon === "centang" ? "✓" : "i"}
+        {ikon === "centang" ? "✓" : ikon === "tanya" ? "?" : "i"}
       </span>
       {teks}
     </div>
