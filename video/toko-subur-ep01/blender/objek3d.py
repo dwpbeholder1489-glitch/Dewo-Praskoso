@@ -550,6 +550,135 @@ def scene_uang(res):
     return (res, res)
 
 
+# ---------------------------------------------------------------- karakter & latar 3D (uji)
+KULIT = (0.62, 0.36, 0.22, 1)
+
+
+def lengan(nama, bahu, rot_y, rot_x=0.0, panjang=0.27, warna=(0.92, 0.9, 0.85, 1)):
+    """Lengan dengan titik putar di bahu: rot_y = angkat ke samping, rot_x = ke depan."""
+    bpy.ops.object.empty_add(location=bahu)
+    sendi = bpy.context.active_object
+    sendi.name = nama
+    lg = cyl(nama + "Atas", 0.036, panjang, (0, 0, 0), mat("Lengan" + nama, warna, 0.7), verts=20)
+    lg.location = (0, 0, -panjang / 2)
+    lg.parent = sendi
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(0, 0, -panjang - 0.01))
+    tg = bpy.context.active_object
+    tg.data.materials.append(mat("Tangan", KULIT, 0.6))
+    tg.parent = sendi
+    sendi.rotation_euler = (rot_x, rot_y, 0)
+    return sendi
+
+
+def karakter3d(pose="berdiri", mata="buka"):
+    """Karakter bergaya mainan (BUKAN realistis): pemilik TOKO SUBUR bercelemek hijau."""
+    import bmesh
+    gelap = mat("Sepatu", (0.03, 0.04, 0.04, 1), 0.6)
+    celana = mat("Celana", (0.05, 0.08, 0.08, 1), 0.7)
+    baju = mat("Baju", (0.92, 0.9, 0.85, 1), 0.7)
+    kulit = mat("Kulit", KULIT, 0.55)
+    rambut = mat("Rambut", (0.03, 0.02, 0.015, 1), 0.6)
+    for sx in (-1, 1):
+        box("Sepatu", (0.075, 0.11, 0.04), (sx * 0.055, -0.015, 0.02), gelap, bevel=0.015)
+        cyl("Kaki", 0.042, 0.3, (sx * 0.055, 0, 0.19), celana, verts=20)
+    badan = cyl("Badan", 0.14, 0.32, (0, 0, 0.5), baju, verts=32, bevel=0.05)
+    badan.scale = (1, 0.72, 1)
+    # celemek
+    cel = box("Celemek", (0.19, 0.012, 0.3), (0, -0.1, 0.47), mat("CelemekHijau", HIJAU, 0.6), bevel=0.01)
+    text("TOKO", 0.032, (0, -0.108, 0.53), material=mat("TeksPutih", (0.95, 0.95, 0.92, 1), 0.5))
+    text("SUBUR", 0.032, (0, -0.108, 0.495), material=mat("TeksPutih", (0.95, 0.95, 0.92, 1), 0.5))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=(0.0, -0.108, 0.585))
+    dn = bpy.context.active_object
+    dn.scale = (1.3, 0.3, 0.7)
+    dn.data.materials.append(mat("Daun", KUNING, 0.5))
+    # leher & kepala
+    cyl("Leher", 0.035, 0.06, (0, 0, 0.68), kulit, verts=16)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.125, location=(0, 0, 0.8), segments=48, ring_count=24)
+    kp = bpy.context.active_object
+    kp.data.materials.append(kulit)
+    bpy.ops.object.shade_smooth()
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.028, location=(sx * 0.122, 0, 0.8))
+        bpy.context.active_object.data.materials.append(kulit)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.131, location=(0, 0.012, 0.83), segments=48, ring_count=24)
+    rb = bpy.context.active_object
+    rb.data.materials.append(rambut)
+    bpy.ops.object.shade_smooth()
+    # potong rambut bagian depan-bawah supaya wajah terlihat
+    bm = bmesh.new(); bm.from_mesh(rb.data)
+    hapus = [v for v in bm.verts if (v.co.z < 0.0 and v.co.y < 0.05) or (v.co.z < 0.04 and v.co.y < -0.06)]
+    bmesh.ops.delete(bm, geom=hapus, context="VERTS")
+    bm.to_mesh(rb.data); bm.free()
+    # mata
+    hitam = mat("Mata", (0.01, 0.01, 0.01, 1), 0.2)
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.016, location=(sx * 0.042, -0.112, 0.805))
+        m = bpy.context.active_object
+        m.scale = (1, 0.6, 1.25 if mata == "buka" else 0.18)
+        m.data.materials.append(hitam)
+        if mata == "buka":
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.005, location=(sx * 0.042 + 0.004, -0.123, 0.812))
+            bpy.context.active_object.data.materials.append(mat("Kilau", (1, 1, 1, 1), 0.1))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.018, location=(sx * 0.072, -0.1, 0.765))
+        pp = bpy.context.active_object
+        pp.scale = (1, 0.4, 0.7)
+        pp.data.materials.append(mat("Pipi", (0.85, 0.35, 0.3, 1), 0.6))
+    # senyum: setengah torus
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.03, minor_radius=0.007, location=(0, -0.117, 0.765), rotation=(math.pi / 2, 0, 0))
+    sm = bpy.context.active_object
+    bm = bmesh.new(); bm.from_mesh(sm.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y > 0.002], context="VERTS")
+    bm.to_mesh(sm.data); bm.free()
+    sm.data.materials.append(mat("Mulut", (0.35, 0.06, 0.05, 1), 0.5))
+    # lengan
+    # lengan sisi kanan layar (+x) yang menunjuk, ke arah benda di kanan
+    lengan("LenganKiri", (0.15, 0, 0.62), math.radians(-115 if pose == "tunjuk" else -10))
+    lengan("LenganKanan", (-0.15, 0, 0.62), math.radians(10))
+
+
+def scene_karakter(pose, mata):
+    def f(res):
+        karakter3d(pose, mata)
+        lights(target=(0, 0, 0.45), strength=0.9)
+        camera((0.35, -1.75, 0.7), (-0.05, 0.0, 0.46), lens=50)
+        return (res, res)
+    return f
+
+
+def scene_latar_warung(res):
+    """Latar interior warung (tanpa karakter), potret 1080×1920."""
+    sc = bpy.context.scene
+    sc.render.film_transparent = False
+    dinding = mat("DindingMint", (0.36, 0.55, 0.45, 1), 0.9, noise=0.03)
+    lantai = mat("LantaiTegel", (0.6, 0.58, 0.54, 1), 0.5)
+    box("Lantai", (6, 6, 0.02), (0, 0, -0.01), lantai, bevel=0)
+    for i in range(-8, 9):
+        box("NatX", (6, 0.006, 0.002), (0, i * 0.3, 0.001), mat("Nat", (0.6, 0.6, 0.56, 1), 0.6), bevel=0)
+        box("NatY", (0.006, 6, 0.002), (i * 0.3, 0, 0.001), mat("Nat", (0.6, 0.6, 0.56, 1), 0.6), bevel=0)
+    box("Dinding", (6, 0.05, 3), (0, 1.0, 1.5), dinding, bevel=0)
+    box("ListBawah", (6, 0.06, 0.12), (0, 0.97, 0.06), mat("List", HIJAU_TUA, 0.5), bevel=0)
+    # rak kiri & kanan di dinding
+    rak((-0.75, 0.88, 0), W=0.7, D=0.16, H=0.9)
+    rak((0.75, 0.88, 0), W=0.7, D=0.16, H=0.9)
+    # jendela tengah atas
+    box("Jendela", (0.6, 0.02, 0.45), (0, 0.97, 1.35), mat("Langit", (0.35, 0.55, 0.7, 1), 0.2), bevel=0)
+    box("KusenH", (0.64, 0.03, 0.03), (0, 0.96, 1.35), mat("Kusen", (0.95, 0.95, 0.9, 1), 0.5), bevel=0)
+    box("KusenV", (0.03, 0.03, 0.49), (0, 0.96, 1.35), mat("Kusen", (0.95, 0.95, 0.9, 1), 0.5), bevel=0)
+    # papan nama kecil di dinding
+    box("Papan", (0.62, 0.02, 0.13), (0, 0.96, 1.0), mat("PapanHijau", HIJAU_TUA, 0.5), bevel=0.01)
+    text("TOKO SUBUR", 0.075, (0, 0.945, 1.0), material=mat("TeksPutih", (0.95, 0.95, 0.92, 1), 0.5))
+    # dus di lantai
+    kardus_mi(open_=False, loc=(1.1, 0.4, 0))
+    lights(target=(0, 0.6, 0.6), strength=0.8)
+    w = bpy.data.worlds["Dunia"]
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.4
+    c = camera((0.0, -2.6, 0.85), (0.0, 0.5, 0.75), lens=32)
+    c.data.dof.use_dof = True
+    c.data.dof.focus_distance = 2.2
+    c.data.dof.aperture_fstop = 2.8
+    return (int(res), int(res * 16 / 9))
+
+
 SCENES = {
     "dus_tertutup": scene_dus_tertutup,
     "dus_terbuka": scene_dus_terbuka,
@@ -563,6 +692,10 @@ SCENES = {
     "gudang": scene_gudang,
     "warung": scene_warung,
     "uang": scene_uang,
+    "pemilik_berdiri": scene_karakter("berdiri", "buka"),
+    "pemilik_tunjuk": scene_karakter("tunjuk", "buka"),
+    "pemilik_kedip": scene_karakter("berdiri", "tutup"),
+    "latar_warung": scene_latar_warung,
 }
 
 
