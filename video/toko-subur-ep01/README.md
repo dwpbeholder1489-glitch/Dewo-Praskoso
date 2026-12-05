@@ -8,14 +8,15 @@ Episode pertama dari seri 10 episode.
 - [x] Tangkapan layar PRASARA (Barang & stok, Kas, Analisis Bisnis), nama toko "TOKO SUBUR" → disetujui
 - [x] Adegan 8 bergaya motion graphic (HP kecil + potongan layar asli melayang) → disetujui
 - [x] 12 gambar 3D: dus tertutup/terbuka/potongan, bungkus mi, rak penuh/hampir kosong, tumpukan dus, truk, pabrik, gudang, warung TOKO SUBUR, uang (generik)
-- [x] 9 gambar pratinjau (satu per adegan) → menunggu persetujuan
-- [ ] Render MP4 (hanya setelah disetujui; MP4 TIDAK di-commit)
+- [x] 9 gambar pratinjau (satu per adegan) → disetujui
+- [x] Karakter & latar 3D (Blender: 4 tokoh bergaya boneka, latar warung & luar ruang) → disetujui pemilik
+- [x] Render MP4 tanpa suara (88 dtk, ±2 menit render; MP4 TIDAK di-commit, dikirim ke pemilik)
 - [ ] Sinkron dengan rekaman narasi pemilik (MP3/M4A)
 
 ## Struktur
 | Folder | Isi |
 |---|---|
-| `src/seri/` | Komponen dipakai ulang semua episode: `tema.ts` (warna, font, area aman), `Karakter.tsx` (kartun 2D: kedip, angguk, tunjuk), `Objek3D.tsx` (gerak gambar 3D), `LabelHarga.tsx` (+ penanda **Ilustrasi harga**), `Angka.tsx`, `Subtitle.tsx`, `Latar.tsx`, `Grafis.tsx` (panah, pil, jam), `Merek.tsx` (logo TOKO SUBUR & PRASARA), `LayarHP.tsx` (bingkai HP, potongan layar, chip, label DATA CONTOH) |
+| `src/seri/` | Komponen dipakai ulang semua episode: `tema.ts` (warna, font, area aman), `Karakter.tsx` (kartun 2D: kedip, angguk, tunjuk), `Objek3D.tsx` (gerak gambar 3D), `LabelHarga.tsx` (+ penanda **Ilustrasi harga**), `Angka.tsx`, `Subtitle.tsx`, `Latar.tsx`, `Grafis.tsx` (panah, pil, jam), `Merek.tsx` (logo TOKO SUBUR & PRASARA), `LayarHP.tsx` (bingkai HP, potongan layar, chip, label DATA CONTOH), `Tokoh3D.tsx` (karakter 3D: kedip, ganti pose, angguk; `Latar3D`) |
 | `src/ep01/` | Adegan khusus episode 01: `Ep01.tsx` (urutan & waktu 9 adegan), `Adegan1sd3.tsx`, `Adegan4sd9.tsx`, `Adegan8.tsx` |
 | `blender/objek3d.py` | Pembuat objek 3D (satu fungsi per objek). Hasil PNG + `.blend` di `public/3d/` |
 | `prasara-layar/` | Harness render layar PRASARA dari kode **asli** repo kos-hunian (hanya dibaca) dengan DATA CONTOH |
