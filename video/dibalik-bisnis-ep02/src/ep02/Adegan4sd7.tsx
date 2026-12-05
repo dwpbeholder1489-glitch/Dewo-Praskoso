@@ -268,15 +268,18 @@ export const Adegan7: React.FC = () => {
   const { fps } = useVideoConfig();
   const { t, s, potongan, durasi } = adegan(6);
   const tanya = [
-    { k: 2, teks: "Barang mana yang paling bikin untung?" },
+    { k: 2, teks: "Barang mana yang paling untung?" },
     { k: 3, teks: "Mana yang bikin modal nganggur?" },
     { k: 4, teks: "Kapan harus belanja lagi?" },
   ];
   const sibuk = t(5);
   const otomatis = t(8);
-  const gede = t(9);
-  const cta = t(11);
-  const akhirSuara = s(12) + 8;
+  const komen = t(9); // "Kalau punya sistem kayak gitu, apa yang pertama… Tulis di komentar."
+  // Penutup PRASARA (4 potongan tambahan k12–k15) hanya tampil bila rekamannya sudah ada di NASKAH/REKAMAN.
+  const adaPrasara = potongan.length >= 16;
+  const gede = adaPrasara ? t(12) : Infinity;
+  const cta = adaPrasara ? t(14) : Infinity;
+  const akhirSuara = s(potongan.length - 1) + 8;
   const kartuAkhir = akhirSuara + 6;
   const pTanya = spring({ frame: frame - kartuAkhir, fps, config: { damping: 16 } });
   const pCta = spring({ frame: frame - kartuAkhir - 45, fps, config: { damping: 14 } });
@@ -315,31 +318,50 @@ export const Adegan7: React.FC = () => {
               <TeksBesar baris={["≠"]} y={640} mulai={t(7)} ukuran={120} warnaTeks="#EF4444" />
               <TeksBesar baris={["MENGENDALIKAN"]} y={800} mulai={t(7) + 6} ukuran={96} />
             </>
-          ) : frame < gede ? (
+          ) : frame < komen ? (
             <>
               {/* jawaban otomatis dari transaksi — layar sistem seperti Ep01 */}
               <LayarHP gambar={["prasara/analisis_p_bulan_lalu.png", "prasara/belanja_saran.png", "prasara/tindak-lanjut_stok_menipis.png"]} posisi={klem(frame, [otomatis + 20, otomatis + 34, otomatis + 54, otomatis + 68], [0, 1, 1, 2])} lebar={380} x={540} y={300} />
               <DataContoh x={720} y={260} />
             </>
+          ) : frame < gede ? (
+            <>
+              {/* tantangan komentar (sesuai rekaman) */}
+              <div style={{ position: "absolute", left: 80, right: 150, top: 300, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 52, color: "#fff", opacity: klem(frame, [komen, komen + 8], [0, 1]) }}>Kalau punya sistem kayak gitu…</div>
+              {frame >= t(10) ? (
+                <div style={{ position: "absolute", left: 80, right: 150, top: 400, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 70, lineHeight: 1.12, letterSpacing: -1, color: warna.kuning, textWrap: "balance", opacity: klem(frame, [t(10), t(10) + 8], [0, 1]), transform: `translateY(${(1 - klem(frame, [t(10), t(10) + 10], [0, 1])) * 30}px)` }}>
+                  Apa yang PERTAMA pengen lo ketahui?
+                </div>
+              ) : null}
+              {frame >= t(11) ? (
+                <div style={{ position: "absolute", left: 130, right: 200, top: 680, background: "#fff", borderRadius: 34, padding: "26px 32px", fontFamily: FONT, boxShadow: "0 20px 50px rgba(0,0,0,.35)", transform: `scale(${spring({ frame: frame - t(11), fps, config: { damping: 12 } })})` }}>
+                  <div style={{ fontSize: 30, fontWeight: 800, color: warna.teksLembut }}>💬 Tulis di komentar</div>
+                  <div style={{ marginTop: 14, border: `3px solid ${warna.garis}`, borderRadius: 22, padding: "16px 22px", fontSize: 34, fontWeight: 700, color: warna.teks }}>
+                    Pertama, gue pengen tahu…<span style={{ opacity: Math.floor(frame / 15) % 2 ? 0 : 1, color: warna.hijau }}>|</span>
+                  </div>
+                </div>
+              ) : null}
+              <Tokoh3D tokoh="pemilik" pose="hp" x={540} kaki={1290} tinggi={330} masuk={komen} />
+            </>
           ) : frame < cta ? (
             <>
               <Objek3D nama="pabrik" lebar={420} x={290} y={760} masuk={gede} />
               <Objek3D nama="warung" lebar={420} x={790} y={760} masuk={gede + 10} />
-              <div style={{ position: "absolute", left: 290 - 200, top: 560, width: 400, height: 400, opacity: klem(frame, [t(10), t(10) + 8], [0, 1]) }}>
+              <div style={{ position: "absolute", left: 290 - 200, top: 560, width: 400, height: 400, opacity: klem(frame, [t(13), t(13) + 8], [0, 1]) }}>
                 <svg width={400} height={400}>
                   <line x1={40} y1={40} x2={360} y2={360} stroke="#EF4444" strokeWidth={22} strokeLinecap="round" />
                   <line x1={360} y1={40} x2={40} y2={360} stroke="#EF4444" strokeWidth={22} strokeLinecap="round" />
                 </svg>
               </div>
-              {frame >= t(10) ? <Pil teks="✓ Usaha kecil juga bisa" x={790} y={1060} mulai={t(10) + 6} latar={warna.hijau} warnaTeks="#fff" ukuran={34} /> : null}
-              {frame >= t(10) ? <Pil teks="Harus perusahaan gede?" x={290} y={1060} mulai={t(10)} latar="#fff" ukuran={30} /> : null}
+              {frame >= t(13) ? <Pil teks="✓ Usaha kecil juga bisa" x={790} y={1060} mulai={t(13) + 6} latar={warna.hijau} warnaTeks="#fff" ukuran={34} /> : null}
+              {frame >= t(13) ? <Pil teks="Harus perusahaan gede?" x={290} y={1060} mulai={t(13)} latar="#fff" ukuran={30} /> : null}
             </>
           ) : (
             <>
               {/* ajakan komentar */}
               <div style={{ position: "absolute", left: 80, right: 150, top: 380, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 70, color: "#fff" }}>Penasaran gimana caranya?</div>
-              {frame >= t(12) ? (
-                <div style={{ position: "absolute", left: 130, right: 200, top: 640, background: "#fff", borderRadius: 34, padding: "28px 34px", fontFamily: FONT, boxShadow: "0 20px 50px rgba(0,0,0,.35)", transform: `scale(${spring({ frame: frame - t(12), fps, config: { damping: 12 } })})` }}>
+              {frame >= t(15) ? (
+                <div style={{ position: "absolute", left: 130, right: 200, top: 640, background: "#fff", borderRadius: 34, padding: "28px 34px", fontFamily: FONT, boxShadow: "0 20px 50px rgba(0,0,0,.35)", transform: `scale(${spring({ frame: frame - t(15), fps, config: { damping: 12 } })})` }}>
                   <div style={{ fontSize: 30, fontWeight: 800, color: warna.teksLembut }}>💬 Komen satu kata:</div>
                   <div style={{ marginTop: 14, display: "flex", justifyContent: "center" }}>
                     <LogoPrasara ukuran={110} />
@@ -355,7 +377,13 @@ export const Adegan7: React.FC = () => {
             Lo yang mengendalikan bisnis, atau <span style={{ color: warna.kuning }}>bisnis yang mengendalikan hidup lo?</span>
           </div>
           <div style={{ position: "absolute", left: 80, right: 150, top: 1000, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 46, color: "#A7F3CB", opacity: pCta, transform: `translateY(${(1 - pCta) * 20}px)` }}>
-            Komen satu kata: <span style={{ color: "#fff", fontWeight: 900 }}>PRASARA</span>
+            {adaPrasara ? (
+              <>
+                Komen satu kata: <span style={{ color: "#fff", fontWeight: 900 }}>PRASARA</span>
+              </>
+            ) : (
+              "Tulis jawaban lo di komentar"
+            )}
           </div>
         </AbsoluteFill>
       )}

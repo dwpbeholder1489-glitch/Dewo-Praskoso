@@ -2,6 +2,8 @@
 
 TOKO SUBUR — Di Balik Sebuah Bisnis | Episode 02. Vertikal 9:16, target ±180 dtk (perkiraan dari jumlah kata 195 dtk termasuk kartu penutup; waktu akhir mengikuti rekaman).
 
+**Rekaman pemilik (5 Des 2026) memakai kalimat BRIEF ASLI** — teks yang benar-benar diucapkan ada di `src/ep02/naskah.ts` (subtitle). Perubahan 2a/2b di bawah belum terucap; penutup PRASARA belum direkam (video sementara berakhir di "Tulis di komentar").
+
 Perubahan dari brief pemilik (disetujui 5 Des 2026):
 - 2a: "Yang ambil 100 udah muter modal, yang borong 500 masih berharap algoritma berbaik hati." (sebelumnya "yang satu… yang satunya" membingungkan)
 - 2b: "algoritma TikTok" → "algoritma" (tanpa merek pihak lain)

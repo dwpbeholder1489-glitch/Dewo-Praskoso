@@ -96,10 +96,15 @@ const BARIS: Baris[] = [
   [6, 8, 0, "ding", 0.28], // jawaban otomatis
   [6, 8, 20, "geser", 0.3],
   [6, 8, 54, "geser", 0.3],
-  [6, 9, 0, "whoosh", 0.2],
-  [6, 10, 0, "retak", 0.35], // coret perusahaan gede
-  [6, 10, 6, "centang", 0.28],
-  [6, 12, 0, "ding", 0.3], // Komen satu kata: PRASARA
+  [6, 9, 0, "whoosh", 0.2], // "Kalau punya sistem kayak gitu"
+  [6, 10, 0, "pop", P], // apa yang PERTAMA…
+  [6, 11, 0, "ding", 0.28], // Tulis di komentar
+  ...[8, 16, 24, 32].map((g): Baris => [6, 11, g, "ketik", 0.16]),
+  // penutup PRASARA (hanya bila rekaman tambahannya ada — k12–k15; baris di luar jumlah potongan diabaikan)
+  [6, 12, 0, "whoosh", 0.2],
+  [6, 13, 0, "retak", 0.35], // coret perusahaan gede
+  [6, 13, 6, "centang", 0.28],
+  [6, 15, 0, "ding", 0.3], // Komen satu kata: PRASARA
   [6, -2, 14, "tanya", 0.3], // kartu penutup
 ];
 
@@ -110,7 +115,7 @@ const ATUR: Partial<Record<Nama, number>> = {
 
 export type Efek = { nama: Nama; dari: number; volume: number };
 
-export const EFEK: Efek[] = BARIS.map(([a, k, geser, nama, volume]) => {
+export const EFEK: Efek[] = BARIS.filter(([a, k]) => k < adegan(a).potongan.length).map(([a, k, geser, nama, volume]) => {
   const awal = fr(MULAI_ADEGAN[a]);
   const ad = adegan(a);
   const lokal = k === -1 ? 0 : k === -2 ? ad.s(ad.potongan.length - 1) : ad.t(k);

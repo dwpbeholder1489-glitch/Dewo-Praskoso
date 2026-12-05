@@ -264,7 +264,7 @@ taruh(riser(b - a, 0.28), a)
 
 # ------------------------------------------------------------------ 7 Ending — denyut lembut, lalu berhenti
 a = mulai(6)
-henti = AD[6]["akhirSuara"][-1] + 0.6  # sesudah "Komen satu kata: PRASARA" → hening (layar hitam)
+henti = AD[6]["akhirSuara"][-1] + 0.6  # sesudah kalimat terakhir ("Tulis di komentar" / "Komen satu kata: PRASARA") → hening (layar hitam)
 for j, t0 in enumerate(np.arange(a, henti, BEAT * 4)):
     akor = [AM, F, C, G][j % 4] if t0 < pot(6, 8) else [F, G, AM, AM][j % 4]
     taruh(pad(akor, BEAT * 4 + 0.3, fc=800, g=0.28, serang=0.3 if j == 0 else 0.1, lepas=0.35), t0)
@@ -272,8 +272,9 @@ for j, t0 in enumerate(np.arange(a, henti, BEAT * 4)):
         tt = t0 + s * BEAT
         if tt < henti - 0.2:
             taruh(piano(hz(akor[0] + 12), 1.2, 0.5), tt, 0.12)
-# akor terakhir lembut di "Komen satu kata"
-taruh(pad([45, 52, 57, 64], henti - pot(6, 12) + 0.2, fc=1100, g=0.4, serang=0.2, lepas=0.5), pot(6, 12))
+# akor terakhir lembut di kalimat ajakan terakhir
+K_AKHIR = len(AD[6]["potongan"]) - 1
+taruh(pad([45, 52, 57, 64], henti - pot(6, K_AKHIR) + 0.2, fc=1100, g=0.4, serang=0.2, lepas=0.5), pot(6, K_AKHIR))
 TRACK[int(henti * SR):] = 0  # musik berhenti
 
 # ------------------------------------------------------------------ master
