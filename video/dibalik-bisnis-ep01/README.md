@@ -10,17 +10,19 @@ Seri baru: gaya investigasi, 7 adegan, hanya identitas TOKO SUBUR — **tanpa na
 - [x] 7 adegan Remotion + pratinjau gambar diam
 - [x] Sinkron dengan rekaman narasi pemilik: `public/audio/narasi-ep01.m4a` (suara dari unggahan .mov CapCut 5 Des 2026, 188,6 dtk, tanpa logo penutup; fade 0,1 dtk di ujung). Kata yang diucapkan = naskah (420 kata cocok dengan teks otomatis CapCut). Waktu potongan subtitle `REKAMAN` = batas kalimat teks CapCut dirapatkan ke jeda suara (silencedetect −38 dB); adegan tidak mulai sebelum kalimat adegan sebelumnya selesai.
 - [x] Render MP4 dengan narasi
-- [ ] Musik & efek suara (kasir, record scratch, detak jam): BELUM ADA sumber berlisensi jelas
+- [x] Efek suara (permintaan pemilik 5 Des 2026): 17 bunyi DISINTESIS KODE di `sfx/buat_sfx.py` (numpy: sinus, derau, filter; seed tetap) → `public/sfx/*.wav`; 97 penempatan di `src/ep01/efek.ts` per nomor potongan kalimat (ikut rekaman). Volume diukur: efek tidak lebih keras dari suara pemilik saat bicara (pengali `ATUR`).
+- [ ] Musik latar: belum ada
 
 ## Waktu
 `src/ep01/waktu.ts`: animasi memakai nomor potongan subtitle (`t(k)`), jadi saat waktu rekaman dipasang semuanya ikut bergeser.
 
 ## Aset
-Font Inter (OFL). Objek & tokoh 3D = skrip sendiri `blender/objek3d.py` (kemasan generik, uang generik). Layar sistem = tangkapan kode sendiri (DATA CONTOH). Narasi = suara pemilik sendiri. Tanpa musik/SFX.
+Font Inter (OFL). Objek & tokoh 3D = skrip sendiri `blender/objek3d.py` (kemasan generik, uang generik). Layar sistem = tangkapan kode sendiri (DATA CONTOH). Narasi = suara pemilik sendiri. Efek suara = buatan sendiri dari kode (`sfx/buat_sfx.py`), tanpa rekaman/sampel pihak lain. Tanpa musik.
 
 ## Perintah
 ```bash
 npm i
+python3 sfx/buat_sfx.py                                              # efek suara → public/sfx
 blender -b -t 4 -P blender/objek3d.py -- mesin_kasir nota_kasbon ...   # gambar 3D (public/3d)
 cd prasara-layar && node bangun.mjs && node potret.mjs /tindak-lanjut "/belanja/saran#3330" "/kas?tab=kasbon" "/analisis?p=bulan_lalu"
 npx remotion still Ep01 out/a.png --frame=200

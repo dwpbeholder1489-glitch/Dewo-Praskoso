@@ -4,6 +4,7 @@ import { Audio } from "@remotion/media";
 import { Adegan1, Adegan2, Adegan3 } from "./Adegan1sd3";
 import { Adegan4, Adegan5, Adegan6, Adegan7 } from "./Adegan4sd7";
 import { DURASI_DETIK, MULAI_ADEGAN, fr } from "./waktu";
+import { EFEK } from "./efek";
 
 /**
  * TOKO SUBUR — Di Balik Sebuah Bisnis · Episode 01 "Toko Rame, Kok Malah Bokek?"
@@ -24,5 +25,11 @@ export const Ep01: React.FC = () => (
       );
     })}
     <Audio src={staticFile("audio/narasi-ep01.m4a")} />
+    {/* efek suara sintesis kode (sfx/buat_sfx.py), penempatan di efek.ts */}
+    {EFEK.map((e, i) => (
+      <Sequence key={i} name={`Efek ${e.nama}`} from={e.dari} layout="none">
+        <Audio src={staticFile(`sfx/${e.nama}.wav`)} volume={e.volume} />
+      </Sequence>
+    ))}
   </AbsoluteFill>
 );
