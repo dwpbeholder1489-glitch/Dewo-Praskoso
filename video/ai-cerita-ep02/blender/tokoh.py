@@ -226,17 +226,31 @@ def kode(x=0.0, y=0.0, putar=0.0, wajah2d=False):
 
 
 # ------------------------------------------------------------------------ MAS DEWO (kartun fiktif)
-def dewo(x=0.0, y=0.0, putar=0.0):
-    kulit = mat("DewoKulit", (0.72, 0.47, 0.32, 1), rough=0.45, coat=0.2, sss=0.08)
-    hoodie = mat("DewoHoodie", (0.035, 0.038, 0.042, 1), rough=0.55, coat=0.1)
-    hijau = mat("DewoHijau", (0.1, 0.85, 0.45, 1), rough=0.3, emis=(0.1, 0.9, 0.45, 1), estr=0.6)
-    celana = mat("DewoCelana", (0.09, 0.1, 0.12, 1), rough=0.6, coat=0.0)
-    putih = mat("DewoPutih", (0.92, 0.92, 0.9, 1), rough=0.4)
-    rambut_m = mat("DewoRambut", (0.03, 0.025, 0.025, 1), rough=0.45, coat=0.3)
-    hitam = mat("DewoMata", (0.015, 0.012, 0.012, 1), rough=0.08, coat=0.8)
-    kilau = mat("DewoKilau", (1, 1, 1, 1), emis=(1, 1, 1, 1), estr=5)
-    dalam = mat("DewoMulut", (0.3, 0.04, 0.05, 1), rough=0.5, coat=0.0)
-    bibir = mat("DewoBibir", (0.22, 0.08, 0.06, 1), rough=0.5, coat=0.0)
+def dewo(x=0.0, y=0.0, putar=0.0, siluet=False):
+    """siluet=True: penjahat bayangan hitam; mata, alis, senyum & aksen hoodie menyala hijau."""
+    if siluet:
+        gelap = mat("DewoSiluet", (0.004, 0.004, 0.006, 1), rough=0.85, coat=0.0)
+        bsdf = gelap.node_tree.nodes["Principled BSDF"]
+        for k in ("Specular IOR Level", "Specular"):
+            if k in bsdf.inputs:
+                bsdf.inputs[k].default_value = 0.12
+                break
+        nyala = mat("DewoNyala", (0.05, 0.9, 0.3, 1), rough=0.3, coat=0.0, emis=(0.02, 1.0, 0.12, 1), estr=2.2)
+        kulit = hoodie = celana = putih = rambut_m = gelap
+        hitam = dalam = bibir = alis_m = nyala
+        kilau = nyala
+        hijau = mat("DewoHijau", (0.05, 0.8, 0.3, 1), rough=0.3, coat=0.0, emis=(0.02, 0.95, 0.12, 1), estr=1.4)
+    else:
+        kulit = mat("DewoKulit", (0.72, 0.47, 0.32, 1), rough=0.45, coat=0.2, sss=0.08)
+        hoodie = mat("DewoHoodie", (0.035, 0.038, 0.042, 1), rough=0.55, coat=0.1)
+        hijau = mat("DewoHijau", (0.1, 0.85, 0.45, 1), rough=0.3, emis=(0.1, 0.9, 0.45, 1), estr=0.6)
+        celana = mat("DewoCelana", (0.09, 0.1, 0.12, 1), rough=0.6, coat=0.0)
+        putih = mat("DewoPutih", (0.92, 0.92, 0.9, 1), rough=0.4)
+        rambut_m = alis_m = mat("DewoRambut", (0.03, 0.025, 0.025, 1), rough=0.45, coat=0.3)
+        hitam = mat("DewoMata", (0.015, 0.012, 0.012, 1), rough=0.08, coat=0.8)
+        kilau = mat("DewoKilau", (1, 1, 1, 1), emis=(1, 1, 1, 1), estr=5)
+        dalam = mat("DewoMulut", (0.3, 0.04, 0.05, 1), rough=0.5, coat=0.0)
+        bibir = mat("DewoBibir", (0.22, 0.08, 0.06, 1), rough=0.5, coat=0.0)
 
     akar = _poros("DewoAkar", (0, 0, 0))
     dada = _poros("DewoDada", (0, 0, 0.12))
@@ -273,16 +287,25 @@ def dewo(x=0.0, y=0.0, putar=0.0):
     # mata licik: setengah tertutup kelopak kulit
     mata, kilap, kelopak = [], [], []
     for sx in (-1, 1):
-        e = _tempel(f"DewoMata{sx}", c, ax, 20 * sx, -5, (0.07, 0.035, 0.085), hitam, k=0.99)
+        if siluet:  # celah mata sipit miring (ujung dalam turun) = wajah jahat
+            e = _tempel(f"DewoMata{sx}", c, ax, 19 * sx, -3, (0.085, 0.03, 0.03), hitam, k=0.995, putar=-18 * sx)
+        else:
+            e = _tempel(f"DewoMata{sx}", c, ax, 20 * sx, -5, (0.07, 0.035, 0.085), hitam, k=0.99)
         k1 = _tempel(f"DewoKilau{sx}", c, ax, 20 * sx - 3, -6, (0.018, 0.01, 0.018), kilau, k=1.075)
         kel = _tempel(f"DewoKelopak{sx}", c, ax, 20 * sx, 2.5, (0.085, 0.045, 0.06), kulit, k=1.0, putar=-8 * sx)
+        if siluet:
+            k1.hide_render = kel.hide_render = True
         mata.append(e)
         kelopak.append(kel)
         kilap.append(k1)
         kepala += [e, k1, kel]
     # alis tebal: kiri turun ke dalam, kanan naik (licik)
-    kepala.append(_kurva_wajah("DewoAlisKi", c, ax, [(-31, 11), (-21, 12), (-10, 8)], 0.02, rambut_m))
-    kepala.append(_kurva_wajah("DewoAlisKa", c, ax, [(10, 10), (21, 15), (31, 15)], 0.02, rambut_m))
+    if siluet:  # alis "V" tajam, mendekat ke mata
+        kepala.append(_kurva_wajah("DewoAlisKi", c, ax, [(-33, 17), (-21, 13), (-9, 7)], 0.022, alis_m))
+        kepala.append(_kurva_wajah("DewoAlisKa", c, ax, [(9, 7), (21, 13), (33, 17)], 0.022, alis_m))
+    else:
+        kepala.append(_kurva_wajah("DewoAlisKi", c, ax, [(-31, 11), (-21, 12), (-10, 8)], 0.02, alis_m))
+        kepala.append(_kurva_wajah("DewoAlisKa", c, ax, [(10, 10), (21, 15), (31, 15)], 0.02, alis_m))
     mulut = _mulut_varian(c, ax, "DewoMulut", dalam, bibir, 9, 0.03, yaw0=3, pitch0=-27, senyum=0.25, miring=1.0)
     kepala += list(mulut.values())
     _rakit("Dewo", akar, dada, kep, badan, kepala)

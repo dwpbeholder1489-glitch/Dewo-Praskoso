@@ -38,7 +38,7 @@ KLIP = {
     "dewo_lempar": ("dewo", -18, lambda r: gerak.lempar(r, 16), 16, TIGA, True, ()),
     "dewo_jalan": ("dewo", 68, lambda r: gerak.jalan_santai(r, 16), 16, ("tutup",), True, ()),
 }
-BUAT = {"lyra": lyra, "kode": lambda x, y, p: kode(x, y, p, wajah2d=True), "dewo": dewo}
+BUAT = {"lyra": lyra, "kode": lambda x, y, p: kode(x, y, p, wajah2d=True), "dewo": lambda x, y, p: dewo(x, y, p, siluet=True)}
 
 
 def siapkan(nama):

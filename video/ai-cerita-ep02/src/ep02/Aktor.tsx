@@ -65,7 +65,16 @@ export const Aktor: React.FC<{
         />
       )}
       <div style={{ position: "absolute", left: kiri, top: atas, width: lebar, height: tinggi, transform: `rotate(${putar}deg)`, transformOrigin: `50% ${info.kaki * 100}%` }}>
-        <Img src={src} style={{ width: "100%", height: "100%", transform: balik ? "scaleX(-1)" : undefined }} />
+        <Img
+          src={src}
+          style={{
+            width: "100%",
+            height: "100%",
+            transform: balik ? "scaleX(-1)" : undefined,
+            // Mas Dewo = siluet hitam: aura hijau tipis agar bentuknya terbaca, juga di latar gelap
+            filter: klip.startsWith("dewo") ? "drop-shadow(0 0 3px rgba(34,197,94,0.9)) drop-shadow(0 0 16px rgba(34,197,94,0.45))" : undefined,
+          }}
+        />
         {info.sudut && <WajahKode q={info.sudut[i]} w={lebar} h={tinggi} balik={!!balik} wajah={wajah} buka={b} f={fl} />}
       </div>
     </div>
