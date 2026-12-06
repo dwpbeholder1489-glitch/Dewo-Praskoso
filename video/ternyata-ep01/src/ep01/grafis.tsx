@@ -62,8 +62,8 @@ export const LayarToko: React.FC<{ tekan: number }> = ({ tekan }) => {
     <AbsoluteFill style={{ background: "linear-gradient(180deg,#121a33 0%,#0a0f1e 60%,#1a1030 100%)", fontFamily: FONT, color: "#fff" }}>
       <div style={{ padding: "26px 22px 0", fontSize: 22, fontWeight: 800, letterSpacing: 3, opacity: 0.8 }}>TOKO SKIN</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 70, height: 470, background: "radial-gradient(circle at 50% 55%, rgba(94,231,255,.35), rgba(0,0,0,0) 60%)" }} />
-      <Img src={staticFile("3d/t_hero_skin.png")} style={{ position: "absolute", width: 520, height: 924, left: -60, top: -170 }} />
-      <div style={{ position: "absolute", left: 22, right: 22, top: 578 }}>
+      <Img src={staticFile("3d/t_hero_skin.png")} style={{ position: "absolute", width: 520, height: 924, left: -60, top: -190 }} />
+      <div style={{ position: "absolute", left: 22, right: 22, top: 520 }}>
         <div style={{ fontSize: 34, fontWeight: 900 }}>Ksatria Fajar</div>
         <div style={{ fontSize: 20, fontWeight: 600, opacity: 0.7, marginTop: 4 }}>Skin · edisi terbatas</div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginTop: 14 }}>
@@ -76,7 +76,7 @@ export const LayarToko: React.FC<{ tekan: number }> = ({ tekan }) => {
           position: "absolute",
           left: 22,
           right: 22,
-          bottom: 30,
+          bottom: 64,
           height: 74,
           borderRadius: 18,
           background: ditekan ? "#16a34a" : "linear-gradient(90deg,#f59e0b,#fbbf24)",
