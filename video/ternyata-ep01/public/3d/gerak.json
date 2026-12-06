@@ -1,0 +1,22 @@
+{
+ "t_sinta_jalan": {
+  "n": 12,
+  "ulang": null
+ },
+ "t_bima_jalan": {
+  "n": 12,
+  "ulang": null
+ },
+ "t_raka_depan": {
+  "n": 24,
+  "ulang": null
+ },
+ "t_sinta_depan": {
+  "n": 24,
+  "ulang": null
+ },
+ "t_bima_depan": {
+  "n": 24,
+  "ulang": null
+ }
+}

@@ -45,6 +45,7 @@ Sebelum mulai, baca `video/toko-subur-ep01/README.md` dan buka kode Ep 01 sebaga
 9. **Simpan**: commit kode + aset (PNG/.blend 3D, audio narasi, layar PRASARA) ke cabang kerja + PR draf; README episode diperbarui (status, sumber aset). Gabung (merge) HANYA bila pemilik bilang "tayangkan".
 
 ## 4. Aturan wajib (diulang karena sering terlewat)
+- **Tata letak rapi, TIDAK ADA YANG BERTUMPUK** (permintaan pemilik 5 Des 2026, Di Balik Sebuah Bisnis Ep 01): kotak istilah, kartu, pil, label, simpul, dan subtitle tidak boleh saling menutupi. Area konten = y 220 s.d. ±1300 (atas subtitle); ±430 px terbawah = area UI TikTok/Reels/Shorts — JANGAN diisi. Bila sempit, ATUR ULANG posisi (naikkan, perkecil, geser ke sisi) — jangan menumpuk. Konten lama yang ditutup lapisan baru berhenti dirender (bukan hanya diredupkan) agar tidak muncul "bayangan". Sebelum render MP4: render gambar diam setiap ±2,5 dtk (`--scale=0.3`), gabungkan jadi montase, periksa tumpukan satu per satu.
 - Tanpa tampilan/branding AI; tanpa merek pihak lain; tanpa uang asli.
 - Label **DATA CONTOH** selalu tampil di layar PRASARA; **Ilustrasi harga** selalu tampil saat ada angka simulasi.
 - Musik/efek suara hanya dari sumber yang lisensinya jelas bebas, dicatat di README. Bila belum ada, katakan ke pemilik (Ep 01: belum ada musik).

@@ -1,0 +1,1076 @@
+"""Objek 3D seri TOKO SUBUR ("Bagaimana dan Mengapa?" + "Di Balik Sebuah Bisnis").
+
+Membuat gambar 3D DIAM (PNG latar transparan) + file .blend per objek.
+Kemasan sengaja generik (tanpa merek pihak lain).
+
+Pakai (dari folder proyek video, mis. video/dibalik-bisnis-ep01):
+  blender -b -t 4 -P blender/objek3d.py -- dus_tertutup [objek lain ...] [--sampel 48] [--ukuran 1080]
+Hasil: public/3d/<objek>.png dan public/3d/<objek>.blend
+
+Catatan sesi cloud (lihat CLAUDE.md repo): Cycles CPU, denoising HARUS mati.
+"""
+import math
+import os
+import sys
+
+import bpy
+from mathutils import Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get("OBJEK3D_OUT") or os.path.normpath(os.path.join(HERE, "..", "public", "3d"))
+FONT_BOLD = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+FONT_SEMI = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
+
+# Palet seri (sama dengan src/seri/tema.ts)
+HIJAU_TUA = (0.006, 0.12, 0.07, 1)  # ~ #064E3B linear
+HIJAU = (0.008, 0.21, 0.05, 1)      # ~ #15803D linear
+KREM = (0.93, 0.87, 0.74, 1)
+KARDUS = (0.42, 0.25, 0.11, 1)
+KUNING = (0.95, 0.62, 0.08, 1)
+
+
+# ---------------------------------------------------------------- dasar
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.use_denoising = False  # build Ubuntu tanpa OpenImageDenoise
+    sc.render.film_transparent = True
+    vts = [i.identifier for i in sc.view_settings.bl_rna.properties["view_transform"].enum_items]
+    sc.view_settings.view_transform = "AgX" if "AgX" in vts else ("Filmic" if "Filmic" in vts else "Standard")
+    looks = [i.identifier for i in sc.view_settings.bl_rna.properties["look"].enum_items]
+    sc.view_settings.look = "AgX - Medium High Contrast" if "AgX - Medium High Contrast" in looks else "None"
+    sc.render.image_settings.file_format = "PNG"
+    sc.render.image_settings.color_mode = "RGBA"
+    w = bpy.data.worlds.new("Dunia")
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.85, 0.9, 0.88, 1)
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.35
+    sc.world = w
+    return sc
+
+
+def mat(name, color, rough=0.7, noise=0.0, scale=40.0, metal=0.0):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Metallic"].default_value = metal
+    if noise > 0:
+        tex = nt.nodes.new("ShaderNodeTexNoise")
+        tex.inputs["Scale"].default_value = scale
+        tex.inputs["Detail"].default_value = 6
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        c0 = tuple(max(0, c * (1 - noise)) for c in color[:3]) + (1,)
+        c1 = tuple(min(1, c * (1 + noise)) for c in color[:3]) + (1,)
+        ramp.color_ramp.elements[0].color = c0
+        ramp.color_ramp.elements[1].color = c1
+        nt.links.new(tex.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    else:
+        bsdf.inputs["Base Color"].default_value = color
+    return m
+
+
+def box(name, size, loc=(0, 0, 0), material=None, bevel=0.004, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
+    o = bpy.context.active_object
+    o.name = name
+    o.scale = size
+    bpy.ops.object.transform_apply(scale=True)
+    if bevel:
+        mod = o.modifiers.new("bevel", "BEVEL")
+        mod.width = bevel
+        mod.segments = 3
+    if material:
+        o.data.materials.append(material)
+    return o
+
+
+def text(body, size, loc, rot=(math.pi / 2, 0, 0), material=None, font=FONT_BOLD, align="CENTER", extrude=0.0008):
+    bpy.ops.object.text_add(location=loc, rotation=rot)
+    t = bpy.context.active_object
+    t.data.body = body
+    t.data.size = size
+    t.data.align_x = align
+    t.data.align_y = "CENTER"
+    t.data.extrude = extrude
+    if os.path.exists(font):
+        t.data.font = bpy.data.fonts.load(font, check_existing=True)
+    if material:
+        t.data.materials.append(material)
+    return t
+
+
+def lights(target=(0, 0, 0.15), strength=1.0):
+    def area(name, loc, energy, size, color=(1, 1, 1)):
+        bpy.ops.object.light_add(type="AREA", location=loc)
+        l = bpy.context.active_object
+        l.name = name
+        l.data.energy = energy * strength
+        l.data.size = size
+        l.data.color = color
+        d = Vector(target) - l.location
+        l.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    area("Kunci", (1.6, -1.8, 2.0), 90, 1.6, (1, 0.97, 0.92))
+    area("Isi", (-2.0, -1.2, 1.0), 30, 2.0, (0.9, 0.95, 1))
+    area("Tepi", (-0.6, 2.0, 1.8), 60, 1.2, (0.9, 1, 0.95))
+
+
+def camera(loc, target, lens=50):
+    bpy.ops.object.camera_add(location=loc)
+    c = bpy.context.active_object
+    c.data.lens = lens
+    d = Vector(target) - c.location
+    c.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    bpy.context.scene.camera = c
+    return c
+
+
+def shadow_catcher(z=0.0, size=6):
+    bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, z))
+    p = bpy.context.active_object
+    p.name = "PenangkapBayangan"
+    p.is_shadow_catcher = True
+    return p
+
+
+# ---------------------------------------------------------------- objek
+def kardus_mi(open_=False, loc=(0, 0, 0)):
+    """Dus mi 40 bungkus, ukuran ~46x33x26 cm. Panel hijau generik 'MI INSTAN'."""
+    W, D, H = 0.46, 0.33, 0.26
+    x, y, z = loc
+    card = mat("Kardus", KARDUS, rough=0.85, noise=0.12, scale=60)
+    hijau = mat("PanelHijau", HIJAU, rough=0.55)
+    krem = mat("Krem", KREM, rough=0.5)
+    kuning = mat("Kuning", KUNING, rough=0.5)
+    selotip = mat("Selotip", (0.55, 0.36, 0.17, 1), rough=0.25)
+    parts = []
+    if not open_:
+        parts.append(box("Dus", (W, D, H), (x, y, z + H / 2), card))
+        parts.append(box("Selotip", (0.07, D + 0.004, 0.002), (x, y, z + H + 0.001), selotip, bevel=0))
+        parts.append(box("Celah", (0.003, D + 0.002, 0.0015), (x, y, z + H + 0.0022), mat("Celah", (0.05, 0.03, 0.01, 1)), bevel=0))
+    else:
+        t = 0.006
+        parts.append(box("Alas", (W, D, t), (x, y, z + t / 2), card))
+        parts.append(box("DindingDepan", (W, t, H), (x, y - D / 2 + t / 2, z + H / 2), card))
+        parts.append(box("DindingBelakang", (W, t, H), (x, y + D / 2 - t / 2, z + H / 2), card))
+        parts.append(box("DindingKiri", (t, D, H), (x - W / 2 + t / 2, y, z + H / 2), card))
+        parts.append(box("DindingKanan", (t, D, H), (x + W / 2 - t / 2, y, z + H / 2), card))
+        # tutup terbuka (4 sayap)
+        for nm, sz, lc, rt in [
+            ("SayapDepan", (W, t, D * 0.48), (x, y - D / 2 - D * 0.2, z + H + D * 0.17), (math.radians(-35), 0, 0)),
+            ("SayapBelakang", (W, t, D * 0.48), (x, y + D / 2 + D * 0.2, z + H + D * 0.17), (math.radians(35), 0, 0)),
+            ("SayapKiri", (t, D, W * 0.22), (x - W / 2 - 0.04, y, z + H + 0.04), (0, math.radians(40), 0)),
+            ("SayapKanan", (t, D, W * 0.22), (x + W / 2 + 0.04, y, z + H + 0.04), (0, math.radians(-40), 0)),
+        ]:
+            parts.append(box(nm, sz, lc, card, rot=rt))
+        # isi: 40 bungkus = 2 lapis x 4 x 5 (tampak 2 lapis atas)
+        nx, ny = 5, 4
+        pw, pd, ph = (W - 0.02) / nx, (D - 0.02) / ny, 0.115
+        for k in range(2):
+            for i in range(nx):
+                for j in range(ny):
+                    px = x - W / 2 + 0.01 + pw * (i + 0.5)
+                    py = y - D / 2 + 0.01 + pd * (j + 0.5)
+                    parts.append(bungkus_mi((px, py, z + 0.008 + ph * k), scale=(pw * 0.96, pd * 0.96, ph * 0.95), label=False))
+    if not open_:
+        # panel cetak depan & samping (generik)
+        fy = y - D / 2 - 0.0012
+        parts.append(box("PanelDepan", (W * 0.86, 0.001, H * 0.62), (x, fy, z + H * 0.5), hijau, bevel=0))
+        parts.append(text("MI INSTAN", 0.055, (x, fy - 0.002, z + H * 0.6), material=krem))
+        parts.append(text("40 BUNGKUS", 0.032, (x, fy - 0.002, z + H * 0.36), material=kuning, font=FONT_SEMI))
+        sx = x + W / 2 + 0.0012
+        parts.append(box("PanelSamping", (0.001, D * 0.8, H * 0.5), (sx, y, z + H * 0.5), hijau, bevel=0))
+        parts.append(text("40 ×", 0.05, (sx + 0.002, y, z + H * 0.5), rot=(math.pi / 2, 0, math.pi / 2), material=krem))
+    return parts
+
+
+def bungkus_mi(loc=(0, 0, 0), scale=(0.11, 0.08, 0.025), label=True):
+    """Bungkus mi bantal (pillow pack) generik: plastik hijau, jendela krem."""
+    sx, sy, sz = scale
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(loc[0], loc[1], loc[2] + sz / 2))
+    o = bpy.context.active_object
+    o.name = "Bungkus"
+    o.scale = (sx, sy, sz)
+    bpy.ops.object.transform_apply(scale=True)
+    sub = o.modifiers.new("halus", "SUBSURF")
+    sub.levels = 2
+    sub.render_levels = 2
+    bev = o.modifiers.new("bevel", "BEVEL")
+    bev.width = min(sx, sy, sz) * 0.25
+    bev.segments = 2
+    o.modifiers.move(1, 0)
+    o.data.materials.append(mat("Plastik", HIJAU, rough=0.28))
+    return o
+
+
+
+def cyl(name, r, h, loc, material=None, rot=(0, 0, 0), verts=32, bevel=0.0):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=loc, rotation=rot, vertices=verts)
+    o = bpy.context.active_object
+    o.name = name
+    if bevel:
+        mod = o.modifiers.new("bevel", "BEVEL")
+        mod.width = bevel
+        mod.segments = 2
+    if material:
+        o.data.materials.append(material)
+    return o
+
+
+def prisma(name, profil, depth, loc, material=None):
+    """Prisma: profil [(x,z),...] di bidang XZ, ditarik sepanjang Y (atap pelana/gergaji)."""
+    import bmesh
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    a = [bm.verts.new((px, -depth / 2, pz)) for px, pz in profil]
+    b = [bm.verts.new((px, depth / 2, pz)) for px, pz in profil]
+    bm.faces.new(a[::-1])
+    bm.faces.new(b)
+    n = len(profil)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((a[i], a[j], b[j], b[i]))
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    o.location = loc
+    if material:
+        me.materials.append(material)
+    return o
+
+
+def karung(loc, size=(0.07, 0.05, 0.09), warna=KREM, tulis=None):
+    """Karung/kantong beras-gula generik (kotak membulat)."""
+    o = box("Karung", size, (loc[0], loc[1], loc[2] + size[2] / 2), mat("Karung", warna, rough=0.9, noise=0.08), bevel=min(size) * 0.3)
+    if tulis:
+        text(tulis, size[0] * 0.22, (loc[0], loc[1] - size[1] / 2 - 0.002, loc[2] + size[2] * 0.45), material=mat("TulisKarung", HIJAU, 0.6), font=FONT_SEMI)
+    return o
+
+
+def botol(loc, h=0.09, r=0.016, warna=KUNING):
+    cyl("Botol", r, h, (loc[0], loc[1], loc[2] + h / 2), mat("Minyak", warna, rough=0.2), verts=20)
+    cyl("Tutup", r * 0.55, h * 0.12, (loc[0], loc[1], loc[2] + h + h * 0.05), mat("TutupMerah", (0.55, 0.05, 0.04, 1), 0.4), verts=16)
+
+
+def isi_rak(x0, x1, y, z, jenis, rapat=1.0):
+    """Mengisi satu papan rak dari x0..x1 dengan barang generik."""
+    x = x0
+    i = 0
+    while x < x1 - 0.03:
+        if jenis == "mi":
+            bungkus_mi((x + 0.03, y, z), scale=(0.055, 0.075, 0.018)); x += 0.062
+            bungkus_mi((x - 0.031, y, z + 0.018), scale=(0.055, 0.075, 0.018))
+        elif jenis == "karung":
+            karung((x + 0.04, y, z), tulis=["BERAS", "GULA", "TEPUNG"][i % 3], warna=[KREM, (0.97, 0.97, 0.95, 1), (0.9, 0.86, 0.8, 1)][i % 3]); x += 0.085
+        elif jenis == "botol":
+            botol((x + 0.02, y, z)); x += 0.04
+        elif jenis == "kotak":
+            c = [(0.6, 0.08, 0.06, 1), (0.05, 0.2, 0.45, 1), KUNING][i % 3]
+            box("Kotak", (0.05, 0.06, 0.08), (x + 0.03, y, z + 0.04), mat("Kotak", c, 0.5)); x += 0.06
+        i += 1
+        x += 0.006 / rapat + (0.12 * (1 - rapat) if rapat < 1 else 0)
+
+
+def rak(loc=(0, 0, 0), penuh=True, W=0.62, D=0.16, H=0.78):
+    """Rak sembako 4 papan. penuh=False = hampir kosong."""
+    x, y, z = loc
+    kayu = mat("RakHijau", HIJAU_TUA, rough=0.55)
+    papan = mat("Papan", (0.85, 0.82, 0.76, 1), rough=0.6, noise=0.05)
+    for sx in (-1, 1):
+        box("Tiang", (0.025, D, H), (x + sx * (W / 2 - 0.0125), y, z + H / 2), kayu)
+    box("Belakang", (W, 0.01, H), (x, y + D / 2 - 0.005, z + H / 2), mat("Belakang", (0.75, 0.86, 0.8, 1), 0.7))
+    levels = [0.03, 0.22, 0.41, 0.60]
+    jenis = ["karung", "botol", "mi", "kotak"]
+    for k, lz in enumerate(levels):
+        box("Papan", (W - 0.05, D, 0.015), (x, y, z + lz), papan)
+        if penuh:
+            isi_rak(x - W / 2 + 0.035, x + W / 2 - 0.035, y - 0.01, z + lz + 0.0075, jenis[k])
+        elif k in (1, 3):
+            isi_rak(x - W / 2 + 0.035, x - W / 2 + 0.16, y - 0.01, z + lz + 0.0075, jenis[k])
+    box("Atap", (W, D + 0.02, 0.025), (x, y, z + H), kayu)
+
+
+def roda(loc, r=0.055, w=0.04):
+    cyl("Ban", r, w, loc, mat("Ban", (0.03, 0.03, 0.03, 1), 0.8), rot=(math.pi / 2, 0, 0), bevel=0.01)
+    cyl("Velg", r * 0.5, w + 0.004, loc, mat("Velg", (0.7, 0.72, 0.7, 1), 0.3, metal=0.6), rot=(math.pi / 2, 0, 0))
+
+
+def truk(loc=(0, 0, 0)):
+    x, y, z = loc
+    hijau = mat("TrukHijau", HIJAU, rough=0.35)
+    putih = mat("BakPutih", (0.92, 0.94, 0.92, 1), rough=0.5)
+    kaca = mat("Kaca", (0.05, 0.12, 0.14, 1), rough=0.05, metal=0.3)
+    gelap = mat("Sasis", (0.08, 0.08, 0.08, 1), 0.7)
+    box("Sasis", (0.86, 0.22, 0.04), (x, y, z + 0.085), gelap)
+    box("Bak", (0.58, 0.28, 0.3), (x - 0.13, y, z + 0.26), putih, bevel=0.01)
+    box("GarisBak", (0.58, 0.284, 0.04), (x - 0.13, y, z + 0.17), hijau, bevel=0)
+    box("Kabin", (0.22, 0.27, 0.24), (x + 0.28, y, z + 0.22), hijau, bevel=0.025)
+    box("Kaca", (0.006, 0.22, 0.09), (x + 0.391, y, z + 0.27), kaca, bevel=0)
+    box("KacaSamping", (0.1, 0.274, 0.08), (x + 0.31, y, z + 0.27), kaca, bevel=0)
+    box("Bemper", (0.03, 0.27, 0.04), (x + 0.395, y, z + 0.11), gelap)
+    for sx in (0.33, -0.08, -0.3):
+        for sy in (-1, 1):
+            roda((x + sx, y + sy * 0.12, z + 0.055))
+    text("DISTRIBUSI", 0.045, (x - 0.13, y - 0.142, z + 0.3), material=hijau)
+    cyl("Lampu", 0.016, 0.01, (x + 0.395, y - 0.1, z + 0.15), mat("Lampu", (1, 0.9, 0.5, 1), 0.2), rot=(0, math.pi / 2, 0))
+
+
+def pabrik(loc=(0, 0, 0)):
+    x, y, z = loc
+    dinding = mat("DindingPabrik", (0.78, 0.8, 0.76, 1), rough=0.8, noise=0.04)
+    hijau = mat("AtapHijau", HIJAU_TUA, rough=0.5)
+    kaca = mat("JendelaPabrik", (0.18, 0.35, 0.38, 1), rough=0.1)
+    bata = mat("Cerobong", (0.45, 0.18, 0.1, 1), rough=0.8, noise=0.1)
+    box("Gedung", (0.8, 0.45, 0.3), (x, y, z + 0.15), dinding)
+    # atap gigi gergaji
+    for i in range(4):
+        cx = x - 0.4 + i * 0.2
+        prisma("Gergaji", [(0, 0), (0.2, 0), (0.2, 0.12)], 0.47, (cx, y, z + 0.3), hijau)
+        prisma("KacaAtap", [(0.199, 0.0), (0.201, 0.0), (0.201, 0.11), (0.199, 0.11)], 0.4, (cx, y, z + 0.3), kaca)
+    for cx, h in ((0.25, 0.75), (0.38, 0.6)):
+        cyl("Cerobong", 0.04, h, (x + cx, y + 0.12, z + h / 2), bata, verts=24)
+        cyl("CincinCerobong", 0.045, 0.03, (x + cx, y + 0.12, z + h - 0.04), mat("Cincin", (0.9, 0.9, 0.88, 1), 0.5), verts=24)
+    for i in range(6):
+        box("Jendela", (0.08, 0.004, 0.07), (x - 0.3 + i * 0.12, y - 0.226, z + 0.2), kaca, bevel=0)
+    box("Pintu", (0.16, 0.004, 0.14), (x, y - 0.226, z + 0.07), mat("PintuPabrik", (0.3, 0.32, 0.3, 1), 0.6), bevel=0)
+    box("Papan", (0.3, 0.008, 0.06), (x - 0.2, y - 0.23, z + 0.31), hijau)
+    text("PABRIK", 0.04, (x - 0.2, y - 0.236, z + 0.31), material=mat("TeksPutih", (0.95, 0.95, 0.92, 1), 0.5))
+
+
+def gudang(loc=(0, 0, 0)):
+    x, y, z = loc
+    dinding = mat("DindingGudang", (0.86, 0.84, 0.78, 1), rough=0.8, noise=0.04)
+    atap = mat("AtapGudang", HIJAU, rough=0.45)
+    box("Badan", (0.8, 0.5, 0.28), (x, y, z + 0.14), dinding)
+    # atap pelana
+    o = prisma("Atap", [(-0.29, 0), (0.29, 0), (0, 0.14)], 0.86, (x, y, z + 0.28), atap)
+    o.rotation_euler = (0, 0, math.pi / 2)
+    prisma("Segitiga", [(-0.25, 0), (0.25, 0), (0, 0.12)], 0.78, (x, y, z + 0.28), dinding).rotation_euler = (0, 0, math.pi / 2)
+    # pintu gulung
+    box("Pintu", (0.34, 0.006, 0.22), (x, y - 0.25, z + 0.11), mat("PintuGulung", (0.55, 0.58, 0.56, 1), 0.4, metal=0.3), bevel=0)
+    garis = mat("GarisPintu", (0.35, 0.37, 0.36, 1), 0.5)
+    for i in range(9):
+        box("Garis", (0.34, 0.008, 0.004), (x, y - 0.254, z + 0.02 + i * 0.024), garis, bevel=0)
+    box("Papan", (0.3, 0.008, 0.06), (x, y - 0.256, z + 0.255), mat("PapanGudang", HIJAU_TUA, 0.5))
+    text("GUDANG", 0.04, (x, y - 0.262, z + 0.255), material=mat("TeksPutih", (0.95, 0.95, 0.92, 1), 0.5))
+    # beberapa dus di depan
+    for i, (dx, dz) in enumerate(((-0.3, 0), (-0.21, 0), (-0.255, 0.08))):
+        box("DusKecil", (0.08, 0.06, 0.08), (x + dx, y - 0.32, z + 0.04 + dz), mat("Kardus", KARDUS, 0.85, 0.12, 60))
+
+
+def warung(loc=(0, 0, 0)):
+    """Warung TOKO SUBUR: papan nama hijau, kanopi bergaris, rak dan etalase."""
+    x, y, z = loc
+    tembok = mat("Tembok", (0.95, 0.92, 0.84, 1), rough=0.85, noise=0.03)
+    hijau = mat("Hijau", HIJAU_TUA, 0.5)
+    hijau2 = mat("HijauMuda", HIJAU, 0.5)
+    putih = mat("Putih", (0.95, 0.95, 0.92, 1), 0.5)
+    kuning = mat("KuningDaun", KUNING, 0.5)
+    W, D, H = 1.0, 0.5, 0.62
+    box("Belakang", (W, 0.03, H), (x, y + D / 2, z + H / 2), tembok)
+    for sx in (-1, 1):
+        box("Samping", (0.04, D, H), (x + sx * W / 2, y, z + H / 2), tembok)
+    box("Lantai", (W + 0.1, D + 0.12, 0.02), (x, y - 0.03, z + 0.01), mat("Lantai", (0.7, 0.72, 0.68, 1), 0.6, noise=0.05))
+    box("Plafon", (W + 0.04, D, 0.04), (x, y, z + H), tembok)
+    # papan nama
+    box("PapanNama", (W * 0.86, 0.02, 0.13), (x, y - D / 2 - 0.02, z + H + 0.09), hijau, bevel=0.008)
+    box("ListPapan", (W * 0.88, 0.016, 0.142), (x, y - D / 2 - 0.012, z + H + 0.09), kuning, bevel=0.004)
+    text("TOKO SUBUR", 0.085, (x + 0.03, y - D / 2 - 0.032, z + H + 0.09), material=putih, extrude=0.002)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.03, location=(x - W * 0.34, y - D / 2 - 0.034, z + H + 0.09))
+    o = bpy.context.active_object
+    o.scale = (1.2, 0.3, 0.6)
+    o.rotation_euler = (0, math.radians(-35), 0)
+    o.data.materials.append(kuning)
+    # kanopi bergaris
+    n = 10
+    for i in range(n):
+        m = hijau2 if i % 2 == 0 else putih
+        box("Kanopi", (W / n, 0.26, 0.012), (x - W / 2 + W / n * (i + 0.5), y - D / 2 - 0.1, z + H - 0.06), m, bevel=0, rot=(math.radians(-22), 0, 0))
+    # etalase (meja) depan
+    box("Etalase", (0.55, 0.14, 0.24), (x + 0.12, y - D / 2 + 0.1, z + 0.12), mat("KayuEtalase", (0.38, 0.2, 0.08, 1), 0.6, 0.08))
+    box("KacaEtalase", (0.55, 0.14, 0.004), (x + 0.12, y - D / 2 + 0.1, z + 0.243), mat("KacaAtas", (0.6, 0.75, 0.78, 1), 0.05))
+    for i in range(4):
+        bungkus_mi((x - 0.08 + i * 0.07, y - D / 2 + 0.1, z + 0.245), scale=(0.055, 0.075, 0.018))
+    # rak dinding belakang
+    rak((x - 0.14, y + D / 2 - 0.1, z + 0.02), W=0.62, D=0.13, H=0.55)
+    # tumpukan dus di samping
+    for k in range(2):
+        box("Dus", (0.14, 0.1, 0.08), (x - 0.38, y - D / 2 + 0.1, z + 0.04 + 0.08 * k), mat("Kardus", KARDUS, 0.85, 0.12, 60))
+        box("PanelDus", (0.1, 0.001, 0.04), (x - 0.38, y - D / 2 + 0.049, z + 0.04 + 0.08 * k), hijau2, bevel=0)
+    # lampu gantung
+    cyl("Kabel", 0.002, 0.08, (x, y - 0.05, z + H - 0.06), mat("Kabel", (0.05, 0.05, 0.05, 1)))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.025, location=(x, y - 0.05, z + H - 0.11))
+    lamp = bpy.context.active_object
+    em = bpy.data.materials.new("Pijar")
+    em.use_nodes = True
+    em.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1, 0.85, 0.5, 1)
+    em.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 8
+    lamp.data.materials.append(em)
+
+
+def uang(loc=(0, 0, 0)):
+    """Uang kertas & koin GENERIK (bukan desain rupiah asli)."""
+    x, y, z = loc
+    warna = [(0.1, 0.35, 0.65, 1), (0.6, 0.12, 0.1, 1), (0.1, 0.4, 0.2, 1)]
+    pucat = mat("TengahUang", (0.85, 0.88, 0.8, 1), 0.6)
+    for t in range(3):
+        for k in range(6):
+            dz = z + 0.003 * k + t * 0.0
+            bx, by = x - 0.18 + t * 0.18, y + (t - 1) * 0.03
+            rz = math.radians((k * 7 + t * 13) % 15 - 7)
+            box("Lembar", (0.16, 0.075, 0.0025), (bx, by, dz + 0.0015 + 0.0005), mat(f"Uang{t}", warna[t], 0.7, 0.05), bevel=0, rot=(0, 0, rz))
+        box("Tengah", (0.06, 0.04, 0.001), (bx, by, z + 0.003 * 6 + 0.001), pucat, bevel=0, rot=(0, 0, rz))
+    emas = mat("Koin", (0.75, 0.55, 0.2, 1), 0.3, metal=0.9)
+    for i in range(7):
+        cyl("Koin", 0.02, 0.005, (x + 0.12 + (i % 2) * 0.003, y - 0.09, z + 0.0025 + i * 0.0052), emas, verts=32)
+    for i in range(3):
+        cyl("Koin", 0.02, 0.005, (x + 0.17, y - 0.05 + i * 0.002, z + 0.0025 + i * 0.0052), emas, verts=32)
+
+
+def dus_potongan(loc=(0, 0, 0)):
+    """Dus mi tanpa dinding depan: terlihat 40 bungkus (2 lapis x 5 x 4)."""
+    W, D, H = 0.46, 0.33, 0.26
+    x, y, z = loc
+    card = mat("Kardus", KARDUS, rough=0.85, noise=0.12, scale=60)
+    dalam = mat("KardusDalam", (0.55, 0.36, 0.18, 1), rough=0.9, noise=0.1)
+    t = 0.006
+    box("Alas", (W, D, t), (x, y, z + t / 2), card)
+    box("DindingBelakang", (W, t, H), (x, y + D / 2 - t / 2, z + H / 2), dalam)
+    box("DindingKiri", (t, D, H), (x - W / 2 + t / 2, y, z + H / 2), card)
+    box("DindingKanan", (t, D, H), (x + W / 2 - t / 2, y, z + H / 2), card)
+    box("Tutup", (W, D, t), (x, y + 0.0, z + H + t / 2), card)
+    nx, ny = 5, 4
+    pw, pd, ph = (W - 0.02) / nx, (D - 0.02) / ny, 0.115
+    for k in range(2):
+        for i in range(nx):
+            for j in range(ny):
+                px = x - W / 2 + 0.01 + pw * (i + 0.5)
+                py = y - D / 2 + 0.01 + pd * (j + 0.5)
+                bungkus_mi((px, py, z + 0.008 + ph * k), scale=(pw * 0.94, pd * 0.94, ph * 0.93))
+
+
+def tumpukan_dus(loc=(0, 0, 0)):
+    """Stok menumpuk: banyak dus tertutup."""
+    x, y, z = loc
+    pos = [(-0.25, 0, 0), (0.25, 0, 0), (0, 0, 0), (-0.13, 0, 0.27), (0.13, 0, 0.27), (0.0, 0, 0.54),
+           (-0.25, 0.36, 0), (0.25, 0.36, 0), (0.0, 0.36, 0), (-0.13, 0.36, 0.27), (0.13, 0.36, 0.27)]
+    for dx, dy, dz in pos:
+        kardus_mi(open_=False, loc=(x + dx * 1.9, y + dy, z + dz))
+
+
+# ---------------------------------------------------------------- adegan
+def scene_dus_tertutup(res):
+    kardus_mi(open_=False)
+    lights(target=(0, 0, 0.13))
+    camera((0.78, -1.05, 0.62), (0.0, 0.0, 0.12), lens=72)
+    return (res, res)
+
+
+def scene_dus_terbuka(res):
+    kardus_mi(open_=True)
+    lights(target=(0, 0, 0.13))
+    camera((0.62, -0.92, 0.95), (0.0, 0.0, 0.1), lens=70)
+    return (res, res)
+
+
+def scene_dus_potongan(res):
+    dus_potongan()
+    lights(target=(0, 0, 0.13))
+    camera((0.55, -1.15, 0.55), (0.0, 0.0, 0.12), lens=70)
+    return (res, res)
+
+
+def scene_bungkus_mi(res):
+    bungkus_mi((0, 0, 0), scale=(0.11, 0.08, 0.025))
+    box("Label", (0.06, 0.04, 0.001), (0.0, 0.0, 0.0262), mat("KremLabel", KREM, 0.5), bevel=0)
+    text("MI", 0.016, (0.0, 0.0, 0.0275), rot=(0, 0, 0), material=mat("TeksHijau", HIJAU_TUA, 0.5))
+    lights(target=(0, 0, 0.01), strength=0.3)
+    camera((0.1, -0.22, 0.2), (0.0, 0.0, 0.01), lens=70)
+    return (res, res)
+
+
+def scene_rak_sembako(res):
+    rak(penuh=True)
+    lights(target=(0, 0, 0.39), strength=1.4)
+    camera((0.6, -1.9, 0.75), (0.0, 0.0, 0.39), lens=55)
+    return (res, res)
+
+
+def scene_rak_kosong(res):
+    rak(penuh=False)
+    lights(target=(0, 0, 0.39), strength=1.4)
+    camera((0.6, -1.9, 0.75), (0.0, 0.0, 0.39), lens=55)
+    return (res, res)
+
+
+def scene_tumpukan_dus(res):
+    tumpukan_dus()
+    lights(target=(0, 0.1, 0.35), strength=1.8)
+    camera((1.5, -2.6, 1.5), (0.0, 0.15, 0.3), lens=50)
+    return (res, res)
+
+
+def scene_truk(res):
+    truk()
+    lights(target=(0, 0, 0.2), strength=1.3)
+    camera((1.2, -1.6, 0.75), (0.02, 0.0, 0.2), lens=50)
+    return (res, res)
+
+
+def scene_pabrik(res):
+    pabrik()
+    lights(target=(0, 0, 0.25), strength=1.6)
+    camera((1.0, -2.1, 1.1), (0.02, 0.0, 0.25), lens=50)
+    return (res, res)
+
+
+def scene_gudang(res):
+    gudang()
+    lights(target=(0, 0, 0.2), strength=1.5)
+    camera((0.9, -2.0, 0.85), (0.0, 0.0, 0.2), lens=50)
+    return (res, res)
+
+
+def scene_warung(res):
+    warung()
+    lights(target=(0, 0, 0.35), strength=2.2)
+    camera((0.75, -2.5, 0.75), (0.0, 0.0, 0.36), lens=50)
+    return (res, res)
+
+
+def scene_uang(res):
+    uang()
+    lights(target=(0, 0, 0.02), strength=0.5)
+    camera((0.3, -0.85, 0.6), (0.0, -0.02, 0.0), lens=55)
+    return (res, res)
+
+
+# ---------------------------------------------------------------- karakter & latar 3D (uji)
+KULIT = (0.62, 0.36, 0.22, 1)
+
+
+def lengan(nama, bahu, rot_y, rot_x=0.0, panjang=0.27, warna=(0.92, 0.9, 0.85, 1)):
+    """Lengan dengan titik putar di bahu: rot_y = angkat ke samping, rot_x = ke depan."""
+    bpy.ops.object.empty_add(location=bahu)
+    sendi = bpy.context.active_object
+    sendi.name = nama
+    lg = cyl(nama + "Atas", 0.036, panjang, (0, 0, 0), mat("Lengan" + nama, warna, 0.7), verts=20)
+    lg.location = (0, 0, -panjang / 2)
+    lg.parent = sendi
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(0, 0, -panjang - 0.01))
+    tg = bpy.context.active_object
+    tg.data.materials.append(mat("Tangan", KULIT, 0.6))
+    tg.parent = sendi
+    sendi.rotation_euler = (rot_x, rot_y, 0)
+    return sendi
+
+
+TOKOH = {
+    # baju, celana, kulit, rambut, celemek
+    "pemilik": dict(baju=(0.92, 0.9, 0.85, 1), celana=(0.05, 0.08, 0.08, 1), kulit=(0.62, 0.36, 0.22, 1), rambut="pendek", celemek=True),
+    "pembeli": dict(baju=(0.85, 0.33, 0.1, 1), celana=(0.08, 0.08, 0.12, 1), kulit=(0.66, 0.4, 0.25, 1), rambut="jilbab", celemek=False),
+    "pedagang": dict(baju=(0.07, 0.22, 0.5, 1), celana=(0.06, 0.06, 0.07, 1), kulit=(0.5, 0.28, 0.16, 1), rambut="pendek", celemek=False),
+    "pembeli2": dict(baju=(0.15, 0.4, 0.65, 1), celana=(0.12, 0.1, 0.09, 1), kulit=(0.7, 0.45, 0.3, 1), rambut="panjang", celemek=False),
+    # Ep02 "Di Balik Sebuah Bisnis": pedagang kedua (kaus merah bata) untuk simulasi dua pedagang
+    "pedagang2": dict(baju=(0.5, 0.08, 0.05, 1), celana=(0.1, 0.09, 0.08, 1), kulit=(0.6, 0.35, 0.2, 1), rambut="jilbab", celemek=False),
+}
+
+
+def karakter3d(tokoh="pemilik", pose="berdiri", mata="buka"):
+    """Karakter bergaya mainan (BUKAN realistis). pose: berdiri | tunjuk | pegang_mi | pegang_dus | bingung | kaget."""
+    import bmesh
+    g = TOKOH[tokoh]
+    gelap = mat("Sepatu", (0.03, 0.04, 0.04, 1), 0.6)
+    celana = mat("Celana", g["celana"], 0.7)
+    baju = mat("Baju", g["baju"], 0.7)
+    kulit = mat("Kulit", g["kulit"], 0.55)
+    rambut = mat("Rambut", (0.03, 0.02, 0.015, 1), 0.6)
+    for sx in (-1, 1):
+        box("Sepatu", (0.075, 0.11, 0.04), (sx * 0.055, -0.015, 0.02), gelap, bevel=0.015)
+        cyl("Kaki", 0.042, 0.3, (sx * 0.055, 0, 0.19), celana, verts=20)
+    badan = cyl("Badan", 0.14, 0.32, (0, 0, 0.5), baju, verts=32, bevel=0.05)
+    badan.scale = (1, 0.72, 1)
+    if g["celemek"]:
+        box("Celemek", (0.19, 0.012, 0.3), (0, -0.1, 0.47), mat("CelemekHijau", HIJAU, 0.6), bevel=0.01)
+        putih = mat("TeksPutih", (0.95, 0.95, 0.92, 1), 0.5)
+        text("TOKO", 0.032, (0, -0.108, 0.53), material=putih)
+        text("SUBUR", 0.032, (0, -0.108, 0.495), material=putih)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=(0.0, -0.108, 0.585))
+        dn = bpy.context.active_object
+        dn.scale = (1.3, 0.3, 0.7)
+        dn.data.materials.append(mat("Daun", KUNING, 0.5))
+    else:
+        # kerah sederhana
+        cyl("Kerah", 0.06, 0.02, (0, -0.005, 0.665), mat("Kerah", tuple(c * 0.8 for c in g["baju"][:3]) + (1,), 0.7), verts=24)
+    cyl("Leher", 0.035, 0.06, (0, 0, 0.68), kulit, verts=16)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.125, location=(0, 0, 0.8), segments=48, ring_count=24)
+    kp = bpy.context.active_object
+    kp.data.materials.append(kulit)
+    bpy.ops.object.shade_smooth()
+    if g["rambut"] != "jilbab":
+        for sx in (-1, 1):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.028, location=(sx * 0.122, 0, 0.8))
+            bpy.context.active_object.data.materials.append(kulit)
+    if g["rambut"] == "jilbab":
+        kain = mat("Jilbab", (0.01, 0.2, 0.14, 1), 0.75)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.142, location=(0, 0.005, 0.805), segments=48, ring_count=24)
+        jb = bpy.context.active_object
+        jb.data.materials.append(kain)
+        bpy.ops.object.shade_smooth()
+        bm = bmesh.new(); bm.from_mesh(jb.data)
+        hapus = [v for v in bm.verts if v.co.y < -0.05 and abs(v.co.x) < 0.1 and -0.085 < v.co.z < 0.07]
+        bmesh.ops.delete(bm, geom=hapus, context="VERTS")
+        bm.to_mesh(jb.data); bm.free()
+        bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=0.2, radius2=0.11, depth=0.16, location=(0, 0.005, 0.655))
+        dr = bpy.context.active_object
+        dr.scale = (1, 0.8, 1)
+        dr.data.materials.append(kain)
+        bpy.ops.object.shade_smooth()
+    else:
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.131, location=(0, 0.012, 0.83), segments=48, ring_count=24)
+        rb = bpy.context.active_object
+        rb.data.materials.append(rambut)
+        bpy.ops.object.shade_smooth()
+        bm = bmesh.new(); bm.from_mesh(rb.data)
+        hapus = [v for v in bm.verts if (v.co.z < 0.0 and v.co.y < 0.05) or (v.co.z < 0.04 and v.co.y < -0.06)]
+        bmesh.ops.delete(bm, geom=hapus, context="VERTS")
+        bm.to_mesh(rb.data); bm.free()
+        if g["rambut"] == "panjang":
+            box("RambutPanjang", (0.27, 0.09, 0.26), (0, 0.06, 0.72), rambut, bevel=0.04)
+    hitam = mat("Mata", (0.01, 0.01, 0.01, 1), 0.2)
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.016, location=(sx * 0.042, -0.112, 0.805))
+        m = bpy.context.active_object
+        m.scale = (1, 0.6, 1.25 if mata == "buka" else 0.18)
+        m.data.materials.append(hitam)
+        if mata == "buka":
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.005, location=(sx * 0.042 + 0.004, -0.123, 0.812))
+            bpy.context.active_object.data.materials.append(mat("Kilau", (1, 1, 1, 1), 0.1))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.018, location=(sx * 0.072, -0.1, 0.765))
+        pp = bpy.context.active_object
+        pp.scale = (1, 0.4, 0.7)
+        pp.data.materials.append(mat("Pipi", (0.85, 0.35, 0.3, 1), 0.6))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.03, minor_radius=0.007, location=(0, -0.117, 0.765), rotation=(math.pi / 2, 0, 0))
+    sm = bpy.context.active_object
+    bm = bmesh.new(); bm.from_mesh(sm.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y > 0.002], context="VERTS")
+    bm.to_mesh(sm.data); bm.free()
+    sm.data.materials.append(mat("Mulut", (0.35, 0.06, 0.05, 1), 0.5))
+    # lengan (sisi +x = kanan layar)
+    wb = g["baju"]
+    if pose == "tunjuk":
+        lengan("LenganKiri", (0.15, 0, 0.62), math.radians(-115), warna=wb)
+        lengan("LenganKanan", (-0.15, 0, 0.62), math.radians(10), warna=wb)
+    elif pose == "pegang_mi":
+        lengan("LenganKiri", (0.15, 0, 0.62), math.radians(-8), math.radians(-70), warna=wb)
+        lengan("LenganKanan", (-0.15, 0, 0.62), math.radians(10), warna=wb)
+        b = bungkus_mi((0, 0, -0.0125), scale=(0.11, 0.08, 0.025))  # dibuat di titik 0 lalu dipindah
+        b.rotation_euler = (math.radians(75), 0, math.radians(-10))
+        b.location = (0.16, -0.3, 0.53)
+    elif pose == "pegang_dus":
+        lengan("LenganKiri", (0.15, 0, 0.62), math.radians(-5), math.radians(-60), warna=wb)
+        lengan("LenganKanan", (-0.15, 0, 0.62), math.radians(5), math.radians(-60), warna=wb)
+        box("DusKecil", (0.3, 0.2, 0.17), (0, -0.3, 0.47), mat("Kardus", KARDUS, 0.85, 0.12, 60))
+        box("PanelDusKecil", (0.22, 0.001, 0.09), (0, -0.401, 0.47), mat("PanelHijau", HIJAU, 0.55), bevel=0)
+        text("MI INSTAN", 0.03, (0, -0.403, 0.475), material=mat("Krem", KREM, 0.5))
+    elif pose == "bingung":  # garuk kepala
+        lengan("LenganKiri", (0.15, 0, 0.62), math.radians(170), math.radians(-14), warna=wb)
+        lengan("LenganKanan", (-0.15, 0, 0.62), math.radians(10), warna=wb)
+    elif pose == "hp":  # memegang HP di depan dada, layar menghadap tokoh
+        lengan("LenganKiri", (0.15, 0, 0.62), math.radians(-25), math.radians(-75), panjang=0.24, warna=wb)
+        lengan("LenganKanan", (-0.15, 0, 0.62), math.radians(25), math.radians(-75), panjang=0.24, warna=wb)
+        hp = box("HP", (0.1, 0.012, 0.18), (0, 0, 0), mat("BadanHP", (0.02, 0.03, 0.03, 1), 0.3), bevel=0.012)
+        cahaya = box("LayarHPBelakang", (0.084, 0.001, 0.15), (0, 0, 0), mat("CahayaHP", (0.5, 0.9, 0.7, 1), 0.3), bevel=0)
+        for o, yy in ((hp, -0.33), (cahaya, -0.337)):  # dibuat di titik 0 (transform_apply ikut memindah posisi ke mesh), baru diputar & dipindah
+            o.rotation_euler = (math.radians(-25), 0, 0)
+            o.location = (0, yy, 0.6)
+    elif pose == "kaget":  # dua tangan terangkat
+        lengan("LenganKiri", (0.15, 0, 0.62), math.radians(-135), warna=wb)
+        lengan("LenganKanan", (-0.15, 0, 0.62), math.radians(135), warna=wb)
+    else:
+        lengan("LenganKiri", (0.15, 0, 0.62), math.radians(-10), warna=wb)
+        lengan("LenganKanan", (-0.15, 0, 0.62), math.radians(10), warna=wb)
+
+
+def scene_karakter(tokoh, pose, mata):
+    def f(res):
+        karakter3d(tokoh, pose, mata)
+        lights(target=(0, 0, 0.45), strength=0.9)
+        camera((0.35, -1.75, 0.7), (-0.05, 0.0, 0.46), lens=50)
+        return (res, res)
+    return f
+
+
+def scene_latar_luar(res):
+    """Latar luar: trotoar paving, langit cerah, deretan bangunan sederhana. Potret 1080×1920."""
+    sc = bpy.context.scene
+    sc.render.film_transparent = False
+    w = bpy.data.worlds["Dunia"]
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.78, 0.95, 1)
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.7
+    box("Jalan", (12, 12, 0.02), (0, 0, -0.01), mat("Paving", (0.5, 0.5, 0.47, 1), 0.8, noise=0.08, scale=8), bevel=0)
+    box("Trotoar", (12, 0.6, 0.04), (0, -0.2, 0.02), mat("Trotoar", (0.7, 0.68, 0.62, 1), 0.7, noise=0.05), bevel=0)
+    warna_b = [(0.85, 0.75, 0.55, 1), (0.7, 0.82, 0.75, 1), (0.9, 0.86, 0.8, 1), (0.75, 0.6, 0.5, 1), (0.8, 0.85, 0.88, 1)]
+    for i in range(-4, 5):
+        h = 0.9 + ((i * 37) % 5) * 0.18
+        box("Bangunan", (0.9, 0.6, h), (i * 0.95, 2.2, h / 2), mat(f"Bgn{i}", warna_b[i % 5], 0.85), bevel=0)
+        for j in range(2):
+            box("JendelaB", (0.22, 0.01, 0.2), (i * 0.95 - 0.2 + j * 0.4, 1.895, h - 0.3), mat("KacaB", (0.25, 0.4, 0.45, 1), 0.2), bevel=0)
+    for i, x in enumerate((-1.6, 1.7)):
+        cyl("Batang", 0.04, 0.9, (x, 1.2, 0.45), mat("Batang", (0.3, 0.18, 0.08, 1), 0.8), verts=12)
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=0.42, subdivisions=2, location=(x, 1.2, 1.05))
+        bpy.context.active_object.data.materials.append(mat("Daun3d", (0.05, 0.3, 0.1, 1), 0.8))
+    bpy.ops.object.light_add(type="SUN", location=(0, 0, 5))
+    sun = bpy.context.active_object
+    sun.data.energy = 3.0
+    sun.rotation_euler = (math.radians(50), 0, math.radians(30))
+    c = camera((0.0, -3.4, 0.9), (0.0, 0.5, 0.85), lens=32)
+    c.data.dof.use_dof = True
+    c.data.dof.focus_distance = 3.0
+    c.data.dof.aperture_fstop = 2.0
+    return (int(res), int(res * 16 / 9))
+
+
+def scene_latar_warung(res):
+    """Latar interior warung (tanpa karakter), potret 1080×1920."""
+    sc = bpy.context.scene
+    sc.render.film_transparent = False
+    dinding = mat("DindingMint", (0.36, 0.55, 0.45, 1), 0.9, noise=0.03)
+    lantai = mat("LantaiTegel", (0.6, 0.58, 0.54, 1), 0.5)
+    box("Lantai", (6, 6, 0.02), (0, 0, -0.01), lantai, bevel=0)
+    for i in range(-8, 9):
+        box("NatX", (6, 0.006, 0.002), (0, i * 0.3, 0.001), mat("Nat", (0.6, 0.6, 0.56, 1), 0.6), bevel=0)
+        box("NatY", (0.006, 6, 0.002), (i * 0.3, 0, 0.001), mat("Nat", (0.6, 0.6, 0.56, 1), 0.6), bevel=0)
+    box("Dinding", (6, 0.05, 3), (0, 1.0, 1.5), dinding, bevel=0)
+    box("ListBawah", (6, 0.06, 0.12), (0, 0.97, 0.06), mat("List", HIJAU_TUA, 0.5), bevel=0)
+    # rak kiri & kanan di dinding
+    rak((-0.75, 0.88, 0), W=0.7, D=0.16, H=0.9)
+    rak((0.75, 0.88, 0), W=0.7, D=0.16, H=0.9)
+    # jendela tengah atas
+    box("Jendela", (0.6, 0.02, 0.45), (0, 0.97, 1.35), mat("Langit", (0.35, 0.55, 0.7, 1), 0.2), bevel=0)
+    box("KusenH", (0.64, 0.03, 0.03), (0, 0.96, 1.35), mat("Kusen", (0.95, 0.95, 0.9, 1), 0.5), bevel=0)
+    box("KusenV", (0.03, 0.03, 0.49), (0, 0.96, 1.35), mat("Kusen", (0.95, 0.95, 0.9, 1), 0.5), bevel=0)
+    # papan nama kecil di dinding
+    box("Papan", (0.62, 0.02, 0.13), (0, 0.96, 1.0), mat("PapanHijau", HIJAU_TUA, 0.5), bevel=0.01)
+    text("TOKO SUBUR", 0.075, (0, 0.945, 1.0), material=mat("TeksPutih", (0.95, 0.95, 0.92, 1), 0.5))
+    # dus di lantai
+    kardus_mi(open_=False, loc=(1.1, 0.4, 0))
+    lights(target=(0, 0.6, 0.6), strength=0.8)
+    w = bpy.data.worlds["Dunia"]
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.4
+    c = camera((0.0, -2.6, 0.85), (0.0, 0.5, 0.75), lens=32)
+    c.data.dof.use_dof = True
+    c.data.dof.focus_distance = 2.2
+    c.data.dof.aperture_fstop = 2.8
+    return (int(res), int(res * 16 / 9))
+
+
+SCENES = {
+    "dus_tertutup": scene_dus_tertutup,
+    "dus_terbuka": scene_dus_terbuka,
+    "dus_potongan": scene_dus_potongan,
+    "bungkus_mi": scene_bungkus_mi,
+    "rak_sembako": scene_rak_sembako,
+    "rak_kosong": scene_rak_kosong,
+    "tumpukan_dus": scene_tumpukan_dus,
+    "truk": scene_truk,
+    "pabrik": scene_pabrik,
+    "gudang": scene_gudang,
+    "warung": scene_warung,
+    "uang": scene_uang,
+    "latar_warung": scene_latar_warung,
+    "latar_luar": scene_latar_luar,
+}
+
+# karakter: <tokoh>_<pose>.png dan <tokoh>_<pose>_kedip.png (mata tertutup untuk berkedip)
+
+# ---------------------------------------------------------------- objek seri "Di Balik Sebuah Bisnis"
+PUTIH_KERTAS = (0.93, 0.92, 0.88, 1)
+MERAH = (0.6, 0.03, 0.02, 1)
+
+
+def garis_tulisan(x0, z0, y, lebar, n, jarak=0.018, tebal=0.004, warna=(0.12, 0.14, 0.18, 1), acak=0):
+    """Baris 'tulisan tangan' sederhana: batang tipis berselang panjang."""
+    tinta = mat("Tinta", warna, 0.6)
+    for i in range(n):
+        p = lebar * (0.55 + 0.45 * abs(math.sin(i * 2.3 + acak)))
+        box("Tulisan", (p, 0.0008, tebal), (x0 + p / 2, y, z0 - i * jarak), tinta, bevel=0)
+
+
+def mesin_kasir(loc=(0, 0, 0), isi=0.15):
+    """Mesin kasir generik dengan laci terbuka yang hampir kosong (isi = 0..1)."""
+    x, y, z = loc
+    badan = mat("BadanKasir", (0.75, 0.77, 0.75, 1), 0.45)
+    gelap = mat("KasirGelap", (0.06, 0.07, 0.07, 1), 0.5)
+    box("Badan", (0.42, 0.34, 0.12), (x, y + 0.05, z + 0.06), badan, bevel=0.012)
+    box("Papan", (0.36, 0.2, 0.03), (x, y + 0.07, z + 0.135), gelap, bevel=0.008, rot=(math.radians(-18), 0, 0))
+    for i in range(4):
+        for j in range(3):
+            box("Tombol", (0.05, 0.035, 0.012), (x - 0.11 + i * 0.073, y + 0.02 + j * 0.045, z + 0.135 + j * 0.014), badan, bevel=0.004, rot=(math.radians(-18), 0, 0))
+    box("Layar", (0.2, 0.025, 0.09), (x, y + 0.2, z + 0.23), gelap, bevel=0.006)
+    lay = mat("LayarHijau", (0.1, 0.6, 0.3, 1), 0.3)
+    lay.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (0.2, 0.9, 0.45, 1)
+    lay.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.5
+    box("LayarNyala", (0.17, 0.002, 0.06), (x, y + 0.186, z + 0.23), lay, bevel=0)
+    box("Tiang", (0.03, 0.03, 0.06), (x, y + 0.2, z + 0.15), gelap)
+    # laci terbuka ke depan
+    L, D, H = 0.4, 0.3, 0.07
+    ly = y - 0.24
+    box("LaciAlas", (L, D, 0.008), (x, ly, z - 0.03), gelap, bevel=0)
+    box("LaciDepan", (L + 0.02, 0.015, H + 0.01), (x, ly - D / 2, z - 0.0), badan, bevel=0.006)
+    box("LaciKiri", (0.008, D, H), (x - L / 2, ly, z - 0.0), gelap, bevel=0)
+    box("LaciKanan", (0.008, D, H), (x + L / 2, ly, z - 0.0), gelap, bevel=0)
+    for k in range(1, 5):
+        box("Sekat", (0.006, D * 0.5, H * 0.8), (x - L / 2 + k * L / 5, ly + D * 0.22, z - 0.005), gelap, bevel=0)
+    box("SekatLintang", (L, 0.006, H * 0.8), (x, ly - 0.0, z - 0.005), gelap, bevel=0)
+    emas = mat("Koin", (0.75, 0.55, 0.2, 1), 0.3, metal=0.9)
+    # sisa uang: satu lembar lecek + beberapa koin
+    if isi > 0:
+        box("Lembar", (0.07, 0.11, 0.002), (x - L / 2 + 0.5 * L / 5, ly + D * 0.22, z - 0.024), mat("UangTipis", (0.1, 0.35, 0.65, 1), 0.7, 0.05), bevel=0, rot=(0, 0, math.radians(8)))
+        for i in range(3):
+            cyl("Koin", 0.016, 0.004, (x + 0.06 + i * 0.012, ly - 0.07 + (i % 2) * 0.03, z - 0.024), emas, verts=24)
+
+
+def nota_kasbon(loc=(0, 0, 0), n=3):
+    """Tumpukan nota kasbon (kertas bertulisan 'KASBON' + baris tulisan)."""
+    x, y, z = loc
+    kertas = mat("Kertas", PUTIH_KERTAS, 0.8, 0.03)
+    merah = mat("Merah", MERAH, 0.5)
+    for i in range(n):
+        rz = math.radians([-8, 5, -2, 9][i % 4])
+        dx, dy = [(-0.03, 0.02), (0.04, -0.01), (0.0, 0.0), (0.02, 0.03)][i % 4]
+        bpy.ops.object.empty_add(location=(x + dx, y + dy, z + i * 0.002))
+        e = bpy.context.active_object
+        e.rotation_euler = (0, 0, rz)
+        lembar = box("Nota", (0.16, 0.22, 0.0015), (0, 0, 0), kertas, bevel=0)
+        lembar.parent = e
+        if i == n - 1:
+            t = text("KASBON", 0.026, (0, 0.075, 0.0012), rot=(0, 0, 0), material=merah)
+            t.parent = e
+            tinta = mat("Tinta", (0.1, 0.12, 0.2, 1), 0.6)
+            for k in range(6):
+                p = 0.1 * (0.55 + 0.45 * abs(math.sin(k * 2.3)))
+                g = box("Tulisan", (p, 0.004, 0.0006), (-0.06 + p / 2, 0.03 - k * 0.022, 0.0012), tinta, bevel=0)
+                g.parent = e
+            r = box("Garis", (0.12, 0.002, 0.0006), (0, -0.1, 0.0012), merah, bevel=0)
+            r.parent = e
+
+
+def tagihan(loc=(0, 0, 0), teks="TAGIHAN"):
+    """Kertas tagihan supplier dengan kepala merah & cap JATUH TEMPO."""
+    x, y, z = loc
+    kertas = mat("Kertas", PUTIH_KERTAS, 0.8, 0.03)
+    merah = mat("Merah", MERAH, 0.5)
+    putih = mat("TeksPutih", (0.95, 0.95, 0.92, 1), 0.5)
+    box("Kertas", (0.21, 0.3, 0.0015), (x, y, z), kertas, bevel=0)
+    box("Kepala", (0.21, 0.05, 0.0006), (x, y + 0.125, z + 0.0011), merah, bevel=0)
+    text(teks, 0.026, (x, y + 0.125, z + 0.0016), rot=(0, 0, 0), material=putih)
+    tinta = mat("Tinta", (0.12, 0.14, 0.18, 1), 0.6)
+    for k in range(5):
+        p = 0.15 * (0.5 + 0.5 * abs(math.sin(k * 1.9)))
+        box("Baris", (p, 0.006, 0.0006), (x - 0.085 + p / 2, y + 0.07 - k * 0.026, z + 0.0011), tinta, bevel=0)
+    # cap miring
+    bpy.ops.object.empty_add(location=(x + 0.02, y - 0.09, z + 0.0012))
+    e = bpy.context.active_object
+    e.rotation_euler = (0, 0, math.radians(14))
+    for nm, sz, loc2 in [("CapA", (0.17, 0.004, 0.0005), (0, 0.028, 0)), ("CapB", (0.17, 0.004, 0.0005), (0, -0.028, 0)),
+                         ("CapC", (0.004, 0.06, 0.0005), (-0.085, 0, 0)), ("CapD", (0.004, 0.06, 0.0005), (0.085, 0, 0))]:
+        b = box(nm, sz, loc2, merah, bevel=0); b.parent = e
+    t = text("JATUH TEMPO", 0.022, (0, 0, 0.0004), rot=(0, 0, 0), material=merah); t.parent = e
+
+
+def botol_minyak(loc=(0, 0, 0), n=3):
+    """Botol minyak goreng generik 2 L (tanpa merek): plastik bening, isi kuning, tutup hijau."""
+    x, y, z = loc
+    isi = mat("MinyakIsi", (0.95, 0.65, 0.08, 1), 0.15)
+    isi.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.15
+    tutup = mat("TutupHijau", HIJAU, 0.4)
+    label = mat("LabelKrem", KREM, 0.6)
+    hijau_t = mat("TeksHijau", HIJAU_TUA, 0.5)
+    for i in range(n):
+        bx = x + (i - (n - 1) / 2) * 0.13
+        b = box("Botol", (0.1, 0.07, 0.24), (bx, y, z + 0.12), isi, bevel=0.025)
+        cyl("Leher", 0.018, 0.03, (bx, y, z + 0.255), isi, verts=24)
+        cyl("Tutup", 0.022, 0.025, (bx, y, z + 0.28), tutup, verts=24, bevel=0.004)
+        box("Label", (0.102, 0.072, 0.09), (bx, y, z + 0.11), label, bevel=0.02)
+        text("MINYAK", 0.018, (bx, y - 0.0365, z + 0.122), material=hijau_t)
+        text("GORENG", 0.018, (bx, y - 0.0365, z + 0.1), material=hijau_t)
+
+
+def kalender(loc=(0, 0, 0), angka="5"):
+    """Kalender meja generik dengan angka besar."""
+    x, y, z = loc
+    kertas = mat("Kertas", PUTIH_KERTAS, 0.8, 0.02)
+    merah = mat("Merah", MERAH, 0.5)
+    gelap = mat("KalGelap", (0.05, 0.06, 0.06, 1), 0.5)
+    hitam = mat("AngkaHitam", (0.03, 0.04, 0.04, 1), 0.5)
+    putih = mat("TeksPutih", (0.95, 0.95, 0.92, 1), 0.5)
+    rot = (math.radians(75), 0, 0)
+    bpy.ops.object.empty_add(location=(x, y, z))
+    e = bpy.context.active_object
+    e.rotation_euler = rot
+    for nm, sz, l2, m in [("Muka", (0.22, 0.24, 0.006), (0, 0.12, 0), kertas), ("Kepala", (0.22, 0.05, 0.007), (0, 0.215, 0.0005), merah)]:
+        o = box(nm, sz, l2, m, bevel=0.004); o.parent = e
+    if angka:
+        t = text(angka, 0.14, (0, 0.095, 0.004), rot=(0, 0, 0), material=hitam); t.parent = e
+    t2 = text("HARI", 0.022, (0, 0.215, 0.0045), rot=(0, 0, 0), material=putih); t2.parent = e
+    for k in range(5):
+        r = cyl("Ring", 0.006, 0.012, (-0.08 + k * 0.04, 0.24, 0.0), gelap, rot=(0, math.radians(90), 0), verts=12); r.parent = e
+    # penyangga belakang
+    box("Kaki", (0.22, 0.004, 0.2), (x, y + 0.08, z + 0.1), gelap, bevel=0.002, rot=(math.radians(-30), 0, 0))
+
+
+def lampu_alarm(loc=(0, 0, 0), warna=(1.0, 0.03, 0.02, 1)):
+    """Lampu sirine bulat (penanda masalah)."""
+    x, y, z = loc
+    alas = mat("AlasSirine", (0.05, 0.06, 0.06, 1), 0.5)
+    cyl("Alas", 0.075, 0.04, (x, y, z + 0.02), alas, verts=40, bevel=0.006)
+    kaca = mat("KacaMerah", (0.55, 0.02, 0.01, 1), 0.15)
+    kaca.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = warna
+    kaca.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.2
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=(x, y, z + 0.04), segments=40, ring_count=20)
+    k = bpy.context.active_object
+    k.scale = (1, 1, 1.2)
+    k.data.materials.append(kaca)
+    bpy.ops.object.shade_smooth()
+    bpy.ops.object.light_add(type="POINT", location=(x, y, z + 0.1))
+    l = bpy.context.active_object
+    l.data.energy = 15
+    l.data.color = warna[:3]
+
+
+def scene_mesin_kasir(res):
+    mesin_kasir()
+    lights(target=(0, -0.1, 0.05), strength=0.9)
+    camera((0.45, -1.05, 0.75), (0.0, -0.08, 0.06), lens=55)
+    return (res, res)
+
+
+def scene_nota_kasbon(res):
+    nota_kasbon()
+    lights(target=(0, 0, 0), strength=0.45)
+    camera((0.15, -0.45, 0.55), (0.0, 0.0, 0.0), lens=55)
+    return (res, res)
+
+
+def scene_tagihan(res):
+    tagihan()
+    lights(target=(0, 0, 0), strength=0.45)
+    camera((0.12, -0.5, 0.62), (0.0, 0.0, 0.0), lens=55)
+    return (res, res)
+
+
+def scene_botol_minyak(res):
+    botol_minyak()
+    lights(target=(0, 0, 0.12), strength=0.8)
+    camera((0.35, -1.05, 0.45), (0.0, 0.0, 0.13), lens=55)
+    return (res, res)
+
+
+def scene_kalender(res):
+    kalender()
+    lights(target=(0, 0, 0.1), strength=0.6)
+    camera((0.25, -0.85, 0.32), (0.0, 0.0, 0.11), lens=55)
+    return (res, res)
+
+
+def scene_lampu_alarm(res):
+    lampu_alarm()
+    lights(target=(0, 0, 0.05), strength=0.35)
+    camera((0.2, -0.55, 0.25), (0.0, 0.0, 0.05), lens=55)
+    return (res, res)
+
+
+def scene_tagihan_listrik(res):
+    tagihan(teks="LISTRIK")
+    lights(target=(0, 0, 0), strength=0.45)
+    camera((0.12, -0.5, 0.62), (0.0, 0.0, 0.0), lens=55)
+    return (res, res)
+
+
+def scene_kalender_kosong(res):
+    kalender(angka="")
+    lights(target=(0, 0, 0.1), strength=0.6)
+    camera((0.25, -0.85, 0.32), (0.0, 0.0, 0.11), lens=55)
+    return (res, res)
+
+
+SCENES_DIBALIK = {
+    "tagihan_listrik": scene_tagihan_listrik, "kalender_kosong": scene_kalender_kosong,
+    "mesin_kasir": scene_mesin_kasir, "nota_kasbon": scene_nota_kasbon, "tagihan": scene_tagihan,
+    "botol_minyak": scene_botol_minyak, "kalender": scene_kalender, "lampu_alarm": scene_lampu_alarm,
+}
+
+def kotak_kue(loc=(0, 0, 0), warna=(0.95, 0.55, 0.62, 1)):
+    """Kotak dessert viral GENERIK (tanpa merek): kotak pastel bertutup bening berisi 4 kue bulat."""
+    x, y, z = loc
+    box("KotakKue", (0.22, 0.16, 0.06), (x, y, z + 0.03), mat("KotakPastel", warna, 0.55), bevel=0.012)
+    adonan = mat("Adonan", (0.55, 0.3, 0.12, 1), 0.75, 0.25, 90)
+    isi = mat("IsiHijau", (0.12, 0.45, 0.1, 1), 0.6)
+    for i, (dx, dy) in enumerate([(-0.05, -0.035), (0.05, -0.035), (-0.05, 0.035), (0.05, 0.035)]):
+        k = cyl(f"Kue{i}", 0.042, 0.03, (x + dx, y + dy, z + 0.072), adonan, verts=28, bevel=0.012)
+        k.scale = (1, 1, 1.15)
+        cyl(f"IsiKue{i}", 0.018, 0.004, (x + dx, y + dy, z + 0.089), isi, verts=20)
+    bening = mat("TutupBening", (0.9, 0.97, 1, 1), 0.05)
+    bening.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.25
+    bening.blend_method = "BLEND"
+    box("Tutup", (0.222, 0.162, 0.05), (x, y, z + 0.085), bening, bevel=0.012)
+    box("Pita", (0.03, 0.163, 0.002), (x, y, z + 0.111), mat("Pita", (0.98, 0.95, 0.9, 1), 0.4), bevel=0)
+
+
+def scene_kotak_kue(res):
+    kotak_kue()
+    lights(target=(0, 0, 0.05), strength=0.5)
+    camera((0.25, -0.55, 0.4), (0.0, 0.0, 0.05), lens=55)
+    return (res, res)
+
+
+def scene_tumpukan_kue(res):
+    """Kotak kue menumpuk tak terjual (kolektor barang viral)."""
+    w = [(0.95, 0.55, 0.62, 1), (0.98, 0.8, 0.45, 1), (0.6, 0.45, 0.85, 1)]
+    n = 0
+    for lv, cols in enumerate([5, 4, 3, 2]):
+        for c in range(cols):
+            kotak_kue(((c - (cols - 1) / 2) * 0.235, (lv % 2) * 0.01, lv * 0.12), w[n % 3]); n += 1
+    lights(target=(0, 0, 0.2), strength=0.8)
+    camera((0.3, -1.8, 0.55), (0.0, 0.0, 0.22), lens=50)
+    return (res, res)
+
+
+SCENES.update(SCENES_DIBALIK)
+SCENES.update({"kotak_kue": scene_kotak_kue, "tumpukan_kue": scene_tumpukan_kue})
+for _t, _poses in {"pemilik": ["berdiri", "tunjuk", "bingung", "kaget", "hp"], "pembeli": ["pegang_mi", "hp"], "pedagang": ["berdiri", "pegang_dus", "bingung", "kaget", "hp"], "pembeli2": ["pegang_mi", "hp"], "pedagang2": ["berdiri", "pegang_dus", "tunjuk", "hp"]}.items():
+    for _p in _poses:
+        SCENES[f"{_t}_{_p}"] = scene_karakter(_t, _p, "buka")
+        SCENES[f"{_t}_{_p}_kedip"] = scene_karakter(_t, _p, "tutup")
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    samples, res, names = 48, 1080, []
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--sampel":
+            samples = int(argv[i + 1]); i += 2
+        elif argv[i] == "--ukuran":
+            res = int(argv[i + 1]); i += 2
+        else:
+            names.append(argv[i]); i += 1
+    os.makedirs(OUT, exist_ok=True)
+    for name in names or list(SCENES):
+        sc = reset()
+        w, h = SCENES[name](res)
+        sc.render.resolution_x, sc.render.resolution_y = w, h
+        sc.cycles.samples = samples
+        sc.render.filepath = os.path.join(OUT, name + ".png")
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + ".blend"))
+        bpy.ops.render.render(write_still=True)
+        print("SELESAI", name, sc.render.filepath)
+
+
+main()

@@ -1,0 +1,6 @@
+// Tiruan next/image: <img> biasa dari folder public kos-hunian (disajikan server harness).
+import React from 'react';
+export default function Image({ src, alt = '', width, height, fill, priority, quality, placeholder, sizes, unoptimized, style, ...rest }) {
+  const s = typeof src === 'string' ? src : src?.src;
+  return <img src={s} alt={alt} width={fill ? undefined : width} height={fill ? undefined : height} style={fill ? { position: 'absolute', inset: 0, width: '100%', height: '100%', ...style } : style} {...rest} />;
+}
