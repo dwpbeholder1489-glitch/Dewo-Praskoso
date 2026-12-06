@@ -102,9 +102,12 @@ def lyra(x=0.0, y=0.0, putar=0.0):
     kep = _poros("LyraKepala", (0, 0, 0.66))
     badan, kepala = [], []
     # kaki & sepatu
+    kaki = {}
     for sx in (-1, 1):
-        badan.append(bola(f"LyraSepatu{sx}", (0.12 * sx, -0.03, 0.06), (0.1, 0.13, 0.065), hijau_tua))
-        badan.append(tabung(f"LyraKaki{sx}", (0.11 * sx, 0, 0.08), (0.1 * sx, 0, 0.22), 0.055, putih))
+        kaki[sx] = [bola(f"LyraSepatu{sx}", (0.12 * sx, -0.03, 0.06), (0.1, 0.13, 0.065), hijau_tua),
+                    tabung(f"LyraKaki{sx}", (0.11 * sx, 0, 0.08), (0.1 * sx, 0, 0.22), 0.055, putih)]
+    for v in kaki.values():
+        badan += v
     # badan: hoodie hijau + perut putih
     badan.append(bola("LyraBadan", (0, 0, 0.38), (0.24, 0.2, 0.25), hijau, lvl=2))
     badan.append(bola("LyraPerut", (0, -0.12, 0.35), (0.15, 0.09, 0.15), putih))
@@ -124,7 +127,7 @@ def lyra(x=0.0, y=0.0, putar=0.0):
     # kuncir kecil belakang
     kepala.append(bola("LyraKuncir", (0.0, 0.43, 1.0), (0.16, 0.14, 0.2), hijau))
     # mata besar + kilau (sarkas: kelopak sedikit turun)
-    mata, kilap = [], []
+    mata, kilap, kelopak = [], [], []
     for sx in (-1, 1):
         e = _tempel(f"LyraMata{sx}", c, ax, 21 * sx, -6, (0.085, 0.04, 0.11), hitam, k=0.99)
         mata.append(e)
@@ -132,7 +135,7 @@ def lyra(x=0.0, y=0.0, putar=0.0):
         k2 = _tempel(f"LyraKilauB{sx}", c, ax, 21 * sx + 3, -12, (0.012, 0.008, 0.014), kilau, k=1.075)
         kilap += [k1, k2]
         kel = _tempel(f"LyraKelopak{sx}", c, ax, 21 * sx, 3, (0.1, 0.045, 0.055), putih, k=1.0)
-        mata.append(kel)
+        kelopak.append(kel)
         kepala += [e, k1, k2, kel]
         kepala.append(_tempel(f"LyraPipi{sx}", c, ax, 34 * sx, -20, (0.06, 0.015, 0.035), pipi, k=1.0))
     # alis: kiri naik (sarkas)
@@ -151,13 +154,14 @@ def lyra(x=0.0, y=0.0, putar=0.0):
     _rakit("Lyra", akar, dada, kep, badan, kepala)
     akar.location = (x, y, 0)
     akar.rotation_euler = (0, 0, math.radians(putar))
-    r = {"akar": akar, "dada": dada, "kepala": kep, "mulut": mulut, "mata": mata, "kilap": kilap, "lengan": lengan, "kepala_c": c}
+    r = {"akar": akar, "dada": dada, "kepala": kep, "mulut": mulut, "mata": mata, "kilap": kilap, "kelopak": kelopak, "lengan": lengan, "kaki": kaki, "kepala_c": c}
     RIG["lyra"] = r
     return r
 
 
 # ------------------------------------------------------------------------ KODE (robot)
-def kode(x=0.0, y=0.0, putar=0.0, wajah="senyum"):
+def kode(x=0.0, y=0.0, putar=0.0, wajah2d=False):
+    """wajah2d = layar kosong (wajah digambar Remotion mengikuti titik sudut layar)."""
     krem = mat("KodeKrem", (0.95, 0.88, 0.74, 1), rough=0.3, coat=0.5)
     oranye = mat("KodeOranye", (1.0, 0.42, 0.08, 1), rough=0.3, coat=0.5)
     abu = mat("KodeAbu", (0.45, 0.43, 0.42, 1), rough=0.35, metal=0.4)
@@ -168,9 +172,11 @@ def kode(x=0.0, y=0.0, putar=0.0, wajah="senyum"):
     dada = _poros("KodeDada", (0, 0, 0.1))
     kep = _poros("KodeKepala", (0, 0, 0.66))
     badan, kepala = [], []
+    kaki = {}
     for sx in (-1, 1):
-        badan.append(kotak(f"KodeKaki{sx}", (0.12 * sx, -0.03, 0.06), (0.15, 0.22, 0.1), oranye, bevel=0.04, lvl=1))
-        badan.append(tabung(f"KodeTungkai{sx}", (0.12 * sx, 0, 0.1), (0.12 * sx, 0, 0.24), 0.045, abu))
+        kaki[sx] = [kotak(f"KodeKaki{sx}", (0.12 * sx, -0.03, 0.06), (0.15, 0.22, 0.1), oranye, bevel=0.04, lvl=1),
+                    tabung(f"KodeTungkai{sx}", (0.12 * sx, 0, 0.1), (0.12 * sx, 0, 0.24), 0.045, abu)]
+        badan += kaki[sx]
     badan.append(kotak("KodeBadan", (0, 0, 0.42), (0.46, 0.36, 0.38), krem, bevel=0.1, lvl=2))
     badan.append(kotak("KodePanel", (0, -0.17, 0.43), (0.24, 0.04, 0.18), oranye, bevel=0.03, lvl=1))
     for i, sx in enumerate((-0.06, 0, 0.06)):
@@ -184,7 +190,8 @@ def kode(x=0.0, y=0.0, putar=0.0, wajah="senyum"):
     # kepala = TV bulat
     c = (0, 0, 1.0)
     kepala.append(kotak("KodeKepalaKotak", c, (0.86, 0.66, 0.66), krem, bevel=0.16, lvl=2))
-    kepala.append(kotak("KodeLayarKotak", (0, -0.3, 1.0), (0.68, 0.08, 0.5), layar, bevel=0.1, lvl=2))
+    layar_o = kotak("KodeLayarKotak", (0, -0.3, 1.0), (0.68, 0.08, 0.5), layar, bevel=0.1, lvl=2)
+    kepala.append(layar_o)
     for sx in (-1, 1):
         kepala.append(tabung(f"KodeTelinga{sx}", (0.42 * sx, 0, 1.0), (0.5 * sx, 0, 1.0), 0.1, oranye))
     kepala.append(tabung("KodeAntena", (0, 0, 1.32), (0.03, 0, 1.52), 0.018, abu))
@@ -201,10 +208,19 @@ def kode(x=0.0, y=0.0, putar=0.0, wajah="senyum"):
     mulut["buka"] = kotak("KodeMulutBuka", (0, yf, 0.88), (0.12, 0.01, 0.05), nyala, bevel=0.02, lvl=1)
     mulut["lebar"] = kotak("KodeMulutLebar", (0, yf, 0.875), (0.15, 0.01, 0.09), nyala, bevel=0.03, lvl=1)
     kepala += list(mulut.values())
+    if wajah2d:
+        for o in mata + list(mulut.values()):
+            o.hide_render = True
+    # empat sudut muka layar (untuk wajah 2D): kiri-atas, kanan-atas, kanan-bawah, kiri-bawah
+    sudut = []
+    for i, (sx, sz) in enumerate(((-1, 1), (1, 1), (1, -1), (-1, -1))):
+        e = _poros(f"KodeSudut{i}", (0.3 * sx, yf, 1.0 + 0.215 * sz))
+        sudut.append(e)
+        kepala.append(e)
     _rakit("Kode", akar, dada, kep, badan, kepala)
     akar.location = (x, y, 0)
     akar.rotation_euler = (0, 0, math.radians(putar))
-    r = {"akar": akar, "dada": dada, "kepala": kep, "mulut": mulut, "mata": mata, "kilap": [], "lengan": lengan}
+    r = {"akar": akar, "dada": dada, "kepala": kep, "mulut": mulut, "mata": [], "kilap": [], "kelopak": [], "lengan": lengan, "kaki": kaki, "sudut": sudut}
     RIG["kode"] = r
     return r
 
@@ -226,10 +242,12 @@ def dewo(x=0.0, y=0.0, putar=0.0):
     dada = _poros("DewoDada", (0, 0, 0.12))
     kep = _poros("DewoKepala", (0, 0, 0.7))
     badan, kepala = [], []
+    kaki = {}
     for sx in (-1, 1):
-        badan.append(bola(f"DewoSepatu{sx}", (0.12 * sx, -0.03, 0.06), (0.1, 0.14, 0.065), putih))
-        badan.append(bola(f"DewoSol{sx}", (0.12 * sx, -0.03, 0.03), (0.105, 0.145, 0.03), hijau))
-        badan.append(tabung(f"DewoKaki{sx}", (0.11 * sx, 0, 0.08), (0.1 * sx, 0, 0.24), 0.07, celana))
+        kaki[sx] = [bola(f"DewoSepatu{sx}", (0.12 * sx, -0.03, 0.06), (0.1, 0.14, 0.065), putih),
+                    bola(f"DewoSol{sx}", (0.12 * sx, -0.03, 0.03), (0.105, 0.145, 0.03), hijau),
+                    tabung(f"DewoKaki{sx}", (0.11 * sx, 0, 0.08), (0.1 * sx, 0, 0.24), 0.07, celana)]
+        badan += kaki[sx]
     badan.append(bola("DewoBadan", (0, 0, 0.42), (0.27, 0.22, 0.28), hoodie, lvl=2))
     badan.append(bola("DewoTudung", (0, 0.14, 0.62), (0.24, 0.12, 0.1), hoodie, lvl=2))
     badan.append(kotak("DewoSaku", (0, -0.2, 0.33), (0.26, 0.04, 0.1), hoodie, bevel=0.03, lvl=1))
@@ -253,12 +271,13 @@ def dewo(x=0.0, y=0.0, putar=0.0):
         kepala.append(_tempel(f"DewoJambul{i}", c, ax, yw, pt, (s, 0.1, 0.12), rambut_m, k=0.99, putar=rot))
     kepala.append(bola("DewoJambulAtas", (0.04, -0.12, 1.47), (0.18, 0.14, 0.09), rambut_m))
     # mata licik: setengah tertutup kelopak kulit
-    mata, kilap = [], []
+    mata, kilap, kelopak = [], [], []
     for sx in (-1, 1):
         e = _tempel(f"DewoMata{sx}", c, ax, 20 * sx, -5, (0.07, 0.035, 0.085), hitam, k=0.99)
         k1 = _tempel(f"DewoKilau{sx}", c, ax, 20 * sx - 3, -6, (0.018, 0.01, 0.018), kilau, k=1.075)
         kel = _tempel(f"DewoKelopak{sx}", c, ax, 20 * sx, 2.5, (0.085, 0.045, 0.06), kulit, k=1.0, putar=-8 * sx)
-        mata += [e, kel]
+        mata.append(e)
+        kelopak.append(kel)
         kilap.append(k1)
         kepala += [e, k1, kel]
     # alis tebal: kiri turun ke dalam, kanan naik (licik)
@@ -269,7 +288,7 @@ def dewo(x=0.0, y=0.0, putar=0.0):
     _rakit("Dewo", akar, dada, kep, badan, kepala)
     akar.location = (x, y, 0)
     akar.rotation_euler = (0, 0, math.radians(putar))
-    r = {"akar": akar, "dada": dada, "kepala": kep, "mulut": mulut, "mata": mata, "kilap": kilap, "lengan": lengan, "kepala_c": c}
+    r = {"akar": akar, "dada": dada, "kepala": kep, "mulut": mulut, "mata": mata, "kilap": kilap, "kelopak": kelopak, "lengan": lengan, "kaki": kaki, "kepala_c": c}
     RIG["dewo"] = r
     return r
 

@@ -10,3 +10,6 @@ pratinjau
 __pycache__/
 *.blend
 *.blend1
+
+# dibuat ulang dari rekaman/*.m4a lewat alat/suara.py
+public/audio/baris/

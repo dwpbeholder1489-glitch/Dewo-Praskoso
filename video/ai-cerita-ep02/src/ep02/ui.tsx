@@ -173,3 +173,59 @@ export const Editor: React.FC<{ baris: [string, string][] }> = ({ baris }) => (
     ))}
   </div>
 );
+
+/** Latar dunia UI: putih kebiruan + titik grid (bergeser bila geser ≠ 0). */
+export const Latar: React.FC<{ geser?: number; warnaLatar?: string; titik?: string }> = ({ geser = 0, warnaLatar = warna.latar, titik = "#D5DEE7" }) => (
+  <div
+    style={{
+      position: "absolute",
+      inset: 0,
+      background: warnaLatar,
+      backgroundImage: `radial-gradient(${titik} 2.5px, transparent 2.5px)`,
+      backgroundSize: "44px 44px",
+      backgroundPosition: `${-geser}px 0px`,
+    }}
+  />
+);
+
+const KARTU: Record<string, [string, string]> = {
+  LANJUT: [warna.dewo, "▶"],
+  KEMBANGKAN: [warna.biru, "✚"],
+  "SAMA AJA": [warna.kuning, "="],
+  "BUATKAN MARKDOWN": [warna.kode, "#"],
+};
+
+/** Kartu skill Mas Dewo. */
+export const KartuSkill: React.FC<{ nama: string; w?: number; style?: React.CSSProperties }> = ({ nama, w = 420, style }) => {
+  const [c, ikon] = KARTU[nama] ?? [warna.dewo, "▶"];
+  return (
+    <div
+      style={{
+        width: w,
+        height: w * 0.56,
+        borderRadius: 30,
+        background: warna.dewoHitam,
+        border: `6px solid ${c}`,
+        boxShadow: `0 20px 50px rgba(0,0,0,0.25), 0 0 30px ${c}55`,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        padding: "0 34px",
+        gap: 10,
+        fontFamily: FONT,
+        ...style,
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+        <div style={{ width: 54, height: 54, borderRadius: 14, background: c, color: warna.dewoHitam, fontSize: 36, fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center" }}>{ikon}</div>
+        <div style={{ fontSize: 22, fontWeight: 800, color: "#9CA3AF", letterSpacing: 3 }}>KARTU SKILL</div>
+      </div>
+      <div style={{ fontSize: nama.length > 12 ? 40 : 54, fontWeight: 900, color: "#FFFFFF", letterSpacing: -1, lineHeight: 1.05 }}>{nama}</div>
+    </div>
+  );
+};
+
+/** Teks kinetik besar bergaris putih. */
+export const KataBesar: React.FC<{ teks: string; ukuran?: number; c?: string; style?: React.CSSProperties }> = ({ teks, ukuran = 130, c = warna.merah, style }) => (
+  <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: ukuran, color: c, letterSpacing: -3, lineHeight: 1, WebkitTextStroke: `${Math.round(ukuran / 18)}px #fff`, paintOrder: "stroke fill", whiteSpace: "nowrap", ...style }}>{teks}</div>
+);

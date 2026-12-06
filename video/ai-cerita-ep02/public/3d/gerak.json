@@ -1,0 +1,40 @@
+{
+ "lyra_lari": {
+  "n": 12,
+  "ulang": true,
+  "mulut": [
+   "lebar"
+  ],
+  "kaki": 0.905,
+  "layar": false
+ },
+ "kode_ketik": {
+  "n": 16,
+  "ulang": true,
+  "mulut": [
+   "x"
+  ],
+  "kaki": 0.905,
+  "layar": true
+ },
+ "dewo_lempar": {
+  "n": 16,
+  "ulang": true,
+  "mulut": [
+   "tutup",
+   "buka",
+   "lebar"
+  ],
+  "kaki": 0.905,
+  "layar": false
+ },
+ "lyra_lompat": {
+  "n": 12,
+  "ulang": false,
+  "mulut": [
+   "lebar"
+  ],
+  "kaki": 0.905,
+  "layar": false
+ }
+}
