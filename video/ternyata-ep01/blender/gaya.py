@@ -538,4 +538,5 @@ def main():
         print("SELESAI", name, sc.render.filepath)
 
 
-main()
+if __name__ == "__main__":
+    main()
