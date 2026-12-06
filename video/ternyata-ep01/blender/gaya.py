@@ -336,6 +336,186 @@ def scene_uji_dompet(lebar):
 SCENES = {"uji_warung": scene_uji_warung, "uji_dompet": scene_uji_dompet}
 
 
+# ================================================================ UJI GAYA 2: kartun bersih (boneka vinyl) + sinematik
+def garis(nama, pts, r, m):
+    cu = bpy.data.curves.new(nama, "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = r
+    cu.bevel_resolution = 4
+    cu.use_fill_caps = True
+    sp = cu.splines.new("NURBS")
+    sp.points.add(len(pts) - 1)
+    for i, q in enumerate(pts):
+        sp.points[i].co = (q[0], q[1], q[2], 1)
+    sp.use_endpoint_u = True
+    sp.order_u = min(3, len(pts))
+    o = bpy.data.objects.new(nama, cu)
+    bpy.context.collection.objects.link(o)
+    cu.materials.append(m)
+    return o
+
+
+def di_kepala(c, r, yaw, pitch, k=1.0):
+    """titik di permukaan kepala bulat: yaw (+ = kanan tokoh), pitch (+ = atas); depan = -Y."""
+    a, b = math.radians(yaw), math.radians(pitch)
+    d = Vector((math.sin(a) * math.cos(b), -math.cos(a) * math.cos(b), math.sin(b)))
+    return Vector(c) + d * r * k, d
+
+
+def tempel(nama, c, r, yaw, pitch, skala, m, k=1.0, lvl=1):
+    pos, d = di_kepala(c, r, yaw, pitch, k)
+    o = bola(nama, tuple(pos), skala, m, lvl=lvl)
+    o.rotation_euler = d.to_track_quat("Y", "Z").to_euler()
+    return o
+
+
+def raka_kartun(lihat=(0, -18), senyum=0.6, hp=True):
+    kulit = mat("KulitV", (0.5, 0.26, 0.15, 1), rough=0.38, sss=0.15)
+    rambut = mat("RambutV", (0.02, 0.015, 0.013, 1), rough=0.35, coat=0.4)
+    hoodie = mat("HoodieV", (0.06, 0.16, 0.13, 1), rough=0.7, noise=0.12)  # hijau botol
+    kaos = mat("KaosV", (0.85, 0.82, 0.76, 1), rough=0.8)
+    hitam = mat("MataV", (0.01, 0.01, 0.012, 1), rough=0.08, coat=1.0)
+    kilap = mat("KilapV", (1, 1, 1, 1), emis=(1, 1, 1, 1), estr=2.0)
+    mulut = mat("MulutV", (0.12, 0.03, 0.03, 1), rough=0.5)
+    pipi = mat("PipiV", (0.62, 0.22, 0.16, 1), rough=0.5, sss=0.2)
+
+    # badan kapsul + tudung
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.24, depth=0.55, location=(0, 0.02, 1.1))
+    b = bpy.context.active_object
+    b.name = "BadanV"
+    b.scale = (1.0, 0.72, 1.0)
+    bv = b.modifiers.new("Bevel", "BEVEL"); bv.width = 0.12; bv.segments = 6
+    b.data.materials.append(hoodie)
+    halus(b, 1)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.15, minor_radius=0.055, location=(0, 0.04, 1.39))
+    t = bpy.context.active_object; t.name = "TudungV"; t.scale = (1, 0.85, 1); t.data.materials.append(hoodie); halus(t, 1)
+    bola("KerahV", (0, -0.02, 1.37), (0.1, 0.07, 0.04), kaos)
+    for sx in (-1, 1):
+        garis(f"TaliV{sx}", [(sx * 0.05, -0.15, 1.36), (sx * 0.055, -0.175, 1.28), (sx * 0.05, -0.17, 1.2)], 0.007, kaos)
+    tabung("LeherV", (0, 0.0, 1.34), (0, 0.0, 1.5), 0.085, kulit)
+
+    # kepala besar (±1/3 tinggi tokoh)
+    hc, hr = (0, 0.0, 1.66), 0.2
+    h = bola("KepalaV", hc, (hr, hr * 0.95, hr * 1.04), kulit, lvl=1)
+    tempel("RahangV", (0, -0.02, 1.6), 0.0, 0, 0, (0.16, 0.15, 0.12), kulit)
+    for sx in (-1, 1):
+        tempel(f"TelingaV{sx}", hc, hr, 90 * sx, 0, (0.035, 0.045, 0.02), kulit, k=0.95)
+        tempel(f"PipiMerah{sx}", hc, hr, 34 * sx, -22, (0.045, 0.006, 0.028), pipi, k=0.985)
+    tempel("HidungV", hc, hr, 0, -8, (0.028, 0.03, 0.03), kulit, k=0.98)
+
+    yaw, pitch = lihat
+    for sx in (-1, 1):
+        e = tempel(f"MataV{sx}", hc, hr, 21 * sx + yaw * 0.15, 8 + pitch * 0.12, (0.032, 0.012, 0.044), hitam, k=0.985)
+        pos, d = di_kepala(hc, hr, 21 * sx + yaw * 0.15 - 4, 14 + pitch * 0.12, 1.0)
+        bola(f"KilapV{sx}", tuple(pos), (0.009, 0.009, 0.009), kilap, lvl=0)
+        a0, _ = di_kepala(hc, hr, 31 * sx, 29, 1.0)
+        a1, _ = di_kepala(hc, hr, 21 * sx, 31 + 3, 1.02)
+        a2, _ = di_kepala(hc, hr, 10 * sx, 28, 1.0)
+        garis(f"AlisV{sx}", [tuple(a0), tuple(a1), tuple(a2)], 0.011, rambut)
+    # mulut: senyum lengkung
+    m0, _ = di_kepala(hc, hr, -14, -24 + senyum * 3, 1.0)
+    m1, _ = di_kepala(hc, hr, 0, -28 - senyum * 4, 1.0)
+    m2, _ = di_kepala(hc, hr, 14, -24 + senyum * 3, 1.0)
+    garis("MulutV", [tuple(m0), tuple(m1), tuple(m2)], 0.009, mulut)
+
+    # rambut: topi rambut + jambul
+    r = bola("RambutV", (0, 0.03, 1.72), (0.215, 0.205, 0.17), rambut)
+    for i, (x, y, z, rz) in enumerate([(-0.08, -0.1, 1.83, 25), (0.03, -0.13, 1.84, -5), (0.11, -0.08, 1.81, -30)]):
+        bola(f"JambulV{i}", (x, y, z), (0.12, 0.08, 0.045), rambut, rot=(math.radians(-30), math.radians(-12), math.radians(rz)))
+    for sx in (-1, 1):
+        bola(f"CambangV{sx}", (sx * 0.19, 0.0, 1.69), (0.035, 0.09, 0.08), rambut)
+
+    # lengan + tangan memegang HP
+    for sx in (-1, 1):
+        garis(f"LenganV{sx}", [(sx * 0.22, 0.02, 1.27), (sx * 0.27, -0.05, 1.05), (sx * 0.12, -0.24, 1.13), (sx * 0.06, -0.3, 1.2)], 0.07, hoodie)
+        bola(f"TanganV{sx}", (sx * 0.055, -0.31, 1.22), (0.05, 0.04, 0.055), kulit)
+    if hp:
+        layar = mat("LayarV", (0, 0, 0, 1), rough=0.2, emis=(0.35, 0.6, 1.0, 1), estr=3.0)
+        badan_hp = mat("BadanHPV", (0.03, 0.03, 0.035, 1), rough=0.25, metal=0.5)
+        th = math.radians(35)  # bawah HP dekat tokoh, layar menghadap wajah
+        c = Vector((0, -0.33, 1.25))
+        n = Vector((0, math.cos(th), math.sin(th)))
+        kotak("HPV", tuple(c), (0.09, 0.012, 0.18), badan_hp, rot=(th, 0, 0), lvl=0, bevel=0.012)
+        kotak("LayarV", tuple(c + n * 0.0065), (0.08, 0.002, 0.165), layar, rot=(th, 0, 0), lvl=0)
+        titik("CahayaHPV", tuple(c + n * 0.18 + Vector((0, -0.05, 0.12))), 12, (0.4, 0.65, 1.0), r=0.08)
+
+def warung_malam2():
+    kayu = mat("Kayu2", (0.14, 0.06, 0.025, 1), rough=0.5, noise=0.5, coat=0.2)
+    dinding = mat("Dinding2", (0.3, 0.26, 0.2, 1), rough=0.9, noise=0.3)
+    kotak("Meja2", (0, -0.5, 0.97), (1.8, 0.6, 0.05), kayu, lvl=0, bevel=0.01)
+    kotak("Dinding2", (0, 2.6, 1.6), (8, 0.1, 4), dinding, lvl=0)
+    warna = [(0.75, 0.12, 0.05, 1), (0.95, 0.62, 0.08, 1), (0.12, 0.35, 0.7, 1), (0.15, 0.55, 0.25, 1), (0.85, 0.83, 0.78, 1)]
+    for rak in range(5):
+        z = 0.7 + rak * 0.32
+        kotak(f"Rak2{rak}", (0, 2.35, z), (3.6, 0.3, 0.025), kayu, lvl=0)
+        x = -1.75
+        while x < 1.75:
+            w = random.uniform(0.05, 0.1); h = random.uniform(0.09, 0.2)
+            kotak(f"Brg{rak}_{x:.2f}", (x, 2.32, z + h / 2 + 0.013), (w, 0.1, h), mat("B2", random.choice(warna), rough=0.45), lvl=0, bevel=0.003)
+            x += w + 0.012
+    lamp = mat("Bohlam2", (1, 0.6, 0.25, 1), emis=(1.0, 0.55, 0.2, 1), estr=30)
+    for i in range(12):
+        x = -2.0 + i * 0.36
+        bola(f"Bohlam2{i}", (x, 1.6, 2.25 - 0.1 * math.sin(i * 0.8)), (0.025, 0.025, 0.032), lamp, lvl=0)
+    titik("LampuWarung2", (-0.8, 0.4, 2.3), 140, (1.0, 0.62, 0.3), r=0.25)
+
+
+def nasi_padang(loc):
+    x, y, z = loc
+    piring = mat("Piring", (0.9, 0.9, 0.87, 1), rough=0.15, coat=0.8)
+    nasi = mat("Nasi", (0.92, 0.9, 0.84, 1), rough=0.7, noise=0.5, sss=0.1)
+    rendang = mat("Rendang", (0.12, 0.04, 0.015, 1), rough=0.6, noise=0.7)
+    sayur = mat("Sayur", (0.12, 0.32, 0.06, 1), rough=0.5, noise=0.4)
+    sambal = mat("Sambal", (0.6, 0.06, 0.02, 1), rough=0.35, coat=0.5)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.17, depth=0.02, location=(x, y, z + 0.01))
+    p = bpy.context.active_object; p.data.materials.append(piring)
+    bv = p.modifiers.new("B", "BEVEL"); bv.width = 0.008; bv.segments = 3
+    bola("NasiGunung", (x - 0.03, y + 0.02, z + 0.04), (0.085, 0.075, 0.05), nasi)
+    for i, (dx, dy) in enumerate([(0.07, -0.05), (0.1, 0.02), (0.05, 0.06)]):
+        kotak(f"Rendang{i}", (x + dx, y + dy, z + 0.035), (0.05, 0.04, 0.03), rendang, rot=(0.2, 0.3, i), lvl=2)
+    for i in range(6):
+        a = i * 0.9
+        tabung(f"Daun{i}", (x - 0.1 + 0.02 * math.cos(a), y - 0.08 + 0.02 * math.sin(a), z + 0.03),
+               (x - 0.05 + 0.03 * math.cos(a + 1), y - 0.1 + 0.03 * math.sin(a), z + 0.03), 0.01, sayur, 0)
+    bola("Sambal", (x - 0.12, y + 0.06, z + 0.03), (0.035, 0.03, 0.015), sambal)
+
+
+def cahaya_sinematik():
+    area("KunciHangat2", (-1.2, -1.2, 2.3), (0, 0, 1.6), 70, 1.4, (1.0, 0.7, 0.45))
+    area("TepiBiru2", (1.0, 1.0, 2.1), (0, 0, 1.6), 140, 0.9, (0.45, 0.6, 1.0))
+    area("Isi2", (0.9, -1.8, 1.4), (0, 0, 1.5), 8, 2.5, (0.7, 0.8, 1.0))
+
+
+def scene_uji_kartun_wajah(lebar):
+    warung_malam2(); raka_kartun(); cahaya_sinematik()
+    nasi_padang((-0.32, -0.62, 0.995))
+    kamera((0.62, -1.75, 1.55), (0.0, -0.1, 1.48), 55, 1.8, 2.2)
+    return lebar, int(lebar * 16 / 9)
+
+
+def jalan_malam():
+    """bokeh lampu jalan & kendaraan di depan warung (arah -Y)."""
+    aspal = mat("Aspal", (0.02, 0.02, 0.025, 1), rough=0.35, noise=0.4)
+    kotak("Jalan", (0, -4, 0), (12, 6, 0.02), aspal, lvl=0)
+    kotak("Gedung", (0, -7.5, 2), (14, 0.2, 4), mat("Gedung", (0.03, 0.035, 0.06, 1), rough=0.9), lvl=0)
+    for i in range(14):
+        warna = random.choice([(1, 0.55, 0.2, 1), (1, 0.85, 0.6, 1), (0.9, 0.15, 0.1, 1), (0.5, 0.7, 1, 1)])
+        bola(f"Bokeh{i}", (random.uniform(-4, 4), random.uniform(-7.3, -3.5), random.uniform(0.4, 3.2)), (0.05, 0.05, 0.05),
+             mat("BK", warna, emis=warna, estr=40), lvl=0)
+
+
+def scene_uji_kartun_belakang(lebar):
+    """tanpa wajah: dari balik bahu, nasi padang di depan, layar HP menyala."""
+    warung_malam2(); jalan_malam(); raka_kartun(); cahaya_sinematik()
+    nasi_padang((0.28, -0.75, 0.995))
+    kamera((0.42, 0.38, 1.8), (0.02, -0.5, 1.2), 38, 0.85, 1.8)
+    return lebar, int(lebar * 16 / 9)
+
+
+SCENES["uji_kartun_wajah"] = scene_uji_kartun_wajah
+SCENES["uji_kartun_belakang"] = scene_uji_kartun_belakang
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     samples, lebar, names = 160, 720, []
