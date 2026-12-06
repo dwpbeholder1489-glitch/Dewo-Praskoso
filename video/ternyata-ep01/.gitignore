@@ -8,6 +8,5 @@ out
 *.blend1
 pratinjau
 __pycache__/
-public/3d/
 *.blend
 *.blend1

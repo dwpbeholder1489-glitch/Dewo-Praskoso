@@ -256,13 +256,13 @@ export const Adegan5: React.FC = () => {
           <Bidikan src="toko_dua" dari={sapu} sampai={keData} zoom={[1.0, 1.08]} fokus={[0.5, 0.5, 0.62, 0.5]}>
             {tanahKiri ? (
               <>
-                <Orang src="t_sinta_jalan" x={jalan(-120, tanahKanan[0] - 60, t(1), fr(3.2))} kaki={tanahKanan[1] + 10} tinggi={420} goyang={f < t(1) + fr(3.2) ? 8 : 0} />
-                <Orang src="t_bima_jalan" x={jalan(-260, tanahKanan[0] - 230, t(1) + 10, fr(3.4))} kaki={tanahKanan[1] + 40} tinggi={440} goyang={f < t(1) + fr(3.6) ? 8 : 0} />
-                <Pil teks="Produk sama" x={papanKiri[0]} y={papanKiri[1] - 130} mulai={t(1) + 6} ukuran={28} />
-                <Pil teks="Produk sama" x={papanKanan[0]} y={papanKanan[1] - 130} mulai={t(1) + 12} ukuran={28} />
-                <Chip ikon="senyum" teks="Pelayanan" x={papanKanan[0] - 40} y={papanKanan[1] + 120} mulai={t(2) + 4} ukuran={28} />
-                <Chip ikon="keranjang" teks="Mudah belanja" x={papanKanan[0] - 80} y={papanKanan[1] + 220} mulai={t(2) + fr(1.3)} ukuran={28} />
-                <Chip ikon="kotak" teks="Selalu tersedia" x={papanKanan[0] - 80} y={papanKanan[1] + 320} mulai={t(3) + fr(1.2)} ukuran={28} />
+                <Orang src="t_sinta_jalan" x={jalan(-120, tanahKanan[0] + 10, t(1), fr(3.2))} kaki={tanahKanan[1] + 10} tinggi={420} goyang={f < t(1) + fr(3.2) ? 8 : 0} />
+                <Orang src="t_bima_jalan" x={jalan(-260, tanahKanan[0] - 160, t(1) + 10, fr(3.4))} kaki={tanahKanan[1] + 40} tinggi={440} goyang={f < t(1) + fr(3.6) ? 8 : 0} />
+                <Pil teks="Produk sama" x={papanKiri[0]} y={papanKiri[1] - 130} mulai={t(1) + 6} sampai={t(2)} ukuran={28} />
+                <Pil teks="Produk sama" x={papanKanan[0]} y={papanKanan[1] - 130} mulai={t(1) + 12} sampai={t(2)} ukuran={28} />
+                <Chip ikon="senyum" teks="Pelayanan" x={330} y={papanKanan[1] - 240} mulai={t(2) + 4} ukuran={28} />
+                <Chip ikon="keranjang" teks="Mudah belanja" x={760} y={papanKanan[1] - 240} mulai={t(2) + fr(1.3)} ukuran={28} />
+                <Chip ikon="kotak" teks="Selalu tersedia" x={540} y={papanKanan[1] - 140} mulai={t(3) + fr(1.2)} ukuran={28} />
               </>
             ) : null}
           </Bidikan>
@@ -275,7 +275,7 @@ export const Adegan5: React.FC = () => {
       </Saat>
       <Saat dari={keIstilah} sampai={keKepala}>
         <LatarGelap warna="#12233a" />
-        <Istilah judul="Customer Analytics" arti="membaca pola dari data pelanggan" mulai={t(8) + fr(1.3)} artiMulai={t(8) + fr(2.2)} y={620} />
+        <Istilah judul="Customer Analytics" arti="membaca pola dari data pelanggan" mulai={t(8) + fr(1.0)} artiMulai={t(8) + fr(2.0)} y={620} />
       </Saat>
       <Saat dari={keKepala} sampai={keToko}>
         <LatarGelap warna="#1c2238" />

@@ -37,10 +37,12 @@ const TandaSeri: React.FC = () => {
   const f = useCurrentFrame();
   const o = lin(f, 6, 16) * lin(f, 80, 96, 1, 0);
   return (
-    <div style={{ position: "absolute", top: 250, left: 0, right: 0, textAlign: "center", opacity: o, fontFamily: FONT }}>
-      <span style={{ fontSize: 30, fontWeight: 900, letterSpacing: 6, color: "#fff", background: "rgba(0,0,0,.45)", padding: "10px 22px", borderRadius: 12 }}>
-        TERNYATA ADA ALASANNYA
-      </span>
+    <div style={{ position: "absolute", top: 520, left: 60, opacity: o, fontFamily: FONT }}>
+      <div style={{ fontSize: 30, lineHeight: 1.3, fontWeight: 900, letterSpacing: 5, color: "#fff", background: "rgba(0,0,0,.5)", padding: "14px 22px", borderRadius: 14 }}>
+        TERNYATA
+        <br />
+        ADA ALASANNYA
+      </div>
     </div>
   );
 };
