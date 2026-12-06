@@ -19,12 +19,27 @@ Pemilik bekerja dari HP: semua penjelasan & instruksi dalam Bahasa Indonesia sed
 - Efek suara: pakai generator `sfx/gen.py` (bunyi buatan kode) dan aturan di `sfx/README.md`; tiap episode punya cue sheet di `naskah/<episode>/sfx-cue.md`. Jangan memakai efek dari `remotion.media`/suara meme.
 - Jangan memakai aset (musik, gambar, font, logo) milik orang lain tanpa lisensi jelas; sebutkan sumber setiap aset.
 
-## Blender di sesi cloud (diuji 5 Des 2026)
-- Blender TIDAK terpasang bawaan. Pasang di awal sesi: `apt-get update && apt-get install -y --no-install-recommends blender` (Ubuntu: Blender 4.0.2, ±beberapa menit).
-- Pakai **Cycles** (CPU). **Eevee tidak jalan** di sini (tidak ada GPU/libEGL → Blender berhenti), walau SKILL.md menyarankan Eevee untuk draf.
-- Build Ubuntu tanpa OpenImageDenoise: SELALU set `scene.cycles.use_denoising = False`, kalau tidak render gagal "Build without OpenImageDenoiser".
-- Kecepatan terukur: 720×1280, 16 sampel ≈ 5 detik per frame (4 CPU). 1080×1920 kira-kira 2× lebih lama → video 60–70 detik penuh 3D bisa berjam-jam. Render hanya adegan yang memang butuh 3D, sampel rendah dulu, dan beri tahu pemilik perkiraan waktunya sebelum render penuh.
-- Pembagian kerja yang disarankan: Blender merender adegan 3D (dus, rak, truk) sebagai urutan PNG; Remotion menyusun video, angka, subtitle, label "Ilustrasi harga", dan narasi. Karakter manusia 3D tidak diklaim realistis tanpa diuji (aturan skill).
+## Blender di sesi cloud (diuji 5–6 Des 2026)
+- Environment "Studio Animasi" memasang Blender + Mesa otomatis lewat skrip persiapan. Di sesi lain pasang sendiri: `apt-get update && apt-get install -y --no-install-recommends blender libegl1 libgl1-mesa-dri libegl-mesa0` (Ubuntu: Blender 4.0.2).
+- Tanpa paket Mesa (`libegl1 libgl1-mesa-dri libegl-mesa0`) Eevee & Workbench berhenti (tidak ada libEGL). Dengan Mesa keduanya jalan lewat OpenGL perangkat lunak (peringatan EGL di log boleh diabaikan).
+- Build Ubuntu tanpa OpenImageDenoise: SELALU set `scene.cycles.use_denoising = False`, kalau tidak render Cycles gagal "Build without OpenImageDenoiser".
+- Kecepatan terukur (720×1280, 4 CPU, adegan demo yang sama):
+  | Mesin | Detik/frame | Tampilan |
+  |---|---|---|
+  | Cycles 16 sampel | ±4,9 | realistis, sedikit berbintik |
+  | Eevee | ±4,9 | halus, tanpa bintik |
+  | Workbench | ±0,5 | gaya clay/mainan, tanpa bayangan rumit |
+  1080×1920 kira-kira 2× lebih lama. Video 60–70 detik penuh 3D (Cycles/Eevee) bisa berjam-jam — beri tahu pemilik perkiraan waktunya sebelum render penuh.
+- Pembagian kerja: Blender merender adegan 3D (dus, rak, truk); Remotion menyusun video, angka, subtitle, label "Ilustrasi harga", dan narasi. Karakter manusia 3D tidak diklaim realistis tanpa diuji (aturan skill).
+
+## Cara menghemat waktu render (semua gratis kecuali no. 7)
+1. **Gabungan hemat (bawaan)**: Blender merender GAMBAR DIAM per adegan (1 frame ≈ 5 detik), Remotion menggerakkannya (zoom, geser, parallax, teks). Video 60 detik ≈ beberapa menit, bukan berjam-jam.
+2. **Workbench** bila memang butuh gerak 3D: ±10× lebih cepat, gaya clay.
+3. **Render per adegan**: hanya adegan yang berubah dirender ulang.
+4. **Pratinjau kecil dulu** (540×960) untuk mengecek waktu & sinkron narasi; render penuh 1080×1920 hanya versi final.
+5. **Bagian tetap dibuat sekali** (intro, ending, Kartu Istilah) lalu dipakai ulang di semua episode.
+6. **25 fps** cukup untuk video pendek (lebih sedikit frame dari 30 fps).
+7. **Remotion Lambda** (render di AWS) = BERBAYAR (akun AWS + kartu kredit); jangan dipakai tanpa persetujuan pemilik.
 
 ## Lisensi Remotion
 Gratis untuk perorangan dan perusahaan sampai 3 orang; di atas itu perlu lisensi perusahaan. Ketentuan bisa berubah — cek `remotion-license` sebelum dipakai untuk usaha/klien.
