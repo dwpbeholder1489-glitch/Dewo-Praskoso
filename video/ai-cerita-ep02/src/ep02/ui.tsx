@@ -220,7 +220,7 @@ export const KartuSkill: React.FC<{ nama: string; w?: number; style?: React.CSSP
         <div style={{ width: 54, height: 54, borderRadius: 14, background: c, color: warna.dewoHitam, fontSize: 36, fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center" }}>{ikon}</div>
         <div style={{ fontSize: 22, fontWeight: 800, color: "#9CA3AF", letterSpacing: 3 }}>KARTU SKILL</div>
       </div>
-      <div style={{ fontSize: nama.length > 12 ? 40 : 54, fontWeight: 900, color: "#FFFFFF", letterSpacing: -1, lineHeight: 1.05 }}>{nama}</div>
+      <div style={{ fontSize: ((nama.length > 12 ? 40 : nama.length > 8 ? 46 : 54) * w) / 420, fontWeight: 900, color: "#FFFFFF", letterSpacing: -1, lineHeight: 1.05 }}>{nama}</div>
     </div>
   );
 };

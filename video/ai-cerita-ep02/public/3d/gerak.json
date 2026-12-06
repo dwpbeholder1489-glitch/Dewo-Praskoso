@@ -36,5 +36,74 @@
   ],
   "kaki": 0.905,
   "layar": false
+ },
+ "lyra_hidup": {
+  "n": 24,
+  "ulang": true,
+  "mulut": [
+   "tutup",
+   "buka",
+   "lebar"
+  ],
+  "kaki": 0.905,
+  "layar": false
+ },
+ "lyra_panik": {
+  "n": 16,
+  "ulang": true,
+  "mulut": [
+   "tutup",
+   "buka",
+   "lebar"
+  ],
+  "kaki": 0.905,
+  "layar": false
+ },
+ "kode_hidup": {
+  "n": 24,
+  "ulang": true,
+  "mulut": [
+   "x"
+  ],
+  "kaki": 0.905,
+  "layar": true
+ },
+ "kode_lari": {
+  "n": 12,
+  "ulang": true,
+  "mulut": [
+   "x"
+  ],
+  "kaki": 0.905,
+  "layar": true
+ },
+ "kode_lompat": {
+  "n": 12,
+  "ulang": false,
+  "mulut": [
+   "x"
+  ],
+  "kaki": 0.905,
+  "layar": true
+ },
+ "dewo_hidup": {
+  "n": 24,
+  "ulang": true,
+  "mulut": [
+   "tutup",
+   "buka",
+   "lebar"
+  ],
+  "kaki": 0.905,
+  "layar": false
+ },
+ "dewo_jalan": {
+  "n": 16,
+  "ulang": true,
+  "mulut": [
+   "tutup"
+  ],
+  "kaki": 0.905,
+  "layar": false
  }
 }

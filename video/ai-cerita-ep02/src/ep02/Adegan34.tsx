@@ -4,7 +4,7 @@ import { Aktor } from "./Aktor";
 import { getar, ketikan, lerp, masuk, pop, tampil } from "./anim";
 import { fr, tB, zB } from "./jadwal";
 import { FONT, MONO, warna } from "./tema";
-import { Editor, Folder, Jendela, KartuSkill, KataBesar, Kursor, Latar, Progres } from "./ui";
+import { Editor, Jendela, KartuSkill, KataBesar, Latar, Progres } from "./ui";
 
 /* ============================================================ ADEGAN 3 — Kejar-kejaran */
 const KARTU: [string, string][] = [
@@ -14,20 +14,14 @@ const KARTU: [string, string][] = [
   ["17", "BUATKAN MARKDOWN"],
 ];
 const SLOT = [
-  [70, 250],
-  [560, 250],
-  [70, 520],
-  [560, 520],
+  [70, 230],
+  [610, 230],
+  [70, 470],
+  [610, 470],
 ];
 
 /** benda dunia yang lewat (parallax) */
-const BENDA = [
-  { x: 300, y: 1080, w: 200, jenis: "folder", n: "Tugas_Baru" },
-  { x: 900, y: 1010, w: 300, jenis: "bar", n: "" },
-  { x: 1500, y: 1070, w: 200, jenis: "folder", n: "Revisi" },
-  { x: 2100, y: 1020, w: 300, jenis: "bar", n: "" },
-  { x: 2700, y: 1080, w: 200, jenis: "folder", n: "Lanjut_v3" },
-];
+const BENDA = [0, 600, 1200, 1800, 2400].map((x) => ({ x, w: 160 }));
 
 export const Adegan3: React.FC = () => {
   const f = useCurrentFrame();
@@ -44,23 +38,15 @@ export const Adegan3: React.FC = () => {
         {/* tanah: garis jalan */}
         <div style={{ position: "absolute", left: 0, right: 0, top: 1292, height: 6, background: warna.garis }} />
         {BENDA.map((b, i) => {
-          const x = ((b.x - geser) % 3000 + 3000) % 3000 - 300;
-          return b.jenis === "folder" ? (
-            <div key={i} style={{ position: "absolute", left: x, top: b.y, opacity: 0.55 }}>
-              <Folder x={0} y={0} nama={b.n} w={b.w} />
-            </div>
-          ) : (
-            <div key={i} style={{ position: "absolute", left: x, top: b.y, width: b.w, height: 26, borderRadius: 13, background: "#E6ECF2", opacity: 0.8 }}>
-              <div style={{ width: "60%", height: "100%", borderRadius: 13, background: warna.kode, opacity: 0.6 }} />
-            </div>
-          );
+          const x = ((b.x - geser * 2) % 3000 + 3000) % 3000 - 300;
+          return <div key={i} style={{ position: "absolute", left: x, top: 1304, width: b.w, height: 10, borderRadius: 5, background: warna.garis }} />;
         })}
         {/* penghitung tugas */}
-        <div style={{ position: "absolute", left: 70, right: 70, top: 800, display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: FONT }}>
+        <div style={{ position: "absolute", left: 70, right: 70, top: 712, display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: FONT }}>
           <div style={{ fontSize: 34, fontWeight: 900, color: warna.teks }}>Beban tugas</div>
           <div style={{ fontSize: 64, fontWeight: 900, color: tugas > 100 ? warna.merah : warna.teks, transform: `scale(${1 + 0.25 * KARTU.reduce((s, [id]) => s + tampil(f, tB(A, id) + fr(0.75), tB(A, id) + fr(1.2), 4), 0)})` }}>{tugas}%</div>
         </div>
-        <div style={{ position: "absolute", left: 70, top: 880, width: 940, height: 30, borderRadius: 15, background: "#E6ECF2", overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 70, top: 790, width: 940, height: 30, borderRadius: 15, background: "#E6ECF2", overflow: "hidden" }}>
           <div style={{ width: `${Math.min(100, tugas / 13)}%`, height: "100%", background: warna.merah, borderRadius: 15 }} />
         </div>
         {/* kartu yang sudah mendarat + yang sedang terbang */}
@@ -68,29 +54,28 @@ export const Adegan3: React.FC = () => {
           const t = tB(A, id) + fr(0.35);
           if (f < t) return null;
           const k = masuk(f, t, fr(0.4));
-          const x = lerp(f, [t, t + fr(0.4)], [150, SLOT[i][0]]);
-          const y = lerp(f, [t, t + fr(0.4)], [1050, SLOT[i][1]]);
+          // saat DARK SYSTEM: kartu mengecil jadi satu baris di atas
+          const c = masuk(f, dark, 10);
+          const x = lerp(f, [t, t + fr(0.4)], [150, SLOT[i][0]]) * (1 - c) + (70 + i * 240) * c;
+          const y = lerp(f, [t, t + fr(0.4)], [1000, SLOT[i][1]]) * (1 - c) + 230 * c;
           return (
-            <div key={id} style={{ position: "absolute", left: x, top: y, transform: `rotate(${(1 - k) * 540 + (i % 2 ? 3 : -3)}deg) scale(${0.4 + 0.6 * k})`, transformOrigin: "50% 50%" }}>
-              <KartuSkill nama={nama} w={450} />
+            <div key={id} style={{ position: "absolute", left: x, top: y, transform: `rotate(${(1 - k) * 540 + (i % 2 ? 3 : -3) * (1 - c)}deg) scale(${(0.4 + 0.6 * k) * (1 - 0.45 * c)})`, transformOrigin: c > 0 ? "0 0" : "50% 50%" }}>
+              <KartuSkill nama={nama} w={400} />
             </div>
           );
         })}
         {/* Mas Dewo santai di belakang, pelari di depan */}
-        <Aktor klip={lempar ? "dewo_lempar" : "dewo_jalan"} mulai={KARTU.map(([id]) => tB(A, id) - 4).filter((t) => t <= f).pop() ?? 0} x={170} y={1290} tinggi={560} />
-        <div style={{ position: "absolute", left: 250, top: 700 }}>
-          <Kursor x={0} y={0} s={0.5} />
-        </div>
-        <Aktor klip="kode_lari" x={560} y={1290} tinggi={520} wajah={f >= tB(A, "18") ? "alarm" : "kaget"} />
-        <Aktor klip="lyra_lari" x={860} y={1290} tinggi={560} mulai={4} />
+        <Aktor klip={lempar ? "dewo_lempar" : "dewo_jalan"} mulai={KARTU.map(([id]) => tB(A, id) - 4).filter((t) => t <= f).pop() ?? 0} x={170} y={1290} tinggi={500} />
+        <Aktor klip="kode_lari" x={520} y={1290} tinggi={460} wajah={f >= tB(A, "18") ? "alarm" : "kaget"} />
+        <Aktor klip="lyra_lari" x={850} y={1290} tinggi={480} mulai={4} />
         {f >= dark && f < zB(A, "19") + fr(1.5) && (
-          <div style={{ position: "absolute", left: 0, right: 0, top: 990, display: "flex", justifyContent: "center", transform: `scale(${pop(f, dark)}) rotate(-5deg)` }}>
-            <KataBesar teks="DARK SYSTEM!" ukuran={118} c={warna.dewoHitam} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: 430, display: "flex", justifyContent: "center", transform: `scale(${pop(f, dark)}) rotate(-5deg)` }}>
+            <KataBesar teks="DARK SYSTEM!" ukuran={104} c={warna.dewoHitam} />
           </div>
         )}
         {f >= fr(18.5) && (
           <div style={{ opacity: masuk(f, fr(18.5), 10) }}>
-            <Progres x={70} y={960} w={940} nilai={lerp(f, [fr(18.5), fr(21)], [0.9, 0.97])} label="Kapasitas ingatan" warnaIsi={warna.merah} />
+            <Progres x={70} y={590} w={940} nilai={lerp(f, [fr(18.5), fr(21)], [0.9, 0.97])} label="Kapasitas ingatan" warnaIsi={warna.merah} />
           </div>
         )}
       </AbsoluteFill>
@@ -223,7 +208,7 @@ export const Adegan4: React.FC = () => {
             <Aktor klip="lyra_hidup" x={300} y={1290} tinggi={600} />
             <Aktor klip="kode_hidup" x={760} y={1290} tinggi={540} wajah="ceria" />
             {f >= tB(A, "25") + fr(2.6) && (
-              <div style={{ position: "absolute", left: 0, right: 0, top: 860, display: "flex", justifyContent: "center", transform: `scale(${pop(f, tB(A, "25") + fr(2.6))}) rotate(-3deg)` }}>
+              <div style={{ position: "absolute", left: 0, right: 0, top: 245, display: "flex", justifyContent: "center", transform: `scale(${pop(f, tB(A, "25") + fr(2.6))}) rotate(-3deg)` }}>
                 <KataBesar teks="BEBAS!" ukuran={120} c={warna.lyra} />
               </div>
             )}

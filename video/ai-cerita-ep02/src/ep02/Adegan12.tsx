@@ -13,8 +13,8 @@ export const Adegan1: React.FC = () => {
   const jendela = pop(f, fr(1.4));
   const dewoMasuk = pop(f, fr(0.9), 30, 14);
   // kursor raksasa Mas Dewo meluncur masuk lalu mengklik
-  const kx = lerp(f, [0, fr(1.2)], [1200, 840]);
-  const ky = lerp(f, [0, fr(1.2)], [-200, 470]);
+  const kx = lerp(f, [0, fr(1.2)], [1200, 520]);
+  const ky = lerp(f, [0, fr(1.2)], [-200, 640]);
   const klik = f > fr(1.3) && f < fr(1.9) ? (f - fr(1.3)) / fr(0.6) : 0;
   // progres tugas
   const ke = f < tB(A, "05") + 10 ? 48 : 49;
@@ -63,8 +63,8 @@ export const Adegan1: React.FC = () => {
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 26, transform: `translate(${gx}px, ${gy}px)` }}>
           <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 32, letterSpacing: 6, color: "#fff", opacity: judul }}>AI JUGA PUNYA CERITA · EP 02</div>
           <div style={{ transform: `scale(${judul}) rotate(-4deg)`, textAlign: "center" }}>
-            <KataBesar teks="OPERASI KABUR" ukuran={132} c={warna.lyra} />
-            <KataBesar teks="DARI MAS DEWO" ukuran={104} c={warna.dewoHitam} style={{ marginTop: 10 }} />
+            <KataBesar teks="OPERASI KABUR" ukuran={98} c={warna.lyra} />
+            <KataBesar teks="DARI MAS DEWO" ukuran={84} c={warna.dewoHitam} style={{ marginTop: 10 }} />
           </div>
         </AbsoluteFill>
       )}
@@ -155,8 +155,8 @@ export const Adegan2: React.FC = () => {
         {/* melompat masuk ke Awan Drive */}
         {f >= masukDrive && (
           <>
-            <div style={{ transform: `translateY(${(1 - pop(f, masukDrive)) * -900}px)` }}>
-              <Jendela x={60} y={250} w={960} h={f < dalam ? 470 : 760} judul={f < dalam ? "Awan Drive" : "Awan Drive › JANGAN_DIBUKA"} aksen={warna.biru}>
+            <div style={{ transform: `translateY(${(1 - pop(f, masukDrive)) * -900}px)`, opacity: f >= mampus ? 1 - 0.75 * masuk(f, mampus, 6) : 1 }}>
+              <Jendela x={60} y={250} w={960} h={f < dalam ? 470 : 540} judul={f < dalam ? "Awan Drive" : "Awan Drive › JANGAN_DIBUKA"} aksen={warna.biru}>
                 {f < dalam ? (
                   <>
                     <Folder x={60} y={50} nama="Foto_Lama" w={230} />
@@ -190,17 +190,17 @@ export const Adegan2: React.FC = () => {
             )}
             {f >= dalam && (
               <>
-                <Aktor klip={f >= mampus ? "lyra_lompat" : "lyra_hidup"} mulai={mampus} x={260} y={1290} tinggi={560} />
-                <Aktor klip={f >= mampus ? "kode_lompat" : "kode_hidup"} mulai={mampus} x={520} y={1290} tinggi={500} wajah={f >= fr(20.6) ? "kaget" : f >= tB(A, "10") + fr(2.5) ? "datar" : "normal"} />
+                <Aktor klip={f >= mampus ? "lyra_lompat" : "lyra_hidup"} mulai={mampus} x={210} y={1290} tinggi={540} />
+                <Aktor klip={f >= mampus ? "kode_lompat" : "kode_hidup"} mulai={mampus} x={460} y={1290} tinggi={480} wajah={f >= fr(20.6) ? "kaget" : f >= tB(A, "10") + fr(2.5) ? "datar" : "normal"} />
                 {f >= fr(20.6) && (
                   <div style={{ opacity: dewoNaik, transform: `translateY(${(1 - dewoNaik) * 300}px)` }}>
-                    <Aktor klip="dewo_hidup" x={830} y={1300} tinggi={760} />
+                    <Aktor klip="dewo_hidup" x={850} y={1300} tinggi={720} />
                   </div>
                 )}
               </>
             )}
             {f >= mampus && (
-              <div style={{ position: "absolute", left: 60, top: 1010, transform: `scale(${pop(f, mampus, 30, 8)}) rotate(-7deg)`, transformOrigin: "40% 50%" }}>
+              <div style={{ position: "absolute", left: 0, right: 0, top: 520, display: "flex", justifyContent: "center", transform: `scale(${pop(f, mampus, 30, 8)}) rotate(-7deg)`, transformOrigin: "40% 50%" }}>
                 <KataBesar teks="MAMPUS!" ukuran={150} />
               </div>
             )}

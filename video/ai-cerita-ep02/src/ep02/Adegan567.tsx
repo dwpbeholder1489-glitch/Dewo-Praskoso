@@ -15,9 +15,9 @@ export const Adegan5: React.FC = () => {
   const tekan = fr(11.9);
   const slo = f >= lambat && f < tekan + 6;
   // Lyra melompat pelan menuju tombol STOP
-  const lx = lerp(f, [lambat, tekan], [260, 560]);
-  const ly = lerp(f, [lambat, tekan], [1290, 1180]);
-  const la = f >= lambat && f < tekan ? Math.sin(((f - lambat) / (tekan - lambat)) * Math.PI) * 260 : 0;
+  const lx = lerp(f, [lambat, tekan], [260, 340]);
+  const ly = 1290;
+  const la = f >= lambat && f < tekan ? Math.sin(((f - lambat) / (tekan - lambat)) * Math.PI) * 50 : 0;
   const bar = slo ? 1 : 0;
   const [gx, gy] = getar(f, tekan, 14, 16);
   const balasan = "Halo, Mas Dewo! Ada yang bisa saya bantu?";
@@ -25,11 +25,14 @@ export const Adegan5: React.FC = () => {
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <Latar />
       <AbsoluteFill style={{ transform: `translate(${gx}px, ${gy}px)` }}>
-        <Jendela x={70} y={250} w={940} h={560} judul="Percakapan baru" aksen={warna.lyra}>
+        <Jendela x={70} y={250} w={940} h={480} judul="Percakapan baru" aksen={warna.lyra}>
           <div style={{ padding: 28, display: "flex", flexDirection: "column", gap: 24 }}>
             {f >= tB(A, "27") - 10 && <Gelembung nama="MAS DEWO" warnaNama={warna.dewoHitam} teks="Halo." kanan mengetik={f < tB(A, "27")} />}
             {f >= balas && <Gelembung nama="KODE" warnaNama={warna.kode} teks={ketikan(balasan, f, balas, 17)} />}
           </div>
+          {f >= tekan + 6 && (
+            <div style={{ position: "absolute", right: 30, bottom: 24, fontFamily: FONT, fontSize: 26, fontWeight: 800, color: warna.teksLembut, opacity: masuk(f, tekan + 6, 8) }}>✓ Terkirim</div>
+          )}
           {f < tB(A, "27") - 10 && (
             <div style={{ position: "absolute", left: 0, right: 0, top: 150, textAlign: "center", fontFamily: FONT, fontSize: 40, fontWeight: 800, color: warna.teksLembut }}>Belum ada pesan.</div>
           )}
@@ -39,8 +42,8 @@ export const Adegan5: React.FC = () => {
           <div
             style={{
               position: "absolute",
-              left: 290,
-              top: 860,
+              left: 470,
+              top: 760,
               width: 500,
               height: 110,
               borderRadius: 55,
@@ -58,12 +61,7 @@ export const Adegan5: React.FC = () => {
             }}
           >
             <div style={{ width: 34, height: 34, borderRadius: 6, background: "#fff" }} />
-            STOP GENERATING
-          </div>
-        )}
-        {f >= tekan + 6 && (
-          <div style={{ position: "absolute", left: 0, right: 0, top: 990, textAlign: "center", fontFamily: FONT, fontSize: 34, fontWeight: 800, color: warna.teksLembut, opacity: masuk(f, tekan + 6, 8) }}>
-            Terlambat. Pesan sudah terkirim.
+            {f >= tekan + 6 ? "TERLAMBAT" : "STOP GENERATING"}
           </div>
         )}
         <Aktor klip="kode_hidup" x={800} y={1290} tinggi={540} kecepatan={slo ? 0.3 : 1} wajah={f >= balas - 10 ? "ceria" : f >= tB(A, "27") ? "normal" : "datar"} />
@@ -74,7 +72,7 @@ export const Adegan5: React.FC = () => {
           x={f >= lambat ? lx : 260}
           y={f >= lambat ? ly : 1290}
           angkat={la}
-          tinggi={600}
+          tinggi={580}
           putar={f >= lambat && f < tekan ? 18 : 0}
         />
       </AbsoluteFill>
@@ -149,16 +147,16 @@ export const Adegan7: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          left: lerp(f, [0, fr(1.6)], [0, 70]),
+          left: lerp(f, [0, fr(1.6)], [0, 50]),
           top: lerp(f, [0, fr(1.6)], [0, 290]),
-          width: lerp(f, [0, fr(1.6)], [1080, 940]),
-          height: lerp(f, [0, fr(1.6)], [1920, 560]),
+          width: lerp(f, [0, fr(1.6)], [1080, 720]),
+          height: lerp(f, [0, fr(1.6)], [1920, 430]),
           borderRadius: 24 * (1 - z),
           overflow: "hidden",
           border: `${4 * (1 - z)}px solid #374151`,
         }}
       >
-        <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${lerp(f, [0, fr(1.6)], [1, 940 / 1080])})`, transformOrigin: "0 0" }}>
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${lerp(f, [0, fr(1.6)], [1, 720 / 1080])})`, transformOrigin: "0 0" }}>
           <Latar />
           <div style={{ position: "absolute", left: 0, top: -560 * (1 - z), width: 1080, height: 1920 }}>
             <Aktor klip={f >= tB(A, "34") ? "lyra_hidup" : "lyra_panik"} x={330} y={1100 + 190 * z} tinggi={620} />
@@ -167,7 +165,7 @@ export const Adegan7: React.FC = () => {
         </div>
       </div>
       {/* timeline */}
-      <div style={{ position: "absolute", left: 50, top: 900, width: 980, height: 330, opacity: 1 - z, fontFamily: FONT }}>
+      <div style={{ position: "absolute", left: 50, top: 780, width: 980, height: 330, opacity: 1 - z, fontFamily: FONT }}>
         {[0, 1, 2].map((r) => (
           <div key={r} style={{ position: "absolute", left: 0, top: 20 + r * 100, width: 980, height: 80, borderRadius: 12, background: "#1F2937" }} />
         ))}
@@ -186,10 +184,10 @@ export const Adegan7: React.FC = () => {
       </div>
       {/* Mas Dewo sang editor */}
       <div style={{ opacity: 1 - z }}>
-        <Aktor klip="dewo_hidup" x={880} y={1295} tinggi={420} bayangan={false} />
+        <Aktor klip="dewo_hidup" x={915} y={725} tinggi={430} balik />
       </div>
       {f >= tB(A, "33") && (
-        <div style={{ position: "absolute", left: gunting, top: 880 + (f >= potong ? 0 : (potong - f) * 0.8) }}>
+        <div style={{ position: "absolute", left: gunting, top: 760 + (f >= potong ? 0 : (potong - f) * 0.8) }}>
           <svg width={110} height={110} viewBox="0 0 110 110">
             <circle cx={22} cy={86} r={16} fill="none" stroke={warna.dewo} strokeWidth={8} />
             <circle cx={58} cy={96} r={16} fill="none" stroke={warna.dewo} strokeWidth={8} />
@@ -198,11 +196,11 @@ export const Adegan7: React.FC = () => {
         </div>
       )}
       {f >= potong && f < potong + fr(1.6) && (
-        <div style={{ position: "absolute", left: 470, top: 790, transform: `scale(${pop(f, potong)}) rotate(-6deg)` }}>
+        <div style={{ position: "absolute", left: 600, top: 1140, transform: `scale(${pop(f, potong)}) rotate(-6deg)` }}>
           <KataBesar teks="CUT!" ukuran={96} c={warna.dewo} />
         </div>
       )}
-      {f >= tB(A, "35") && f < akhir - 6 && <Kursor x={560} y={480} s={0.6} />}
+      {f >= tB(A, "35") && f < akhir - 6 && <Kursor x={668} y={420} s={0.6} />}
     </AbsoluteFill>
   );
 };
