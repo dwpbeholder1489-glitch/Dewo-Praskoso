@@ -3,13 +3,16 @@
 Tempat membuat animasi dan video pendek dari kode bersama Claude, memakai [Remotion](https://www.remotion.dev) (React → video MP4).
 
 ## Cara pakai (dari HP)
-1. Buka sesi Claude Code baru dengan repo ini.
+1. Buka sesi Claude Code baru dengan repo ini, environment **Studio Animasi** (Blender + Mesa terpasang otomatis).
 2. Ceritakan video yang diinginkan, misalnya: *"Buat video 10 detik 1080×1920 untuk Instagram: logo muncul, lalu tulisan 'Promo Akhir Tahun' memantul."*
+   Untuk seri: lampirkan naskah lalu tulis, misalnya, *"Ini naskah TOKO SUBUR Ep05. Ikuti skill toko-subur-video. Cek naskah dulu dan kirim pratinjau gambar diam per adegan; jangan render MP4 sebelum saya kirim rekaman suara."*
 3. Claude membuat proyek di `video/<nama>`, mengirim gambar pratinjau, lalu merender MP4 setelah Anda setuju.
 
 ## Isi
 - `.claude/skills/remotion-*` — skill resmi Remotion (tanpa skill Peta).
 - `.claude/skills/3d-animation-studio` — skill 3D (Blender/Three.js) buatan sendiri; Blender dipasang di awal sesi (lihat `CLAUDE.md`).
+- `.claude/skills/toko-subur-video` — resep seri TOKO SUBUR ("Di Balik Sebuah Bisnis").
+- `.claude/skills/ternyata-ada-alasannya` — resep seri "TERNYATA ADA ALASANNYA".
 - `sfx/` — efek suara buatan kode (`gen.py`) + aturan pemakaiannya.
 - `naskah/` — naskah & cue sheet efek suara per episode.
 - `CLAUDE.md` — aturan kerja untuk Claude di repo ini.

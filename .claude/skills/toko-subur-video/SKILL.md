@@ -1,9 +1,27 @@
 ---
 name: toko-subur-video
-description: Resep membuat episode baru seri video edukasi "TOKO SUBUR — Bagaimana dan Mengapa?" (vertikal 1080×1920, Remotion + Blender 3D, narasi suara pemilik, layar asli PRASARA di akhir). Pakai setiap kali pemilik meminta episode TOKO SUBUR berikutnya, video edukasi warung/toko bergaya Ep 01, atau perubahan pada seri ini.
+description: Resep seri video edukasi TOKO SUBUR — nama seri sekarang "Di Balik Sebuah Bisnis" (Ep02, Ep04; ±3 menit, 6 bagian, penutup hitam "Komen PRASARA"), dengan format lama "Bagaimana & Mengapa?" (Ep01 versi pertama; ±90 dtk, 9 adegan, layar asli PRASARA). Vertikal 1080×1920, Remotion + Blender 3D, narasi suara pemilik. Pakai setiap kali pemilik meminta episode TOKO SUBUR berikutnya atau perubahan pada seri ini. BUKAN untuk seri "TERNYATA ADA ALASANNYA".
 ---
 
-# Seri TOKO SUBUR — Bagaimana dan Mengapa?
+# Seri TOKO SUBUR
+
+## 0. Dua format — pilih dulu (dicatat 6 Des 2026)
+Nama seri yang dipakai pemilik sekarang: **"TOKO SUBUR — Di Balik Sebuah Bisnis"**. Ada dua format di repo:
+
+| | **Di Balik Sebuah Bisnis** (bawaan episode baru) | **Bagaimana & Mengapa?** (format lama) |
+|---|---|---|
+| Contoh | `video/dibalik-bisnis-ep04` (Ep04, PR #10); Ep02 dibuat pemilik di aplikasi lain, kodenya tidak ada di repo | `video/toko-subur-ep01` |
+| Durasi | ±3 menit (panjang rekaman) | ±85–90 dtk |
+| Struktur | 6 bagian: Hook · Konflik · Pengungkapan ilmu · Filosofi · Mekanisme solusi · Action trigger | 9 adegan (bagian 1 di bawah) |
+| Tampilan | latar investigasi hijau sangat tua `#0B2A20` + kisi (`LatarSelidik`), kartu istilah, label "Angka simulasi" | latar mint terang |
+| PRASARA | TIDAK ada layar/dashboard/logo; penutup = potong ke hitam, "Komen" + "PRASARA" | adegan 8 layar asli + adegan 9 logo |
+| Musik/efek | buatan kode (`musik/buat_musik.py`, `sfx/buat_sfx.py` di folder episode) | belum ada musik |
+| Tanda seri | "Di Balik Sebuah Bisnis · Ep NN" | "Bagaimana & Mengapa? · Ep NN" |
+
+Aturan: naskah pemilik berstruktur 6 bagian (Hook…Action trigger) atau bertanda "Di Balik Sebuah Bisnis" → format Di Balik; salin kerangka dari Ep04 (README & `NASKAH.md` Ep04 = acuan aturan isi). Naskah yang meminta layar PRASARA/tagline "Bangun sistem, bukan sekadar usaha. Bersama PRASARA." (mis. naskah final Ep01 "Toko Rame, Kok Malah Bokek?", cue di `naskah/toko-subur-ep01/`) → TANYAKAN pemilik format mana yang dipakai sebelum mulai. Jangan memasang tanda seri lama "Bagaimana & Mengapa?" pada episode Di Balik.
+Bagian 1–3 di bawah menjelaskan format lama secara rinci; aturan umumnya (gaya 3D mainan, tokoh, area aman, subtitle, sinkron narasi, render, simpan) berlaku untuk kedua format. Aturan wajib bagian 4 berlaku untuk keduanya.
+
+# Format lama: TOKO SUBUR — Bagaimana dan Mengapa?
 
 Acuan gaya = **Ep 01 versi pertama** (`video/toko-subur-ep01`, commit "Ep01: kembali ke versi pertama", 5 Des 2026) — versi yang DIPILIH pemilik.
 Ep 01 juga pernah dibuat versi "bikin penasaran" (layar PRASARA dibuat buram + judul pertanyaan + 4 ajakan penutup);
