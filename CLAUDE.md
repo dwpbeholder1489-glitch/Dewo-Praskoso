@@ -9,6 +9,7 @@ Pemilik bekerja dari HP: semua penjelasan & instruksi dalam Bahasa Indonesia sed
 - Skill **3D** `3d-animation-studio` (Blender/Three.js) = buatan pemilik sendiri (diunggah 5 Des 2026). `scripts/demo.py` hanya contoh awal; satu perubahan dari aslinya: `use_denoising = False` (lihat Blender di bawah).
 - Skill **`toko-subur-video`** (`.claude/skills/toko-subur-video`) = resep seri TOKO SUBUR. Nama seri sekarang "Di Balik Sebuah Bisnis" (acuan Ep04 `video/dibalik-bisnis-ep04`); format lama "Bagaimana & Mengapa?" (Ep 01 versi pertama) tetap tercatat. Pakai untuk setiap episode TOKO SUBUR.
 - Skill **`ternyata-ada-alasannya`** (`.claude/skills/ternyata-ada-alasannya`) = resep seri kedua "TERNYATA ADA ALASANNYA" (gaya USULAN 6 Des 2026, final setelah pemilik menyetujui pratinjau Ep 01). Naskah Ep 01 di `naskah/ternyata-ada-alasannya-ep01/`.
+- Seri ketiga **"AI JUGA PUNYA CERITA"** (Lyra narator, Claude, Mas Dewo; motion graphics 2D latar putih) BELUM punya skill: acuan = `video/ai-cerita-ep01` (komponen seri di `src/seri/`) + `naskah/ai-juga-punya-cerita-ep01/`. Maskot Claude = buatan sendiri, JANGAN memakai logo/simbol perusahaan mana pun.
 - Perbarui skill hanya atas permintaan pemilik (lihat `remotion-upgrade`), lalu baca ulang isinya sebelum commit.
 
 ## Cara kerja
