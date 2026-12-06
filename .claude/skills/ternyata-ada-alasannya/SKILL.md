@@ -1,6 +1,6 @@
 ---
 name: ternyata-ada-alasannya
-description: Resep seri video "TERNYATA ADA ALASANNYA" (vertikal 1080×1920, ±3 menit, psikologi/ekonomi sehari-hari bergaya satir Gen Z, narasi suara pemilik, penutup hitam "Komen PRASARA"). Pakai setiap kali pemilik meminta episode seri ini, naskah berjudul "TERNYATA ADA ALASANNYA", atau perubahan gaya seri ini. BUKAN untuk seri TOKO SUBUR (pakai toko-subur-video).
+description: Resep seri video "TERNYATA ADA ALASANNYA" (vertikal 1080×1920, ±3 menit, psikologi/ekonomi sehari-hari bergaya satir Gen Z, narasi suara pemilik atau suara CapCut berlabel AI, penutup hitam "Komen PRASARA"). Pakai setiap kali pemilik meminta episode seri ini, naskah berjudul "TERNYATA ADA ALASANNYA", atau perubahan gaya seri ini. BUKAN untuk seri TOKO SUBUR (pakai toko-subur-video).
 ---
 
 # Seri TERNYATA ADA ALASANNYA
@@ -54,10 +54,10 @@ Simpan semua nilai di satu berkas `src/seri/tema.ts` proyek seri ini; komponen t
 1. Folder `video/ternyata-epNN` (satu episode = satu folder). Episode pertama sekalian membuat `src/seri/` seri ini (tema, Pembuka, KartuIstilah, MomenSatir, Subtitle, Penutup) — episode berikutnya menyalinnya utuh.
 2. Cek naskah: judul vs isi, angka berlabel, tidak ada aset/klaim pihak lain, durasi (±2,1 kata/dtk pemilik).
 3. Pratinjau dulu: gambar diam per bagian (540×960 boleh), kirim ke pemilik. Pemilik tidak bisa membuka Remotion Studio.
-4. Narasi = rekaman suara pemilik (TTS Piper sudah dicoba & ditolak pemilik). Ambil suara dari unggahan dengan `ffmpeg` seperti di `toko-subur-video` langkah 6; samakan kenyaringan dengan episode lain (±−21 LUFS seperti Ep04 Di Balik).
+4. Narasi = suara pemilik ATAU suara buatan CapCut (narator umum, wajib label "Konten yang dihasilkan AI" saat posting; aturan di `CLAUDE.md`). TTS dari kode (Piper) sudah dicoba & ditolak pemilik. Ambil suara dari unggahan dengan `ffmpeg` seperti di `toko-subur-video` langkah 6; samakan kenyaringan dengan episode lain (±−21 LUFS seperti Ep04 Di Balik).
 5. Sinkron: `silencedetect` → tabel waktu kalimat; batas bagian = jeda; Kartu Istilah & momen satir tepat di kata pemicunya. Arahan suara (opsional) di `naskah/<episode>/arahan-suara.md`, cue efek di `naskah/<episode>/sfx-cue.md` (aturan `sfx/README.md`).
 6. Musik & efek = buatan kode (contoh `video/dibalik-bisnis-ep04/musik/buat_musik.py`); musik berhenti bersih sebelum "PRASARA".
-7. Render final setelah pemilik setuju pratinjau; periksa `ffprobe` + `volumedetect`; kirim MP4 sebagai berkas (tidak di-commit).
+7. Render final setelah pemilik setuju pratinjau; periksa `ffprobe` + `volumedetect`; kirim MP4 sebagai berkas (tidak di-commit) bersama daftar "Cek sebelum posting" dari `CLAUDE.md`.
 8. Commit kode + aset ke cabang kerja + PR draf; README episode berisi status & sumber aset. Gabung HANYA bila pemilik bilang "tayangkan".
 
 ## 7. Bila pemilik mengubah gaya

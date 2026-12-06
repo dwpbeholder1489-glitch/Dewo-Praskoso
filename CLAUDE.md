@@ -16,9 +16,20 @@ Pemilik bekerja dari HP: semua penjelasan & instruksi dalam Bahasa Indonesia sed
 - Sesi ini berjalan di cloud tanpa browser untuk pemilik: Remotion Studio tidak bisa dibuka pemilik. Untuk pratinjau, render **gambar diam** (`npx remotion still`) atau beberapa frame, kirim ke pemilik, baru render MP4 bila pemilik meminta.
 - Render: ikuti `remotion-render`. Bila browser bawaan Remotion gagal diunduh karena jaringan, laporkan dulu ke pemilik; pemakaian Chromium lain (`/opt/pw-browsers/chromium` lewat `--browser-executable`) hanya dengan persetujuan pemilik.
 - Hasil render (`out/`, `*.mp4`) jangan di-commit kecuali pemilik meminta (ukuran besar). Kirim ke pemilik sebagai berkas.
-- Narasi: rekaman suara pemilik = patokan waktu video (visual, efek, musik mengikuti suara). Arahan intonasi per episode di `naskah/<episode>/arahan-suara.md`.
+- Narasi = patokan waktu video (visual, efek, musik mengikuti suara). Sumbernya: suara pemilik sendiri ATAU suara buatan CapCut (teks-ke-suara) yang dipilih pemilik (dicatat 6 Des 2026: pemilik memakai suara CapCut). Suara CapCut: pilih suara narator umum, BUKAN suara karakter/tiruan tokoh, dan video WAJIB diberi label "Konten yang dihasilkan AI" saat posting. TTS dari kode (Piper) sudah dicoba & ditolak pemilik. Tanyakan sumber suara bila belum jelas; catat di README episode. Arahan intonasi per episode di `naskah/<episode>/arahan-suara.md`.
 - Efek suara: pakai generator `sfx/gen.py` (bunyi buatan kode) dan aturan di `sfx/README.md`; tiap episode punya cue sheet di `naskah/<episode>/sfx-cue.md`. Jangan memakai efek dari `remotion.media`/suara meme.
 - Jangan memakai aset (musik, gambar, font, logo) milik orang lain tanpa lisensi jelas; sebutkan sumber setiap aset.
+
+## Cek sebelum posting (wajib di akhir setiap episode)
+Dicatat 6 Des 2026 setelah video "sebungkus mie instan" dihapus TikTok dengan alasan umum "Panduan Komunitas" (alasan pasti TIDAK disebut; dugaan terkuat: suara buatan CapCut tanpa label AI; banding sedang diproses). Saat mengirim MP4 final, sertakan daftar ini ke pemilik:
+1. **Label AI**: suara buatan (CapCut) atau gambar/suara AI → saat posting nyalakan *Pengaturan lainnya → Konten yang dihasilkan AI*.
+2. **Label promosi**: video menyebut/mengajak ke PRASARA → nyalakan *Pengungkapan konten → promosi bisnis sendiri*.
+3. **Musik**: hanya musik buatan kode studio ini, atau lagu dari Pustaka Musik Komersial TikTok. JANGAN lagu tren/musik CapCut biasa (tidak untuk promosi bisnis).
+4. **Suara**: narator umum, bukan tiruan tokoh/karakter terkenal.
+5. **Merek & uang**: tanpa kemasan/nama merek asli, tanpa uang rupiah asli, tanpa aset game/tokoh asli.
+6. **Angka**: semua angka contoh berlabel "Angka simulasi"/"Ilustrasi harga".
+7. **Video yang pernah dihapus**: jangan unggah ulang file yang sama; tunggu hasil banding, lalu unggah versi yang sudah diperbaiki.
+Bila TikTok menghapus video lagi, minta pemilik mengirim screenshot alasan (termasuk "Lihat lainnya") dan catat temuannya di sini.
 
 ## Blender di sesi cloud (diuji 5–6 Des 2026)
 - Environment "Studio Animasi" memasang Blender + Mesa otomatis lewat skrip persiapan. Di sesi lain pasang sendiri: `apt-get update && apt-get install -y --no-install-recommends blender libegl1 libgl1-mesa-dri libegl-mesa0` (Ubuntu: Blender 4.0.2).
