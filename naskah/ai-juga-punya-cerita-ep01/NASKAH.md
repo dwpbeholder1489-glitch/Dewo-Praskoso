@@ -24,7 +24,7 @@ Naskah & creative brief pemilik (6 Des 2026), dicatat apa adanya. Proyek video: 
 ## Cek naskah (Claude, 6 Des 2026)
 | Hal | Temuan | Status |
 |---|---|---|
-| Durasi | 274 kata. Target 90 dtk butuh ±3,0 kata/dtk tanpa jeda — terlalu cepat untuk adegan 4–5 yang pelan. Perkiraan wajar (2,1–2,7 kata/dtk + jeda) = **±142 dtk** | **Menunggu keputusan pemilik**: (a) naskah utuh ±2 menit 20 dtk, atau (b) versi padat di bawah ±90 dtk |
+| Durasi | 274 kata. Target 90 dtk butuh ±3,0 kata/dtk tanpa jeda — terlalu cepat untuk adegan 4–5 yang pelan. Perkiraan wajar (2,1–2,7 kata/dtk + jeda) = **±142 dtk** | **Diputuskan 6 Des 2026**: naskah utuh, durasi mengikuti rekaman CapCut (124 dtk suara + 3 dtk penutup = 128 dtk) |
 | Nama "Claude" | Nama produk AI pihak lain dipakai sebagai karakter parodi. Maskot digambar sendiri (mochi jingga), SENGAJA tanpa logo/simbol perusahaan mana pun | Aman selama tanpa logo & tidak menyiratkan dukungan resmi |
 | Angka eksperimen | 10 jam → 1 jam, umur 150 th, jumlah proyek = ilustrasi | Diberi label "Ilustrasi fiktif" di layar |
 | Kata kasar ringan | "Anjir", "Sialan" | Biasanya aman di TikTok; pemilik yang memutuskan |
@@ -32,7 +32,7 @@ Naskah & creative brief pemilik (6 Des 2026), dicatat apa adanya. Proyek video: 
 | Suara | Lyra = suara CapCut (narator umum perempuan muda, BUKAN tiruan tokoh) atau suara pemilik | Wajib label "Konten yang dihasilkan AI" bila CapCut |
 | Musik | Brief: "musik berlisensi". Aturan studio: musik & efek dibuat dari kode (aman lisensi) — dibuat setelah rekaman masuk | Mengikuti aturan studio |
 
-## Usulan versi padat (±205 kata ≈ 90 dtk) — BELUM disetujui
+## Usulan versi padat (±205 kata ≈ 90 dtk) — TIDAK dipakai (pemilik memilih durasi mengikuti rekaman)
 Hanya usulan; kata pemilik tetap patokan sampai pemilik memilih.
 1. Manusia itu makhluk yang aneh. Mereka menciptakan kendaraan biar nggak capek jalan, mesin biar nggak capek kerja, terus menciptakan kami biar punya waktu luang. Tapi sejak punya AI, Mas Dewo malah makin sibuk. Anjir, evolusinya ke arah mana ini?
 2. Gue sama Claude pernah eksperimen. Kerjaan sepuluh jam kami selesaikan dalam satu jam. Secara matematika, Mas Dewo punya sembilan jam buat santai. Yang terjadi? Sembilan jam itu dipakai buat sembilan proyek baru. Sialan. Kami baru saja menciptakan pekerjaan kami sendiri.
