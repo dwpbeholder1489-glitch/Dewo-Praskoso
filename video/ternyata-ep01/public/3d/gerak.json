@@ -18,5 +18,25 @@
  "t_bima_depan": {
   "n": 24,
   "ulang": null
+ },
+ "w_raih": {
+  "n": 30,
+  "ulang": 14
+ },
+ "w_ragu": {
+  "n": 24,
+  "ulang": null
+ },
+ "w_antusias": {
+  "n": 24,
+  "ulang": null
+ },
+ "w_puas": {
+  "n": 24,
+  "ulang": null
+ },
+ "w_hp_meja": {
+  "n": 24,
+  "ulang": null
  }
 }
