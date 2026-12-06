@@ -38,5 +38,21 @@
  "w_hp_meja": {
   "n": 24,
   "ulang": null
+ },
+ "w_kamera_serius": {
+  "n": 24,
+  "ulang": null
+ },
+ "w_kamera_penasaran": {
+  "n": 24,
+  "ulang": null
+ },
+ "toko_dalam": {
+  "n": 24,
+  "ulang": null
+ },
+ "arena_dua": {
+  "n": 24,
+  "ulang": null
  }
 }

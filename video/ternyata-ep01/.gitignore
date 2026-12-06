@@ -10,5 +10,3 @@ pratinjau
 __pycache__/
 *.blend
 *.blend1
-# sementara: urutan gerak masih dirender (PNG besar); diganti .webp lalu di-commit setelah selesai
-public/3d/gerak/

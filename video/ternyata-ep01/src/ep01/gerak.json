@@ -1,1 +1,58 @@
-{}
+{
+ "t_sinta_jalan": {
+  "n": 12,
+  "ulang": null
+ },
+ "t_bima_jalan": {
+  "n": 12,
+  "ulang": null
+ },
+ "t_raka_depan": {
+  "n": 24,
+  "ulang": null
+ },
+ "t_sinta_depan": {
+  "n": 24,
+  "ulang": null
+ },
+ "t_bima_depan": {
+  "n": 24,
+  "ulang": null
+ },
+ "w_raih": {
+  "n": 30,
+  "ulang": 14
+ },
+ "w_ragu": {
+  "n": 24,
+  "ulang": null
+ },
+ "w_antusias": {
+  "n": 24,
+  "ulang": null
+ },
+ "w_puas": {
+  "n": 24,
+  "ulang": null
+ },
+ "w_hp_meja": {
+  "n": 24,
+  "ulang": null
+ },
+ "w_kamera_serius": {
+  "n": 24,
+  "ulang": null
+ },
+ "w_kamera_penasaran": {
+  "n": 24,
+  "ulang": null
+ },
+ "toko_dalam": {
+  "n": 24,
+  "ulang": null
+ },
+ "arena_dua": {
+  "n": 24,
+  "ulang": null
+ }
+}
