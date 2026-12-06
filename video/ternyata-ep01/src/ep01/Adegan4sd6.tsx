@@ -256,8 +256,8 @@ export const Adegan5: React.FC = () => {
           <Bidikan src="toko_dua" dari={sapu} sampai={keData} zoom={[1.0, 1.08]} fokus={[0.5, 0.5, 0.62, 0.5]}>
             {tanahKiri ? (
               <>
-                <Orang src="t_sinta_jalan" x={jalan(-120, tanahKanan[0] + 10, t(1), fr(3.2))} kaki={tanahKanan[1] + 10} tinggi={420} goyang={f < t(1) + fr(3.2) ? 8 : 0} />
-                <Orang src="t_bima_jalan" x={jalan(-260, tanahKanan[0] - 160, t(1) + 10, fr(3.4))} kaki={tanahKanan[1] + 40} tinggi={440} goyang={f < t(1) + fr(3.6) ? 8 : 0} />
+                <Orang src="t_sinta_jalan" x={jalan(-120, tanahKanan[0] + 10, t(1), fr(3.2))} kaki={tanahKanan[1] + 10} tinggi={420} diam={f >= t(1) + fr(3.2)} />
+                <Orang src="t_bima_jalan" x={jalan(-260, tanahKanan[0] - 160, t(1) + 10, fr(3.4))} kaki={tanahKanan[1] + 40} tinggi={440} diam={f >= t(1) + 10 + fr(3.4)} />
                 <Pil teks="Produk sama" x={papanKiri[0]} y={papanKiri[1] - 130} mulai={t(1) + 6} sampai={t(2)} ukuran={28} />
                 <Pil teks="Produk sama" x={papanKanan[0]} y={papanKanan[1] - 130} mulai={t(1) + 12} sampai={t(2)} ukuran={28} />
                 <Chip ikon="senyum" teks="Pelayanan" x={330} y={papanKanan[1] - 240} mulai={t(2) + 4} ukuran={28} />

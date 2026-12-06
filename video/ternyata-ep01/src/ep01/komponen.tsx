@@ -1,6 +1,7 @@
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { FONT } from "../seri/tema";
+import { sumber } from "./gerak";
 import TITIK from "./titik.json"; // salinan public/3d/titik.json (hasil blender/aset.py) agar render tidak bergantung pada berkas yang sedang ditulis Blender
 
 /** Gaya seri "TERNYATA ADA ALASANNYA": malam sinematik, aksen kuning hangat, teks putih tebal. */
@@ -30,8 +31,10 @@ export const Bidikan: React.FC<{
   fokus?: [number, number, number, number]; // x0,y0 → x1,y1 (pecahan 0..1 titik yang tetap di tengah)
   blur?: number;
   gelap?: number;
+  /** frame lokal saat urutan gerak tokoh dimulai (bawaan = `dari`) */
+  gerakMulai?: number;
   children?: React.ReactNode;
-}> = ({ src, dari = 0, sampai, zoom = [1, 1.08], fokus = [0.5, 0.5, 0.5, 0.5], blur = 0, gelap = 0, children }) => {
+}> = ({ src, dari = 0, sampai, zoom = [1, 1.08], fokus = [0.5, 0.5, 0.5, 0.5], blur = 0, gelap = 0, gerakMulai, children }) => {
   const f = useCurrentFrame();
   const p = lin(f, dari, sampai, 0, 1, halus);
   const z = zoom[0] + (zoom[1] - zoom[0]) * p;
@@ -46,7 +49,7 @@ export const Bidikan: React.FC<{
           filter: blur ? `blur(${blur}px)` : undefined,
         }}
       >
-        <Img src={staticFile(`3d/${src}.png`)} style={{ width: 1080, height: 1920 }} />
+        <Img src={sumber(src, f - (gerakMulai ?? dari))} style={{ width: 1080, height: 1920 }} />
         {children}
       </AbsoluteFill>
       {gelap ? <AbsoluteFill style={{ background: `rgba(5,8,14,${gelap})` }} /> : null}
@@ -64,7 +67,8 @@ export const Lapis: React.FC<{
   style?: React.CSSProperties;
   balik?: boolean;
   goyang?: number; // amplitudo langkah (px) untuk tokoh berjalan
-}> = ({ src, x, y, lebar = 1080, mulai = 0, style, balik, goyang = 0 }) => {
+  diam?: boolean; // pakai gambar diam walau ada urutan gerak (mis. tokoh berhenti berjalan)
+}> = ({ src, x, y, lebar = 1080, mulai = 0, style, balik, goyang = 0, diam }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: f - mulai, fps, config: { damping: 14 } });
@@ -72,7 +76,7 @@ export const Lapis: React.FC<{
   const loncat = goyang ? -Math.abs(Math.sin((f / fps) * Math.PI * 2.2)) * goyang : 0;
   return (
     <Img
-      src={staticFile(`3d/${src}.png`)}
+      src={sumber(src, f - mulai, diam)}
       style={{
         position: "absolute",
         width: lebar,
@@ -376,7 +380,7 @@ export const IsiLayar: React.FC<{ sudut: P2[]; children: React.ReactNode; terang
  * Tokoh berdiri transparan (t_raka_depan dkk.): di render, kaki ada di 72,8% tinggi gambar dan tokoh setinggi 45,5% gambar.
  * Letakkan dengan posisi kaki (x, kaki) dan tinggi tokoh di layar (px).
  */
-export const Orang: React.FC<{ src: string; x: number; kaki: number; tinggi: number; mulai?: number; goyang?: number; balik?: boolean; style?: React.CSSProperties }> = ({
+export const Orang: React.FC<{ src: string; x: number; kaki: number; tinggi: number; mulai?: number; goyang?: number; balik?: boolean; diam?: boolean; style?: React.CSSProperties }> = ({
   src,
   x,
   kaki,
@@ -384,9 +388,10 @@ export const Orang: React.FC<{ src: string; x: number; kaki: number; tinggi: num
   mulai = 0,
   goyang = 0,
   balik,
+  diam,
   style,
 }) => {
   const lebar = tinggi / 0.455 / (16 / 9);
   const H = (lebar * 16) / 9;
-  return <Lapis src={src} x={x} y={kaki + H * (1 - 0.728)} lebar={lebar} mulai={mulai} goyang={goyang} balik={balik} style={style} />;
+  return <Lapis src={src} x={x} y={kaki + H * (1 - 0.728)} lebar={lebar} mulai={mulai} goyang={goyang} balik={balik} diam={diam} style={style} />;
 };

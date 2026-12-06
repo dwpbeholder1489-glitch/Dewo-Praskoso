@@ -18,11 +18,14 @@ from mathutils import Vector  # noqa: E402
 
 from benda import arena, dompet, dua_toko, hero, piring_timbangan, timbangan  # noqa: E402
 from gaya import area, cahaya_sinematik, jalan_malam, kamera, kotak, mat, nasi_padang, reset, titik, warung_malam2  # noqa: E402
-from tokoh import tokoh  # noqa: E402
+import gerak  # noqa: E402
+from tokoh import RIG, tokoh  # noqa: E402
 
 OUT = os.path.normpath(os.path.join(HERE, "..", "public", "3d"))
 TITIK = {}
+OBJ = {}  # benda yang perlu digerakkan (mis. ksatria di arena)
 HANYA = [False]
+GER = [False]
 
 
 def proyeksi(nama, pts, urut=False):
@@ -125,6 +128,7 @@ def arena_dua():
     arena()
     a = hero(False, "A", posisi=(-0.5, 0.9, 0), rot=(0, 0, 14))
     b = hero(True, "B", posisi=(0.55, 1.3, 0), rot=(0, 0, -14))
+    OBJ["hero"] = [a, b]
     area("KunciArena", (-2.5, -2.5, 3), (0, 1, 1), 250, 2.5, (1.0, 0.75, 0.55))
     area("TepiArena", (0, 3.5, 3), (0, 1, 1), 300, 3, (0.5, 0.65, 1.0))
     kamera((0, -4.2, 1.2), (0, 1.0, 1.05), 38, 5.2, 4.0)
@@ -254,6 +258,39 @@ def toko_dalam():
     proyeksi("toko_dalam", [tp.matrix_world @ puncak, ts.matrix_world @ puncak])
 
 
+# ------------------------------------------------------------- gerak (urutan 12 fps; n frame, ulang = frame awal bagian yang berulang)
+def _h(**k):
+    return lambda: gerak.hidup(RIG["T"], **k)
+
+
+def _toko_dalam_gerak():
+    gerak.hidup(RIG["P"], 24, mulut=gerak.bicara(), lengan=gerak.jelaskan(RIG["P"]), kepala=(2, 2.5, 1.5), kepala_kali=(1, 2, 1), kedip=(13,))
+    gerak.hidup(RIG["S"], 24, kedip=(5,), ayun=0.015, kepala=(1.5, 1, 2))
+
+
+def _arena_gerak():
+    a, b = OBJ["hero"]
+    gerak.hero_idle(a, 24, amp=0.025, putar=2.5)
+    gerak.hero_idle(b, 24, fase=1.7, amp=0.035, putar=3.5)
+
+
+GERAK = {
+    "w_ragu": (24, None, _h(n=24, kepala=(2, 1.2, 1.5), kedip=(9,), lirik=[(4, 7, 9), (13, 0, 0)])),
+    "w_antusias": (24, None, _h(n=24, napas=0.016, kepala=(2, 3, 3), kepala_kali=(1, 2, 1), kedip=(17,))),
+    "w_puas": (24, None, _h(n=24, kepala=(3, 1.5, 5), kepala_kali=(1, 2, 1))),
+    "w_raih": (30, 14, lambda: gerak.hidup(RIG["T"], 30, kepala=(2, 2, 1.5), kedip=(22,), lengan=gerak.raih(RIG["T"], 14, 30), ulang=14)),
+    "w_hp_meja": (24, None, _h(n=24, kedip=(6,), lirik=[(10, 5, 3), (18, 0, 0)])),
+    "w_kamera_serius": (24, None, _h(n=24, napas=0.008, kepala=(1.2, 0.8, 1), kedip=(14,), lirik=[(5, -3, 0), (12, 0, 0)])),
+    "w_kamera_penasaran": (24, None, _h(n=24, kepala=(1.5, 1, 4), kedip=(8,), lirik=[(14, 4, 2), (21, 0, 0)])),
+    "arena_dua": (24, None, _arena_gerak),
+    "t_raka_depan": (24, None, _h(n=24, ayun=0.02, kedip=(10,), lirik=[(15, 6, 0), (20, 0, 0)])),
+    "t_sinta_depan": (24, None, _h(n=24, ayun=0.02, kepala=(1.5, 1, 3), kedip=(5,), lirik=[(11, -5, 2), (17, 0, 0)])),
+    "t_bima_depan": (24, None, _h(n=24, kepala=(1.5, 1.5, 3), kedip=(16,), lirik=[(6, 5, 4), (13, 0, 0)])),
+    "t_sinta_jalan": (12, None, _h(n=12, jalan=True, ayun=0.13, kepala=(1, 1, 1.5), kepala_kali=(1, 2, 1))),
+    "t_bima_jalan": (12, None, _h(n=12, jalan=True, kepala=(1, 1, 1.5), kepala_kali=(1, 2, 1))),
+    "toko_dalam": (24, None, _toko_dalam_gerak),
+}
+
 SCENES = {f.__name__: f for f in [
     w_ragu, w_antusias, w_puas, w_raih, w_hp_meja, w_kamera_serius, w_kamera_penasaran, w_pov,
     arena_dua, arena_kalah, t_hero_skin, t_hero_std,
@@ -275,6 +312,8 @@ def main():
             lebar = int(argv[i + 1]); i += 2
         elif argv[i] == "--hanya-titik":
             HANYA[0] = True; i += 1
+        elif argv[i] == "--gerak":
+            GER[0] = True; i += 1
         elif argv[i] == "--keluar":
             OUT = argv[i + 1]; i += 2
         else:
@@ -291,7 +330,21 @@ def main():
         SCENES[name]()
         sc.cycles.samples = samples
         sc.render.filepath = os.path.join(OUT, name + ".png")
-        if not HANYA[0]:
+        if GER[0] and name in GERAK:
+            n, ulang, fn = GERAK[name]
+            fn()
+            sc.frame_start, sc.frame_end = 1, n
+            sc.render.use_persistent_data = True
+            d = os.path.join(OUT, "gerak", name)
+            os.makedirs(d, exist_ok=True)
+            sc.render.filepath = d + "/"
+            if not HANYA[0]:
+                bpy.ops.render.render(animation=True)
+            mpath = os.path.join(OUT, "gerak.json")
+            man = json.load(open(mpath)) if os.path.exists(mpath) else {}
+            man[name] = {"n": n, "ulang": ulang}
+            json.dump(man, open(mpath, "w"), indent=1)
+        elif not HANYA[0]:
             bpy.ops.render.render(write_still=True)
         print("SELESAI", name)
         json.dump(TITIK, open(jpath, "w"), indent=1)

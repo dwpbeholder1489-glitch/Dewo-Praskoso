@@ -108,7 +108,7 @@ export const Adegan2: React.FC = () => {
   return (
     <AbsoluteFill>
       <Saat dari={0} sampai={keArena}>
-        <Bidikan src="w_raih" sampai={keArena} zoom={[1.02, 1.1]} fokus={[0.5, 0.45, 0.55, 0.4]}>
+        <Bidikan src="w_raih" sampai={keArena} zoom={[1.02, 1.1]} fokus={[0.5, 0.45, 0.55, 0.4]} gerakMulai={s(0) - fr(1.2) - fr(14 / 12)}>
           <Hologram x={titik("w_raih")[0][0] + 40} y={titik("w_raih")[0][1] - 170} lebar={760} mulai={t(0) + 6} sentuh={s(0) - fr(1.2)} />
         </Bidikan>
         <Chip ikon="koin" teks="Uang beneran" x={300} y={420} mulai={t(0) + fr(1.3)} ukuran={34} />

@@ -15,6 +15,25 @@ KEPALA = (0, 0.0, 1.66)
 R = 0.2
 TURUN = 0.22  # badan atas turun saat berdiri
 
+# Rangka gerak per tokoh (diisi tokoh(), dipakai gerak.py): poros dada/leher/mata, lengan, tangan, kaki, mulut.
+RIG = {}
+_KEPALA_BAG = ("Kepala", "Rahang", "Telinga", "PipiM", "Hidung", "Mata", "Kilap", "Kelopak", "Alis", "Mulut", "Gigi",
+               "Rambut", "Jambul", "Cambang", "Poni")
+_MATA_BAG = ("Mata", "Kilap", "Kelopak")
+
+
+def _poros(nama, loc):
+    e = bpy.data.objects.new(nama, None)
+    bpy.context.collection.objects.link(e)
+    e.location = loc
+    return e
+
+
+def _anak(o, p):
+    bpy.context.view_layer.update()
+    o.parent = p
+    o.matrix_parent_inverse = p.matrix_world.inverted()
+
 # alis: (naik ujung dalam, naik ujung luar) per sisi [kiri tokoh (-1), kanan tokoh (+1)]
 EKSPRESI = {
     "senyum": dict(alis=((1, 1), (1, 1)), mulut="senyum", mata=1.0),
@@ -46,7 +65,7 @@ def _lengan(pose, s):
     if pose == "hp":
         return [bahu, (s * 0.27, -0.05, 1.05), (s * 0.15, -0.22, 1.12), (s * 0.1, -0.3, 1.17)]
     if pose == "turun":
-        return [bahu, (s * 0.29, 0.03, 1.04), (s * 0.29, 0.0, 0.9)]
+        return [bahu, (s * 0.29, 0.03, 1.04), (s * 0.29, 0.015, 0.97), (s * 0.29, 0.0, 0.9)]
     if pose == "meja":
         return [bahu, (s * 0.28, -0.06, 1.05), (s * 0.18, -0.3, 1.02), (s * 0.13, -0.38, 1.01)]
     if pose == "raih":  # kanan meraih ke depan-atas, kiri memegang HP rendah
@@ -202,17 +221,42 @@ def tokoh(siapa="raka", ekspresi="senyum", pose="hp", lihat=(0, -2), kaki=False,
         _hp(Vector((0.25, -0.5, 1.003)), math.radians(90), nama, tengkurap=True)
 
     baru = [o for o in bpy.data.objects if o not in sebelum]
+    # --- rangka: dada (napas) ⊃ badan, lengan, HP, leher (kepala) ⊃ wajah, mata (lirik)
+    dada = _poros(f"PorosDada{nama}", (0, 0.02, 0.85))
+    leher = _poros(f"PorosLeher{nama}", (0, 0.0, 1.42))
+    porosmata = _poros(f"PorosMata{nama}", KEPALA)
+    _anak(leher, dada)
+    _anak(porosmata, leher)
+    rig = dict(dada=dada, leher=leher, mata=porosmata, pose=pose, hp=hp, ekspresi=ekspresi, lengan={}, tangan={},
+               mata_obj=[], kilap=[], mulut=None, kaki={}, sepatu={}, lihat=lihat)
+    for o in baru:
+        n = o.name
+        if n.startswith(_MATA_BAG):
+            _anak(o, porosmata)
+            (rig["kilap"] if n.startswith("Kilap") else rig["mata_obj"]).append(o)
+        elif n.startswith(_KEPALA_BAG):
+            _anak(o, leher)
+            if n.startswith("Mulut"):
+                rig["mulut"] = o
+        else:
+            _anak(o, dada)
+            if n.startswith("Lengan"):
+                rig["lengan"][1 if n.startswith("Lengan1") else -1] = o
+            elif n.startswith("Tangan"):
+                rig["tangan"][1 if n.startswith("Tangan1") else -1] = o
+    baru += [dada, leher, porosmata]
     # --- kaki (berdiri): badan atas diturunkan agar proporsi kartun (±4 kepala)
     if kaki:
         for o in baru:
-            o.location.z -= TURUN
+            if o.parent is None:
+                o.location.z -= TURUN
         celana = mat(f"Celana{nama}", p["celana"], rough=0.75, noise=0.15)
         sepatu = mat(f"Sepatu{nama}", p["sepatu"], rough=0.45, coat=0.3)
         sebelum2 = set(bpy.data.objects)
         bola("Pinggul", (0, 0.02, 0.66), (0.21, 0.15, 0.1), celana)
         for sx in (-1, 1):
-            garis(f"Kaki{sx}", [(sx * 0.1, 0.02, 0.68), (sx * 0.105, 0.01, 0.4), (sx * 0.11, 0.0, 0.11)], 0.09, celana)
-            bola(f"Sepatu{sx}", (sx * 0.115, -0.05, 0.06), (0.085, 0.14, 0.06), sepatu)
+            rig["kaki"][sx] = garis(f"Kaki{sx}", [(sx * 0.1, 0.02, 0.68), (sx * 0.105, 0.01, 0.4), (sx * 0.11, 0.0, 0.11)], 0.09, celana)
+            rig["sepatu"][sx] = bola(f"Sepatu{sx}", (sx * 0.115, -0.05, 0.06), (0.085, 0.14, 0.06), sepatu)
         baru += [o for o in bpy.data.objects if o not in sebelum2]
     akar = bpy.data.objects.new(f"Akar{nama}", None)
     bpy.context.collection.objects.link(akar)
@@ -221,6 +265,8 @@ def tokoh(siapa="raka", ekspresi="senyum", pose="hp", lihat=(0, -2), kaki=False,
             o.parent = akar
     akar.location = posisi
     akar.rotation_euler = (0, 0, math.radians(hadap))
+    rig["akar"] = akar
+    RIG[nama] = rig
     return akar
 
 
