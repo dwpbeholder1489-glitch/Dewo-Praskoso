@@ -54,7 +54,8 @@ Contoh hasil lembar kontak 12 sudut: `contoh-lembar-kontak.jpg` (adegan warung E
 2. **Adegan 3D** di skrip Blender episode: kelompokkan tiap tokoh/benda di bawah satu Empty induk (lihat `kelompok()` di demo) → `Subjek(induk, arah_derajat)`. Arah = derajat hadap tokoh (0 = menghadap kamera depan/−Y, +90 = menghadap +X).
 3. **Lembar kontak**: render semua shot 540×960 (Cycles 16 sampel, ±7 dtk/shot) → `montage` 4×3 berlabel → kirim ke pemilik. Revisi sudut di sini (murah), bukan setelah render final.
 4. **Final**: gambar diam 1080×1920 untuk shot diam; gerak 3D hanya untuk 1–3 momen penting per episode (Workbench ±10× lebih cepat bila gaya clay diterima; Eevee/Cycles untuk tampilan sama dengan gambar diam).
-5. Pakai ulang model tokoh yang ada (`objek3d.py` episode). Muat fungsinya tanpa menjalankan `main()` seperti di demo, atau beri file episode penjaga `if __name__ == "__main__": main()`.
+5. **QA sebelum final**: jalankan skill `motion-qa` pada draf. Lembar kontak di langkah 3 = lembar pratinjau langkah 2 `motion-qa` (jangan dibuat dua kali).
+6. Pakai ulang model tokoh yang ada (`objek3d.py` episode). Muat fungsinya tanpa menjalankan `main()` seperti di demo, atau beri file episode penjaga `if __name__ == "__main__": main()`.
 
 ## 5. Biaya render (terukur 7 Des 2026, 4 CPU)
 - Satu sudut diam 540×960, Cycles 16 sampel: ±7 dtk (12 sudut ±1,5 menit termasuk menyusun adegan).

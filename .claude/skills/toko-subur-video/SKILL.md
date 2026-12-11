@@ -27,7 +27,7 @@ Acuan gaya = **Ep 01 versi pertama** (`video/toko-subur-ep01`, commit "Ep01: kem
 Ep 01 juga pernah dibuat versi "bikin penasaran" (layar PRASARA dibuat buram + judul pertanyaan + 4 ajakan penutup);
 pemilik TIDAK memilihnya. Jangan pakai gaya itu kecuali pemilik memintanya lagi.
 
-Sebelum mulai, baca `video/toko-subur-ep01/README.md` dan buka kode Ep 01 sebagai contoh hidup. Bila ragu soal Remotion → `remotion-best-practices`; Blender → `3d-animation-studio` + sudut kamera → `sinematografi` (shot list & lembar kontak sebelum render) + catatan Blender di `CLAUDE.md`.
+Sebelum mulai, baca `video/toko-subur-ep01/README.md` dan buka kode Ep 01 sebagai contoh hidup. Bila ragu soal Remotion → `remotion-best-practices`; Blender → `3d-animation-studio` + sudut kamera → `sinematografi` (shot list & lembar kontak sebelum render); cek draf sebelum render final → `motion-qa` + catatan Blender di `CLAUDE.md`.
 
 ## 1. Format tetap (jangan diubah tanpa persetujuan)
 - 1080×1920, 30 fps, ±85–90 detik (panjang akhir = panjang narasi + ±2 dtk penutup).
