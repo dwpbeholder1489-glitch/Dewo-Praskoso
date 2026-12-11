@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluida untuk video</title>
+<!--
+  Simulasi fluida WebGL (vendor/script.js, Pavel Dobryakov, MIT — TIDAK diubah) dibungkus agar bisa DIREKAM.
+  Rekam dengan alat/rekam-kanvas.mjs. Lihat SKILL.md.
+
+  ?adegan=uap|tinta|asap   contoh adegan (lihat di bawah); tanpa adegan = layar kosong, picu dari --aksi
+  ?latar=%23F7FAF8         warna latar (bawaan hitam); ?transparan=1 = latar tembus (rekam dengan --transparan)
+  ?cfg={"CURL":10}         ubah setelan simulasi (nama kunci = config di vendor/script.js)
+-->
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .stub { display: none; }
+</style>
+</head>
+<body>
+<canvas></canvas>
+<!-- Elemen yang dicari vendor/script.js (promo aplikasi di demo aslinya); disembunyikan. -->
+<div class="stub promo"></div><div class="stub promo-close"></div><a class="stub" id="apple_link"></a><a class="stub" id="google_link"></a>
+<script>
+// Pengganti pustaka yang tidak dipakai saat merekam: Google Analytics dan panel dat.GUI.
+window.ga = () => {};
+(() => {
+  const ctl = () => { const parent = document.createElement('div'), el = document.createElement('div'); parent.append(el);
+    const c = { __li: document.createElement('li'), domElement: el };
+    for (const m of ['name', 'onChange', 'onFinishChange', 'listen', 'step', 'min', 'max']) c[m] = () => c; return c; };
+  class GUI { constructor() {} add() { return ctl(); } addColor() { return ctl(); } addFolder() { return new GUI(); } close() {} open() {} }
+  window.dat = { GUI };
+})();
+</script>
+<script src="vendor/script.js"></script>
+<script>
+(() => {
+const q = new URLSearchParams(location.search);
+const transparan = q.get('transparan') === '1';
+const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map((x) => x + x).join(''); const n = parseInt(h, 16); return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 }; };
+
+// Setelan yang lebih tenang untuk video (bawaan demo terlalu ramai). Bisa ditimpa ?cfg=.
+Object.assign(config, { COLORFUL: false, BLOOM: false, SUNRAYS: false, SHADING: true, CURL: 18,
+  DENSITY_DISSIPATION: 0.6, VELOCITY_DISSIPATION: 0.4, SPLAT_RADIUS: 0.3, TRANSPARENT: transparan,
+  BACK_COLOR: q.get('latar') ? hex(q.get('latar')) : { r: 0, g: 0, b: 0 } }, JSON.parse(q.get('cfg') || '{}'));
+// Mode transparan aslinya menggambar papan catur di layar; untuk video kita mau benar-benar tembus.
+if (config.TRANSPARENT) window.drawCheckerboard = () => {};
+
+const reset = () => { dye = null; velocity = null; divergence = null; curl = null; pressure = null; initFramebuffers(); updateKeywords(); splatStack.length = 0; render(null); };
+reset();   // buang percikan acak saat halaman dibuka
+
+// x, y = 0..1 dari KIRI-ATAS layar. dx, dy = dorongan (piksel/detik kira-kira; dy positif = ke bawah).
+// warna = hex; kuat = terang tinta (0.15 = tipis seperti jari di demo, 1–2 = pekat).
+window.fluida = {
+  config, reset,
+  semprot(x, y, dx, dy, warna = '#15803D', kuat = 0.5, radius) {
+    const c = hex(warna), r0 = config.SPLAT_RADIUS; if (radius) config.SPLAT_RADIUS = radius;
+    splat(x, 1 - y, dx, -dy, { r: c.r / 255 * kuat, g: c.g / 255 * kuat, b: c.b / 255 * kuat });
+    config.SPLAT_RADIUS = r0;
+  },
+  // Percikan ke segala arah dari satu titik (ledakan warna).
+  ledak(x, y, warna = '#15803D', n = 8, kuat = 0.8, gaya = 900) {
+    // tiap semprotan digeser sedikit ke arahnya; bila semua di satu titik, dorongannya saling meniadakan
+    const asp = innerWidth / innerHeight;
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, cx = Math.cos(a), cy = Math.sin(a); this.semprot(x + cx * 0.03, y + cy * 0.03 * asp, cx * gaya, cy * gaya, warna, kuat / n * 4, 0.12); }
+  },
+  // Kepulan naik (uap/asap). Panggil berulang lewat setInterval untuk aliran terus-menerus.
+  kepul(x, y, warna = '#ffffff', kuat = 0.25) { this.semprot(x + (Math.random() - 0.5) * 0.02, y, (Math.random() - 0.5) * 120, -260 - Math.random() * 120, warna, kuat, 0.18); },
+};
+
+// Contoh adegan. Semua memakai setTimeout/setInterval/Math.random — dikendalikan jam palsu rekam-kanvas, jadi hasilnya sama tiap kali.
+const adegan = q.get('adegan');
+if (adegan === 'uap') {           // uap kopi naik dari bawah tengah
+  config.CURL = 8; config.DENSITY_DISSIPATION = 0.9;
+  setInterval(() => fluida.kepul(0.5, 0.82, '#ffffff', 0.35), 90);
+} else if (adegan === 'tinta') {  // tinta warna PRASARA menyembur lalu berputar
+  setTimeout(() => fluida.ledak(0.5, 0.5, '#15803D', 10, 1.2, 1100), 200);
+  setTimeout(() => fluida.semprot(0.15, 0.85, 900, -700, '#A7F3D0', 0.9, 0.25), 1000);
+  setTimeout(() => fluida.semprot(0.85, 0.2, -900, 700, '#064E3B', 1.4, 0.25), 1400);
+} else if (adegan === 'asap') {   // asap gelap dari kiri bawah ke kanan
+  config.CURL = 30;
+  setInterval(() => fluida.semprot(0.05, 0.9, 500, -300 - Math.random() * 200, '#94A3B8', 0.3, 0.2), 120);
+}
+})();
+</script>
+</body>
+</html>

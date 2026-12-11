@@ -6,8 +6,8 @@ Pilih alat sesuai kebutuhan adegan. Untuk proyek Blender dan Remotion, pertahank
 
 | Kebutuhan | Proyek | Lisensi | Status untuk video kita |
 | --- | --- | --- | --- |
-| Simulasi asap, cairan, dan tinta | [WebGL Fluid Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) | MIT | ✅ Boleh |
-| Efek 2D gaya anime | [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) | MIT (huruf manga & bingkai ada di dalam kode, ikut MIT) | ✅ Boleh |
+| Simulasi asap, cairan, dan tinta | [WebGL Fluid Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) | MIT | ✅ Boleh — **TERPASANG** di `.claude/skills/webgl-fluid` (direkam dengan `alat/rekam-kanvas.mjs`) |
+| Efek 2D gaya anime | [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) | MIT (huruf manga & bingkai ada di dalam kode, ikut MIT) | ✅ Boleh — **TERPASANG** di `.claude/skills/sakuga-vfx` (untuk video: `VIDEO.md`) |
 | Partikel, percikan, dan jejak 3D | [three.quarks](https://github.com/Alchemist0823/three.quarks) | MIT | ✅ Boleh |
 | Visual generatif dan reaktif terhadap audio | [Hydra](https://github.com/hydra-synth/hydra) | **AGPL-3.0** | ⚠️ Boleh untuk MEMBUAT video (hasil render bukan kode). Jangan masukkan kodenya ke aplikasi/situs yang dibagikan (mis. PRASARA) — AGPL mewajibkan seluruh kode ikut dibuka |
 | Volume 3D dari tumpukan sprite | [sprite-stacking](https://github.com/danielwh2/sprite-stacking) | MIT | ✅ Boleh (skill agen, Python + Pillow + NumPy) |

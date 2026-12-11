@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakuga untuk video</title>
+<!--
+  Halaman efek Sakuga untuk DIREKAM jadi video (bukan tombol aplikasi).
+  Latar transparan bawaan → rekam ke .webm/.mov lalu tumpuk di atas klip (Remotion/CapCut).
+  Ukuran CSS 540x960 + --skala 2 = video 1080x1920.
+
+  ?latar=%23ffffff   latar berwarna (untuk pratinjau / MP4)
+  ?adegan=demo       jalankan contoh adegan di bawah (detik 0–3,5)
+  Tanpa ?adegan, picu efek dari alat rekam:  --aksi "0.4:efek.hantam(270,420,'don')"
+-->
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+</style>
+</head>
+<body>
+<script src="core.js"></script>
+<script>
+(() => {
+const q = new URLSearchParams(location.search);
+if (q.get('latar')) document.body.style.background = q.get('latar');
+const fx = window.SakugaFX, { burst, puff, donut, shards, slash, lines, ticks, ring, splash, kira, wob, sfx, hollow, dotted, later } = fx;
+
+// Resep siap pakai. Koordinat = piksel CSS halaman (540x960 bila --skala 2). Kata sfx = salah satu nama di SKILL.md.
+window.efek = {
+  // Pukulan / benturan: bintang + garis aksen + asap + kata berongga.
+  hantam(x, y, kata = 'don', s = 1) {
+    burst(x, y, { r: 70 * s, spikes: 14, life: 0.4 });
+    ticks(x, y, { n: 8, r: 58 * s, len: 22 * s, dir: -Math.PI / 2, fan: 0.6, life: 0.5 });
+    later(90, () => puff(x + 50 * s, y - 30 * s, { size: 14 * s, n: 4, vx: 24, vy: -20 }));
+    later(90, () => puff(x - 50 * s, y - 20 * s, { size: 12 * s, n: 3, vx: -24, vy: -16 }));
+    if (kata) sfx(kata, x + 20 * s, y - 120 * s, { size: 130 * s, life: 1.1, ...hollow() });
+  },
+  // Muncul / pop kecil (ikon, angka, label baru).
+  letup(x, y, kata = 'pon', s = 1) {
+    ring(x, y, { rx: 46 * s, ry: 46 * s, w: 5 * s, life: 0.45 });
+    ticks(x, y, { n: 5, r: 34 * s, len: 14 * s, dir: -Math.PI / 2, fan: 0.5, life: 0.45 });
+    if (kata) sfx(kata, x + 40 * s, y - 70 * s, { size: 90 * s, life: 0.9, ...dotted() });
+  },
+  // Tebasan / gerak cepat melintas.
+  tebas(x, y, kata = 'shu', s = 1) {
+    slash(x, y, { len: 220 * s, ang: -0.45, thick: 22 * s, life: 0.45 });
+    lines(x + 120 * s, y, { n: 9, dir: Math.PI, len: 80 * s, spread: 60 * s, life: 0.35 });
+    if (kata) sfx(kata, x - 30 * s, y - 100 * s, { size: 100 * s, life: 0.9, ...hollow() });
+  },
+  // Kilau (barang baru, harga turun, "berhasil").
+  kilau(x, y, s = 1) {
+    kira(x, y, { r: 16 * s, life: 0.7 });
+    later(120, () => kira(x + 36 * s, y - 28 * s, { r: 10 * s, life: 0.6 }));
+    later(240, () => kira(x - 30 * s, y + 20 * s, { r: 8 * s, life: 0.5 }));
+  },
+  // Asap mengepul (kopi, mesin, uap) — panggil berulang untuk asap terus-menerus.
+  asap(x, y, s = 1) { puff(x, y, { size: 16 * s, n: 4, vx: 6, vy: -40, life: 1.1 }); donut(x, y - 20 * s, { r: 22 * s, vx: 10, vy: -60, life: 1.2 }); },
+  // Pecahan (barang jatuh, angka hancur).
+  pecah(x, y, s = 1) { shards(x, y, { n: 10, speed: 260 * s, size: 7 * s, life: 0.9 }); splash(x, y, { w: 50 * s, h: 34 * s }); wob(x, y - 40 * s, { r: 22 * s }); },
+};
+
+if (q.get('adegan') === 'demo') {
+  later(200, () => efek.hantam(270, 520, 'don'));
+  later(1300, () => efek.tebas(200, 300, 'shu'));
+  later(2100, () => efek.letup(380, 700, 'pon'));
+  later(2600, () => efek.kilau(150, 760));
+  for (let i = 0; i < 4; i++) later(300 + i * 700, () => efek.asap(90, 880, 0.8));
+}
+})();
+</script>
+</body>
+</html>
