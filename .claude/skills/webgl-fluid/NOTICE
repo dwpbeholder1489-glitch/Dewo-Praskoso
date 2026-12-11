@@ -1,0 +1,5 @@
+webgl-fluid (Dewo-Praskoso)
+
+vendor/script.js: WebGL Fluid Simulation, Copyright (c) 2017 Pavel Dobryakov, MIT License (vendor/LICENSE).
+Source: https://github.com/PavelDoGreat/WebGL-Fluid-Simulation commit a2d2929 (2024-11-12), unmodified.
+Not included: dat.gui (stubbed), LDR_LLL1_0.png, promo images, logo.
