@@ -1,0 +1,29 @@
+---
+name: creative-anidoodle
+description: "Doodle, ilustrasi kode, animasi gambar, explainer dan film 2D/3D. Gunakan saat membuat adegan video yang membutuhkan teknik Anidoodle."
+---
+
+# Anidoodle — Studio Animasi Dewo
+
+Skill lokal integrasi, ditulis khusus untuk workflow Remotion repo ini; bukan salinan atau instalasi penuh upstream.
+
+## Sumber dan lisensi
+- Upstream: https://github.com/alexgreensh/anidoodle
+- Commit referensi: `4c782c89199ed27ab6394b9b1a744eb61e9fc159` (diperiksa 11 Desember 2026).
+- Lisensi repositori terdeteksi: Apache-2.0. Periksa LICENSE, NOTICE, aset dan dependensi sebelum menyalin kode atau mendistribusikan hasil.
+- Panduan: https://github.com/alexgreensh/anidoodle/blob/4c782c89199ed27ab6394b9b1a744eb61e9fc159/skills/anidoodle/SKILL.md
+
+## Gunakan untuk
+Doodle, ilustrasi kode, animasi gambar, explainer dan film 2D/3D.
+
+## Alur kerja
+1. Baca CLAUDE.md, skill Remotion terkait, dan resep seri video jika ada. Tulis brief, fps, durasi, aspek rasio dan timecode narasi; gunakan aset lokal berizin.
+2. Bila perlu kode asli, jalankan dari root repo `bash tools/creative-skills/fetch-source.sh anidoodle` untuk mengambil sumber commit yang dipatok ke direktori cache eksternal (memerlukan jaringan; tidak memasang dependensi). Baca panduan upstream dan tinjau skrip sebelum mengeksekusinya. Jangan mengganti versi dependency proyek lama atau menginstal layanan/API berbayar tanpa izin.
+3. Baca references/workflows/start-here.md dan references/styles/INDEX.md di folder skill. Pilih satu gaya, format, durasi, karakter dan brief. Pelajari engine/package.json serta contoh terdekat. Buat satu fungsi gambar berbasis waktu dan seed; jangan unduh aset, instrumen atau skor tanpa izin. Gunakan SFX studio sesuai aturan repo.
+4. Simpan kode/komposisi baru di `video/<nama-proyek>/`. Jadikan waktu frame/fps sebagai clock utama; gunakan still atau image sequence/MP4 lokal sebagai input Remotion jika engine tidak bisa seek dengan deterministik. Dokumentasikan sumber, lisensi, perintah dan pengaturan pada README proyek.
+5. Render still pada beat penting untuk diperiksa pemilik; gunakan SFX buatan studio dan cue narasi. Render video final hanya jika diminta. Jangan commit output MP4 besar.
+
+## Pemeriksaan wajib
+Uji konsistensi karakter dan palet antar scene, still pada frame penting, serta repeatability; jangan klaim seluruh gaya sudah terpasang.
+
+Status awal: panduan lokal tersedia; dependensi, integrasi engine, dan render belum diuji. Laporkan kegagalan dan gunakan fallback yang telah diuji, bukan hasil mock atau klaim sukses.

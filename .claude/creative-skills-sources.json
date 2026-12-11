@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-11",
+  "sources": [
+    {
+      "id": "fluid-simulation",
+      "name": "WebGL Fluid Simulation",
+      "repository": "PavelDoGreat/WebGL-Fluid-Simulation",
+      "commit": "a2d292931f19d9b3b9f564e23e6c32729d2121c3",
+      "license": "MIT",
+      "entry": "README.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "sakuga-vfx",
+      "name": "Sakuga VFX",
+      "repository": "finktheartist/sakuga-vfx",
+      "commit": "7528b254aad27dbb60273ad37961457139da6680",
+      "license": "MIT",
+      "entry": "skills/sakuga-vfx/SKILL.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "particle-effects",
+      "name": "Three.quarks",
+      "repository": "Alchemist0823/three.quarks",
+      "commit": "9d0445c5949c7da570f412ad7007efecd0357886",
+      "license": "MIT",
+      "entry": "README.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "audio-reactive",
+      "name": "Hydra",
+      "repository": "hydra-synth/hydra",
+      "commit": "523e0feaf3f49899b759ce0e7afabe0114ddfe2b",
+      "license": "AGPL-3.0",
+      "entry": "README.md",
+      "mode": "reference-only-until-approved",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "sprite-stacking",
+      "name": "Sprite Stacking",
+      "repository": "danielwh2/sprite-stacking",
+      "commit": "9cdad390731c235c1fab6f743f5e1c0d6647e23d",
+      "license": "MIT",
+      "entry": "skills/sprite-stacking/SKILL.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "line-art-animation",
+      "name": "Line Art Animation",
+      "repository": "JDhruv14/line-art-animation",
+      "commit": "f9be468823ce9efa763be038dca1a90077d2404e",
+      "license": "MIT",
+      "entry": "skills/line-art-animation/SKILL.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "anidoodle",
+      "name": "Anidoodle",
+      "repository": "alexgreensh/anidoodle",
+      "commit": "4c782c89199ed27ab6394b9b1a744eb61e9fc159",
+      "license": "Apache-2.0",
+      "entry": "skills/anidoodle/SKILL.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "motion-styles",
+      "name": "MG Styles 15",
+      "repository": "Vincentwei1021/mg-styles-15",
+      "commit": "16afcb761f071b735852cdbb7de1231239123766",
+      "license": "MIT",
+      "entry": "README.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "cinetic",
+      "name": "Cinetic",
+      "repository": "Leonxlnx/cinetic",
+      "commit": "95252313ff821e8c450455e13bdf013acb557369",
+      "license": "MIT",
+      "entry": "skills/cinetic/SKILL.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "manim",
+      "name": "Manim",
+      "repository": "ManimCommunity/manim",
+      "commit": "637c86fd63af247eee6adde55fb9280a8e2ac422",
+      "license": "MIT",
+      "entry": "README.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "motion-canvas",
+      "name": "Motion Canvas",
+      "repository": "motion-canvas/motion-canvas",
+      "commit": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "license": "MIT",
+      "entry": "README.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "babylon-3d",
+      "name": "Babylon.js",
+      "repository": "BabylonJS/Babylon.js",
+      "commit": "2c3be5fdd7b47864b5ac148acca262d921c07065",
+      "license": "Apache-2.0",
+      "entry": "readme.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "three-3d",
+      "name": "Three.js",
+      "repository": "mrdoob/three.js",
+      "commit": "ab9d9c0d294a0c6dcd615af0fa552e56b60fc717",
+      "license": "MIT",
+      "entry": "README.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "repository": "heygen-com/hyperframes",
+      "commit": "3069f96df02f9edb341619387c39e9876accb265",
+      "license": "Apache-2.0",
+      "entry": "skills/hyperframes/SKILL.md",
+      "mode": "on-demand",
+      "status": "guide-only-unverified-runtime"
+    }
+  ]
+}
