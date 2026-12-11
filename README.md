@@ -10,6 +10,7 @@ Tempat membuat animasi dan video pendek dari kode bersama Claude, memakai [Remot
 
 ## Isi
 - `.claude/skills/remotion-*` — skill resmi Remotion (tanpa skill Peta).
+- `.claude/skills/anidoodle` — gambar & film digambar kode, 32 gaya (Apache-2.0). Contoh: `video/contoh-anidoodle`.
 - `.claude/skills/motion-qa` — pemeriksaan animasi sebelum render final dan referensi alat motion design.
 - `.claude/skills/3d-animation-studio` — skill 3D (Blender/Three.js) buatan sendiri; Blender dipasang di awal sesi (lihat `CLAUDE.md`).
 - `.claude/skills/toko-subur-video` — resep seri TOKO SUBUR ("Di Balik Sebuah Bisnis").
