@@ -742,7 +742,7 @@ def _lengan(root, pose, baju, kulit, bahu_z, tokoh):
         "sambut": ((0, 2.3), (0, -2.3)),
         "angkat": ((-1.9, 0.2), (0, -0.2)),
         "buka": ((-1.4, 0.15), (-0.2, -0.2)),
-        "pahlawan": ((0, 0.25), (-3.0, -0.05)),
+        "pahlawan": ((0, 0.7), (-0.35, -2.55)),  # tangan kanan di pinggang, kiri terangkat miring (tidak tertutup kepala)
         "jalan_a": ((0.5, 0.15), (-0.5, -0.15)),
         "jalan_b": ((-0.5, 0.15), (0.5, -0.15)),
         "samping": ((0, 0.12), (0, -0.12)),
@@ -778,14 +778,14 @@ def _rambut(kepala, gaya):
     bm.to_mesh(rb.data); bm.free()
     if gaya == "acak":  # poni runcing ala anime
         for i, (x, rz, s) in enumerate(((-0.12, 0.35, 0.9), (-0.05, 0.1, 1.1), (0.03, -0.1, 1.0), (0.11, -0.3, 0.85))):
-            bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.05 * s, radius2=0.0, depth=0.14 * s,
-                                            location=(x, -0.16, 0.135), rotation=(math.radians(160), rz, 0))
+            bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.032 * s, radius2=0.0, depth=0.075 * s,
+                                            location=(x, -0.17, 0.15), rotation=(math.radians(160), rz, 0))
             c = bpy.context.active_object
             c.data.materials.append(rm)
             c.parent = kepala
         for i in range(3):  # jambul belakang
-            bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.05, depth=0.12,
-                                            location=(-0.06 + i * 0.06, 0.1, 0.2), rotation=(math.radians(-35), 0, 0))
+            bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.035, depth=0.08,
+                                            location=(-0.06 + i * 0.06, 0.1, 0.19), rotation=(math.radians(-35), 0, 0))
             c = bpy.context.active_object
             c.data.materials.append(rm)
             c.parent = kepala
@@ -802,9 +802,13 @@ def _wajah(kepala, wajah):
     mulut = mat("Mulut", lin("#7A2E2A"), 0.5)
     pipi = mat("Pipi", lin("#F08C7C"), 0.7)
     yf = -0.196
+    kedip = wajah.endswith("_kedip")  # mata tertutup (lapisan kedip di Remotion)
+    wajah = wajah.replace("_kedip", "")
     for sx in (-1, 1):
         x = sx * 0.075
-        if wajah in ("puas",):  # mata melengkung ^ ^
+        if kedip and wajah != "puas":
+            _busur(kepala, (x, yf, -0.012), 0.03, hitam, atas=False, tebal=0.007)
+        elif wajah in ("puas",):  # mata melengkung ^ ^
             _busur(kepala, (x, yf, 0.005), 0.035, hitam, atas=True, tebal=0.008)
         elif wajah == "kaget":
             bola("MataPutih", 0.045, (x, yf + 0.01, 0.0), mat("Putih", (0.97, 0.97, 0.97, 1), 0.3), (1, 0.4, 1.15), kepala)

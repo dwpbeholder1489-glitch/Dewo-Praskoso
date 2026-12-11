@@ -20,11 +20,62 @@ exec(compile(src, "set3d.py", "exec"), S)
 globals().update({k: v for k, v in S.items() if not k.startswith("__")})
 
 TOKOH_ON = True
+OVR = {}  # tokoh -> (pose, wajah) untuk varian lapisan yang sedang dirender
 
 
-def tk(*a, **kw):
+def tk(tokoh, pose, wajah, **kw):
     if TOKOH_ON:
-        return chibi(*a, **kw)
+        pose, wajah = OVR.get(tokoh, (pose, wajah))
+        return chibi(tokoh, pose, wajah, **kw)
+
+
+# Lapisan tokoh berlatar tembus: kode plat -> {nama varian: {tokoh: (pose, wajah)}}.
+# Kamera & cahaya sama persis dengan platnya; hanya tokoh yang terlihat.
+VARIAN = {
+    "K01": {"jalanA": {"raka": ("jalan_a", "senyum")}, "jalanB": {"raka": ("jalan_b", "senyum")}},
+    "K05": {"datar": {"raka": ("berdiri", "datar")}, "datarK": {"raka": ("berdiri", "datar_kedip")},
+            "yakin": {"raka": ("berdiri", "yakin")}, "yakinK": {"raka": ("berdiri", "yakin_kedip")}},
+    "K06": {"sambut": {"raka": ("sambut", "puas")}, "berdiri": {"raka": ("berdiri", "senyum")}},
+    "K08": {"puas": {"raka": ("sambut", "puas")}},
+    "K11": {"puas": {"raka": ("berdiri", "puas")}, "senyum": {"raka": ("berdiri", "senyum")},
+            "senyumK": {"raka": ("berdiri", "senyum_kedip")}},
+    "K12": {"buka": {"raka": ("buka", "kaget")}, "berdiri": {"raka": ("berdiri", "datar")}},
+    "K13": {"kaget": {"raka": ("berdiri", "kaget")}, "bingung": {"raka": ("berdiri", "bingung")},
+            "bingungK": {"raka": ("berdiri", "bingung_kedip")}, "datar": {"raka": ("berdiri", "datar")},
+            "datarK": {"raka": ("berdiri", "datar_kedip")}},
+    "K14": {"kardus": {"raka": ("pegang_kardus", "datar")}, "buang": {"raka": ("buang", "datar")}},
+    "K16": {"pahlawan": {"raka": ("pahlawan", "yakin")}},
+    "K17": {"kardus": {"raka": ("pegang_kardus", "datar")}, "berdiri": {"raka": ("berdiri", "datar")}},
+    "K19": {"samping": {"raka": ("samping", "bingung")}, "jalanA": {"raka": ("jalan_a", "bingung")},
+            "jalanB": {"raka": ("jalan_b", "bingung")}},
+    "K20": {"samping": {"raka": ("samping", "bingung")}},
+    "G02": {"jalanA": {"pemilik": ("jalan_a", "senyum")}, "jalanB": {"pemilik": ("jalan_b", "senyum")}},
+    "G03": {"bingung": {"pemilik": ("berdiri", "bingung")}},
+    "G04": {"sambut": {"pemilik": ("sambut", "puas")}, "senyum": {"pemilik": ("berdiri", "senyum")}},
+    "G09": {"kaget": {"pemilik": ("berdiri", "kaget")}, "bingung": {"pemilik": ("berdiri", "bingung")}},
+    "G11": {"renung": {"pemilik": ("renung", "renung")}},
+    "G12": {"renung": {"pemilik": ("berdiri", "renung")}, "renungK": {"pemilik": ("berdiri", "renung_kedip")}},
+}
+# Shot yang tokohnya ikut di plat (tidak dipisah): duduk di kursi, percakapan OTS, orbit 3D.
+DALAM_SET = {"K09a", "K09b", "K10", "G05", "G06"}
+
+
+def jadikan_lapisan():
+    """Sembunyikan semua selain tokoh dari kamera (tetap memberi cahaya & bayangan ke tokoh); latar tembus.
+    Bayangan tokoh di lantai dibuat Remotion (elips lembut)."""
+    tokoh = set()
+    for o in bpy.data.objects:
+        p = o
+        while p is not None:
+            if p.name.startswith("Tokoh_"):
+                tokoh.add(o.name)
+                break
+            p = p.parent
+    for o in bpy.data.objects:
+        if o.type in {"LIGHT", "CAMERA"} or o.name in tokoh:
+            continue
+        o.visible_camera = False
+    bpy.context.scene.render.film_transparent = True
 
 
 def atas_bawah():
@@ -141,7 +192,7 @@ def K13():  # 04A crash zoom reaksi Raka (kaget), lemari penuh di belakang
 def K14():  # 05A side tracking: tempat sampah → lemari (plat lebar untuk geser)
     kamar("penuh"); cahaya_kamar()
     tempat_sampah("TempatSampah", (-1.05, 1.45, 0))
-    tk("raka", "pegang_kardus", "datar", loc=(-0.7, 0.95, 0), arah=120)
+    tk("raka", "pegang_kardus", "datar", loc=(-0.42, 1.0, 0), arah=120)
     kamera((-0.3, -0.75, 0.8), (-0.4, 1.3, 0.62), lens=24)
 
 
@@ -312,8 +363,10 @@ PLAT = {
 
 
 def main():
-    global TOKOH_ON
+    global TOKOH_ON, OVR
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    lapisan = tanpa = False
+    orbit = 0
     ukuran, sampel, kode, out = 540, 24, [], os.path.normpath(os.path.join(HERE, "..", "out", "kontak"))
     i = 0
     while i < len(argv):
@@ -321,25 +374,54 @@ def main():
         if a == "--ukuran": ukuran = int(argv[i + 1]); i += 2
         elif a == "--sampel": sampel = int(argv[i + 1]); i += 2
         elif a == "--out": out = argv[i + 1]; i += 2
-        elif a == "--tanpa-tokoh": TOKOH_ON = False; i += 1
+        elif a == "--tanpa-tokoh": tanpa = True; i += 1
+        elif a == "--lapisan": lapisan = True; i += 1
+        elif a == "--orbit": orbit = int(argv[i + 1]); i += 2
         else: kode.append(a); i += 1
     os.makedirs(out, exist_ok=True)
+    if orbit:  # S08: satu-satunya 3D bergerak — kamera mengitari kamar rapi, gerak halus (smoothstep)
+        reset(False)
+        K09a()
+        sc = bpy.context.scene
+        sc.render.resolution_x, sc.render.resolution_y = ukuran, int(ukuran * 16 / 9)
+        sc.cycles.samples = sampel
+        cam = sc.camera
+        for f in range(orbit):
+            u = f / (orbit - 1)
+            loc, tgt = _orbit_pose(u * u * (3 - 2 * u))
+            cam.location = loc
+            cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+            sc.render.filepath = os.path.join(out, f"orbit_{f:04d}.png")
+            bpy.ops.render.render(write_still=True)
+            print(f"SELESAI orbit {f}")
+        return
+    tugas = []  # (nama berkas, kode, varian)
+    for k in kode or list(PLAT):
+        if lapisan:
+            tugas += [(f"{k}_{v}", k, ovr) for v, ovr in VARIAN.get(k, {}).items()]
+        else:
+            tugas.append((k, k, None))
     with open(os.path.join(out, "label.txt"), "a") as lab:
-        for k in kode or list(PLAT):
+        for nama, k, ovr in tugas:
             judul, fn = PLAT[k]
+            OVR = ovr or {}
+            TOKOH_ON = bool(ovr) or not tanpa or k in DALAM_SET
             sc = reset(k == "K16")
             S["_MAT"].clear()
             fn()
+            if ovr and k != "K16":
+                jadikan_lapisan()
             sc = bpy.context.scene
             tinggi = int(ukuran * 16 / 9)
             lebar = int(tinggi * RASIO[k]) if k in RASIO else ukuran
             sc.render.resolution_x, sc.render.resolution_y = lebar, tinggi
             sc.cycles.samples = sampel
-            sc.render.filepath = os.path.join(out, k + ".png")
+            sc.render.image_settings.color_mode = "RGBA" if ovr else "RGB"
+            sc.render.filepath = os.path.join(out, nama + ".png")
             t0 = time.time()
             bpy.ops.render.render(write_still=True)
-            print(f"SELESAI {k} {time.time() - t0:.1f} dtk")
-            lab.write(f"{k}\t{judul}\n")
+            print(f"SELESAI {nama} {time.time() - t0:.1f} dtk")
+            lab.write(f"{nama}\t{judul}\n")
 
 
 if __name__ == "__main__":
