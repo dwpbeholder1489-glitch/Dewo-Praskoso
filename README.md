@@ -13,6 +13,7 @@ Tempat membuat animasi dan video pendek dari kode bersama Claude, memakai [Remot
 - `.claude/skills/3d-animation-studio` — skill 3D (Blender/Three.js) buatan sendiri; Blender dipasang di awal sesi (lihat `CLAUDE.md`).
 - `.claude/skills/toko-subur-video` — resep seri TOKO SUBUR ("Di Balik Sebuah Bisnis").
 - `.claude/skills/ternyata-ada-alasannya` — resep seri "TERNYATA ADA ALASANNYA".
+- `.claude/skills/sinematografi` — sudut & gerak kamera profesional untuk adegan 3D (modul `kamera.py`).
 - `sfx/` — efek suara buatan kode (`gen.py`) + aturan pemakaiannya.
 - `naskah/` — naskah & cue sheet efek suara per episode.
 - `CLAUDE.md` — aturan kerja untuk Claude di repo ini.

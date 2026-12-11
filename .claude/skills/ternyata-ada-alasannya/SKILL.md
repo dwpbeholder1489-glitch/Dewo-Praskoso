@@ -9,7 +9,7 @@ Seri kedua di studio ini, terpisah dari TOKO SUBUR. Isinya: kebiasaan sehari-har
 Status gaya: **USULAN** (disusun 6 Des 2026, pemilik setuju resep dibuat). Belum ada episode yang dirender. Gaya baru dianggap FINAL setelah pemilik menyetujui pratinjau Ep 01 — saat itu ganti kata "USULAN" ini dan catat keputusannya di sini.
 
 Naskah Ep 01 ("Kenapa Orang Rela Top Up Jutaan?", Perceived Value + Customer Analytics) ada di `naskah/ternyata-ada-alasannya-ep01/NASKAH.md`; versi satu paragraf untuk direkam di `narasi-rekaman.md`.
-Teknis Remotion → `remotion-best-practices`; 3D → `3d-animation-studio` + catatan Blender & hemat render di `CLAUDE.md`. Contoh kode terdekat = `video/dibalik-bisnis-ep04` (struktur 6 bagian, musik & efek dari kode, penutup "Komen PRASARA") — salin kerangkanya, JANGAN warnanya.
+Teknis Remotion → `remotion-best-practices`; 3D → `3d-animation-studio` + sudut kamera → `sinematografi` (shot list & lembar kontak sebelum render) + catatan Blender & hemat render di `CLAUDE.md`. Contoh kode terdekat = `video/dibalik-bisnis-ep04` (struktur 6 bagian, musik & efek dari kode, penutup "Komen PRASARA") — salin kerangkanya, JANGAN warnanya.
 
 ## 1. Format tetap
 - 1080×1920, ±3 menit (panjang akhir = panjang rekaman narasi pemilik + ±2 dtk penutup). 30 fps seperti seri lain; 25 fps boleh bila pemilik setuju demi hemat render.
