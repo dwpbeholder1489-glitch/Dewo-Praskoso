@@ -112,9 +112,9 @@ def kayu_mat(name, color):
     wave = nt.nodes.new("ShaderNodeTexWave")
     wave.wave_type = "BANDS"
     wave.bands_direction = "Z"
-    wave.inputs["Scale"].default_value = 3.0
-    wave.inputs["Distortion"].default_value = 6.0
-    wave.inputs["Detail"].default_value = 3.0
+    wave.inputs["Scale"].default_value = 9.0      # serat halus, bukan gelombang besar
+    wave.inputs["Distortion"].default_value = 1.2
+    wave.inputs["Detail"].default_value = 2.0
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].color = tuple(c * 0.86 for c in color[:3]) + (1,)
     ramp.color_ramp.elements[1].color = tuple(min(1, c * 1.06) for c in color[:3]) + (1,)
@@ -267,6 +267,31 @@ def baju_kursi(name, loc, warna, parent=None):
     box(name + "A", (0.34, 0.05, 0.3), (0, 0, 0), m, bevel=0.02, rot=(0.15, 0, 0.05), parent=g)
     box(name + "B", (0.3, 0.26, 0.04), (0, -0.14, -0.15), m, bevel=0.016, rot=(0.1, 0, -0.08), parent=g)
     return g
+
+
+def tempat_sampah(name, loc, isi=False):
+    g = empty(name, loc)
+    m = mat("TempatSampah", lin("#7E8B6A"), 0.6)
+    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.13, radius2=0.16, depth=0.38, location=(0, 0, 0.19))
+    o = bpy.context.active_object
+    o.data.materials.append(m)
+    bpy.ops.object.shade_smooth()
+    o.parent = g
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.16, minor_radius=0.012, location=(0, 0, 0.38))
+    t = bpy.context.active_object
+    t.data.materials.append(m)
+    t.parent = g
+    return g
+
+
+def sembunyi(*awalan, kamera_saja=True):
+    """Sembunyikan objek (nama berawalan) dari kamera; bayangan & pantulan tetap (cutaway)."""
+    for o in bpy.data.objects:
+        if o.name.startswith(awalan):
+            if kamera_saja:
+                o.visible_camera = False
+            else:
+                o.hide_render = True
 
 
 # ---------------------------------------------------------------- perabot
@@ -515,7 +540,7 @@ def cahaya_kamar(sore=False):
 GUDANG = dict(x0=-2.6, x1=2.6, y0=-2.8, y1=3.6, h=3.4)
 
 
-def gudang(keadaan="baru"):
+def gudang(keadaan="baru", pintu_buka=0.0):
     """keadaan: baru (luas, sedikit kardus) | terisi | penuh. Pintu geser kayu terang, gagang batang sama dengan lemari."""
     import random
     g = GUDANG
@@ -567,7 +592,12 @@ def gudang(keadaan="baru"):
         for i in range(3):
             kardus(f"Lorong{i}", (0.45, 0.35, 0.3), (rnd.uniform(-0.6, 0.6), rnd.uniform(1.2, 2.6), 0), rnd.uniform(-0.2, 0.2))
     # pintu geser kayu di dinding depan (terbuka sebagian) — bentuk & gagang = pintu lemari
-    pintu_geser("PintuGudang", (0.0, g["y0"], 0), buka=0.0)
+    pintu_geser("PintuGudang", (0.0, g["y0"], 0), buka=pintu_buka)
+    # halaman luar (untuk shot dari luar pintu)
+    box("Halaman", (12, 6, 0.06), (0, g["y0"] - 3.2, -0.04), mat("Halaman", lin("#A9A398"), 0.85, 0.06, 4), 0)
+    box("DindingLuar", (g["x1"] - g["x0"] + 0.6, 0.02, g["h"] + 0.6), (0, g["y0"] - 0.125, (g["h"] + 0.6) / 2),
+        mat("DindingLuar", lin("#D9CBB0"), 0.9, 0.04, 5), 0).name = "DindingLuarG"
+    bpy.data.objects["DindingLuarG"].hide_render = True
 
 
 def pintu_geser(name, loc, buka=0.0, h=2.6, w=2.2):
