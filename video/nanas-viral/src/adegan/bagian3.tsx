@@ -84,7 +84,7 @@ export const A_Utang = () => {
           { nilai: [5, 45, 100, 70, 30, 12, 6], warna: W.kuning, label: "Penjualan" },
           { nilai: [0, 20, 60, 60, 60, 60, 60], warna: W.magenta, label: "Utang ke supplier", isi: false },
         ]} sumbuX={["Mg 1", "", "", "Mg 12"]} />
-      <LabelSimulasi y={1250} teks="ANGKA SIMULASI" />
+      <LabelSimulasi y={1200} teks="ANGKA SIMULASI" />
     </Gelap>
   );
 };
@@ -94,19 +94,15 @@ export const A_Data = () => {
   const at = useAt();
   const f = useCurrentFrame();
   const sorot = f >= at(166.9) ? 2 : f >= at(163.9) ? 1 : f >= at(161.2) ? 0 : -1;
-  const lebar = 460, sk = lebar / 500;
   return (
     <Gelap>
       <Kinetik teks="Coba _lihat lagi._" dari={at(158.0)} y={235} ukuran={80} />
-      <Tokoh nama="juragan_hp_mikir" x={190} kaki={1300} tinggi={480} kedip ganti={[at(167.5), "juragan_hp_senyum"]} />
-      <LayarPrasara x={440} y={360} lebar={lebar} masuk={[at(161.2), at(163.9), at(166.9)]} />
+      <Tokoh nama="juragan_hp_mikir" x={190} kaki={1250} tinggi={460} kedip ganti={[at(167.5), "juragan_hp_senyum"]} />
+      <div style={{ position: "absolute", left: 455, top: 350, width: 500, height: 1025, transform: "scale(0.86)", transformOrigin: "0 0" }}>
+        <LayarPrasara x={0} y={0} lebar={500} masuk={[at(161.2), at(163.9), at(166.9)]} sorot={sorot} />
+      </div>
       {sorot >= 0 && (
-        <div style={{ position: "absolute", left: 440, top: 360, width: lebar, height: lebar * 2.05, pointerEvents: "none" }}>
-          <div style={{ position: "absolute", left: 22 * sk, right: 22 * sk, top: [212, 465, 600][sorot] * sk, height: [250, 125, 160][sorot] * sk, border: `6px solid ${W.kuning}`, borderRadius: 26, boxShadow: `0 0 30px ${W.kuning}` }} />
-        </div>
-      )}
-      {sorot >= 0 && (
-        <div key={sorot} style={{ position: "absolute", left: AMAN.kiri, top: 400 + sorot * 0 }}>
+        <div key={sorot} style={{ position: "absolute", left: AMAN.kiri, top: 380 }}>
           <Tag teks={["01 · Tren", "02 · Margin", "03 · Stok"][sorot]} dari={[at(161.2), at(163.9), at(166.9)][sorot]} x={0} y={0} ukuran={26} />
         </div>
       )}

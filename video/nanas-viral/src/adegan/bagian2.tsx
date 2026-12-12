@@ -19,11 +19,11 @@ export const A_Dagang = () => {
   const at = useAt();
   return (
     <Gelap>
-      <Kinetik teks="Harga nanas *jatuh*" dari={2} y={250} ukuran={110} />
+      <Kinetik teks="Harga nanas *jatuh*" dari={2} y={250} ukuran={100} lebar={920} />
       <GrafikGaris dari={4} durasi={at(58.6) - 12} x={AMAN.kiri + 30} y={520} lebar={800} tinggi={560} judul="Harga nanas · ilustrasi" max={110}
         seri={[{ nilai: [100, 97, 90, 72, 50, 32, 20, 12, 8, 6], warna: W.kuning }]} sumbuX={["1700", "1800", "1900", "2026"]}
         catatan={[[2, "🌱 Budidaya", at(54.4), 0], [5, "🚚 Transportasi", at(56.0)], [8, "🛒 Perdagangan", at(57.6)]]} />
-      <LabelSimulasi y={1250} teks="ILUSTRASI · BUKAN DATA SEJARAH" />
+      <LabelSimulasi y={1185} teks="ILUSTRASI · BUKAN DATA SEJARAH" />
     </Gelap>
   );
 };
@@ -239,7 +239,7 @@ export const A_Pasar = () => {
         seri={[{ nilai: [30, 90, 150, 190, 175, 120, 70, 35, 14], warna: W.magenta }]} sumbuX={["Mg 1", "Mg 3", "Mg 5", "Mg 7", "Mg 9"]}
         nilaiUjung={(v) => `${Math.round(v)} pcs`}
         catatan={[[4, "🏪 Toko sebelah ikut jual", at(116.0)], [6, "🏷️ Harga turun", at(118.3)], [8, "🏃 Pelanggan pindah", at(120.0)]]} />
-      <LabelSimulasi y={1250} teks="ANGKA SIMULASI" />
+      <LabelSimulasi y={1185} teks="ANGKA SIMULASI" />
     </Gelap>
   );
 };

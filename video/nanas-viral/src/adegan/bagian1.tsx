@@ -78,12 +78,12 @@ export const A_Fakta = () => {
           </Muncul>
         ))}
       </div>
-      <GrafikBatang dari={at(16.6)} x={AMAN.kiri + 20} y={760} lebar={820} tinggi={420} judul="Harga satu buah · ilustrasi" max={40} data={[
+      <GrafikBatang dari={at(16.6)} x={AMAN.kiri + 20} y={740} lebar={820} tinggi={380} judul="Harga satu buah · ilustrasi" max={40} data={[
         { label: "Roti", nilai: 2, warna: W.abu, teks: "×1" },
         { label: "Daging", nilai: 8, warna: W.abu, teks: "×4" },
         { label: "Nanas", nilai: 50, warna: W.kuning, teks: "×?? 🤯" },
       ]} />
-      <LabelSimulasi y={1255} teks="ILUSTRASI · BUKAN DATA SEJARAH" />
+      <LabelSimulasi y={1200} teks="ILUSTRASI · BUKAN DATA SEJARAH" />
     </Gelap>
   );
 };
@@ -203,7 +203,7 @@ export const A_Story = () => {
             <div key={i} style={{ width: 96, height: 96, borderRadius: 50, border: `6px solid ${i === 0 ? W.magenta : W.abu}`, background: "#22304F" }} />
           ))}
         </div>
-        <div style={{ position: "absolute", bottom: 40, left: 40, fontFamily: DATA, fontWeight: 700, fontSize: 40, color: W.putih }}>
+        <div style={{ position: "absolute", top: 160, left: 40, fontFamily: DATA, fontWeight: 700, fontSize: 40, color: W.putih }}>
           ❤ <Hitung dari={6} durasi={70} ke={1700} />
         </div>
       </div>

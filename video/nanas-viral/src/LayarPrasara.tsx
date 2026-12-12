@@ -8,19 +8,19 @@ import { FONT } from "./tema";
  */
 const P = { latar: "#F7FAF8", kartu: "#FFFFFF", garis: "#DCE7E0", teks: "#14251F", lembut: "#64746D", hijau: "#15803D", forest: "#064E3B", merah: "#DC2626", amber: "#B45309", amberBg: "#FEF3C7" };
 
-const Kartu: React.FC<{ judul: string; children: React.ReactNode; masuk: number }> = ({ judul, children, masuk }) => {
+const Kartu: React.FC<{ judul: string; children: React.ReactNode; masuk: number; sorot?: boolean }> = ({ judul, children, masuk, sorot = false }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: f - masuk, fps, config: { damping: 14 } });
   return (
-    <div style={{ background: P.kartu, border: `2px solid ${P.garis}`, borderRadius: 22, padding: "18px 20px", marginBottom: 16, opacity: p, transform: `translateY(${(1 - p) * 30}px)` }}>
+    <div style={{ background: P.kartu, border: sorot ? "4px solid #FFD23F" : `2px solid ${P.garis}`, boxShadow: sorot ? "0 0 0 6px rgba(255,210,63,.35), 0 10px 30px rgba(0,0,0,.15)" : undefined, borderRadius: 22, padding: sorot ? "16px 18px" : "18px 20px", marginBottom: 16, opacity: p, transform: `translateY(${(1 - p) * 30}px) scale(${sorot ? 1.03 : 1})` }}>
       <div style={{ fontSize: 22, fontWeight: 700, color: P.lembut, marginBottom: 8 }}>{judul}</div>
       {children}
     </div>
   );
 };
 
-export const LayarPrasara: React.FC<{ x: number; y: number; lebar: number; masuk?: [number, number, number] }> = ({ x, y, lebar, masuk = [6, 12, 18] }) => {
+export const LayarPrasara: React.FC<{ x: number; y: number; lebar: number; masuk?: [number, number, number]; sorot?: number }> = ({ x, y, lebar, masuk = [6, 12, 18], sorot = -1 }) => {
   const tinggi = lebar * 2.05;
   const titik = [40, 52, 70, 88, 92, 80, 62, 50, 38, 30, 24, 20];
   const mx = Math.max(...titik);
@@ -34,16 +34,16 @@ export const LayarPrasara: React.FC<{ x: number; y: number; lebar: number; masuk
         </div>
         <div style={{ margin: "14px 18px 0", background: "#FFF7E6", color: P.amber, fontWeight: 800, fontSize: 20, borderRadius: 12, padding: "6px 12px", display: "inline-block" }}>DATA CONTOH</div>
         <div style={{ padding: "14px 18px" }}>
-          <Kartu judul="Penjualan · Barang Viral" masuk={masuk[0]}>
+          <Kartu judul="Penjualan · Barang Viral" masuk={masuk[0]} sorot={sorot === 0}>
             <svg width="100%" viewBox="0 0 440 115">
               <path d={path} fill="none" stroke={P.merah} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <div style={{ fontSize: 30, fontWeight: 800, color: P.merah }}>Turun 4 minggu berturut-turut</div>
           </Kartu>
-          <Kartu judul="Margin" masuk={masuk[1]}>
+          <Kartu judul="Margin" masuk={masuk[1]} sorot={sorot === 1}>
             <div style={{ fontSize: 40, fontWeight: 800 }}>34% <span style={{ color: P.lembut, fontWeight: 600 }}>→</span> <span style={{ color: P.amber }}>18%</span></div>
           </Kartu>
-          <Kartu judul="Stok" masuk={masuk[2]}>
+          <Kartu judul="Stok" masuk={masuk[2]} sorot={sorot === 2}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <span style={{ background: P.amberBg, color: P.amber, fontWeight: 800, fontSize: 24, borderRadius: 999, padding: "6px 16px" }}>Lambat</span>
               <span style={{ fontSize: 26, fontWeight: 700 }}>cukup ±120 hari</span>
