@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { Cap, Kam, klem, Latar, masukKeluar, Muncul, seg, Simulasi, Tebal, useBicara, useT } from "./alat";
+import { Cap, Gores, Hitung, Judul, Kam, klem, Latar, masukKeluar, Muncul, seg, Simulasi, useBicara, useT } from "./alat";
 import { Barang, Keranjang, Label, Meja, Mi, MiKecil, Rak, Stick } from "./rig";
 import { C, DATA, DISPLAY, FONT } from "./tema";
 
@@ -27,6 +27,7 @@ export const S6 = () => {
             <Stick x={330} y={1420} s={1.55} apron={C.zaitun} rambut pose={f >= T("omzet") ? "tunjuk" : "bangga"} wajah="lebar" />
           </div>
         </Kam>
+        <Gores d="M620 840 L712 790 L804 720 L900 600" dari={T("omzet", 0.6)} durasi={14} warna={C.hijauTua} tebal={9} panah />
         <Simulasi x={560} y={960} teks="ILUSTRASI" />
       </Latar>
     );
@@ -45,7 +46,7 @@ export const S6 = () => {
             <div style={{ width: 320, height: 150, border: `6px dashed ${C.arang}`, borderRadius: 22, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 110, color: C.merah }}>?</div>
             <div style={{ width: 320, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 36, color: C.arang, marginTop: 30 }}>YANG TERSISA</div>
           </Muncul>}
-          <Tebal teks={"MASUK ≠\nTERSISA"} ukuran={120} style={{ position: "absolute", left: 108, top: 290 }} />
+          <Judul dari={tD + 2} teks={"MASUK ≠\nTERSISA"} ukuran={120} sorot={["TERSISA"]} />
         </>}
       </Latar>
     );
@@ -56,8 +57,8 @@ export const S6 = () => {
     <Latar>
       <div style={{ position: "absolute", left: 0, top: 0, width: 540, bottom: 0, background: "#EAF3E5", borderRight: `6px solid ${C.arang}` }} />
       <div style={{ position: "absolute", left: 540, top: 0, right: 0, bottom: 0, background: "#F6E0DA" }} />
-      <Muncul dari={tG} x={270} y={360} tengah><div style={{ textAlign: "center" }}><div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: C.arang2 }}>GAJI</div><div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 88, color: C.arang, whiteSpace: "nowrap" }}>Rp5 jt</div></div></Muncul>
-      <Muncul dari={T("keluar")} x={810} y={360} tengah><div style={{ textAlign: "center" }}><div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: C.arang2 }}>PENGELUARAN</div><div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 88, color: C.merah, whiteSpace: "nowrap" }}>Rp6 jt</div></div></Muncul>
+      <Muncul dari={tG} x={270} y={360} tengah><div style={{ textAlign: "center" }}><div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: C.arang2 }}>GAJI</div><div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 88, color: C.arang, whiteSpace: "nowrap" }}><Hitung dari={tG + 4} ke={5} durasi={14} format={(n) => `Rp${Math.round(n)} jt`} /></div></div></Muncul>
+      <Muncul dari={T("keluar")} x={810} y={360} tengah><div style={{ textAlign: "center" }}><div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: C.arang2 }}>PENGELUARAN</div><div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 88, color: C.merah, whiteSpace: "nowrap" }}><Hitung dari={T("keluar", 0.1)} ke={6} durasi={14} format={(n) => `Rp${Math.round(n)} jt`} /></div></div></Muncul>
       <Stick x={270} y={1240} s={1.0} pose="pegang" wajah={f >= T("keluar") ? "cemas" : "lebar"} />
       {f >= T("keluar") && [0, 1, 2].map((i) => <Muncul key={i} dari={T("keluar", 0.15 * i)} x={620 + i * 70} y={600 + i * 80} miring={i * 6 - 6}><div style={{ width: 230, height: 140, background: C.putih, border: `5px solid ${C.arang}`, borderRadius: 14, padding: 16, fontFamily: FONT, fontWeight: 800, fontSize: 28, color: C.merah }}>TAGIHAN<div style={{ height: 10, background: C.krem3, marginTop: 14, borderRadius: 5 }} /><div style={{ height: 10, width: "60%", background: C.krem3, marginTop: 10, borderRadius: 5 }} /></div></Muncul>)}
       {f >= tF && (
@@ -83,7 +84,7 @@ const KartuTanya: React.FC<{ dari: number; tanda: number; y: number; teks: strin
     <Muncul dari={dari} x={108} y={y}>
       <div style={{ width: 864, display: "flex", alignItems: "center", justifyContent: "space-between", background: C.putih, border: `6px solid ${C.arang}`, borderRadius: 24, boxShadow: `10px 10px 0 ${C.arang}`, padding: "18px 30px" }}>
         <span style={{ fontFamily: DISPLAY, fontSize: 76, color: C.arang }}>{teks}</span>
-        {f >= tanda && <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 32, color: C.putih, background: C.merah, borderRadius: 12, padding: "8px 16px", transform: "rotate(-4deg)" }}>NGGAK TAHU</span>}
+        {f >= tanda && <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 32, color: C.putih, background: C.merah, borderRadius: 12, padding: "8px 16px", transform: `rotate(-6deg) scale(${2 - Math.min(1, (f - tanda) / 5)})`, opacity: Math.min(1, (f - tanda) / 3) }}>NGGAK TAHU</span>}
       </div>
     </Muncul>
   );
@@ -138,8 +139,8 @@ export const S7 = () => {
   return (
     <Latar>
       <Stick x={800} y={1300} s={0.95} apron={C.zaitun} rambut pose="henti" wajah="o" bawa={<g transform="translate(-60 -160)"><rect x={0} y={0} width={120} height={150} rx={10} fill={C.merah} stroke={C.arang} strokeWidth={6} /><text x={60} y={92} textAnchor="middle" fontFamily={DISPLAY} fontSize={44} fill={C.kuning}>PROMO</text></g>} />
-      <Muncul dari={6} x={108} y={360}><Tebal teks={"SEDEKAH"} ukuran={190} warna={C.merah} /></Muncul>
-      <Muncul dari={14} x={108} y={560}><Tebal teks={"BERKEDOK\nMARKETING"} ukuran={130} /></Muncul>
+      <Judul dari={tSd + 4} teks="SEDEKAH" y={360} ukuran={190} warna={C.merah} jeda={1.2} />
+      <Judul dari={tSd + 16} teks={"BERKEDOK\nMARKETING"} y={560} ukuran={130} sorot={["MARKETING"]} jeda={1} />
     </Latar>
   );
 };
@@ -158,14 +159,15 @@ export const S8 = () => {
         <Kam z={interpolate(f, [0, tK], [1, 1.06], klem)} ax={77} ay={60}>
           <Stick x={830} y={1330} s={0.9} apron={C.zaitun} rambut pose={Math.floor(f / 40) % 2 ? "pegang" : "pikir"} wajah="datar" />
         </Kam>
-        <Tebal teks={"CEK DULU\nSEBELUM PROMO"} ukuran={104} style={{ position: "absolute", left: 108, top: 290 }} />
+        <Judul dari={4} teks={"CEK DULU\nSEBELUM PROMO"} ukuran={104} sorot={["DULU"]} />
+        <div style={{ position: "absolute", left: 108, top: 1270, width: 560 }}><div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 34, color: C.arang2, marginBottom: 8 }}>{Math.min(4, Math.max(0, Math.floor((f - c0 - 8) / 18) + 1))}/4 dicek</div><div style={{ height: 18, borderRadius: 9, background: C.krem2, border: `4px solid ${C.arang}` }}><div style={{ height: "100%", borderRadius: 9, background: C.hijau, width: `${Math.min(1, Math.max(0, (f - c0 - 8 + 18) / 72)) * 100}%` }} /></div></div>
         {item.map((t, i) => {
           const d = c0 + Math.round(i * 18);
           return (
             <Muncul key={t} dari={d} x={108} y={560 + i * 170}>
               <div style={{ width: 560, display: "flex", alignItems: "center", gap: 20, background: C.putih, border: `6px solid ${C.arang}`, borderRadius: 22, boxShadow: `9px 9px 0 ${C.arang}`, padding: "14px 22px" }}>
                 <div style={{ width: 60, height: 60, borderRadius: 14, background: f >= d + 8 ? C.hijau : C.krem2, border: `5px solid ${C.arang}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  {f >= d + 8 && <svg width={36} height={30} viewBox="0 0 36 30"><path d="M3 15 L13 25 L33 4" stroke={C.arang} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+                  {f >= d + 8 && <svg width={36} height={30} viewBox="0 0 36 30"><path d="M3 15 L13 25 L33 4" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - seg(f, d + 8, d + 14)} stroke={C.arang} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                 </div>
                 <span style={{ fontFamily: DISPLAY, fontSize: 56, color: C.arang }}>{t}</span>
               </div>
@@ -187,13 +189,13 @@ export const S8 = () => {
         <Stick x={760} y={1300} s={0.62} apron={C.zaitun} rambut pose="bangga" wajah="lebar" />
         {f >= tU && <Muncul dari={tU + 6} x={680} y={420}>
           <div style={{ width: 300, height: 260, border: `6px dashed ${C.arang}`, borderRadius: 30, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,.5)" }}>
-            <div style={{ fontFamily: DISPLAY, fontSize: 120, color: C.merah, lineHeight: 1 }}>?</div>
+            <div style={{ fontFamily: DISPLAY, fontSize: 120, color: C.merah, lineHeight: 1, transform: `scale(${1 + 0.08 * Math.sin(f / 5)})` }}>?</div>
             <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 32, color: C.arang }}>KEUNTUNGAN</div>
           </div>
         </Muncul>}
         <Mi x={975} y={1160} s={0.5} ekspresi="datar" bicara={bicara} lirik={f >= tU ? 0 : -1} />
       </Kam>
-      {f < tU && <Tebal teks="RAK KOSONG" ukuran={130} style={{ position: "absolute", left: 108, top: 290 }} />}
+      {f < tU && <Judul dari={tK + 2} teks="RAK KOSONG" ukuran={130} sorot={["KOSONG"]} />}
     </Latar>
   );
 };
@@ -222,7 +224,7 @@ export const S9 = () => {
           </Kam>
           {f >= teksMuncul && f < teksHilang && (
             <div style={{ position: "absolute", left: 0, right: 0, top: 300, textAlign: "center", opacity: seg(f, teksMuncul, teksMuncul + 10) * (1 - seg(f, teksHilang - 10, teksHilang)) }}>
-              <Tebal teks={"LARIS ≠\nOTOMATIS UNTUNG"} ukuran={104} warna={C.putih} />
+              <Judul dari={teksMuncul} teks={"LARIS ≠\nOTOMATIS UNTUNG"} ukuran={104} warna={C.putih} tengah y={0} sorot={["UNTUNG"]} stabilo={C.merah} />
             </div>
           )}
         </Latar>
@@ -241,7 +243,7 @@ export const S10 = () => {
   const p = seg(f, tp, tp + 8);
   return (
     <div style={{ position: "absolute", inset: 0, background: C.hitam, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 30 }}>
-      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 64, color: C.putih, minHeight: 80 }}>{teks.slice(0, n)}</div>
+      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 64, color: C.putih, minHeight: 80 }}>{teks.slice(0, n)}<span style={{ opacity: f < tp && Math.floor(f / 8) % 2 === 0 ? 1 : 0, color: C.hijau }}>▍</span></div>
       <div style={{ fontFamily: DISPLAY, fontSize: 220, color: C.hijau, letterSpacing: 6, opacity: p, transform: `scale(${0.9 + 0.1 * p})` }}>PRASARA</div>
     </div>
   );

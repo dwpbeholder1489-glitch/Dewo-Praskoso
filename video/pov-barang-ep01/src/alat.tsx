@@ -75,7 +75,7 @@ export const Cap: React.FC<{ dari: number; teks: string; x: number; y: number; w
 };
 
 /** Kartu angka (input → operasi → hasil). */
-export const Kartu: React.FC<{ dari: number; x: number; y: number; label: string; nilai: string; warna?: string; lebar?: number; nilaiWarna?: string }> = ({ dari, x, y, label, nilai, warna = C.putih, lebar = 420, nilaiWarna = C.arang }) => (
+export const Kartu: React.FC<{ dari: number; x: number; y: number; label: string; nilai: React.ReactNode; warna?: string; lebar?: number; nilaiWarna?: string }> = ({ dari, x, y, label, nilai, warna = C.putih, lebar = 420, nilaiWarna = C.arang }) => (
   <Muncul dari={dari} x={x} y={y}>
     <div style={{ width: lebar, background: warna, border: `5px solid ${C.arang}`, borderRadius: 26, boxShadow: `10px 10px 0 ${C.arang}`, padding: "18px 26px 20px" }}>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30, color: C.arang2, letterSpacing: 1, textTransform: "uppercase" }}>{label}</div>
@@ -149,4 +149,82 @@ export const GarisFokus: React.FC<{ dari: number; x: number; y: number; warna?: 
       })}
     </svg>
   );
+};
+
+/* ───────── Tipografi kinetik & grafis gerak ───────── */
+/** Judul Anton: tiap huruf naik dari balik "jendela" (bertahap), kata di `sorot` diberi stabilo kuning yang menyapu. */
+export const Judul: React.FC<{ dari: number; teks: string; x?: number; y?: number; ukuran?: number; warna?: string; sorot?: string[]; tengah?: boolean; jeda?: number; stabilo?: string }> = ({ dari, teks, x = 108, y = 290, ukuran = 150, warna = C.arang, sorot = [], tengah = false, jeda = 1.4, stabilo = C.kuning }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  let k = 0;
+  const baris = teks.split("\n");
+  const total = teks.replace(/\s/g, "").length;
+  return (
+    <div style={{ position: "absolute", left: tengah ? 0 : x, right: tengah ? 0 : undefined, top: y, textAlign: tengah ? "center" : "left" }}>
+      {baris.map((b, bi) => (
+        <div key={bi} style={{ fontFamily: DISPLAY, fontSize: ukuran, lineHeight: 1.0, color: warna, textTransform: "uppercase", whiteSpace: "pre" }}>
+          {b.split(" ").map((w, wi) => {
+            const mulaiKata = k;
+            const huruf = w.split("").map((h, hi) => {
+              const d = dari + (k++) * jeda;
+              const p = f < d ? 0 : spring({ frame: f - d, fps, config: { damping: 13, stiffness: 190 } });
+              return <span key={hi} style={{ display: "inline-block", transform: `translateY(${(1 - p) * 105}%)` }}>{h}</span>;
+            });
+            const sapu = sorot.includes(w) ? seg(f, dari + total * jeda + 2, dari + total * jeda + 12) : 0;
+            return (
+              <React.Fragment key={wi}>
+                {wi > 0 && " "}
+                <span style={{ position: "relative", display: "inline-block", overflow: "hidden", paddingBottom: "0.04em", verticalAlign: "top" }}>
+                  {sapu > 0 && <span style={{ position: "absolute", left: "-0.06em", right: "-0.06em", top: "52%", height: "40%", background: stabilo, transform: `scaleX(${sapu})`, transformOrigin: "0 50%", borderRadius: 6, opacity: 0.95 }} />}
+                  <span style={{ position: "relative" }} data-mulai={mulaiKata}>{huruf}</span>
+                </span>
+              </React.Fragment>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+/** Angka berjalan (count-up/down). */
+export const Hitung: React.FC<{ dari: number; ke: number; awal?: number; durasi?: number; format?: (n: number) => string }> = ({ dari, ke, awal = 0, durasi = 18, format = rp }) => {
+  const f = useCurrentFrame();
+  const p = seg(f, dari, dari + durasi);
+  return <>{format(awal + (ke - awal) * p)}</>;
+};
+
+/** Garis/panah yang tergambar (stroke-dashoffset). */
+export const Gores: React.FC<{ d: string; dari: number; durasi?: number; warna?: string; tebal?: number; panah?: boolean }> = ({ d, dari, durasi = 12, warna = C.merah, tebal = 10, panah = false }) => {
+  const f = useCurrentFrame();
+  const p = seg(f, dari, dari + durasi, masukKeluar);
+  if (p <= 0) return null;
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
+      <defs><marker id={`ujung${dari}`} viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill={warna} /></marker></defs>
+      <path d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} stroke={warna} strokeWidth={tebal} fill="none" strokeLinecap="round" strokeLinejoin="round" markerEnd={panah && p > 0.95 ? `url(#ujung${dari})` : undefined} />
+    </svg>
+  );
+};
+
+/** Gelombang bunyi (lingkaran meluas) di titik, sekali per pemicu. */
+export const Gelombang: React.FC<{ x: number; y: number; pemicu: number[]; warna?: string }> = ({ x, y, pemicu, warna = C.merah }) => {
+  const f = useCurrentFrame();
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}>
+      {pemicu.map((t, i) => {
+        const u = (f - t) / 14;
+        if (u < 0 || u > 1) return null;
+        return [0, 1].map((j) => <path key={`${i}${j}`} d={`M${x - 40 - j * 34 - u * 60} ${y - 30 - j * 26 - u * 40} Q${x} ${y - 90 - j * 40 - u * 70} ${x + 40 + j * 34 + u * 60} ${y - 30 - j * 26 - u * 40}`} stroke={warna} strokeWidth={7} fill="none" strokeLinecap="round" opacity={1 - u} />);
+      })}
+    </svg>
+  );
+};
+
+/** Guncangan singkat saat angka "dibanting". */
+export const Banting: React.FC<{ dari: number; kuat?: number; children: React.ReactNode }> = ({ dari, kuat = 14, children }) => {
+  const f = useCurrentFrame();
+  const t = f - dari;
+  const a = t >= 0 && t < 10 ? (1 - t / 10) * kuat : 0;
+  return <div style={{ position: "absolute", inset: 0, transform: `translate(${Math.sin(t * 2.7) * a}px, ${Math.cos(t * 3.3) * a}px)` }}>{children}</div>;
 };

@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { Cap, GarisFokus, Kam, Kartu, klem, Konfeti, Lapis, Latar, masukKeluar, Muncul, seg, Simulasi, TanganRaih, Tebal, useBicara, usePop, useT } from "./alat";
+import { Banting, Cap, GarisFokus, Gelombang, Gores, Hitung, Judul, Kam, Kartu, klem, Konfeti, Lapis, Latar, masukKeluar, Muncul, seg, Simulasi, TanganRaih, useBicara, usePop, useT } from "./alat";
 import { Dompet, Kardus, Keranjang, Label, Meja, Mi, MiKecil, Panci, Rak, Stick, Uap } from "./rig";
 import { C, DATA, DISPLAY, FONT } from "./tema";
 
@@ -30,8 +30,8 @@ export const S1 = () => {
         </Kam>
         <Muncul dari={6} x={540} y={330} tengah><div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 34, letterSpacing: 6, color: C.putih, background: C.arang, padding: "10px 26px", borderRadius: 999 }}>POV BARANG · EP 01</div></Muncul>
         {f < T("sederhana") && <>
-          <Kartu dari={T("modal", 0.2)} x={108} y={1190} lebar={410} label="Modal" nilai="Rp2.700" />
-          <Kartu dari={T("jual", 0.2)} x={562} y={1190} lebar={410} label="Harga jual" nilai="Rp3.000" />
+          <Kartu dari={T("modal", 0.2)} x={108} y={1190} lebar={410} label="Modal" nilai={<Hitung dari={T("modal", 0.3)} ke={2700} />} />
+          <Kartu dari={T("jual", 0.2)} x={562} y={1190} lebar={410} label="Harga jual" nilai={<Hitung dari={T("jual", 0.3)} ke={3000} />} />
           <Simulasi x={330} y={1372} dari={T("modal", 0.4)} />
         </>}
       </Latar>
@@ -54,7 +54,7 @@ export const S1 = () => {
         <Lapis geser={g} faktor={1.3}>
           {[0, 1, 2, 3].map((i) => <div key={i} style={{ position: "absolute", left: i * 700 + 120, top: 1150, width: 70, height: 200, background: C.arang, borderRadius: 12 }} />)}
         </Lapis>
-        <Tebal teks="PABRIK" ukuran={150} warna={C.arang} style={{ position: "absolute", left: 108, top: 290 }} />
+        <Judul dari={tP + 2} teks="PABRIK" />
       </Latar>
     );
   }
@@ -68,7 +68,7 @@ export const S1 = () => {
         <Kardus x={180} y={1260} s={1.05} tutup={1} /><Kardus x={900} y={1260} s={1.05} tutup={1} />
         {tutup < 1 && <Mi x={540} y={900 + jatuh * 300} s={0.95} ekspresi={jatuh > 0.6 ? "kaget" : "pede"} bicara={bicara} r={jatuh * 20} opacity={1 - tutup} />}
         <Kardus x={540} y={1300} s={1.25} tutup={tutup} />
-        <Tebal teks="GUDANG" ukuran={150} style={{ position: "absolute", left: 108, top: 290 }} />
+        <Judul dari={tG + 2} teks="GUDANG" />
       </Latar>
     );
   }
@@ -80,7 +80,7 @@ export const S1 = () => {
         <Mi x={356} y={360} s={0.95} ekspresi="datar" bicara={bicara} r={-12} kedip={false} />
       </Panci>
       <Uap x={540} y={560} s={1.4} />
-      <Tebal teks="PANCI." ukuran={150} style={{ position: "absolute", left: 108, top: 290 }} />
+      <Judul dari={tC + 2} teks="PANCI." />
       <Muncul dari={tC + 10} x={700} y={330}><div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 30, color: C.arang2 }}>(nasib semua mi)</div></Muncul>
     </Latar>
   );
@@ -118,13 +118,13 @@ export const S2 = () => {
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1170, height: 230, background: C.kayu, borderTop: `8px solid ${C.arang}` }} />
       <div style={{ position: "absolute", left: 540, top: 1196, transform: `translateX(-50%) scale(${turun ? 0.7 + 0.3 * pTurun : 1})` }}>
-        {turun ? <Label harga="Rp2.500" coret="Rp3.000" promo /> : <Label harga="Rp3.000" />}
+        {turun ? <Label harga="Rp2.500" coret="Rp3.000" promo /> : <div style={{ position: "relative" }}><Label harga="Rp3.000" />{f >= T("turun") && <div style={{ position: "absolute", left: -10, right: -10, top: "48%", height: 10, background: C.merah, borderRadius: 6, transform: `rotate(-8deg) scaleX(${seg(f, T("turun"), T("turun", 0.3))})`, transformOrigin: "0 50%" }} />}</div>}
       </div>
       {f >= T("bahaya") && f < tPr && (
         <Muncul dari={T("bahaya")} x={108} y={300}>
           <div style={{ background: C.putih, border: `5px solid ${C.arang}`, borderRadius: 22, padding: "16px 24px", boxShadow: `9px 9px 0 ${C.arang}`, width: 600 }}>
             <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 28, letterSpacing: 2, color: C.arang2 }}>HASIL DIAGNOSA PEDAGANG</div>
-            <div style={{ fontFamily: DISPLAY, fontSize: f >= tV ? 96 : 60, color: f >= tV ? C.merah : C.abu, lineHeight: 1.05 }}>{f >= tV ? "PENGEN VIRAL" : "memeriksa…"}</div>
+            <div style={{ fontFamily: DISPLAY, fontSize: f >= tV ? 96 : 60, color: f >= tV ? C.merah : C.abu, lineHeight: 1.05, textShadow: f >= tV && f < tV + 10 ? `${(f % 3) * 4 - 4}px 0 0 #3FB6C9, ${4 - (f % 3) * 4}px 0 0 ${C.kuning}` : undefined }}>{f >= tV ? "PENGEN VIRAL" : "memeriksa…"}</div>
           </div>
         </Muncul>
       )}
@@ -154,7 +154,7 @@ export const S3 = () => {
           return <Stick key={i} x={x} y={1330} s={0.55} pose={Math.floor((f + i * 5) / 7) % 2 ? "jalan1" : "jalan2"} wajah="senyum" siluet={i % 2 ? "#5E6B7A" : "#7A6A5E"} />;
         })}
         <Stick x={560} y={1000} s={0.5} apron={C.zaitun} rambut pose="bangga" wajah="lebar" />
-        <Tebal teks="ANTRE." ukuran={150} style={{ position: "absolute", left: 108, top: 290 }} />
+        <Judul dari={4} teks="ANTRE." />
         <Cap dari={T("antre", 0.5)} teks="rame bener" x={760} y={420} warna={C.kuning} teksWarna={C.arang} ukuran={58} miring={5} />
       </Latar>
     );
@@ -194,7 +194,8 @@ export const S3 = () => {
         <Meja x={700} y={1250} s={1.0} sinar={(f - tS) % 9 < 4} layar={`×${37 + scan}`} />
         <Stick x={830} y={1040} s={0.8} apron={C.abuBiru} pose={(f - tS) % 9 < 4 ? "scan2" : "scan1"} wajah="datar" />
         <MiKecil x={x + 80 - ((f - tS) % 9) * 22} y={960} w={110} r={-8} />
-        <Tebal teks={"KASIR\nBUNYI TERUS"} ukuran={120} style={{ position: "absolute", left: 108, top: 290 }} />
+        <Judul dari={tS + 2} teks={"KASIR\nBUNYI TERUS"} ukuran={120} sorot={["BUNYI"]} />
+        <Gelombang x={586} y={1030} pemicu={Array.from({ length: 30 }, (_, i) => tS + i * 9)} />
       </Latar>
     );
   }
@@ -263,13 +264,17 @@ export const S4 = () => {
       <Latar>
         <Kartu dari={tM} x={108} y={360} lebar={400} label="Modal" nilai="Rp2.700" />
         <Kartu dari={T("dijual2")} x={572} y={360} lebar={400} label="Harga promo" nilai="Rp2.500" />
-        <Muncul dari={hasil - 10} x={540} y={640} tengah><div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 64, color: C.arang2 }}>2.500 − 2.700 =</div></Muncul>
-        <Muncul dari={hasil} x={540} y={760} tengah>
+        <Gores d="M300 560 Q330 610 400 640" dari={hasil - 20} durasi={8} warna={C.arang2} tebal={7} panah />
+        <Gores d="M780 560 Q750 610 680 640" dari={hasil - 18} durasi={8} warna={C.arang2} tebal={7} panah />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", gap: 22, fontFamily: DATA, fontWeight: 700, fontSize: 70, color: C.arang2 }}>
+          {["2.500", "−", "2.700", "="].map((t, i) => <span key={i} style={{ opacity: seg(f, hasil - 16 + i * 4, hasil - 12 + i * 4), transform: `translateY(${(1 - seg(f, hasil - 16 + i * 4, hasil - 10 + i * 4)) * 30}px)`, color: t === "−" ? C.merah : undefined }}>{t}</span>)}
+        </div>
+        <Banting dari={hasil}><Muncul dari={hasil} x={540} y={760} tengah>
           <div style={{ background: C.merah, border: `7px solid ${C.arang}`, borderRadius: 28, boxShadow: `12px 12px 0 ${C.arang}`, padding: "10px 40px", textAlign: "center" }}>
             <div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 150, color: C.putih, lineHeight: 1 }}>−Rp200</div>
             <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: C.putih }}>per bungkus · margin bruto</div>
           </div>
-        </Muncul>
+        </Muncul></Banting>
         {beep >= 0 && <>
           <Meja x={540} y={1370} s={0.6} sinar={(f - tW) % 14 < 5} layar="−200" />
           {Array.from({ length: beep + 1 }).map((_, i) => {
@@ -287,14 +292,15 @@ export const S4 = () => {
   const z = interpolate(f, [tS, tS + 60], [1.12, 1], { ...klem, easing: masukKeluar });
   return (
     <Latar>
-      <Kam z={z} ay={40}>
-        {Array.from({ length: 100 }).map((_, i) => i < isi && <MiKecil key={i} x={280 + (i % 10) * 58} y={380 + Math.floor(i / 10) * 56} w={46} />)}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 296, textAlign: "center", fontFamily: DATA, fontWeight: 700, fontSize: 40, color: C.arang2, zIndex: 2 }}>TERJUAL: <span style={{ color: C.arang, fontSize: 52 }}>{isi}</span> bungkus</div>
+      <Kam z={z} ay={45}>
+        {Array.from({ length: 100 }).map((_, i) => i < isi && <MiKecil key={i} x={280 + (i % 10) * 58} y={430 + Math.floor(i / 10) * 52} w={44} />)}
       </Kam>
       <Muncul dari={tS + 46} x={540} y={960} tengah>
         <div style={{ textAlign: "center" }}>
           <div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 52, color: C.arang2 }}>100 × −Rp200 =</div>
-          <div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 120, color: C.merah, lineHeight: 1 }}>−Rp20.000</div>
-          <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 28, color: C.arang2, marginTop: 6 }}>margin bruto produk promo · 100 bungkus · bukan rugi bersih toko</div>
+          <div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 120, color: C.merah, lineHeight: 1 }}><Hitung dari={tS + 50} ke={-20000} durasi={24} /></div>
+          <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 28, color: C.arang2, marginTop: 6 }}>margin bruto produk promo · 100 bungkus · bukan rugi bersih toko · ANGKA SIMULASI</div>
         </div>
       </Muncul>
       {f >= tL && ["Listrik", "Pegawai", "Operasional"].map((t, i) => (
@@ -302,7 +308,7 @@ export const S4 = () => {
           <div style={{ width: 268, border: `4px dashed ${C.arang2}`, borderRadius: 20, padding: "12px 0", textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 34, color: C.arang2, background: "rgba(255,255,255,.5)" }}>+ {t}<div style={{ fontSize: 22, fontWeight: 700, letterSpacing: 1 }}>BELUM DIHITUNG</div></div>
         </Muncul>
       ))}
-      <Simulasi x={108} y={290} />
+      
     </Latar>
   );
 };
@@ -324,6 +330,7 @@ export const S5 = () => {
         <Muncul dari={14} x={330} y={330}><div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30, color: C.arang2, background: C.putih, border: `4px solid ${C.arang}`, borderRadius: 12, padding: "6px 16px" }}>dompet bos</div></Muncul>
         <Mi x={800} y={1210} s={0.7} ekspresi={f >= tM ? "datar" : "curiga"} lirik={f >= tM ? 0 : -1} bicara={bicara} kedip={false} />
       </Kam>
+      <Cap dari={tM + 8} teks="KEUANGAN: MATENG" x={540} y={340} ukuran={70} miring={-5} />
     </Latar>
   );
 };
