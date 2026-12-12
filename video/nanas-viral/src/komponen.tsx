@@ -5,19 +5,27 @@ import { AMAN, FONT, VIDEO, W } from "./tema";
 const KAKI = 0.864, ATAS = 0.103, TENGAH = 0.54;
 
 /** Tokoh 3D (PNG Blender, kamera sama untuk semua pose). x = pusat badan, kaki = posisi telapak, tinggi = px layar. */
-export const Tokoh: React.FC<{ nama: string; x: number; kaki: number; tinggi: number; cermin?: boolean; masuk?: number }> = ({
-  nama, x, kaki, tinggi, cermin = false, masuk = 0,
-}) => {
+export const Tokoh: React.FC<{
+  nama: string; x: number; kaki: number; tinggi: number; cermin?: boolean; masuk?: number;
+  /** ganti pose pada frame tertentu (relatif sequence) */
+  ganti?: [number, string] | null; kedip?: boolean; geser?: number; goyang?: number | null;
+}> = ({ nama, x, kaki, tinggi, cermin = false, masuk = 0, ganti = null, kedip = false, geser = 0, goyang = null }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: f - masuk, fps, config: { damping: 14 } });
   const lebar = tinggi / (KAKI - ATAS);
+  const aktif = ganti && f >= ganti[0] ? ganti[1] : nama;
+  const pop = ganti && f >= ganti[0] ? 1 + (1 - spring({ frame: f - ganti[0], fps, config: { damping: 9, stiffness: 180 } })) * 0.06 : 1;
+  const tutup = kedip && (f + geser * 37) % 96 < 4;
+  const napas = 1 + Math.sin((f + geser * 11) / 20) * 0.007;
+  const gy = goyang !== null && f >= goyang && f < goyang + 24 ? Math.sin((f - goyang) * 1.6) * 10 * (1 - (f - goyang) / 24) : 0;
+  const src = `3d/${aktif}${tutup ? "_kedip" : ""}.png`;
   return (
     <>
       <div style={{ position: "absolute", left: x - tinggi * 0.22, top: kaki - tinggi * 0.035, width: tinggi * 0.44, height: tinggi * 0.07, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(0,0,0,.4), rgba(0,0,0,0))" }} />
       <Img
-        src={staticFile(`3d/${nama}.png`)}
-        style={{ position: "absolute", left: x - lebar * TENGAH, top: kaki - lebar * KAKI, width: lebar, height: lebar, transform: `translateY(${(1 - p) * 60}px) scaleX(${cermin ? -1 : 1})`, opacity: p }}
+        src={staticFile(src)}
+        style={{ position: "absolute", left: x - lebar * TENGAH + gy, top: kaki - lebar * KAKI, width: lebar, height: lebar, transformOrigin: `${TENGAH * 100}% ${KAKI * 100}%`, transform: `translateY(${(1 - p) * 60}px) scaleX(${cermin ? -1 : 1}) scale(${pop}, ${pop * napas})`, opacity: Math.min(1, p * 1.5) }}
       />
     </>
   );
@@ -32,13 +40,18 @@ export const Benda: React.FC<{ nama: string; x: number; y: number; lebar: number
 };
 
 /** Latar 3D penuh (render 9:16). */
-export const Latar: React.FC<{ nama: string; skala?: number; gelap?: number; children?: React.ReactNode }> = ({ nama, skala = 1, gelap = 0, children }) => (
+export const Latar: React.FC<{ nama: string; skala?: number; gelap?: number; zoom?: number; asal?: string; blur?: number; children?: React.ReactNode }> = ({ nama, skala = 1, gelap = 0, zoom = 0.05, asal = "50% 100%", blur = 0, children }) => {
+  const f = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const s = skala * (1 + zoom * Math.min(1, f / Math.max(1, durationInFrames)));
+  return (
   <AbsoluteFill style={{ background: W.malam, overflow: "hidden" }}>
-    <Img src={staticFile(`3d/${nama}.png`)} style={{ position: "absolute", width: VIDEO.width, height: VIDEO.height, transform: `scale(${skala})`, transformOrigin: "50% 100%" }} />
+    <Img src={staticFile(`3d/${nama}.png`)} style={{ position: "absolute", width: VIDEO.width, height: VIDEO.height, transform: `scale(${s})`, transformOrigin: asal, filter: blur ? `blur(${blur}px)` : undefined }} />
     {gelap > 0 && <AbsoluteFill style={{ background: `rgba(14,20,36,${gelap})` }} />}
     {children}
   </AbsoluteFill>
-);
+  );
+};
 
 export const Gelap: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill style={{ background: `radial-gradient(120% 80% at 50% 40%, #1A2440 0%, ${W.malam} 70%)` }}>{children}</AbsoluteFill>

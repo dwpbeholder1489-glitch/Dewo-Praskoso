@@ -1807,7 +1807,7 @@ for _t, _poses in {
     "nyonya": ["berdiri_senyum", "kaget_kaget"],
     "tamu": ["pisau_senyum", "kaget_kaget"],
     "abang": ["berdiri_senyum", "nanas_senyum"],
-    "juragan": ["tunjuk_senyum", "bingung_sedih", "kaget_kaget", "hp_mikir", "hp_senyum"],
+    "juragan": ["tunjuk_senyum", "bingung_sedih", "kaget_kaget", "hp_mikir", "hp_senyum", "berdiri_senyum", "kertas_sedih"],
     "juragan_kacamata": ["pamer_senyum", "lipat_senyum"],
 }.items():
     for _pe in _poses:

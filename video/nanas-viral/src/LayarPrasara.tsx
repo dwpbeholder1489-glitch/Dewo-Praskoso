@@ -20,7 +20,7 @@ const Kartu: React.FC<{ judul: string; children: React.ReactNode; masuk: number 
   );
 };
 
-export const LayarPrasara: React.FC<{ x: number; y: number; lebar: number }> = ({ x, y, lebar }) => {
+export const LayarPrasara: React.FC<{ x: number; y: number; lebar: number; masuk?: [number, number, number] }> = ({ x, y, lebar, masuk = [6, 12, 18] }) => {
   const tinggi = lebar * 2.05;
   const titik = [40, 52, 70, 88, 92, 80, 62, 50, 38, 30, 24, 20];
   const mx = Math.max(...titik);
@@ -34,16 +34,16 @@ export const LayarPrasara: React.FC<{ x: number; y: number; lebar: number }> = (
         </div>
         <div style={{ margin: "14px 18px 0", background: "#FFF7E6", color: P.amber, fontWeight: 800, fontSize: 20, borderRadius: 12, padding: "6px 12px", display: "inline-block" }}>DATA CONTOH</div>
         <div style={{ padding: "14px 18px" }}>
-          <Kartu judul="Penjualan · Barang Viral" masuk={6}>
+          <Kartu judul="Penjualan · Barang Viral" masuk={masuk[0]}>
             <svg width="100%" viewBox="0 0 440 115">
               <path d={path} fill="none" stroke={P.merah} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <div style={{ fontSize: 30, fontWeight: 800, color: P.merah }}>Turun 4 minggu berturut-turut</div>
           </Kartu>
-          <Kartu judul="Margin" masuk={12}>
+          <Kartu judul="Margin" masuk={masuk[1]}>
             <div style={{ fontSize: 40, fontWeight: 800 }}>34% <span style={{ color: P.lembut, fontWeight: 600 }}>→</span> <span style={{ color: P.amber }}>18%</span></div>
           </Kartu>
-          <Kartu judul="Stok" masuk={18}>
+          <Kartu judul="Stok" masuk={masuk[2]}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <span style={{ background: P.amberBg, color: P.amber, fontWeight: 800, fontSize: 24, borderRadius: 999, padding: "6px 16px" }}>Lambat</span>
               <span style={{ fontSize: 26, fontWeight: 700 }}>cukup ±120 hari</span>
