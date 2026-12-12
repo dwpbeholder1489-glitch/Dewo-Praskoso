@@ -804,6 +804,19 @@ def karakter3d(tokoh="pemilik", pose="berdiri", mata="buka", ekspresi=None):
         bk = buku_utang((0, 0, 0), s=0.8)
         for o in bk:
             o.location = Vector(o.location) + Vector((0, -0.3, 0.5))
+    elif pose in ("lambaiA", "lambaiB"):  # melambai ke sensor (dua bingkai bergantian = gerak)
+        lengan("LenganKiri", (0.15, 0, 0.62), math.radians(-150 if pose == "lambaiA" else -118), math.radians(-15), warna=wb)
+        lengan("LenganKanan", (-0.15, 0, 0.62), math.radians(10), warna=wb)
+    elif pose == "baca":  # memegang buku terbuka di depan dada
+        lengan("LenganKiri", (0.15, 0, 0.62), math.radians(-25), math.radians(-60), panjang=0.25, warna=wb)
+        lengan("LenganKanan", (-0.15, 0, 0.62), math.radians(25), math.radians(-60), panjang=0.25, warna=wb)
+        for sx, rz in ((-1, 18), (1, -18)):
+            bk = box("SampulBacaan", (0.11, 0.008, 0.16), (0, 0, 0), mat("SampulBacaan", (0.55, 0.12, 0.12, 1), 0.6), bevel=0.004)
+            bk.rotation_euler = (math.radians(-20), 0, math.radians(rz))
+            bk.location = (sx * 0.055, -0.32, 0.52)
+            hl = box("KertasBacaan", (0.1, 0.004, 0.145), (0, 0, 0), mat("KertasBacaan", (0.95, 0.93, 0.86, 1), 0.8), bevel=0)
+            hl.rotation_euler = (math.radians(-20), 0, math.radians(rz))
+            hl.location = (sx * 0.055, -0.327, 0.52)
     elif pose == "kaget":  # dua tangan terangkat
         lengan("LenganKiri", (0.15, 0, 0.62), math.radians(-135), warna=wb)
         lengan("LenganKanan", (-0.15, 0, 0.62), math.radians(135), warna=wb)
@@ -2306,6 +2319,8 @@ def _perkaya(m):
 
 # suasana per latar: (warna kabut, kekuatan, mulai, kedalaman, pendar)
 SUASANA = {
+    "rumah_nyala": ((0.03, 0.1, 0.09), 0.25, 3.5, 6.0, 1.0), "rumah_gelap": ((0.03, 0.1, 0.09), 0.25, 3.5, 6.0, 0.8),
+    "kamar_mandi_lambaiA": ((0.85, 0.9, 0.88), 0.08, 1.2, 3.0, 0.6), "kamar_mandi_lambaiB": ((0.85, 0.9, 0.88), 0.08, 1.2, 3.0, 0.6), "kamar_mandi_diam": ((0.85, 0.9, 0.88), 0.08, 1.2, 3.0, 0.6),
     "jalan_inggris": ((0.06, 0.09, 0.18), 0.42, 2.2, 6.0, 1.0),
     "jendela_malam": ((0.06, 0.09, 0.18), 0.3, 0.9, 3.5, 1.0),
     "pabrik19": ((0.92, 0.68, 0.55), 0.5, 2.0, 7.0, 0.6),
@@ -2367,6 +2382,240 @@ def realistis(sc, nama):
     out = nt.nodes.new("CompositorNodeComposite"); nt.links.new(bc.outputs[0], out.inputs[0])
 
 
+
+# ================================================================ Video Lampu Sensor (Des 2026) — semua fiktif
+TOKOH.update({
+    "bapak": dict(baju=(0.86, 0.78, 0.6, 1), celana=(0.2, 0.18, 0.16, 1), kulit=(0.6, 0.36, 0.22, 1), rambut="pendek",
+                  celemek=False, kumis=True),
+    "anak": dict(baju=(0.9, 0.45, 0.08, 1), celana=(0.1, 0.12, 0.25, 1), kulit=(0.66, 0.4, 0.25, 1), rambut="pendek", celemek=False),
+    "istri": dict(baju=(0.55, 0.14, 0.28, 1), celana=(0.12, 0.1, 0.12, 1), kulit=(0.66, 0.4, 0.25, 1), rambut="jilbab", celemek=False),
+    "tamu": dict(baju=(0.1, 0.3, 0.6, 1), celana=(0.08, 0.08, 0.1, 1), kulit=(0.5, 0.28, 0.16, 1), rambut="pendek", celemek=False),
+})
+
+
+def _emisi(nama, warna, kuat):
+    m = mat(nama, warna, 0.4)
+    b = m.node_tree.nodes.get("Principled BSDF")
+    b.inputs["Emission Color" if "Emission Color" in b.inputs else "Emission"].default_value = warna
+    b.inputs["Emission Strength"].default_value = kuat
+    return m
+
+
+def lampu_plafon(loc, nyala, energi=10):
+    x, y, z = loc
+    cyl("FittingLampu", 0.05, 0.03, (x, y, z - 0.015), mat("FittingPutih", (0.92, 0.92, 0.9, 1), 0.4), verts=24)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=(x, y, z - 0.06))
+    bpy.context.active_object.data.materials.append(_emisi("LampuBohlam", (1.0, 0.86, 0.6, 1), 6.0) if nyala else mat("BohlamMati", (0.85, 0.85, 0.82, 1), 0.2))
+    # sensor gerak kecil di samping lampu
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=(x + 0.09, y, z - 0.02))
+    bpy.context.active_object.data.materials.append(mat("SensorKubah", (0.95, 0.95, 0.93, 1), 0.3))
+    if nyala:
+        bpy.ops.object.light_add(type="POINT", location=(x, y, z - 0.12))
+        l = bpy.context.active_object
+        l.data.energy = energi
+        l.data.color = (1.0, 0.82, 0.58)
+        l.data.shadow_soft_size = 0.1
+
+
+def _toilet(loc, rotz=0.0):
+    x, y, z = loc
+    putih = mat("KeramikToilet", (0.95, 0.95, 0.93, 1), 0.15)
+    cyl("KeramikToilet", 0.11, 0.22, (x, y, z + 0.11), putih, verts=32, bevel=0.02)
+    box("KeramikToilet", (0.26, 0.09, 0.26), (x, y + 0.14, z + 0.33), putih, bevel=0.02)
+    cyl("KeramikToilet", 0.12, 0.02, (x, y - 0.01, z + 0.23), putih, verts=32, bevel=0.008)
+
+
+def rumah_potong(nyala):
+    """Rumah boneka dipotong depan: 4 ruangan (kamar anak, kamar mandi, dapur, ruang tamu), lampu semua nyala atau gelap."""
+    sc = bpy.context.scene
+    sc.render.film_transparent = False
+    w = bpy.data.worlds["Dunia"]
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.02, 0.05, 0.05, 1)
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.35
+    box("Langit", (14, 0.05, 8), (0, 3.5, 3), mat("LangitMalam", (0.02, 0.09, 0.08, 1), 1.0), bevel=0)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2, location=(1.0, 3.4, 3.2))
+    bpy.context.active_object.data.materials.append(_emisi("Bulan", (0.9, 0.95, 0.85, 1), 2.0))
+    box("Tanah", (12, 8, 0.02), (0, 0, -0.01), mat("TanahRumput", (0.08, 0.2, 0.1, 1), 0.9, noise=0.25, scale=20), bevel=0)
+    W2, D, H = 1.2, 0.9, 1.0
+    tembok = mat("TembokLuar", (0.88, 0.84, 0.76, 1), 0.85)
+    box("TembokBelakang", (2 * W2 + 0.06, 0.05, 2 * H + 0.06), (0, D, H), tembok, bevel=0)
+    for sx in (-1, 1):
+        box("TembokSamping", (0.06, D, 2 * H + 0.06), (sx * (W2 + 0.03), D / 2, H), tembok, bevel=0.004)
+    box("LantaiDasar", (2 * W2, D, 0.06), (0, D / 2, 0.03), mat("LantaiKayu", (0.45, 0.3, 0.17, 1), 0.6), bevel=0)
+    box("PelatLantai", (2 * W2 + 0.12, D + 0.02, 0.07), (0, D / 2, H), mat("ListBatu", (0.8, 0.78, 0.72, 1), 0.8), bevel=0.004)
+    box("Plafon", (2 * W2 + 0.12, D + 0.02, 0.07), (0, D / 2, 2 * H), mat("ListBatu", (0.8, 0.78, 0.72, 1), 0.8), bevel=0.004)
+    box("SekatTengah", (0.05, D, 2 * H), (0, D / 2, H), tembok, bevel=0)
+    # atap
+    atap = mat("AtapGenteng", (0.45, 0.16, 0.1, 1), 0.7)
+    for sx in (-1, 1):
+        a = box("AtapGenteng", (W2 * 1.22, D + 0.25, 0.06), (0, 0, 0), atap, bevel=0.01)
+        a.rotation_euler = (0, math.radians(28 * sx), 0)
+        a.location = (sx * W2 * 0.52, D / 2, 2 * H + 0.32)
+    # warna dinding per ruangan + jendela belakang
+    ruang = {"kamar": (-W2 / 2, H * 1.5, (0.55, 0.7, 0.85, 1)), "mandi": (W2 / 2, H * 1.5, (0.75, 0.88, 0.86, 1)),
+             "dapur": (-W2 / 2, H * 0.5, (0.95, 0.85, 0.6, 1)), "tamu": (W2 / 2, H * 0.5, (0.78, 0.86, 0.7, 1))}
+    for nama, (cx, cz, wr) in ruang.items():
+        box("Dinding" + nama, (W2 - 0.06, 0.01, H - 0.08), (cx, D - 0.03, cz), mat("Dinding" + nama, wr, 0.85), bevel=0)
+        jx = cx - 0.3 if nama in ("kamar", "tamu") else cx + 0.32
+        box("KusenJendela", (0.32, 0.02, 0.32), (jx, D - 0.04, cz + 0.12), mat("KusenPutih", (0.95, 0.95, 0.92, 1), 0.6), bevel=0.004)
+        box("KacaJendelaMalam", (0.27, 0.015, 0.27), (jx, D - 0.05, cz + 0.12), _emisi("MalamJendela", (0.05, 0.14, 0.2, 1), 0.6), bevel=0)
+        lampu_plafon((cx, D / 2, cz + H / 2 - 0.04), nyala)
+    # kamar anak (atas kiri): kasur, meja belajar
+    box("RanjangKayu", (0.5, 0.75, 0.18), (-0.88, 0.5, H + 0.13), mat("KayuRanjang", (0.5, 0.33, 0.18, 1), 0.6), bevel=0.01)
+    box("Kasur", (0.48, 0.72, 0.07), (-0.88, 0.5, H + 0.25), mat("Selimut", (0.2, 0.45, 0.75, 1), 0.9), bevel=0.02)
+    box("Bantal", (0.3, 0.12, 0.05), (-0.88, 0.8, H + 0.31), mat("Bantal", (0.95, 0.95, 0.92, 1), 0.9), bevel=0.02)
+    box("KayuMeja", (0.38, 0.28, 0.03), (-0.28, 0.7, H + 0.3), mat("KayuMeja", (0.6, 0.42, 0.24, 1), 0.6), bevel=0.004)
+    for sx in (-1, 1):
+        box("KayuMeja", (0.03, 0.26, 0.27), (-0.28 + sx * 0.17, 0.7, H + 0.165), mat("KayuMeja", (0.6, 0.42, 0.24, 1), 0.6), bevel=0.003)
+    box("SampulBuku", (0.12, 0.09, 0.02), (-0.3, 0.68, H + 0.325), mat("SampulBuku", (0.85, 0.3, 0.2, 1), 0.7), bevel=0.002)
+    box("KertasPoster", (0.22, 0.01, 0.28), (-0.6, D - 0.04, H + 0.6), mat("KertasPoster", (0.95, 0.75, 0.2, 1), 0.8), bevel=0)
+    # kamar mandi (atas kanan): toilet, wastafel, cermin, handuk
+    box("KeramikDinding", (W2 - 0.06, 0.012, 0.42), (W2 / 2, D - 0.04, H + 0.25), mat("KeramikDinding", (0.86, 0.95, 0.94, 1), 0.2), bevel=0)
+    _toilet((0.85, 0.62, H + 0.035))
+    box("KeramikWastafel", (0.24, 0.18, 0.06), (0.32, 0.75, H + 0.42), mat("KeramikWastafel", (0.95, 0.95, 0.93, 1), 0.15), bevel=0.02)
+    cyl("KeramikWastafel", 0.03, 0.38, (0.32, 0.78, H + 0.2), mat("KeramikWastafel", (0.95, 0.95, 0.93, 1), 0.15), verts=16)
+    box("CerminMandi", (0.2, 0.01, 0.24), (0.32, D - 0.05, H + 0.66), mat("LogamCermin", (0.8, 0.85, 0.88, 1), 0.05, metal=1.0), bevel=0.004)
+    box("Handuk", (0.12, 0.03, 0.26), (0.6, D - 0.06, H + 0.5), mat("Handuk", (0.95, 0.5, 0.45, 1), 0.9), bevel=0.01)
+    # dapur (bawah kiri): meja dapur, kulkas, kompor, panci
+    box("KayuLemari", (0.75, 0.3, 0.42), (-0.62, 0.72, 0.27), mat("KayuLemari", (0.3, 0.45, 0.38, 1), 0.6), bevel=0.006)
+    box("BatuMeja", (0.78, 0.32, 0.03), (-0.62, 0.72, 0.495), mat("BatuMeja", (0.9, 0.88, 0.84, 1), 0.4), bevel=0.003)
+    box("LogamKulkas", (0.3, 0.3, 0.8), (-1.0 + 0.0, 0.3, 0.46), mat("LogamKulkas", (0.85, 0.87, 0.88, 1), 0.3, metal=0.3), bevel=0.02)
+    cyl("LogamPanci", 0.07, 0.08, (-0.5, 0.72, 0.55), mat("LogamPanci", (0.7, 0.7, 0.72, 1), 0.3, metal=1.0), verts=24)
+    box("KayuRak", (0.6, 0.18, 0.03), (-0.6, 0.8, 0.78), mat("KayuRak", (0.6, 0.42, 0.24, 1), 0.6), bevel=0.003)
+    for k in range(4):
+        cyl("Toples", 0.03, 0.08, (-0.82 + k * 0.14, 0.8, 0.835), mat("Toples", [(0.9, 0.4, 0.2, 1), (0.95, 0.85, 0.3, 1), (0.3, 0.6, 0.3, 1), (0.85, 0.85, 0.8, 1)][k], 0.3), verts=16)
+    # ruang tamu (bawah kanan): sofa, TV, karpet, tanaman
+    sofa = mat("KainSofa", (0.15, 0.4, 0.35, 1), 0.85)
+    box("KainSofa", (0.62, 0.26, 0.16), (0.6, 0.66, 0.16), sofa, bevel=0.03)
+    box("KainSofa", (0.62, 0.08, 0.3), (0.6, 0.78, 0.3), sofa, bevel=0.03)
+    for sx in (-1, 1):
+        box("KainSofa", (0.07, 0.26, 0.22), (0.6 + sx * 0.33, 0.66, 0.2), sofa, bevel=0.03)
+    box("Karpet", (0.7, 0.4, 0.008), (0.62, 0.35, 0.065), mat("Karpet", (0.75, 0.55, 0.3, 1), 0.95), bevel=0)
+    box("KayuMejaTV", (0.3, 0.2, 0.18), (1.0, 0.3, 0.15), mat("KayuMeja", (0.5, 0.33, 0.18, 1), 0.6), bevel=0.005)
+    box("LayarTV", (0.28, 0.02, 0.17), (1.0, 0.3, 0.33), mat("LayarTVMati", (0.03, 0.03, 0.04, 1), 0.2), bevel=0.004)
+    cyl("PotTanah", 0.05, 0.1, (0.18, 0.35, 0.11), mat("PotTanah", (0.5, 0.27, 0.16, 1), 0.75), verts=20)
+    _tanaman((0.18, 0.35, 0.22), r=0.06, acak=_acak.Random(3), n=4)
+    # taman depan
+    for x in (-1.6, 1.6):
+        _tanaman((x, 0.2, 0.08), r=0.12, acak=_acak.Random(int(x * 10 + 50)), n=6)
+    bpy.ops.object.light_add(type="SUN", location=(0, 0, 5))
+    sun = bpy.context.active_object
+    sun.data.energy = 0.25
+    sun.data.color = (0.55, 0.7, 0.9)
+    sun.rotation_euler = (math.radians(50), 0, math.radians(20))
+    lights(target=(0, 0.4, 1.0), strength=0.18 if not nyala else 0.3)
+
+
+def _cetak_ruang(cam):
+    """Cetak kotak tiap ruangan dalam koordinat gambar (0..1, kiri-atas) agar Remotion bisa menyorot per ruangan."""
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene
+    for nama, (x0, x1, z0, z1) in {"kamar": (-1.2, 0, 1.0, 2.0), "mandi": (0, 1.2, 1.0, 2.0), "dapur": (-1.2, 0, 0.03, 1.0), "tamu": (0, 1.2, 0.03, 1.0)}.items():
+        a = world_to_camera_view(sc, cam, Vector((x0, 0.0, z1)))
+        b = world_to_camera_view(sc, cam, Vector((x1, 0.0, z0)))
+        print("RUANG", nama, round(a.x, 4), round(1 - a.y, 4), round(b.x, 4), round(1 - b.y, 4))
+
+
+def scene_rumah(nyala):
+    def f(res):
+        rumah_potong(nyala)
+        camera((0.0, -4.8, 1.15), (0.0, 0.4, 1.15), lens=35)
+        return (int(res), int(res * 16 / 9))
+    return f
+
+
+def kamar_mandi(pose):
+    """Kamar mandi: bapak duduk di balik sekat setengah (hanya badan atas terlihat), lampu plafon + sensor."""
+    sc = bpy.context.scene
+    sc.render.film_transparent = False
+    w = bpy.data.worlds["Dunia"]
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.1, 0.12, 0.12, 1)
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.3
+    keramik = mat("KeramikDinding", (0.82, 0.93, 0.92, 1), 0.2)
+    box("KeramikDinding", (4, 0.05, 3), (0, 0.8, 1.5), keramik, bevel=0)
+    box("KeramikDindingKiri", (0.05, 3, 3), (-0.9, 0, 1.5), keramik, bevel=0)
+    for i in range(-10, 11):  # nat keramik
+        box("GarisNat", (0.006, 0.01, 3), (i * 0.2, 0.774, 1.5), mat("GarisNat", (0.6, 0.7, 0.7, 1), 0.6), bevel=0)
+    for k in range(15):
+        box("GarisNat", (4, 0.01, 0.006), (0, 0.774, k * 0.2), mat("GarisNat", (0.6, 0.7, 0.7, 1), 0.6), bevel=0)
+    box("LantaiKeramik", (4, 4, 0.02), (0, 0, -0.01), mat("KeramikLantai", (0.55, 0.62, 0.62, 1), 0.3, noise=0.1, scale=10), bevel=0)
+    box("Plafon", (4, 4, 0.04), (0, 0, 1.5), mat("PlafonPutih", (0.92, 0.92, 0.9, 1), 0.8), bevel=0)
+    _toilet((0, 0.45, 0.0))
+    # bapak "duduk": tokoh diturunkan, badan bawah tertutup sekat
+    sebelum = set(bpy.data.objects)
+    karakter3d("bapak", pose, "buka", "sedih" if pose != "berdiri" else "senyum")
+    baru = [o for o in bpy.data.objects if o not in sebelum and o.parent is None]
+    bpy.ops.object.empty_add(location=(0, 0, 0))
+    induk = bpy.context.active_object
+    for o in baru:
+        o.parent = induk
+    induk.location = (0, 0.36, -0.1)
+    pintu = mat("KayuSekat", (0.35, 0.55, 0.5, 1), 0.5)
+    box("KayuSekat", (0.9, 0.04, 0.42), (0.05, 0.05, 0.21), pintu, bevel=0.01)
+    box("LogamPegangan", (0.04, 0.03, 0.02), (0.38, 0.02, 0.34), mat("LogamPegangan", (0.75, 0.75, 0.78, 1), 0.2, metal=1.0), bevel=0.004)
+    # tisu, handuk, jendela kecil, rak sabun
+    cyl("KertasTisu", 0.04, 0.09, (-0.86, 0.35, 0.55), mat("KertasTisu", (0.96, 0.96, 0.94, 1), 0.9), rot=(0, math.pi / 2, 0), verts=24)
+    box("Handuk", (0.18, 0.03, 0.4), (0.55, 0.76, 0.75), mat("Handuk", (0.95, 0.5, 0.45, 1), 0.9), bevel=0.01)
+    box("KusenJendela", (0.34, 0.03, 0.22), (-0.35, 0.775, 1.15), mat("KusenPutih", (0.95, 0.95, 0.92, 1), 0.6), bevel=0.004)
+    box("KacaJendelaMalam", (0.3, 0.02, 0.18), (-0.35, 0.77, 1.15), _emisi("MalamJendela", (0.04, 0.12, 0.18, 1), 0.6), bevel=0)
+    box("KayuRakSabun", (0.3, 0.1, 0.02), (0.55, 0.73, 1.05), mat("KayuRak", (0.6, 0.42, 0.24, 1), 0.6), bevel=0.003)
+    for k, wr in enumerate(((0.95, 0.75, 0.3, 1), (0.4, 0.75, 0.6, 1), (0.95, 0.5, 0.6, 1))):
+        cyl("BotolSabun", 0.025, 0.1, (0.45 + k * 0.1, 0.73, 1.11), mat("BotolSabun", wr, 0.3), verts=16)
+    lampu_plafon((0.1, 0.2, 1.48), True, energi=6)
+    lights(target=(0, 0.3, 0.75), strength=0.45)
+
+
+def scene_kamar_mandi(pose):
+    def f(res):
+        kamar_mandi(pose)
+        camera((0.4, -1.55, 0.9), (0.02, 0.3, 0.78), lens=32)
+        return (int(res), int(res * 16 / 9))
+    return f
+
+
+def lampu_sensor(nyala):
+    putih = mat("PlastikPutih", (0.94, 0.94, 0.92, 1), 0.35)
+    cyl("PlastikPutih", 0.16, 0.03, (0, 0, 0.3), putih, verts=48, bevel=0.01)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12, location=(0, 0, 0.29))
+    bh = bpy.context.active_object
+    bh.scale = (1, 1, 0.75)
+    bh.data.materials.append(_emisi("LampuBohlam", (1.0, 0.86, 0.6, 1), 8.0) if nyala else mat("BohlamMati", (0.88, 0.88, 0.85, 1), 0.15))
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=0.045, location=(0.0, 0.0, 0.2))
+    sn = bpy.context.active_object
+    sn.data.materials.append(mat("SensorKubah", (0.96, 0.96, 0.94, 1), 0.25))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.008, location=(0.0, -0.045, 0.21))
+    bpy.context.active_object.data.materials.append(_emisi("CahayaLED", (1.0, 0.15, 0.1, 1) if not nyala else (0.2, 1.0, 0.4, 1), 6.0))
+    if nyala:
+        bpy.ops.object.light_add(type="POINT", location=(0, -0.1, 0.1))
+        bpy.context.active_object.data.energy = 2
+
+
+def scene_lampu_sensor(nyala):
+    def f(res):
+        lampu_sensor(nyala)
+        lights(target=(0, 0, 0.25), strength=0.5)
+        camera((0.3, -0.9, 0.05), (0, 0, 0.25), lens=50)
+        return (res, res)
+    return f
+
+
+SCENES.update({
+    "rumah_nyala": scene_rumah(True), "rumah_gelap": scene_rumah(False),
+    "kamar_mandi_lambaiA": scene_kamar_mandi("lambaiA"), "kamar_mandi_lambaiB": scene_kamar_mandi("lambaiB"),
+    "kamar_mandi_diam": scene_kamar_mandi("berdiri"),
+    "lampu_sensor_nyala": scene_lampu_sensor(True), "lampu_sensor_mati": scene_lampu_sensor(False),
+})
+for _t, _poses in {
+    "bapak": ["berdiri_marah", "tunjuk_senyum", "lipat_senyum", "kaget_kaget", "bingung_sedih", "lambaiA_sedih", "lambaiB_sedih"],
+    "anak": ["baca_mikir", "lambaiA_sedih", "lambaiB_sedih"],
+    "istri": ["baca_senyum", "lambaiA_sedih", "lambaiB_sedih"],
+    "tamu": ["berdiri_senyum", "lambaiA_sedih", "lambaiB_sedih"],
+}.items():
+    for _pe in _poses:
+        _p, _e = _pe.rsplit("_", 1)
+        SCENES[f"{_t}_{_pe}"] = scene_karakter(_t, _p, "buka", _e)
+
+
 # ═══════════════════ Tahap 5: detail & sentuhan akhir (12 Des 2026, acuan gambar pemilik) ═══════════════════
 # Hanya aktif dengan --realistis. Tokoh: kancing, plaket, saku berjahit, sabuk + gesper, suspender (knocker), jahitan
 # lidah topi & sambungan panel topi, rumbai & garis syal. Latar: tanaman, kotak bunga, genangan berkilau, daun & kertas
@@ -2414,7 +2663,7 @@ def karakter3d(tokoh="pemilik", pose="berdiri", mata="buka", ekspresi=None):  # 
             for sx in (-1, 1):  # jahitan sisi saku
                 for k in range(4):
                     box("Jahitan", (0.0018, 0.002, 0.006), (0.062 + sx * 0.021 * math.cos(r), -0.0945 + sx * 0.021 * math.sin(r), 0.55 + k * 0.011), benang, bevel=0, rot=(0, 0, r))
-    if tokoh in ("knocker", "buruh", "juragan"):
+    if tokoh in ("knocker", "buruh", "juragan", "bapak", "tamu"):
         # sabuk kulit + gesper logam
         bpy.ops.mesh.primitive_torus_add(major_radius=0.141, minor_radius=0.011, location=(0, 0, 0.352))
         sb = bpy.context.active_object
@@ -2642,6 +2891,9 @@ def main():
             realistis(sc, name)
         sc.render.filepath = os.path.join(OUT, name + ".png")
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + ".blend"))
+        if name.startswith("rumah_"):
+            bpy.context.view_layer.update()
+            _cetak_ruang(sc.camera)
         bpy.ops.render.render(write_still=True)
         print("SELESAI", name, sc.render.filepath)
 

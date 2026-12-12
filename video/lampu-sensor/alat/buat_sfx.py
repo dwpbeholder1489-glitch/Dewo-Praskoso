@@ -368,7 +368,41 @@ def dengkur():
 
 
 # Ep02 tidak memakai scratch/detak_jam/mundur (fungsinya tetap ada untuk episode lain)
-BUNYI = dict(notif=notif, geser=geser, kerumunan=kerumunan, glitch=glitch, ketik=ketik, kaching=kaching, whoosh=whoosh, hantam=hantam, cap=cap, pop=pop, retak=retak,
+def saklar():
+    """Saklar/relai lampu: dua klik plastik rapat + dengung 50 Hz singkat (lampu menyala)."""
+    d = 0.35
+    x = np.zeros(int(SR * d))
+    for k, (t0, f) in enumerate(((0.0, 2600), (0.018, 1900))):
+        n = int(0.03 * SR)
+        k_ = biquad(derau(0.03, 70 + k), "bp", f, 2.5) * np.exp(-np.arange(n) / SR / 0.004) * 2
+        taruh(x, k_, t0)
+    t = waktu(d)
+    x += (nada(100, d) * 0.5 + nada(150, d) * 0.25) * np.exp(-t / 0.12) * np.minimum(1, t / 0.02) * 0.3
+    return x
+
+
+def padam():
+    """Lampu padam: klik relai lalu dengung turun cepat."""
+    d = 0.5
+    t = waktu(d)
+    x = nada(np.linspace(220, 60, len(t)), d) * np.exp(-t / 0.15) * 0.5
+    n = int(0.03 * SR)
+    taruh(x, biquad(derau(0.03, 81), "bp", 2200, 2.5) * np.exp(-np.arange(n) / SR / 0.004) * 2, 0.0)
+    return x
+
+
+def sorak():
+    """'Ta-da' kecil: tiga nada naik (bangga)."""
+    d = 0.9
+    x = np.zeros(int(SR * d))
+    for i, f in enumerate((523, 659, 784)):
+        dd = 0.5 if i < 2 else 0.8
+        tt = waktu(dd)
+        taruh(x, (nada(f, dd) + 0.4 * nada(f * 2, dd)) * np.exp(-tt / 0.2) * 0.4, i * 0.09)
+    return x
+
+
+BUNYI = dict(saklar=saklar, padam=padam, sorak=sorak, notif=notif, geser=geser, kerumunan=kerumunan, glitch=glitch, ketik=ketik, kaching=kaching, whoosh=whoosh, hantam=hantam, cap=cap, pop=pop, retak=retak,
              alarm=alarm, ricuh=ricuh, ding=ding, data=data,
              centang=centang, naik=naik, kertas=kertas, tanya=tanya, ketuk=ketuk, tiup=tiup, mimpi=mimpi, kaca=kaca, dengkur=dengkur)
 
