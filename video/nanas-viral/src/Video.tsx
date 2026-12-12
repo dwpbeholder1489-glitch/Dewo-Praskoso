@@ -1,9 +1,9 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { SceneCtx } from "./gerak";
-import { Sub } from "./komponen";
+import { MasukZoom, Sapuan } from "./mg";
 import { DURASI, NARASI } from "./waktu";
-import { VIDEO } from "./tema";
+import { FONT, VIDEO, W } from "./tema";
 import * as B1 from "./adegan/bagian1";
 import * as B2 from "./adegan/bagian2";
 import * as B3 from "./adegan/bagian3";
@@ -24,6 +24,9 @@ export const URUTAN: [number, React.FC][] = [
   [157.6, B3.A_Data], [171.0, B3.A_Kerajaan], [178.4, B3.A_Penasaran], [184.5, B3.A_Penutup],
 ];
 
+/** Pergantian bagian cerita: sapuan warna diagonal. */
+const SAPUAN = [52.0, 86.4, 114.3, 132.8, 157.6];
+
 /** Efek suara: [detik, berkas, volume]. Semua bunyi buatan kode (public/sfx). */
 export const SFX: [number, string, number][] = [
   [0.3, "pop", .5], [3.0, "whoosh", .4], [8.4, "geser", .4], [10.4, "ding", .4], [13.2, "naik", .5],
@@ -42,11 +45,40 @@ export const SFX: [number, string, number][] = [
   [175.1, "kertas", .35], [178.5, "tanya", .4], [183.3, "ding", .45], [186.2, "cap", .5],
 ];
 
+/** Takarir kinetik: kata menyala mengikuti suara (waktu kata dibagi sebanding panjang kata). */
 const Subtitle: React.FC = () => {
   const f = useCurrentFrame();
   const s = f / fps;
-  const k = NARASI.find(([a, b]) => s >= a - 0.05 && s <= b + 0.25);
-  return k ? <Sub teks={k[2]} /> : null;
+  const k = NARASI.find(([a, b]) => s >= a - 0.05 && s <= b + 0.3);
+  if (!k) return null;
+  const [a, b, teks] = k;
+  const kata: { t: string; kunci: boolean }[] = [];
+  let dalam = false;
+  for (const w of teks.split(/\s+/)) {
+    const n = (w.match(/\*/g) || []).length;
+    kata.push({ t: w.replace(/\*/g, ""), kunci: dalam || n > 0 });
+    if (n % 2 === 1) dalam = !dalam;
+  }
+  const bobot = kata.map((w) => w.t.length + 2);
+  const total = bobot.reduce((x, y) => x + y, 0);
+  const masuk = interpolate(s, [a - 0.05, a + 0.12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  let acc = 0;
+  return (
+    <div style={{ position: "absolute", left: 70, right: 130, bottom: 430, display: "flex", justifyContent: "center", opacity: masuk, transform: `translateY(${(1 - masuk) * 20}px)` }}>
+      <div style={{ fontFamily: FONT, fontSize: 50, fontWeight: 800, lineHeight: 1.2, textAlign: "center", textWrap: "balance", letterSpacing: -0.5, background: "rgba(8,12,24,.62)", borderRadius: 28, padding: "14px 20px 16px", boxShadow: "0 12px 40px rgba(0,0,0,.25)" }}>
+        {kata.map((w, i) => {
+          const t0 = a + ((b - a) * acc) / total;
+          acc += bobot[i];
+          const t1 = a + ((b - a) * acc) / total;
+          const sudah = s >= t0;
+          const kini = s >= t0 && s < t1 + 0.08;
+          return (
+            <span key={i} style={{ display: "inline-block", margin: "0 6px", color: w.kunci && sudah ? W.kuning : W.putih, opacity: sudah ? 1 : 0.38, transform: `scale(${kini ? 1.07 : 1})`, textShadow: "0 3px 10px rgba(0,0,0,.5)" }}>{w.t}</span>
+          );
+        })}
+      </div>
+    </div>
+  );
 };
 
 const Musik: React.FC = () => (
@@ -60,11 +92,12 @@ export const VideoNanas: React.FC = () => (
       return (
         <Sequence key={i} from={fr(mulai)} durationInFrames={fr(akhir) - fr(mulai)} name={C.name || `adegan ${i}`}>
           <SceneCtx.Provider value={mulai}>
-            <C />
+            {SAPUAN.includes(mulai) || i === URUTAN.length - 1 ? <C /> : <MasukZoom><C /></MasukZoom>}
           </SceneCtx.Provider>
         </Sequence>
       );
     })}
+    {SAPUAN.map((t) => <Sapuan key={t} dari={fr(t) - 9} />)}
     <Subtitle />
     <Audio src={staticFile("audio/narasi.m4a")} />
     <Musik />

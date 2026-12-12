@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { AMAN, FONT, VIDEO, W } from "./tema";
+import { AMAN, DATA, DISPLAY, FONT, VIDEO, W } from "./tema";
+import { LatarGerak } from "./mg";
 
 const KAKI = 0.864, ATAS = 0.103, TENGAH = 0.54;
 
@@ -53,9 +54,7 @@ export const Latar: React.FC<{ nama: string; skala?: number; gelap?: number; zoo
   );
 };
 
-export const Gelap: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
-  <AbsoluteFill style={{ background: `radial-gradient(120% 80% at 50% 40%, #1A2440 0%, ${W.malam} 70%)` }}>{children}</AbsoluteFill>
-);
+export const Gelap: React.FC<{ children?: React.ReactNode }> = ({ children }) => <LatarGerak>{children}</LatarGerak>;
 
 /** Subtitle: kata dalam *bintang* = kuning. */
 export const Sub: React.FC<{ teks: string }> = ({ teks }) => (
@@ -79,7 +78,7 @@ export const Judul: React.FC<{ teks: string; y: number; warna?: string; ukuran?:
   const { fps } = useVideoConfig();
   const p = spring({ frame: f - 4, fps, config: { damping: 9, stiffness: 160 } });
   return (
-    <div style={{ position: "absolute", left: AMAN.kiri, right: AMAN.kanan, top: y, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: ukuran, lineHeight: 1.0, color: warna, letterSpacing: -2, textShadow: "0 8px 0 rgba(0,0,0,.35)", transform: `scale(${0.4 + 0.6 * p}) rotate(${miring}deg)`, whiteSpace: "pre-line" }}>
+    <div style={{ position: "absolute", left: AMAN.kiri, right: AMAN.kanan, top: y, textAlign: "center", fontFamily: DISPLAY, fontSize: ukuran, lineHeight: 1.0, color: warna, textTransform: "uppercase", textShadow: "0 8px 0 rgba(0,0,0,.35)", transform: `scale(${0.4 + 0.6 * p}) rotate(${miring}deg)`, whiteSpace: "pre-line" }}>
       {teks}
     </div>
   );
@@ -92,12 +91,12 @@ export const Gelembung: React.FC<{ teks: string; x: number; y: number; lebar: nu
   const p = spring({ frame: f - 8, fps, config: { damping: 10 } });
   return (
     <div style={{ position: "absolute", left: x, top: y, width: lebar, transform: `scale(${p})`, transformOrigin: ekor === "kiri" ? "10% 100%" : "90% 100%" }}>
-      <div style={{ background: teriak ? W.kuning : W.putih, color: W.malam, fontFamily: FONT, fontWeight: 900, fontSize: teriak ? 50 : 44, lineHeight: 1.1, padding: "22px 26px", borderRadius: 30, border: `5px solid ${W.malam}`, textAlign: "center" }}>{teks}</div>
+      <div style={{ background: teriak ? W.kuning : W.putih, color: W.malam, fontFamily: DISPLAY, fontSize: teriak ? 58 : 50, textTransform: "uppercase", letterSpacing: 0.5, lineHeight: 1.1, padding: "22px 26px", borderRadius: 30, border: `5px solid ${W.malam}`, textAlign: "center" }}>{teks}</div>
       <div style={{ position: "absolute", bottom: -34, [ekor === "kiri" ? "left" : "right"]: 60, width: 0, height: 0, borderLeft: "22px solid transparent", borderRight: "22px solid transparent", borderTop: `40px solid ${W.malam}` }} />
     </div>
   );
 };
 
 export const Label: React.FC<{ teks: string; x: number; y: number; warna?: string }> = ({ teks, x, y, warna = W.putih }) => (
-  <div style={{ position: "absolute", left: x, top: y, fontFamily: FONT, fontWeight: 800, fontSize: 30, color: warna, background: "rgba(14,20,36,.72)", padding: "8px 16px", borderRadius: 12, letterSpacing: 0.5 }}>{teks}</div>
+  <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "center", gap: 14, fontFamily: DATA, fontWeight: 700, fontSize: 28, color: warna, letterSpacing: 4, textTransform: "uppercase" }}><div style={{ width: 54, height: 4, background: warna, borderRadius: 2 }} />{teks}</div>
 );

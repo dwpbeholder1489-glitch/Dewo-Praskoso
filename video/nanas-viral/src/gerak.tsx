@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { AMAN, FONT, W } from "./tema";
+import { AMAN, DATA, DISPLAY, W } from "./tema";
 
 /** Detik absolut → frame relatif adegan (adegan dimulai di `mulai` detik). */
 export const SceneCtx = React.createContext(0);
@@ -73,7 +73,7 @@ export const KataBesar: React.FC<{ dari: number; teks: string; y: number; warna?
   const p = usePegas(dari, 8, 200);
   if (f < dari) return null;
   return (
-    <div style={{ position: "absolute", left: AMAN.kiri - 20, right: AMAN.kanan - 20, top: y, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: ukuran, lineHeight: 0.95, color: warna, letterSpacing: -3, whiteSpace: "pre-line", WebkitTextStroke: `6px ${W.malam}`, paintOrder: "stroke fill", textShadow: "0 10px 0 rgba(0,0,0,.4)", transform: `scale(${0.3 + 0.7 * p}) rotate(${miring}deg)` }}>
+    <div style={{ position: "absolute", left: AMAN.kiri - 20, right: AMAN.kanan - 20, top: y, textAlign: "center", fontFamily: DISPLAY, fontSize: ukuran * 1.05, lineHeight: 0.92, color: warna, letterSpacing: 1, textTransform: "uppercase", whiteSpace: "pre-line", WebkitTextStroke: `8px ${W.malam}`, paintOrder: "stroke fill", textShadow: "0 10px 0 rgba(0,0,0,.4)", transform: `scale(${0.3 + 0.7 * p}) rotate(${miring}deg)` }}>
       {teks}
     </div>
   );
@@ -81,8 +81,8 @@ export const KataBesar: React.FC<{ dari: number; teks: string; y: number; warna?
 
 /** Chip berisi teks (+ centang / silang). */
 export const Chip: React.FC<{ teks: string; tanda?: "ya" | "tidak" | null; warna?: string; ukuran?: number; coret?: boolean }> = ({ teks, tanda = null, warna = W.putih, ukuran = 40, coret = false }) => (
-  <div style={{ display: "inline-flex", alignItems: "center", gap: 14, fontFamily: FONT, fontWeight: 800, fontSize: ukuran, color: warna, background: "rgba(14,20,36,.88)", border: `3px solid ${tanda === "ya" ? W.kuning : tanda === "tidak" ? W.magenta : "rgba(255,255,255,.18)"}`, borderRadius: 22, padding: "12px 22px", whiteSpace: "nowrap" }}>
-    {tanda && <span style={{ color: tanda === "ya" ? W.kuning : W.magenta, fontWeight: 900 }}>{tanda === "ya" ? "✓" : "✗"}</span>}
+  <div style={{ display: "inline-flex", alignItems: "center", gap: 14, fontFamily: DATA, fontWeight: 700, fontSize: ukuran, color: warna, background: "linear-gradient(160deg, rgba(36,49,84,.94), rgba(14,20,36,.94))", border: `2px solid ${tanda === "ya" ? W.kuning : tanda === "tidak" ? W.magenta : "rgba(255,255,255,.16)"}`, borderRadius: 18, padding: "12px 24px", whiteSpace: "nowrap", letterSpacing: -0.5, boxShadow: "0 14px 30px rgba(0,0,0,.35)" }}>
+    {tanda && <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: ukuran * 1.05, height: ukuran * 1.05, borderRadius: ukuran, background: tanda === "ya" ? W.kuning : W.magenta, color: W.malam, fontSize: ukuran * 0.62, fontWeight: 700 }}>{tanda === "ya" ? "✓" : "✕"}</span>}
     <span style={{ textDecoration: coret ? "line-through" : undefined, textDecorationThickness: 5 }}>{teks}</span>
   </div>
 );

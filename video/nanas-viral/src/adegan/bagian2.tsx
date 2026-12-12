@@ -1,38 +1,29 @@
-import React from "react";
-import { interpolate, staticFile, useCurrentFrame } from "remotion";
-import { Benda, Gelap, Gelembung, Label, Latar, Tokoh } from "../komponen";
-import { Chip, Guncang, KataBesar, Ledak, Muncul, PunchIn, useAt, usePegas } from "../gerak";
-import { AMAN, FONT, W } from "../tema";
+import { AbsoluteFill, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { Benda, Gelap, Gelembung, Latar, Tokoh } from "../komponen";
+import { Chip, Guncang, KataBesar, Muncul, PunchIn, useAt, usePegas } from "../gerak";
+import { Bilah, Donat, GarisWaktu, GrafikGaris, Hitung, KartuData, Kinetik, LabelSimulasi, Panel, Tag } from "../mg";
+import { AMAN, DATA, DISPLAY, W } from "../tema";
 
-// 15 — Lalu zaman berubah (penghitung tahun)
-export const A_Zaman = () => {
-  const f = useCurrentFrame();
-  const th = Math.round(interpolate(f, [4, 40], [1750, 2026], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
-  return (
-    <Gelap>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 560, textAlign: "center", fontFamily: FONT }}>
-        <div style={{ fontSize: 44, fontWeight: 800, color: W.abu, letterSpacing: 4 }}>ZAMAN BERUBAH</div>
-        <div style={{ fontSize: 230, fontWeight: 900, color: W.kuning, letterSpacing: -6, fontVariantNumeric: "tabular-nums" }}>{th}</div>
-      </div>
-    </Gelap>
-  );
-};
+const Atas = () => <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(7,10,20,.88) 0%, rgba(7,10,20,0) 42%)" }} />;
 
-// 16 — budidaya, transportasi, perdagangan
+// 15 — Lalu zaman berubah (garis waktu)
+export const A_Zaman = () => (
+  <Gelap>
+    <Tag teks="Zaman berubah" dari={0} x={AMAN.kiri} y={AMAN.atas + 20} />
+    <GarisWaktu dari={0} durasi={44} x={AMAN.kiri + 20} y={560} lebar={820} awal={1700} akhir={2026} titik={[1700, 1800, 1900, 2026]} />
+  </Gelap>
+);
+
+// 16 — budidaya, transportasi, perdagangan → harga jatuh
 export const A_Dagang = () => {
   const at = useAt();
   return (
     <Gelap>
-      <Muncul dari={at(54.2)} style={{ left: 60, top: 300 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          {[0, 1, 2].map((i) => <img key={i} src={staticFile("3d/nanas.png")} style={{ width: 170 }} />)}
-        </div>
-      </Muncul>
-      <Muncul dari={at(54.3)} style={{ left: 640, top: 380 }}><Chip teks="Budidaya" tanda="ya" /></Muncul>
-      <Benda nama="truk" x={420} y={760} lebar={620} masuk={at(55.9)} />
-      <Muncul dari={at(56.0)} style={{ left: 700, top: 720 }}><Chip teks="Transportasi" tanda="ya" /></Muncul>
-      <Benda nama="tumpukan_dus" x={640} y={1080} lebar={460} masuk={at(57.6)} />
-      <Muncul dari={at(57.6)} style={{ left: AMAN.kiri, top: 1060 }}><Chip teks="Perdagangan" tanda="ya" /></Muncul>
+      <Kinetik teks="Harga nanas *jatuh*" dari={2} y={250} ukuran={110} />
+      <GrafikGaris dari={4} durasi={at(58.6) - 12} x={AMAN.kiri + 30} y={520} lebar={800} tinggi={560} judul="Harga nanas · ilustrasi" max={110}
+        seri={[{ nilai: [100, 97, 90, 72, 50, 32, 20, 12, 8, 6], warna: W.kuning }]} sumbuX={["1700", "1800", "1900", "2026"]}
+        catatan={[[2, "🌱 Budidaya", at(54.4), 0], [5, "🚚 Transportasi", at(56.0)], [8, "🛒 Perdagangan", at(57.6)]]} />
+      <LabelSimulasi y={1250} teks="ILUSTRASI · BUKAN DATA SEJARAH" />
     </Gelap>
   );
 };
@@ -40,35 +31,39 @@ export const A_Dagang = () => {
 // 17 — dulu simbol kemewahan (nampan perak)
 export const A_Dulu = () => (
   <Latar nama="meja_nanas" skala={1.08} zoom={0.04} asal="50% 45%">
-    <Label teks="DULU" x={AMAN.kiri} y={AMAN.atas + 10} warna={W.kuning} />
+    <Atas />
+    <Tag teks="Dulu" dari={2} x={AMAN.kiri} y={AMAN.atas + 20} />
+    <Kinetik teks={"_Simbol_\n_kemewahan_"} dari={4} y={290} ukuran={150} gaya="serif" aksen={W.putih} tinggiBaris={0.95} />
   </Latar>
 );
 
 // 18 — sekarang dipotong abang rujak
 export const A_Abang = () => (
   <Gelap>
-    <Label teks="SEKARANG" x={AMAN.kiri} y={AMAN.atas + 10} warna={W.kuning} />
-    <Benda nama="gerobak_rujak" x={640} y={820} lebar={900} />
-    <Tokoh nama="abang_nanas_senyum" x={230} kaki={1250} tinggi={560} kedip />
+    <Tag teks="Sekarang" dari={0} x={AMAN.kiri} y={AMAN.atas + 20} />
+    <Kinetik teks={"Dipotong di\n*pinggir jalan*"} dari={4} y={290} ukuran={110} />
+    <Benda nama="gerobak_rujak" x={650} y={900} lebar={820} />
+    <Tokoh nama="abang_nanas_senyum" x={230} kaki={1280} tinggi={520} kedip />
   </Gelap>
 );
 
-// 19 — dari simbol kekayaan → teman sambal kacang
+// 19 — dari simbol kekayaan → teman sambal kacang (+ status sosial anjlok)
 export const A_Karier = () => {
   const at = useAt();
   const Kotak: React.FC<{ nama: string; judul: string; dari: number; x: number }> = ({ nama, judul, dari, x }) => (
-    <Muncul dari={dari} style={{ left: x, top: 420 }}>
-      <div style={{ width: 380, borderRadius: 30, overflow: "hidden", border: `5px solid ${W.putih}`, background: "#16213B" }}>
-        <img src={staticFile(`3d/${nama}.png`)} style={{ width: 380, height: 420, objectFit: "cover" }} />
-        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: W.putih, padding: "14px 18px", textAlign: "center" }}>{judul}</div>
+    <Muncul dari={dari} style={{ left: x, top: 300 }}>
+      <div style={{ width: 380, borderRadius: 30, overflow: "hidden", border: "3px solid rgba(255,255,255,.2)", background: "#16213B", boxShadow: "0 24px 60px rgba(0,0,0,.45)" }}>
+        <img src={staticFile(`3d/${nama}.png`)} style={{ width: 380, height: 400, objectFit: "cover" }} />
+        <div style={{ fontFamily: DISPLAY, fontSize: 40, color: W.putih, padding: "14px 18px", textAlign: "center", textTransform: "uppercase" }}>{judul}</div>
       </div>
     </Muncul>
   );
   return (
     <Gelap>
       <Kotak nama="meja_nanas" judul="Simbol kekayaan" dari={at(65.6)} x={70} />
-      <Muncul dari={at(66.6)} style={{ left: 478, top: 600 }}><div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 90, color: W.kuning }}>→</div></Muncul>
+      <Muncul dari={at(66.6)} style={{ left: 474, top: 480 }}><div style={{ fontFamily: DISPLAY, fontSize: 100, color: W.kuning }}>→</div></Muncul>
       <Kotak nama="gerobak_rujak" judul="Teman sambal kacang" dari={at(67.2)} x={590} />
+      <Bilah dari={at(66.0)} x={AMAN.kiri} y={940} lebar={850} label="Status sosial nanas" nilai={96} ke={4} warna={W.magenta} durasi={50} />
     </Gelap>
   );
 };
@@ -79,9 +74,9 @@ export const A_Tragis = () => {
   return (
     <Gelap>
       <PunchIn dari={0} ke={1.06}>
-        <Benda nama="nanas_sedih" x={540} y={820} lebar={760} />
+        <Benda nama="nanas_sedih" x={540} y={860} lebar={720} />
       </PunchIn>
-      <KataBesar dari={at(69.9)} teks="TRAGIS." y={380} />
+      <KataBesar dari={at(69.9)} teks="TRAGIS." y={320} />
     </Gelap>
   );
 };
@@ -94,46 +89,37 @@ export const A_Langka = () => {
   const f = useCurrentFrame();
   return (
     <Gelap>
-      <Muncul dari={2} style={{ left: AMAN.kiri, right: AMAN.kanan, top: 300 }}>
-        <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 64, color: W.putih }}>Nanasnya nggak berubah.</div>
-      </Muncul>
+      <Kinetik teks={"Nanasnya\n_nggak berubah._"} dari={2} y={260} ukuran={110} keluarDi={at(73.4)} />
       {f >= at(73.6) && (
-        <div style={{ position: "absolute", left: 120, right: 120, top: 470, borderRadius: 40, background: "#16213B", border: `5px solid ${W.kuning}`, transform: `perspective(1600px) rotateY(${putar}deg)`, padding: 50, fontFamily: FONT }}>
-          <div style={{ fontSize: 34, fontWeight: 800, color: W.abu, letterSpacing: 3 }}>YANG BERUBAH</div>
-          <div style={{ fontSize: 108, fontWeight: 900, color: W.kuning, letterSpacing: -3, lineHeight: 1.05 }}>KELANGKAAN</div>
-          <div style={{ fontSize: 40, fontWeight: 600, color: W.putih, marginTop: 20, lineHeight: 1.3 }}>Seberapa susah sesuatu didapat.</div>
+        <div style={{ position: "absolute", left: 90, right: 150, top: 300, borderRadius: 36, background: "linear-gradient(160deg, rgba(36,49,84,.95), rgba(16,23,42,.95))", border: `3px solid ${W.kuning}`, transform: `perspective(1600px) rotateY(${putar}deg)`, padding: "44px 46px", boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
+          <div style={{ fontFamily: DATA, fontSize: 28, fontWeight: 700, color: W.kuning, letterSpacing: 4 }}>ISTILAH · /ke·lang·ka·an/</div>
+          <div style={{ fontFamily: DISPLAY, fontSize: 150, color: W.putih, lineHeight: 1, marginTop: 10, textTransform: "uppercase" }}>Kelangkaan</div>
+          <div style={{ fontFamily: DATA, fontSize: 40, fontWeight: 500, color: W.abu, marginTop: 18, lineHeight: 1.3 }}>Seberapa <span style={{ color: W.putih, fontWeight: 700 }}>susah</span> sesuatu didapat.</div>
+          <div style={{ display: "flex", gap: 40, marginTop: 34, fontFamily: DATA, fontWeight: 700, fontSize: 28, color: W.abu }}>
+            <div>LANGKA <span style={{ color: W.kuning, fontSize: 40 }}>● ●</span></div>
+            <div>MELIMPAH <span style={{ color: W.abu, fontSize: 40, letterSpacing: -6 }}>●●●●●●●</span></div>
+          </div>
         </div>
       )}
-      <Benda nama="nanas" x={540} y={1130} lebar={300} />
+      <Benda nama="nanas" x={540} y={1110} lebar={300} />
     </Gelap>
   );
 };
 
-// 23–25 — siklus: langka → semua pengen; semua punya → nggak menarik
+// 23–25 — siklus: langka → semua pengen; semua punya → nggak menarik (grafik dua garis)
 export const A_Siklus = () => {
   const at = useAt();
-  const f = useCurrentFrame();
-  const fase2 = f >= at(82.9);
-  const bar = (v: number, warna: string, label: string) => (
-    <div style={{ display: "flex", alignItems: "center", gap: 20, marginBottom: 26 }}>
-      <div style={{ width: 300, fontSize: 38, fontWeight: 800, color: W.abu, textAlign: "right" }}>{label}</div>
-      <div style={{ width: 460, height: 56, borderRadius: 28, background: "#22304F", overflow: "hidden" }}>
-        <div style={{ width: `${v}%`, height: "100%", background: warna, borderRadius: 28 }} />
-      </div>
-    </div>
-  );
-  const t1 = interpolate(f, [at(76.5), at(79.5)], [10, 92], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const t2 = interpolate(f, [at(83.0), at(85.5)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const ada = fase2 ? 10 + 82 * t2 : 12;
-  const mau = fase2 ? 92 - 80 * t2 : t1;
   return (
     <Gelap>
-      <div style={{ position: "absolute", left: 40, top: 360, fontFamily: FONT }}>
-        <div style={{ fontSize: 54, fontWeight: 900, color: W.putih, marginLeft: 60, marginBottom: 50 }}>{fase2 ? "Semua orang punya…" : "Susah didapat…"}</div>
-        {bar(ada, W.abu, "Yang punya")}
-        {bar(mau, mau > 50 ? W.kuning : W.magenta, "Keinginan")}
-      </div>
-      <Benda nama={fase2 ? "nanas_sedih" : "nanas_sombong"} x={540} y={1080} lebar={380} />
+      <Kinetik teks={"Susah didapat\n= *makin dicari*"} dari={at(76.3)} y={250} ukuran={100} keluarDi={at(82.7)} />
+      <Kinetik teks={"Semua punya\n= _membosankan_"} dari={at(83.0)} y={250} ukuran={100} />
+      <GrafikGaris dari={at(76.2)} durasi={at(85.4) - at(76.2)} x={AMAN.kiri + 30} y={590} lebar={800} tinggi={500} max={135}
+        seri={[
+          { nilai: [20, 45, 75, 96, 90, 62, 32, 12], warna: W.kuning, label: "Daya tarik" },
+          { nilai: [2, 4, 8, 16, 32, 58, 82, 96], warna: "#7DD3FC", label: "Yang sudah punya", isi: false, putus: true },
+        ]}
+        sumbuX={["Langka", "", "", "Melimpah"]} 
+        catatan={[[3, "Semua pengen punya", at(80.7)], [7, "Nggak menarik lagi", at(84.0)]]} />
     </Gelap>
   );
 };
@@ -141,26 +127,23 @@ export const A_Siklus = () => {
 // 26 — penyakit yang sama → pemilik bisnis (pindah ke toko)
 export const A_Penyakit = () => (
   <Latar nama="latar_toko" skala={1.05} zoom={0.08}>
-    <Muncul dari={8} style={{ left: AMAN.kiri, right: AMAN.kanan, top: 360 }}>
-      <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 80, color: W.putih, background: "rgba(14,20,36,.85)", borderRadius: 30, padding: "20px 30px" }}>Penyakit yang sama…</div>
-    </Muncul>
+    <Atas />
+    <Tag teks="Pemilik bisnis" dari={2} x={AMAN.kiri} y={AMAN.atas + 20} />
+    <Kinetik teks={"Penyakit\nyang _sama…_"} dari={6} y={290} ukuran={140} />
   </Latar>
 );
 
-// 27–30 — nemu produk viral: antre, stok habis, margin gede
+// 27–30 — nemu produk viral: antre, stok habis, margin gede (kartu data)
 export const A_Viral = () => {
   const at = useAt();
-  const butir: [number, string][] = [[94.4, "Pembeli antre"], [96.0, "Stok habis"], [97.6, "Margin gede"]];
   return (
-    <Latar nama="latar_toko" skala={1.06}>
-      <Tokoh nama="juragan_berdiri_senyum" x={330} kaki={1300} tinggi={620} kedip />
-      <Benda nama="produk_viral" x={790} y={820} lebar={440} masuk={at(92.2)} putar={-6} />
-      <Ledak dari={at(92.2)} x={790} y={820} r={200} garis={false} />
-      {butir.map(([t, s], i) => (
-        <Muncul key={i} dari={at(t)} style={{ left: 560, top: 360 + i * 100 }}>
-          <Chip teks={s} tanda="ya" ukuran={40} />
-        </Muncul>
-      ))}
+    <Latar nama="latar_toko" skala={1.1} blur={6} gelap={0.55}>
+      <Tag teks="Produk viral" dari={2} x={AMAN.kiri} y={AMAN.atas + 20} />
+      <Benda nama="produk_viral" x={270} y={560} lebar={400} masuk={at(92.2)} putar={-6} />
+      <KartuData dari={at(94.3)} x={500} y={300} lebar={460} label="Antrean pembeli" nilai={<><Hitung dari={at(94.3)} durasi={30} ke={87} /> orang</>} chip="▲ ramai" />
+      <KartuData dari={at(95.95)} x={500} y={560} lebar={460} label="Sisa stok" nilai={<Hitung dari={at(95.95)} durasi={22} awal={240} ke={0} format={(n) => (n < 1 ? "HABIS" : `${Math.round(n)} pcs`)} />} chip="⚠ habis" chipWarna={W.magenta} />
+      <KartuData dari={at(97.55)} x={500} y={820} lebar={460} label="Margin" nilai={<><Hitung dari={at(97.55)} durasi={20} ke={40} />%</>} chip="▲ gede" />
+      <LabelSimulasi x={500} y={1100} teks="ANGKA SIMULASI" />
     </Latar>
   );
 };
@@ -170,10 +153,13 @@ export const A_Insting = () => {
   const at = useAt();
   return (
     <PunchIn dari={at(100.5)} ke={1.07} asal="40% 50%">
-      <Latar nama="latar_toko" skala={1.1} blur={3} gelap={0.25}>
-        <Tokoh nama="juragan_kacamata_pamer_senyum" x={420} kaki={1330} tinggi={760} />
-        <Muncul dari={at(100.6)} style={{ left: 520, top: 380 }}>
-          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 52, color: W.malam, background: W.kuning, padding: "12px 22px", borderRadius: 18, transform: "rotate(5deg)" }}>INSTING BISNIS 💯</div>
+      <Latar nama="latar_toko" skala={1.1} blur={4} gelap={0.4}>
+        <Tokoh nama="juragan_kacamata_pamer_senyum" x={330} kaki={1330} tinggi={720} />
+        <Panel dari={at(98.9)} x={536} y={396} lebar={468} tinggi={270} />
+        <Bilah dari={at(99.0)} x={560} y={420} lebar={420} label="Lama jualan" nilai={5} teks={() => "7 hari"} warna={W.abu} />
+        <Bilah dari={at(100.6)} x={560} y={560} lebar={420} label="Percaya diri" nilai={100} warna={W.kuning} />
+        <Muncul dari={at(100.8)} style={{ left: 560, top: 720 }}>
+          <div style={{ fontFamily: DISPLAY, fontSize: 54, color: W.malam, background: W.kuning, padding: "10px 22px", borderRadius: 14, transform: "rotate(-3deg)", textTransform: "uppercase" }}>Insting: level dewa</div>
         </Muncul>
       </Latar>
     </PunchIn>
@@ -181,13 +167,17 @@ export const A_Insting = () => {
 };
 
 // 32 — supplier nawarin stok tambahan
-export const A_Supplier = () => (
-  <Gelap>
-    <Label teks="SUPPLIER DATANG" x={AMAN.kiri} y={AMAN.atas + 10} warna={W.kuning} />
-    <Benda nama="truk" x={540} y={720} lebar={880} />
-    <Benda nama="tumpukan_dus" x={540} y={1110} lebar={420} masuk={20} />
-  </Gelap>
-);
+export const A_Supplier = () => {
+  const at = useAt();
+  return (
+    <Gelap>
+      <Tag teks="Supplier datang" dari={0} x={AMAN.kiri} y={AMAN.atas + 20} />
+      <Benda nama="truk" x={540} y={620} lebar={820} />
+      <KartuData dari={at(103.6)} x={AMAN.kiri} y={900} lebar={500} label="Tawaran stok" nilai={<><Hitung dari={at(103.6)} durasi={28} ke={30} /> dus</>} chip="harga khusus 😉" />
+      <Benda nama="tumpukan_dus" x={820} y={1030} lebar={340} masuk={at(103.8)} />
+    </Gelap>
+  );
+};
 
 // 33 — "Ambil semuanya, Pak!"
 export const A_Ambil = () => {
@@ -196,66 +186,60 @@ export const A_Ambil = () => {
     <Guncang dari={at(105.6)} kuat={12}>
       <Latar nama="latar_toko" skala={1.06} gelap={0.2}>
         <Tokoh nama="juragan_tunjuk_senyum" x={380} kaki={1300} tinggi={660} cermin />
-        <Muncul dari={at(105.55)} style={{ left: 360, top: 340 }}>
-          <Gelembung teks="Ambil semuanya, Pak!" x={0} y={0} lebar={560} ekor="kiri" teriak />
+        <Muncul dari={at(105.55)} style={{ left: 360, top: 330 }}>
+          <Gelembung teks="Ambil semuanya, Pak!" x={0} y={0} lebar={580} ekor="kiri" teriak />
         </Muncul>
       </Latar>
     </Guncang>
   );
 };
 
-// 34–38 — analisis? riset? pokoknya feeling
+// 34–38 — analisis? riset? pokoknya feeling (checklist + meteran feeling)
 export const A_Feeling = () => {
   const at = useAt();
+  const baris: [number, number, string, string][] = [[107.35, 109.0, "Analisis pasar", "Nggak perlu"], [110.2, 111.4, "Riset permintaan", "Kelamaan"]];
+  const f = useCurrentFrame();
   return (
-    <Latar nama="latar_toko" skala={1.06} gelap={0.55} blur={5}>
-      <div style={{ position: "absolute", left: AMAN.kiri + 20, top: 360, display: "flex", flexDirection: "column", gap: 34 }}>
-        <Muncul dari={at(107.35)} style={{ position: "relative" }}><Chip teks="Analisis pasar?" tanda={null} ukuran={52} /></Muncul>
-        <Muncul dari={at(109.0)} style={{ position: "relative", marginLeft: 120 }}><Chip teks="Nggak perlu." tanda="tidak" warna={W.abu} ukuran={44} /></Muncul>
-        <Muncul dari={at(110.2)} style={{ position: "relative" }}><Chip teks="Riset permintaan?" tanda={null} ukuran={52} /></Muncul>
-        <Muncul dari={at(111.4)} style={{ position: "relative", marginLeft: 120 }}><Chip teks="Kelamaan." tanda="tidak" warna={W.abu} ukuran={44} /></Muncul>
+    <Gelap>
+      <Tag teks="Cara ambil keputusan" dari={2} x={AMAN.kiri} y={AMAN.atas + 20} />
+      <div style={{ position: "absolute", left: AMAN.kiri, right: AMAN.kanan, top: 300, display: "flex", flexDirection: "column", gap: 22 }}>
+        {baris.map(([t1, t2, a, b], i) => (
+          f >= at(t1) ? (
+            <Muncul key={i} dari={at(t1)} style={{ position: "relative" }} skala={false}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "22px 28px", borderRadius: 22, background: "rgba(36,49,84,.85)", border: "2px solid rgba(255,255,255,.12)" }}>
+                <span style={{ fontFamily: DATA, fontWeight: 700, fontSize: 42, color: f >= at(t2) ? W.abu : W.putih, textDecoration: f >= at(t2) ? "line-through" : undefined, textDecorationThickness: 4 }}>{a}?</span>
+                {f >= at(t2) && <span style={{ fontFamily: DATA, fontWeight: 700, fontSize: 32, color: W.malam, background: W.magenta, borderRadius: 999, padding: "6px 16px" }}>✕ {b}</span>}
+              </div>
+            </Muncul>
+          ) : null
+        ))}
       </div>
-      <Ledak dari={at(112.85)} x={540} y={1080} r={300} warna={W.kuning} garis={false} />
-      <KataBesar dari={at(112.9)} teks="FEELING ✓" y={1000} ukuran={150} />
-    </Latar>
+      <Donat dari={at(112.6)} x={540} y={900} r={190} nilai={100} label="Feeling" warna={W.kuning} />
+      <Muncul dari={at(113.0)} style={{ left: 640, top: 690 }}>
+        <div style={{ fontFamily: DISPLAY, fontSize: 52, color: W.malam, background: W.kuning, padding: "6px 18px", borderRadius: 12, transform: "rotate(8deg)", textTransform: "uppercase" }}>Pokoknya!</div>
+      </Muncul>
+    </Gelap>
   );
 };
 
 // 39 — Sebulan kemudian…
 export const A_Sebulan = () => (
   <Gelap>
-    <Muncul dari={2} style={{ left: 0, right: 0, top: 720 }} skala={false}>
-      <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 96, color: W.putih }}>
-        SEBULAN<br /><span style={{ color: W.kuning }}>KEMUDIAN…</span>
-      </div>
-    </Muncul>
+    <Kinetik teks={"Sebulan\n_kemudian…_"} dari={2} y={680} ukuran={170} rata="center" x={40} lebar={1000} jeda={5} />
   </Gelap>
 );
 
-// 40–42 — toko sebelah, harga turun, pelanggan pindah
+// 40–42 — toko sebelah, harga turun, pelanggan pindah (grafik penjualan anjlok)
 export const A_Pasar = () => {
   const at = useAt();
-  const f = useCurrentFrame();
-  const harga = interpolate(f, [at(118.3), at(119.4)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const pindah = interpolate(f, [at(120.0), at(121.8)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <Gelap>
-      <Muncul dari={0} style={{ left: AMAN.kiri, top: 300 }}><Chip teks="Toko sebelah: barang yang sama" tanda={null} ukuran={40} /></Muncul>
-      <Benda nama="produk_viral" x={330} y={680} lebar={380} />
-      <Benda nama="produk_viral" x={720} y={680} lebar={380} masuk={10} />
-      {f >= at(118.3) && (
-        <div style={{ position: "absolute", left: 160, top: 900, width: 760, height: 150 }}>
-          <svg width={760} height={150}>
-            <polyline points={`0,20 ${250 * Math.min(1, harga * 3)},${20 + 40 * Math.min(1, harga * 3)} ${760 * harga},${20 + 110 * harga}`} fill="none" stroke={W.magenta} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <div style={{ position: "absolute", right: 0, top: -20, fontFamily: FONT, fontWeight: 900, fontSize: 44, color: W.magenta }}>Harga ↓</div>
-        </div>
-      )}
-      {f >= at(120.0) && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: 1100, textAlign: "center", opacity: pindah, fontFamily: FONT, fontWeight: 800, fontSize: 40, color: W.putih }}>
-          Pelanggan → <span style={{ color: W.kuning }}>barang viral berikutnya</span>
-        </div>
-      )}
+      <Kinetik teks="Penjualan *anjlok*" dari={2} y={250} ukuran={110} />
+      <GrafikGaris dari={4} durasi={at(121.8) - 12} x={AMAN.kiri + 30} y={520} lebar={800} tinggi={560} judul="Penjualan per minggu · simulasi" max={270}
+        seri={[{ nilai: [30, 90, 150, 190, 175, 120, 70, 35, 14], warna: W.magenta }]} sumbuX={["Mg 1", "Mg 3", "Mg 5", "Mg 7", "Mg 9"]}
+        nilaiUjung={(v) => `${Math.round(v)} pcs`}
+        catatan={[[4, "🏪 Toko sebelah ikut jual", at(116.0)], [6, "🏷️ Harga turun", at(118.3)], [8, "🏃 Pelanggan pindah", at(120.0)]]} />
+      <LabelSimulasi y={1250} teks="ANGKA SIMULASI" />
     </Gelap>
   );
 };
@@ -263,13 +247,15 @@ export const A_Pasar = () => {
 // 43 — tiga puluh kardus di gudang
 export const A_Gudang = () => {
   const at = useAt();
-  const f = useCurrentFrame();
-  const n = Math.round(interpolate(f, [at(124.3), at(126.0)], [0, 30], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   return (
-    <Latar nama="gudang_museum" skala={1.12} zoom={-0.08} asal="50% 50%">
-      <Muncul dari={at(124.3)} style={{ left: AMAN.kiri, top: 320 }}>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: W.kuning, textShadow: "0 8px 0 rgba(0,0,0,.4)", fontVariantNumeric: "tabular-nums" }}>{n} <span style={{ fontSize: 60, color: W.putih }}>kardus</span></div>
-      </Muncul>
+    <Latar nama="gudang_museum" skala={1.12} zoom={-0.08} asal="50% 50%" gelap={0.25}>
+      <Atas />
+      <div style={{ position: "absolute", left: AMAN.kiri, top: 260, fontFamily: DATA, fontWeight: 700, color: W.putih, lineHeight: 1 }}>
+        <div style={{ fontSize: 28, letterSpacing: 4, color: W.kuning }}>MASIH DI GUDANG</div>
+        <div style={{ fontSize: 210, letterSpacing: -8 }}><Hitung dari={at(123.3)} durasi={at(125.8) - at(123.3)} ke={30} /><span style={{ fontFamily: DISPLAY, fontSize: 90, letterSpacing: 0, marginLeft: 20 }}>KARDUS</span></div>
+      </div>
+      <KartuData dari={at(124.6)} x={AMAN.kiri} y={1000} lebar={430} label="Uang tertahan" nilai={<span style={{ fontSize: 58 }}>Rp<Hitung dari={at(124.6)} durasi={30} ke={9} />jt</span>} chip="simulasi" chipWarna={W.abu} />
+      <KartuData dari={at(125.2)} x={540} y={1000} lebar={400} label="Habis dalam" nilai={<span style={{ fontSize: 58 }}><Hitung dari={at(125.2)} durasi={30} ke={120} /> hari</span>} chip="lambat" chipWarna={W.magenta} />
     </Latar>
   );
 };
@@ -280,17 +266,14 @@ export const A_Museum = () => {
   const f = useCurrentFrame();
   return (
     <Latar nama="gudang_museum" skala={1.04}>
+      <Atas />
       <Tokoh nama="juragan_bingung_sedih" x={820} kaki={1320} tinggi={580} kedip />
-      {f < at(130.0) && (
-        <Muncul dari={at(127.0)} style={{ left: AMAN.kiri, top: 330 }}>
-          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 96, color: W.kuning }}>SELAMAT! 🎉</div>
-        </Muncul>
-      )}
+      {f < at(130.0) && <Kinetik teks="Selamat! 🎉" dari={at(127.0)} y={280} ukuran={140} />}
       {f >= at(128.2) && f < at(130.0) && (
         <Muncul dari={at(128.2)} style={{ left: AMAN.kiri, top: 470 }}><Chip teks="Pedagang" tanda="tidak" coret ukuran={50} warna={W.abu} /></Muncul>
       )}
-      <KataBesar dari={at(130.2)} teks={"KURATOR\nMUSEUM"} y={340} ukuran={140} miring={-3} />
-      <Ledak dari={at(130.15)} x={540} y={470} r={340} warna={W.magenta} garis={false} />
+      {f >= at(130.0) && <Tag teks="Jabatan baru" dari={at(130.0)} x={AMAN.kiri} y={AMAN.atas + 20} />}
+      <KataBesar dari={at(130.2)} teks={"KURATOR\nMUSEUM"} y={320} ukuran={150} miring={-3} />
     </Latar>
   );
 };
