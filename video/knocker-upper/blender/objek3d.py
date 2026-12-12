@@ -2163,13 +2163,218 @@ for _t, _poses in {
 
 
 
+# ═══════════════════ Lapisan realistis (12 Des 2026, permintaan pemilik) ═══════════════════
+# Urutan: warna dasar → tekstur prosedural (per jenis bahan) → shading (bump, kekasaran bervariasi, oklusi sudut,
+# subsurface kulit, kilau kain) → suasana (kabut kedalaman, pendar lampu, halo lentera, bayangan lembut).
+# Semua prosedural (tanpa gambar tekstur dari luar). Koordinat = posisi dunia agar skala tekstur seragam walau kotak diskalakan.
+LEWATI = ("Teks", "Langit", "Bulan", "KacaTerang", "KacaLentera", "KacaPabrik", "Mata", "Pipi", "Mulut", "Gigi", "Alis",
+          "DalamMulut", "Kilau", "Cahaya", "Lampu", "Asap", "Bintang", "Layar", "Tinta", "Garis", "Malam", "Noda", "Jarum", "Kacang")
+JENIS = [
+    ("bata", ("Bata",)), ("genteng", ("AtapSlate", "AtapPabrik")), ("batujalan", ("Batu", "Trotoar", "Tangga", "Tanah", "ListBatu")),
+    ("lantaikayu", ("LantaiKayu",)), ("kayu", ("Kayu", "Kusen", "Ranjang", "Galah", "Pintu", "Papan", "Gerbang")),
+    ("kain", ("Baju", "Celana", "Syal", "Selimut", "Kasur", "Bantal", "Topi", "Lengan", "Kerah", "Celemek", "Rok", "Handuk", "Jilbab", "Kostum", "BolaTopi")),
+    ("kulit", ("Kulit", "Tangan")), ("rambut", ("Rambut", "Wig", "Kumis")), ("kertas", ("Kertas", "Dinding", "Sampul", "Selotip")),
+    ("logam", ("Krom", "Besi", "Logam", "Emas", "Perak")),
+]
+
+
+def _jenis(nama):
+    if any(nama.startswith(k) for k in LEWATI):
+        return None
+    for j, kunci in JENIS:
+        if any(k in nama for k in kunci):
+            return j
+    return "umum"
+
+
+def _perkaya(m):
+    j = _jenis(m.name)
+    if j is None or not m.use_nodes:
+        return
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    if bsdf is None or bsdf.inputs["Emission Strength"].default_value > 0:
+        return
+    N, L = nt.nodes, nt.links
+    bc = bsdf.inputs["Base Color"]
+    if bc.is_linked:
+        dasar = bc.links[0].from_socket
+    else:
+        rgb = N.new("ShaderNodeRGB"); rgb.outputs[0].default_value = bc.default_value; dasar = rgb.outputs[0]
+    geo = N.new("ShaderNodeNewGeometry")
+    pos = geo.outputs["Position"]
+    sep = N.new("ShaderNodeSeparateXYZ"); L.new(pos, sep.inputs[0])
+    xz = N.new("ShaderNodeCombineXYZ"); L.new(sep.outputs[0], xz.inputs[0]); L.new(sep.outputs[2], xz.inputs[1]); L.new(sep.outputs[1], xz.inputs[2])
+    xy = pos
+
+    def noise(skala, detail=6, vec=None, rough=0.55):
+        n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = skala; n.inputs["Detail"].default_value = detail
+        n.inputs["Roughness"].default_value = rough; L.new(vec or pos, n.inputs["Vector"]); return n.outputs["Fac"]
+
+    def kali(a, b, fac=1.0, mode="MULTIPLY"):
+        mx = N.new("ShaderNodeMixRGB"); mx.blend_type = mode; mx.inputs["Fac"].default_value = fac
+        L.new(a, mx.inputs["Color1"])
+        if isinstance(b, tuple): mx.inputs["Color2"].default_value = b
+        else: L.new(b, mx.inputs["Color2"])
+        return mx.outputs["Color"]
+
+    def rentang(x, a, b, c, d):
+        r = N.new("ShaderNodeMapRange"); L.new(x, r.inputs[0])
+        r.inputs[1].default_value, r.inputs[2].default_value, r.inputs[3].default_value, r.inputs[4].default_value = a, b, c, d
+        return r.outputs[0]
+
+    def abu(v):
+        c = N.new("ShaderNodeCombineColor"); L.new(v, c.inputs[0]); L.new(v, c.inputs[1]); L.new(v, c.inputs[2]); return c.outputs[0]
+
+    warna = dasar
+    tinggi = None
+    kuat = 0.08
+    rough0 = bsdf.inputs["Roughness"].default_value
+    # 1) variasi warna besar (tidak rata seperti plastik)
+    warna = kali(warna, abu(rentang(noise(3.0, 4), 0.3, 0.7, 0.9, 1.08)))
+    # 2) tekstur per jenis bahan
+    if j == "bata":
+        br = N.new("ShaderNodeTexBrick"); L.new(xz.outputs[0], br.inputs["Vector"])
+        br.inputs["Scale"].default_value = 1.0; br.inputs["Brick Width"].default_value = 0.075; br.inputs["Row Height"].default_value = 0.032
+        br.inputs["Mortar Size"].default_value = 0.0045; br.inputs["Mortar Smooth"].default_value = 0.3; br.inputs["Bias"].default_value = 0.0
+        L.new(warna, br.inputs["Color1"]); L.new(kali(warna, (0.72, 0.66, 0.62, 1)), br.inputs["Color2"])
+        br.inputs["Mortar"].default_value = (0.42, 0.39, 0.36, 1)
+        warna = br.outputs["Color"]
+        inv = N.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0; L.new(br.outputs["Fac"], inv.inputs[1])
+        tinggi = inv.outputs[0]; kuat = 0.35
+    elif j == "genteng":
+        br = N.new("ShaderNodeTexBrick"); L.new(xy, br.inputs["Vector"])
+        br.inputs["Scale"].default_value = 1.0; br.inputs["Brick Width"].default_value = 0.09; br.inputs["Row Height"].default_value = 0.045
+        br.inputs["Mortar Size"].default_value = 0.003
+        L.new(warna, br.inputs["Color1"]); L.new(kali(warna, (0.8, 0.82, 0.86, 1)), br.inputs["Color2"]); br.inputs["Mortar"].default_value = (0.05, 0.05, 0.06, 1)
+        warna = br.outputs["Color"]
+        inv = N.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0; L.new(br.outputs["Fac"], inv.inputs[1])
+        tinggi = inv.outputs[0]; kuat = 0.3
+    elif j == "batujalan":
+        vo = N.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 28; L.new(xy, vo.inputs["Vector"])
+        vo.feature = "DISTANCE_TO_EDGE"
+        warna = kali(warna, abu(rentang(noise(25, 3), 0.3, 0.7, 0.8, 1.12)))
+        tinggi = rentang(vo.outputs["Distance"], 0.0, 0.08, 0.0, 1.0); kuat = 0.4
+    elif j in ("kayu", "lantaikayu"):
+        wv = N.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = "X" if j == "kayu" else "Y"
+        wv.inputs["Scale"].default_value = 9; wv.inputs["Distortion"].default_value = 6; wv.inputs["Detail"].default_value = 3
+        L.new(pos, wv.inputs["Vector"])
+        warna = kali(warna, abu(rentang(wv.outputs["Fac"], 0.0, 1.0, 0.78, 1.1)))
+        tinggi = wv.outputs["Fac"]; kuat = 0.12
+        if j == "lantaikayu":
+            br = N.new("ShaderNodeTexBrick"); L.new(xy, br.inputs["Vector"]); br.inputs["Scale"].default_value = 1.0
+            br.inputs["Brick Width"].default_value = 0.6; br.inputs["Row Height"].default_value = 0.09; br.inputs["Mortar Size"].default_value = 0.003
+            L.new(warna, br.inputs["Color1"]); L.new(kali(warna, (0.85, 0.82, 0.8, 1)), br.inputs["Color2"]); br.inputs["Mortar"].default_value = (0.08, 0.05, 0.03, 1)
+            warna = br.outputs["Color"]
+            mx = N.new("ShaderNodeMath"); mx.operation = "SUBTRACT"; mx.inputs[0].default_value = 1.0; L.new(br.outputs["Fac"], mx.inputs[1])
+            tinggi = mx.outputs[0]; kuat = 0.25
+    elif j == "kain":
+        # serat kain halus + kerut besar
+        serat = noise(220, 2)
+        kerut = noise(18, 3, rough=0.4)
+        gab = N.new("ShaderNodeMath"); gab.operation = "MULTIPLY_ADD"; L.new(kerut, gab.inputs[0]); gab.inputs[1].default_value = 2.5; L.new(serat, gab.inputs[2])
+        tinggi = gab.outputs[0]; kuat = 0.22
+        warna = kali(warna, abu(rentang(kerut, 0.3, 0.7, 0.88, 1.05)))
+        bsdf.inputs["Sheen Weight"].default_value = 0.35
+        bsdf.inputs["Roughness"].default_value = max(rough0, 0.85)
+    elif j == "kulit":
+        bsdf.inputs["Subsurface Weight"].default_value = 0.12
+        bsdf.inputs["Subsurface Radius"].default_value = (0.02, 0.008, 0.005)
+        bsdf.inputs["Roughness"].default_value = 0.5
+        tinggi = noise(260, 3); kuat = 0.03
+    elif j == "rambut":
+        wv = N.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 160; wv.inputs["Distortion"].default_value = 2; L.new(pos, wv.inputs["Vector"])
+        tinggi = wv.outputs["Fac"]; kuat = 0.1; bsdf.inputs["Sheen Weight"].default_value = 0.2
+    elif j == "kertas":
+        tinggi = noise(180, 4); kuat = 0.05
+        warna = kali(warna, abu(rentang(noise(14, 5), 0.35, 0.75, 0.86, 1.05)))
+    elif j == "logam":
+        tinggi = noise(300, 2); kuat = 0.02
+    else:
+        tinggi = noise(150, 3); kuat = 0.04
+    # 3) shading: oklusi sudut (debu menumpuk di celah), kekasaran bervariasi, bump
+    ao = N.new("ShaderNodeAmbientOcclusion"); ao.inputs["Distance"].default_value = 0.06; ao.samples = 8
+    L.new(warna, ao.inputs["Color"])
+    warna = kali(warna, ao.outputs["Color"], 0.65, "MIX")
+    L.new(warna, bsdf.inputs["Base Color"])
+    if j not in ("kulit",):
+        L.new(rentang(noise(40, 3), 0.3, 0.7, max(0.05, bsdf.inputs["Roughness"].default_value - 0.12), min(1.0, bsdf.inputs["Roughness"].default_value + 0.12)), bsdf.inputs["Roughness"])
+    if tinggi is not None:
+        bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = kuat; bp.inputs["Distance"].default_value = 0.004
+        L.new(tinggi, bp.inputs["Height"]); L.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
+
+
+# suasana per latar: (warna kabut, kekuatan, mulai, kedalaman, pendar)
+SUASANA = {
+    "jalan_inggris": ((0.06, 0.09, 0.18), 0.42, 2.2, 6.0, 1.0),
+    "jendela_malam": ((0.06, 0.09, 0.18), 0.3, 0.9, 3.5, 1.0),
+    "pabrik19": ((0.92, 0.68, 0.55), 0.5, 2.0, 7.0, 0.6),
+    "kamar_tidur": ((0.10, 0.12, 0.22), 0.25, 1.4, 3.5, 0.8),
+    "kamar_bangun": ((0.10, 0.12, 0.22), 0.25, 1.4, 3.5, 0.8),
+    "latar_toko": ((0.92, 0.9, 0.86), 0.25, 2.0, 6.0, 0.4),
+}
+
+
+def _halo_lampu():
+    """Halo volumetrik kecil di sekitar setiap lampu titik (lentera) — murah karena hanya bola kecil."""
+    for l in [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "POINT"]:
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.32, location=l.location, segments=24, ring_count=12)
+        b = bpy.context.active_object; b.name = "HaloLampu"
+        m = bpy.data.materials.new("VolHalo"); m.use_nodes = True
+        nt = m.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
+        v = nt.nodes.new("ShaderNodeVolumePrincipled"); v.inputs["Density"].default_value = 0.9
+        v.inputs["Color"].default_value = (1.0, 0.8, 0.6, 1)
+        gr = nt.nodes.new("ShaderNodeTexGradient"); gr.gradient_type = "SPHERICAL"
+        tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], gr.inputs["Vector"])
+        mm = nt.nodes.new("ShaderNodeMath"); mm.operation = "POWER"; mm.inputs[1].default_value = 2.0
+        nt.links.new(gr.outputs["Fac"], mm.inputs[0]); nt.links.new(mm.outputs[0], v.inputs["Density"])
+        nt.links.new(v.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
+        b.data.materials.append(m)
+
+
+def realistis(sc, nama):
+    for m in list(bpy.data.materials):
+        try:
+            _perkaya(m)
+        except Exception as e:  # satu material gagal tidak boleh menghentikan render
+            print("lewati material", m.name, e)
+    for o in bpy.data.objects:  # bayangan lebih lembut & alami
+        if o.type == "LIGHT":
+            if o.data.type == "SUN": o.data.angle = math.radians(4)
+            if o.data.type == "AREA": o.data.size = max(o.data.size, 1.0)
+    sc.cycles.max_bounces = 6
+    sua = SUASANA.get(nama)
+    if not sua:
+        return
+    warna, kuat, mulai, dalam, pendar = sua
+    sc.render.film_transparent = False
+    _halo_lampu()
+    vl = sc.view_layers[0]; vl.use_pass_mist = True
+    sc.world.mist_settings.start = mulai; sc.world.mist_settings.depth = dalam; sc.world.mist_settings.falloff = "QUADRATIC"
+    sc.use_nodes = True
+    nt = sc.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    rl = nt.nodes.new("CompositorNodeRLayers")
+    kali_m = nt.nodes.new("CompositorNodeMath"); kali_m.operation = "MULTIPLY"; kali_m.inputs[1].default_value = kuat
+    nt.links.new(rl.outputs["Mist"], kali_m.inputs[0])
+    mx = nt.nodes.new("CompositorNodeMixRGB"); nt.links.new(kali_m.outputs[0], mx.inputs[0])
+    nt.links.new(rl.outputs["Image"], mx.inputs[1]); mx.inputs[2].default_value = warna + (1,)
+    gl = nt.nodes.new("CompositorNodeGlare"); gl.glare_type = "FOG_GLOW"; gl.quality = "HIGH"; gl.threshold = 0.9; gl.size = 8
+    gl.mix = -1 + 0.35 * pendar
+    nt.links.new(mx.outputs[0], gl.inputs[0])
+    out = nt.nodes.new("CompositorNodeComposite"); nt.links.new(gl.outputs[0], out.inputs[0])
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     samples, res, names = 48, 1080, []
+    REAL = [False]
     i = 0
     while i < len(argv):
         if argv[i] == "--sampel":
             samples = int(argv[i + 1]); i += 2
+        elif argv[i] == "--realistis":
+            REAL[0] = True; i += 1
         elif argv[i] == "--ukuran":
             res = int(argv[i + 1]); i += 2
         else:
@@ -2180,6 +2385,8 @@ def main():
         w, h = SCENES[name](res)
         sc.render.resolution_x, sc.render.resolution_y = w, h
         sc.cycles.samples = samples
+        if REAL[0]:
+            realistis(sc, name)
         sc.render.filepath = os.path.join(OUT, name + ".png")
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + ".blend"))
         bpy.ops.render.render(write_still=True)

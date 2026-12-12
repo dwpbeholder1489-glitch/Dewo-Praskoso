@@ -94,3 +94,40 @@ export const Sejarah: React.FC<{ children: React.ReactNode; kuat?: number }> = (
 export const Tudung: React.FC<{ sampai?: number; kuat?: number }> = ({ sampai = 45, kuat = 0.8 }) => (
   <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(7,10,20,${kuat}) 0%, rgba(7,10,20,0) ${sampai}%)` }} />
 );
+
+/** Kabut tanah bergerak pelan (lapisan gumpalan gradasi, tanpa blur agar render ringan). */
+export const Kabut: React.FC<{ warna?: string; kuat?: number; atas?: number }> = ({ warna = "170,185,215", kuat = 0.22, atas = 900 }) => {
+  const f = useCurrentFrame();
+  const gumpal = [
+    { x: -200, y: atas + 120, w: 900, h: 320, v: 0.6 },
+    { x: 400, y: atas + 40, w: 1000, h: 380, v: -0.45 },
+    { x: 100, y: atas + 260, w: 1200, h: 360, v: 0.35 },
+    { x: 700, y: atas + 200, w: 800, h: 300, v: -0.7 },
+  ];
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
+      {gumpal.map((g, i) => {
+        const x = ((g.x + f * g.v + 1600) % 2200) - 600;
+        const o = kuat * (0.75 + 0.25 * Math.sin(f / 40 + i));
+        return <div key={i} style={{ position: "absolute", left: x, top: g.y, width: g.w, height: g.h, borderRadius: "50%", background: `radial-gradient(closest-side, rgba(${warna},${o}), rgba(${warna},0))` }} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/** Debu/partikel melayang di cahaya (posisi semu-acak tetap, gerak lambat). */
+export const Debu: React.FC<{ n?: number; warna?: string; x?: number; y?: number; lebar?: number; tinggi?: number }> = ({ n = 26, warna = "255,230,180", x = 0, y = 300, lebar = 1080, tinggi = 1000 }) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {Array.from({ length: n }).map((_, i) => {
+        const a = (i * 97.13) % 1, b = (i * 57.71) % 1, c = (i * 31.7) % 1;
+        const px = x + ((a * lebar + Math.sin(f / (50 + c * 40) + i) * 30 + f * 0.15 * (c - 0.5)) % lebar);
+        const py = y + ((b * tinggi - f * (0.2 + c * 0.4) + tinggi * 10) % tinggi);
+        const r = 2 + c * 4;
+        const o = 0.25 + 0.35 * Math.abs(Math.sin(f / 30 + i));
+        return <div key={i} style={{ position: "absolute", left: px, top: py, width: r * 2, height: r * 2, borderRadius: r, background: `rgba(${warna},${o})`, boxShadow: `0 0 ${r * 3}px rgba(${warna},${o * 0.6})` }} />;
+      })}
+    </AbsoluteFill>
+  );
+};

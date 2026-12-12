@@ -2,7 +2,7 @@ import { interpolate, useCurrentFrame } from "remotion";
 import { Benda, Gelap, Latar, Tokoh } from "../komponen";
 import { Chip, Guncang, KataBesar, Ledak, Muncul, useAt } from "../gerak";
 import { Bilah, Kinetik, LabelSimulasi, Panel, Stabilo, Tag } from "../mg";
-import { Kacang, Sejarah, Stempel, Tudung } from "../ku";
+import { Debu, Kabut, Kacang, Sejarah, Stempel, Tudung } from "../ku";
 import { AMAN, DATA, DISPLAY, W } from "../tema";
 
 const klem = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -88,6 +88,8 @@ export const A_Inggris = () => {
   return (
     <Sejarah kuat={0.45}>
       <Latar nama="jalan_inggris" skala={1.03} zoom={0.1} asal="50% 60%">
+        <Kabut />
+        <Debu x={560} y={500} lebar={420} tinggi={600} n={18} />
         <Tudung sampai={50} />
         <Tag teks="Inggris · 1800-an" dari={at(17.7)} x={AMAN.kiri} y={AMAN.atas + 20} />
         <Kinetik teks={"_Abad_\n_ke-19._"} dari={at(18.0)} y={300} ukuran={200} gaya="serif" tinggiBaris={0.92} aksen={W.putih} />
@@ -102,6 +104,7 @@ export const A_Revolusi = () => {
   return (
     <Sejarah kuat={0.3}>
       <Latar nama="pabrik19" skala={1.02} zoom={0.08}>
+        <Kabut warna="240,200,175" kuat={0.25} atas={1000} />
         <Tudung sampai={40} />
         <Tag teks="Revolusi industri" dari={at(19.9)} x={AMAN.kiri} y={AMAN.atas + 20} />
         <Kinetik teks={"Pabrik di mana-mana."} dari={at(20.2)} y={300} ukuran={96} />
@@ -118,6 +121,7 @@ export const A_TepatWaktu = () => {
   return (
     <Sejarah kuat={0.25}>
       <Latar nama="pabrik19" skala={1.12} zoom={0.04} asal="50% 80%" gelap={0.25}>
+        <Kabut warna="240,200,175" kuat={0.22} atas={1000} />
         <Tudung sampai={40} />
         <Kinetik teks="Harus *tepat waktu.*" dari={at(23.0)} y={260} ukuran={104} />
         <Muncul dari={at(23.4)} style={{ left: AMAN.kiri, top: 420 }}>
@@ -184,6 +188,7 @@ export const A_Profesi = () => {
   return (
     <Sejarah kuat={0.2}>
       <Latar nama="jalan_inggris" skala={1.1} zoom={0.05} gelap={0.35}>
+        <Kabut />
         <Tudung sampai={50} kuat={0.85} />
         <Tag teks="Nama profesinya" dari={at(39.5)} x={AMAN.kiri} y={AMAN.atas + 20} />
         <Muncul dari={at(40.0)} style={{ left: 0, right: 0, top: 290 }} skala>
@@ -205,6 +210,8 @@ export const A_Keliling = () => {
   return (
     <Sejarah kuat={0.25}>
       <Latar nama="jalan_inggris" skala={1.0} zoom={0.04}>
+        <Kabut />
+        <Debu x={560} y={500} lebar={420} tinggi={600} n={18} />
         <Tudung sampai={40} />
         <Kinetik teks={"Rumah ke rumah,\n*ketuk jendela.*"} dari={at(42.6)} y={250} ukuran={92} />
         <div style={{ position: "absolute", left: AMAN.kiri, top: 470, display: "flex", gap: 18 }}>
@@ -226,6 +233,7 @@ export const A_Kacang = () => {
   return (
     <Sejarah kuat={0.15}>
       <Latar nama="jendela_malam" skala={1.02} zoom={0.05}>
+        <Kabut kuat={0.16} />
         <Tudung sampai={38} />
         <Tag teks="Versi hemat tenaga" dari={at(47.8)} x={AMAN.kiri} y={AMAN.atas + 20} />
         <Kinetik teks="Peluru: *kacang polong.*" dari={at(48.6)} y={300} ukuran={86} />
@@ -245,6 +253,7 @@ export const A_Mimpi = () => {
   return (
     <Guncang dari={at(56.4)} kuat={18}>
       <Latar nama="kamar_tidur" skala={1.04} zoom={0.06} gelap={0.1}>
+        <Debu x={700} y={150} lebar={380} tinggi={700} n={16} warna="200,215,255" />
         <Tudung sampai={30} />
         <div style={{ opacity: mimpiHilang }}>
           <Muncul dari={at(52.7)} style={{ left: 120, top: 280 }}>

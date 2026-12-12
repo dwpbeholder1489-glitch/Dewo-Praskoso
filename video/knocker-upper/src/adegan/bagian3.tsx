@@ -2,7 +2,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Benda, Gelap, Gelembung, Latar, Tokoh } from "../komponen";
 import { Chip, Guncang, KataBesar, Muncul, useAt } from "../gerak";
 import { Bilah, Donat, GrafikGaris, Hitung, Kinetik, LabelSimulasi, Panel, Tag } from "../mg";
-import { BarisBanding, KepalaBanding, Sejarah, Stempel, Tudung } from "../ku";
+import { BarisBanding, Debu, Kabut, KepalaBanding, Sejarah, Stempel, Tudung } from "../ku";
 import { LayarPrasara } from "../LayarPrasara";
 import { AMAN, DATA, DISPLAY, W } from "../tema";
 
@@ -273,6 +273,7 @@ export const A_Bangunin = () => {
   return (
     <Sejarah kuat={0.25}>
       <Latar nama="jalan_inggris" skala={1.06} zoom={0.06} gelap={0.2}>
+        <Kabut />
         <Tudung sampai={45} />
         <Kinetik teks={"Jangan sibuk\n*bangunin orang lain…*"} dari={at(195.4)} y={260} ukuran={96} />
         <Tokoh nama="knocker_galah_senyum" x={430} kaki={1270} tinggi={580} kedip />
@@ -288,6 +289,7 @@ export const A_Ketiduran = () => {
   const z = (i: number) => (f - at(199.0) - i * 10) / 40;
   return (
     <Latar nama="kamar_tidur" skala={1.12} zoom={0.06} asal="60% 50%" gelap={0.2}>
+      <Debu x={700} y={150} lebar={380} tinggi={700} n={16} warna="200,215,255" />
       <Tudung sampai={40} />
       <Muncul dari={at(198.6)} style={{ left: 440, top: 610 }}>
         <div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 40, color: W.malam, background: W.kuning, borderRadius: 999, padding: "8px 26px" }}>BISNIS LO ↓</div>
