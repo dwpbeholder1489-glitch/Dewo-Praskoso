@@ -2168,11 +2168,11 @@ for _t, _poses in {
 # subsurface kulit, kilau kain) → suasana (kabut kedalaman, pendar lampu, halo lentera, bayangan lembut).
 # Semua prosedural (tanpa gambar tekstur dari luar). Koordinat = posisi dunia agar skala tekstur seragam walau kotak diskalakan.
 LEWATI = ("Teks", "Langit", "Bulan", "KacaTerang", "KacaLentera", "KacaPabrik", "Mata", "Pipi", "Mulut", "Gigi", "Alis",
-          "DalamMulut", "Kilau", "Cahaya", "Lampu", "Asap", "Bintang", "Layar", "Tinta", "Garis", "Malam", "Noda", "Jarum", "Kacang")
+          "DalamMulut", "Kilau", "Cahaya", "Lampu", "Asap", "Bintang", "Layar", "Tinta", "Garis", "Malam", "Noda", "Jarum", "Kacang", "Genangan", "ApiLilin")
 JENIS = [
     ("bata", ("Bata",)), ("genteng", ("AtapSlate", "AtapPabrik")), ("batujalan", ("Batu", "Trotoar", "Tangga", "Tanah", "ListBatu")),
     ("lantaikayu", ("LantaiKayu",)), ("kayu", ("Kayu", "Kusen", "Ranjang", "Galah", "Pintu", "Papan", "Gerbang")),
-    ("kain", ("Baju", "Celana", "Syal", "Selimut", "Kasur", "Bantal", "Topi", "Lengan", "Kerah", "Celemek", "Rok", "Handuk", "Jilbab", "Kostum", "BolaTopi")),
+    ("kain", ("Baju", "Celana", "Syal", "Selimut", "Kasur", "Bantal", "Topi", "Lengan", "Kerah", "Celemek", "Rok", "Handuk", "Jilbab", "Kostum", "BolaTopi", "Karpet", "Sandal")),
     ("kulit", ("Kulit", "Tangan")), ("rambut", ("Rambut", "Wig", "Kumis")), ("kertas", ("Kertas", "Dinding", "Sampul", "Selotip")),
     ("logam", ("Krom", "Besi", "Logam", "Emas", "Perak")),
 ]
@@ -2362,7 +2362,258 @@ def realistis(sc, nama):
     gl = nt.nodes.new("CompositorNodeGlare"); gl.glare_type = "FOG_GLOW"; gl.quality = "HIGH"; gl.threshold = 0.9; gl.size = 8
     gl.mix = -1 + 0.35 * pendar
     nt.links.new(mx.outputs[0], gl.inputs[0])
-    out = nt.nodes.new("CompositorNodeComposite"); nt.links.new(gl.outputs[0], out.inputs[0])
+    bc = nt.nodes.new("CompositorNodeBrightContrast"); bc.inputs["Contrast"].default_value = 8
+    nt.links.new(gl.outputs[0], bc.inputs[0])
+    out = nt.nodes.new("CompositorNodeComposite"); nt.links.new(bc.outputs[0], out.inputs[0])
+
+
+# ═══════════════════ Tahap 5: detail & sentuhan akhir (12 Des 2026, acuan gambar pemilik) ═══════════════════
+# Hanya aktif dengan --realistis. Tokoh: kancing, plaket, saku berjahit, sabuk + gesper, suspender (knocker), jahitan
+# lidah topi & sambungan panel topi, rumbai & garis syal. Latar: tanaman, kotak bunga, genangan berkilau, daun & kertas
+# berserakan, tong & peti, pagar, pohon kecil, karpet, meja + lilin, bingkai lukisan, sandal.
+import random as _acak
+DETAIL = [False]
+_karakter_tahap4 = karakter3d
+
+
+def _gelapkan(c, f):
+    return tuple(min(1, x * f) for x in c[:3]) + (1,)
+
+
+def _jahitan(titik, arah, n, panjang, tebal, warna_m, rot=(0, 0, 0)):
+    """Garis putus-putus (jahitan) dari titik awal sepanjang vektor arah."""
+    for k in range(n):
+        t = (k + 0.5) / n
+        loc = tuple(titik[i] + arah[i] * t for i in range(3))
+        ukuran = (panjang, tebal, tebal) if abs(arah[0]) >= abs(arah[2]) else (tebal, tebal, panjang)
+        box("Jahitan", ukuran, loc, warna_m, bevel=0, rot=rot)
+
+
+def karakter3d(tokoh="pemilik", pose="berdiri", mata="buka", ekspresi=None):  # noqa: F811 — detail tahap 5
+    _karakter_tahap4(tokoh, pose, mata, ekspresi)
+    if not DETAIL[0]:
+        return
+    g = TOKOH[tokoh]
+    baju = g["baju"]
+    benang = mat("JahitanBenang", _gelapkan(baju, 1.6 if sum(baju[:3]) < 1.5 else 0.7), 0.8)
+    if not g.get("celemek"):
+        # plaket & kancing di depan baju (permukaan depan badan y ≈ -0.101)
+        box("Plaket", (0.018, 0.004, 0.25), (0, -0.1005, 0.5), mat("BajuPlaket", _gelapkan(baju, 0.85), 0.7), bevel=0)
+        kc = mat("KancingBaju", _gelapkan(baju, 0.45) if sum(baju[:3]) > 1.5 else (0.85, 0.8, 0.7, 1), 0.35)
+        for z in (0.6, 0.53, 0.46, 0.39):
+            cyl("KancingBaju", 0.0085, 0.006, (0, -0.104, z), kc, rot=(math.pi / 2, 0, 0), verts=16, bevel=0.002)
+        if tokoh != "penidur":
+            # saku dada kiri (mengikuti lengkung badan: x 0.062 → y -0.090, putar 19°)
+            sk = mat("BajuSaku", _gelapkan(baju, 0.92), 0.7)
+            box("BajuSaku", (0.05, 0.004, 0.05), (0.062, -0.092, 0.565), sk, bevel=0.002, rot=(0, 0, math.radians(19)))
+            box("BajuTutupSaku", (0.054, 0.006, 0.014), (0.062, -0.0935, 0.594), sk, bevel=0.002, rot=(0, 0, math.radians(19)))
+            r = math.radians(19)
+            for k in range(5):  # jahitan bawah saku
+                dx = -0.02 + k * 0.01
+                box("Jahitan", (0.006, 0.002, 0.0018), (0.062 + dx * math.cos(r), -0.0945 + dx * math.sin(r), 0.543), benang, bevel=0, rot=(0, 0, r))
+            for sx in (-1, 1):  # jahitan sisi saku
+                for k in range(4):
+                    box("Jahitan", (0.0018, 0.002, 0.006), (0.062 + sx * 0.021 * math.cos(r), -0.0945 + sx * 0.021 * math.sin(r), 0.55 + k * 0.011), benang, bevel=0, rot=(0, 0, r))
+    if tokoh in ("knocker", "buruh", "juragan"):
+        # sabuk kulit + gesper logam
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.141, minor_radius=0.011, location=(0, 0, 0.352))
+        sb = bpy.context.active_object
+        sb.scale = (1, 0.73, 1)
+        sb.data.materials.append(mat("SabukCokelat", (0.12, 0.07, 0.04, 1), 0.45))
+        box("LogamGesper", (0.032, 0.006, 0.026), (0, -0.112, 0.352), mat("LogamKuningan", (0.75, 0.55, 0.25, 1), 0.3, metal=1.0), bevel=0.003)
+    if tokoh == "knocker":
+        # suspender + gesper kecil (acuan gambar 2)
+        tali = mat("KostumSuspender", (0.08, 0.06, 0.05, 1), 0.6)
+        for sx in (-1, 1):
+            box("KostumSuspender", (0.016, 0.005, 0.27), (sx * 0.062, -0.093, 0.5), tali, bevel=0.001, rot=(0, 0, math.radians(-19 * sx)))
+            box("LogamGesper", (0.022, 0.006, 0.016), (sx * 0.062, -0.0975, 0.42), mat("LogamKuningan", (0.75, 0.55, 0.25, 1), 0.3, metal=1.0), bevel=0.002, rot=(0, 0, math.radians(-19 * sx)))
+    if g.get("topi"):
+        tb = mat("TopiPita", _gelapkan(g["topi"], 0.6), 0.6)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.137, minor_radius=0.007, location=(0, 0.008, 0.872))
+        bpy.context.active_object.data.materials.append(tb)
+        for rz in (0, math.pi / 2):  # sambungan panel topi
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.138, minor_radius=0.0028, location=(0, 0.008, 0.85), rotation=(0, math.pi / 2, rz))
+            bpy.context.active_object.data.materials.append(tb)
+        bnt = mat("JahitanTopi", _gelapkan(g["topi"], 2.2), 0.8)
+        for k in range(9):  # jahitan lidah topi
+            box("Jahitan", (0.011, 0.002, 0.002), (-0.072 + k * 0.018, -0.205, 0.889), bnt, bevel=0, rot=(math.radians(-8), 0, 0))
+    if g.get("syal"):
+        terang = mat("SyalGaris", _gelapkan(g["syal"], 1.7), 0.8)
+        for z in (0.535, 0.52):  # dua garis di ekor syal
+            box("SyalGaris", (0.062, 0.004, 0.006), (-0.052 + (0.58 - z) * 0.1736, -0.111, z), terang, bevel=0, rot=(0, math.radians(-10), 0))
+        rumbai = mat("SyalRumbai", g["syal"], 0.85)
+        for k in range(-2, 3):
+            box("SyalRumbai", (0.006, 0.006, 0.026), (-0.0364 + k * 0.0118, -0.1, 0.477), rumbai, bevel=0.001, rot=(0, math.radians(-10), 0))
+
+
+def _tanaman(loc, r=0.07, warna=(0.12, 0.3, 0.1, 1), acak=None, n=5):
+    acak = acak or _acak.Random(1)
+    dm = mat("DaunSemak", warna, 0.75)
+    for k in range(n):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r * acak.uniform(0.6, 1.0),
+                                              location=(loc[0] + acak.uniform(-r, r) * 0.8, loc[1] + acak.uniform(-r, r) * 0.5, loc[2] + acak.uniform(0, r)))
+        o = bpy.context.active_object
+        o.data.materials.append(dm)
+        mod = o.modifiers.new("acak", "DISPLACE")
+        tx = bpy.data.textures.new("SemakTex", "CLOUDS"); tx.noise_scale = 0.03
+        mod.texture = tx; mod.strength = r * 0.35
+
+
+def _bunga(loc, lebar, acak, n=7):
+    warna = [(0.85, 0.08, 0.12, 1), (0.95, 0.5, 0.65, 1), (0.98, 0.85, 0.25, 1), (0.95, 0.95, 0.9, 1)]
+    for k in range(n):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.016, location=(loc[0] - lebar / 2 + lebar * (k + 0.5) / n + acak.uniform(-0.01, 0.01),
+                                                                     loc[1] + acak.uniform(-0.015, 0.015), loc[2] + acak.uniform(0.0, 0.03)))
+        bpy.context.active_object.data.materials.append(mat("Bunga", warna[k % 4], 0.6))
+
+
+def _genangan(x, y, sx, sy, z=0.0015, rot=0.0):
+    o = cyl("Genangan", 0.25, 0.002, (x, y, z), mat("Genangan", (0.1, 0.11, 0.13, 1), 0.12), rot=(0, 0, rot), verts=48)
+    o.scale = (sx, sy, 1)
+
+
+def _serakan(acak, n, xr, yr, z, warna):
+    for k in range(n):
+        w = warna[k % len(warna)]
+        box("KertasSerak" if w[0] > 0.7 else "DaunKering", (acak.uniform(0.02, 0.05), acak.uniform(0.015, 0.035), 0.002),
+            (acak.uniform(*xr), acak.uniform(*yr), z + 0.001), mat("SerakDaun" if w[0] <= 0.7 else "KertasSerak", w, 0.8),
+            bevel=0, rot=(acak.uniform(-0.1, 0.1), acak.uniform(-0.1, 0.1), acak.uniform(0, math.pi)))
+
+
+def _tong(loc, s=1.0):
+    x, y, z = loc
+    cyl("KayuTong", 0.085 * s, 0.24 * s, (x, y, z + 0.12 * s), mat("KayuTong", (0.36, 0.22, 0.11, 1), 0.7), verts=32, bevel=0.01)
+    for dz in (0.04, 0.12, 0.2):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.087 * s, minor_radius=0.005 * s, location=(x, y, z + dz * s))
+        bpy.context.active_object.data.materials.append(mat("BesiTong", (0.06, 0.06, 0.065, 1), 0.45, metal=0.8))
+
+
+def _peti(loc, s=0.18, rotz=0.0):
+    x, y, z = loc
+    kayu = mat("KayuPeti", (0.55, 0.4, 0.24, 1), 0.8)
+    box("KayuPeti", (s, s, s), (x, y, z + s / 2), kayu, bevel=0.004, rot=(0, 0, rotz))
+    gelap = mat("KayuPetiGaris", (0.32, 0.22, 0.12, 1), 0.8)
+    for dz in (-0.33, 0.0, 0.33):  # celah antar papan
+        box("KayuPetiGaris", (s * 1.005, s * 1.005, 0.004), (x, y, z + s / 2 + dz * s), gelap, bevel=0, rot=(0, 0, rotz))
+
+
+def _pohon(loc, tinggi=0.6):
+    x, y, z = loc
+    cyl("KayuBatang", 0.025, tinggi, (x, y, z + tinggi / 2), mat("KayuBatang", (0.25, 0.16, 0.09, 1), 0.85), verts=12)
+    _tanaman((x, y, z + tinggi), r=0.16, warna=(0.13, 0.32, 0.12, 1), acak=_acak.Random(int(x * 100)), n=6)
+
+
+def detail_jalan():
+    acak = _acak.Random(7)
+    pot = mat("PotTanah", (0.5, 0.27, 0.16, 1), 0.75)
+    kotak = mat("KayuKotakBunga", (0.28, 0.17, 0.09, 1), 0.7)
+    for i, xx in enumerate((-1.85, -0.92, 0.0, 0.92, 1.85)):
+        pintu_x = xx - 0.225
+        if i % 2 == 0:  # pot tanaman di samping tangga
+            cyl("PotTanah", 0.045, 0.09, (pintu_x + 0.17, 0.53, 0.07), pot, verts=20, bevel=0.005)
+            _tanaman((pintu_x + 0.17, 0.53, 0.14), r=0.055, acak=acak, n=4)
+        else:  # semak rendah di depan rumah
+            _tanaman((xx + 0.28, 0.55, 0.07), r=0.07, warna=(0.1, 0.25, 0.09, 1), acak=acak, n=5)
+        if i in (0, 2, 3):  # kotak bunga di jendela atas
+            wx = xx + (-0.25 if i != 3 else 0.2) * 0.9
+            box("KayuKotakBunga", (0.28, 0.07, 0.055), (wx, 0.55, 0.795), kotak, bevel=0.004)
+            _tanaman((wx, 0.55, 0.83), r=0.035, warna=(0.12, 0.32, 0.1, 1), acak=acak, n=4)
+            _bunga((wx, 0.53, 0.85), 0.24, acak)
+    _tong((1.12, 0.48, 0.025))
+    _peti((1.3, 0.5, 0.025), 0.16, rotz=0.2)
+    _peti((-1.32, 0.5, 0.025), 0.15, rotz=-0.15)
+    # genangan memantulkan lampu (jalan basah malam hari)
+    _genangan(0.45, -0.25, 1.2, 0.45, rot=0.2)
+    _genangan(-0.85, -0.7, 0.9, 0.35, rot=-0.3)
+    _genangan(1.35, -1.1, 0.7, 0.3, rot=0.1)
+    _serakan(acak, 26, (-1.8, 1.8), (-1.6, 0.2), 0.0, [(0.45, 0.25, 0.08, 1), (0.55, 0.32, 0.1, 1), (0.85, 0.82, 0.74, 1)])
+    _serakan(acak, 10, (-1.8, 1.8), (0.27, 0.58), 0.025, [(0.45, 0.25, 0.08, 1), (0.85, 0.82, 0.74, 1)])
+    # garis tepi trotoar (batu kerb)
+    box("ListBatuKerb", (10, 0.04, 0.035), (0, 0.24, 0.017), mat("ListBatuKerb", (0.48, 0.47, 0.45, 1), 0.8), bevel=0.003)
+
+
+def detail_pabrik():
+    acak = _acak.Random(11)
+    for dx, dy in ((0, 0), (0.18, 0.04), (0.09, -0.12)):
+        _tong((-1.05 + dx, 0.6 + dy, 0.0))
+    _peti((1.0, 0.62, 0.0), 0.2, rotz=0.1)
+    _peti((1.22, 0.6, 0.0), 0.17, rotz=-0.2)
+    _peti((1.1, 0.6, 0.2), 0.15, rotz=0.35)
+    _pohon((-1.7, 0.35, 0.0), 0.7)
+    _pohon((1.75, 0.25, 0.0), 0.6)
+    _tanaman((-0.55, 0.7, 0.04), r=0.06, acak=acak, n=4)
+    _tanaman((0.6, 0.72, 0.04), r=0.06, acak=acak, n=4)
+    besi = mat("BesiPagar", (0.05, 0.05, 0.055, 1), 0.45, metal=0.7)
+    for sisi in (-1, 1):  # pagar besi, celah di depan gerbang
+        for k in range(9):
+            x = sisi * (0.45 + k * 0.13)
+            cyl("BesiPagar", 0.007, 0.32, (x, 0.42, 0.16), besi, verts=8)
+            bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.013, radius2=0.0, depth=0.03, location=(x, 0.42, 0.335))
+            bpy.context.active_object.data.materials.append(besi)
+        for z in (0.08, 0.27):
+            box("BesiPagar", (1.05, 0.01, 0.012), (sisi * 0.97, 0.42, z), besi, bevel=0)
+    lampu_gas((0.42, 0.36, 0.0))
+    _genangan(-0.4, -0.3, 1.0, 0.4, rot=0.15)
+    _genangan(0.9, -0.8, 0.8, 0.35, rot=-0.2)
+    _serakan(acak, 22, (-1.8, 1.8), (-1.5, 0.4), 0.0, [(0.35, 0.3, 0.25, 1), (0.85, 0.82, 0.74, 1), (0.45, 0.28, 0.1, 1)])
+
+
+def detail_kamar():
+    acak = _acak.Random(5)
+    for o in bpy.data.objects:  # kaca jendela: langit malam bercahaya bulan, bukan hitam pekat
+        if o.name.startswith("KacaJendela") and o.data.materials:
+            b = o.data.materials[0].node_tree.nodes.get("Principled BSDF")
+            b.inputs["Emission Color" if "Emission Color" in b.inputs else "Emission"].default_value = (0.12, 0.2, 0.42, 1)
+            b.inputs["Emission Strength"].default_value = 0.8
+    # karpet berpola (dasar + bingkai + tengah)
+    box("Karpet", (0.62, 0.95, 0.006), (0.42, -0.2, 0.003), mat("Karpet", (0.45, 0.1, 0.1, 1), 0.95), bevel=0.002)
+    box("KarpetPinggir", (0.54, 0.87, 0.007), (0.42, -0.2, 0.0035), mat("KarpetPinggir", (0.85, 0.7, 0.4, 1), 0.95), bevel=0)
+    box("KarpetTengah", (0.48, 0.81, 0.008), (0.42, -0.2, 0.004), mat("KarpetTengah", (0.4, 0.09, 0.09, 1), 0.95), bevel=0)
+    # meja kecil + lilin menyala
+    kayu = mat("KayuMeja", (0.4, 0.25, 0.12, 1), 0.6)
+    box("KayuMeja", (0.28, 0.26, 0.4), (0.52, 0.78, 0.2), kayu, bevel=0.01)
+    box("KayuLaci", (0.22, 0.01, 0.12), (0.52, 0.645, 0.28), mat("KayuLaci", (0.33, 0.2, 0.1, 1), 0.6), bevel=0.004)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.012, location=(0.52, 0.638, 0.28))
+    bpy.context.active_object.data.materials.append(mat("LogamKuningan", (0.75, 0.55, 0.25, 1), 0.3, metal=1.0))
+    cyl("LogamTatakan", 0.045, 0.01, (0.48, 0.76, 0.405), mat("LogamKuningan", (0.75, 0.55, 0.25, 1), 0.3, metal=1.0), verts=24)
+    cyl("LilinPutih", 0.018, 0.1, (0.48, 0.76, 0.46), mat("LilinPutih", (0.95, 0.92, 0.82, 1), 0.5), verts=20)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.01, location=(0.48, 0.76, 0.525))
+    api = bpy.context.active_object
+    api.scale = (1, 1, 1.9)
+    ma = mat("ApiLilin", (1.0, 0.7, 0.3, 1), 0.5)
+    b = ma.node_tree.nodes.get("Principled BSDF")
+    b.inputs["Emission Color" if "Emission Color" in b.inputs else "Emission"].default_value = (1.0, 0.6, 0.2, 1)
+    b.inputs["Emission Strength"].default_value = 12.0
+    api.data.materials.append(ma)
+    bpy.ops.object.light_add(type="POINT", location=(0.48, 0.74, 0.56))
+    l = bpy.context.active_object
+    l.data.energy = 6
+    l.data.color = (1.0, 0.62, 0.3)
+    l.data.shadow_soft_size = 0.02
+    # buku di meja
+    box("SampulBuku", (0.1, 0.14, 0.025), (0.58, 0.82, 0.413), mat("SampulBuku", (0.15, 0.25, 0.4, 1), 0.7), bevel=0.002, rot=(0, 0, 0.3))
+    # bingkai lukisan pemandangan
+    box("KayuBingkai", (0.36, 0.02, 0.26), (-0.2, 0.965, 1.3), mat("KayuBingkai", (0.5, 0.33, 0.12, 1), 0.5), bevel=0.006)
+    box("KertasLukisanLangit", (0.3, 0.005, 0.1), (-0.2, 0.952, 1.35), mat("KertasLukisanLangit", (0.55, 0.65, 0.75, 1), 0.8), bevel=0)
+    box("KertasLukisanBukit", (0.3, 0.005, 0.1), (-0.2, 0.952, 1.25), mat("KertasLukisanBukit", (0.3, 0.45, 0.22, 1), 0.8), bevel=0)
+    # sandal di samping ranjang
+    for k, dx in enumerate((0.0, 0.08)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(0.42 + dx, -0.42 + k * 0.02, 0.012))
+        sd = bpy.context.active_object
+        sd.scale = (0.75, 1.6, 0.25)
+        sd.rotation_euler = (0, 0, 0.15 * (k - 0.5))
+        sd.data.materials.append(mat("Sandal", (0.35, 0.22, 0.4, 1), 0.85))
+    _serakan(acak, 3, (0.2, 0.7), (-0.6, -0.5), 0.0, [(0.9, 0.88, 0.8, 1)])
+
+
+def detail_akhir(nama):
+    if nama in ("jalan_inggris", "jendela_malam"):
+        detail_jalan()
+    elif nama == "pabrik19":
+        detail_pabrik()
+    elif nama in ("kamar_tidur", "kamar_bangun"):
+        detail_kamar()
+
 
 
 def main():
@@ -2380,12 +2631,14 @@ def main():
         else:
             names.append(argv[i]); i += 1
     os.makedirs(OUT, exist_ok=True)
+    DETAIL[0] = REAL[0]
     for name in names or list(SCENES):
         sc = reset()
         w, h = SCENES[name](res)
         sc.render.resolution_x, sc.render.resolution_y = w, h
         sc.cycles.samples = samples
         if REAL[0]:
+            detail_akhir(name)
             realistis(sc, name)
         sc.render.filepath = os.path.join(OUT, name + ".png")
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + ".blend"))
