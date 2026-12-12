@@ -2579,7 +2579,7 @@ def lampu_sensor(nyala):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12, location=(0, 0, 0.29))
     bh = bpy.context.active_object
     bh.scale = (1, 1, 0.75)
-    bh.data.materials.append(_emisi("LampuBohlam", (1.0, 0.86, 0.6, 1), 8.0) if nyala else mat("BohlamMati", (0.88, 0.88, 0.85, 1), 0.15))
+    bh.data.materials.append(_emisi("LampuBohlam", (1.0, 0.86, 0.6, 1), 2.2) if nyala else mat("BohlamMati", (0.88, 0.88, 0.85, 1), 0.15))
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=0.045, location=(0.0, 0.0, 0.2))
     sn = bpy.context.active_object
     sn.data.materials.append(mat("SensorKubah", (0.96, 0.96, 0.94, 1), 0.25))
@@ -2587,7 +2587,7 @@ def lampu_sensor(nyala):
     bpy.context.active_object.data.materials.append(_emisi("CahayaLED", (1.0, 0.15, 0.1, 1) if not nyala else (0.2, 1.0, 0.4, 1), 6.0))
     if nyala:
         bpy.ops.object.light_add(type="POINT", location=(0, -0.1, 0.1))
-        bpy.context.active_object.data.energy = 2
+        bpy.context.active_object.data.energy = 0.25
 
 
 def scene_lampu_sensor(nyala):

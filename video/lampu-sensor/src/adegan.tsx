@@ -37,7 +37,7 @@ const Rumah: React.FC<{ nyala: Partial<Record<Ruang, boolean>>; skala?: number; 
 /** label di tengah ruangan (koordinat dalam lapisan rumah). */
 const LabelRuang: React.FC<{ r: Ruang; dari: number; teks: string; warna?: string }> = ({ r, dari, teks, warna = W.magenta }) => {
   const [x0, y0, x1, y1] = RUANG[r];
-  return <Stiker dari={dari} teks={teks} ukuran={34} latar={warna} x={((x0 + x1) / 2) * 1080} y={(y0 + (y1 - y0) * 0.78) * 1920} miring={-4} />;
+  return <Stiker dari={dari} teks={teks} ukuran={34} latar={warna} x={((x0 + x1) / 2) * 1080} y={(y0 + (y1 - y0) * (r === "dapur" || r === "tamu" ? 0.22 : 0.78)) * 1920} miring={-4} />;
 };
 
 /* ───────────── kotak peringatan sensor ───────────── */
@@ -99,13 +99,15 @@ export const A_Rumah = () => {
   const f = useCurrentFrame();
   const nyala = { kamar: f >= at(6.3), dapur: f >= at(8.9), mandi: f >= at(11.2) };
   return (
-    <Rumah nyala={nyala}>
-      <LabelRuang r="kamar" dari={at(6.4)} teks="anak: udah keluar" />
-      <LabelRuang r="dapur" dari={at(9.0)} teks="istri: udah keluar" />
-      <LabelRuang r="mandi" dari={at(11.3)} teks="kosong melompong" warna={W.koral} />
+    <AbsoluteFill>
+      <Rumah nyala={nyala}>
+        <LabelRuang r="kamar" dari={at(6.4)} teks="anak: udah keluar" />
+        <LabelRuang r="dapur" dari={at(9.0)} teks="istri: udah keluar" />
+        <LabelRuang r="mandi" dari={at(11.3)} teks="kosong melompong" warna={W.koral} />
+      </Rumah>
       <Tudung sampai={30} />
       <TagTitik teks="RUMAH SI BAPAK · MALAM" x={AMAN.kiri} y={AMAN.atas + 20} />
-    </Rumah>
+    </AbsoluteFill>
   );
 };
 
@@ -342,7 +344,7 @@ export const A_Menyesuaikan = () => {
           <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, opacity: panah }}>
             <line x1={x} y1={980} x2={540 + (x - 540) * 0.25} y2={800} stroke={W.magenta} strokeWidth={10} strokeLinecap="round" strokeDasharray="20 18" strokeDashoffset={f * 3} />
           </svg>
-          <Tokoh nama={lambai(f + i * 3, o)} x={x} kaki={1300} tinggi={o === "anak" ? 300 : 360} masuk={at(70 + i * 0.5)} />
+          <Tokoh nama={lambai(f + i * 3, o)} x={x} kaki={1190} tinggi={o === "anak" ? 300 : 360} masuk={at(70 + i * 0.5)} />
         </React.Fragment>
       ))}
     </Gelap>
@@ -362,9 +364,9 @@ export const A_Padahal = () => {
         <line x1={540} y1={820} x2={540} y2={980} stroke={W.kuning} strokeWidth={12} strokeLinecap="round" />
         <path d="M510 960 L540 1000 L570 960" stroke={W.kuning} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <Tokoh nama="bapak_tunjuk_senyum" x={300} kaki={1300} tinggi={360} masuk={at(77)} />
-      <Tokoh nama="istri_baca_senyum" x={560} kaki={1300} tinggi={360} masuk={at(77.3)} />
-      <Tokoh nama="anak_baca_mikir" x={810} kaki={1300} tinggi={300} masuk={at(77.6)} />
+      <Tokoh nama="bapak_tunjuk_senyum" x={300} kaki={1190} tinggi={360} masuk={at(77)} />
+      <Tokoh nama="istri_baca_senyum" x={560} kaki={1190} tinggi={360} masuk={at(77.3)} />
+      <Tokoh nama="anak_baca_mikir" x={810} kaki={1190} tinggi={300} masuk={at(77.6)} />
     </Gelap>
   );
 };
