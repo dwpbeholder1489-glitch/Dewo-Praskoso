@@ -1,0 +1,5 @@
+node_modules
+out
+pratinjau
+public/3d/*.blend
+*.blend1
