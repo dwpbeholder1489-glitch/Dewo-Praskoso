@@ -61,3 +61,8 @@ Bila TikTok menghapus video lagi, minta pemilik mengirim screenshot alasan (term
 
 ## Lisensi Remotion
 Gratis untuk perorangan dan perusahaan sampai 3 orang; di atas itu perlu lisensi perusahaan. Ketentuan bisa berubah — cek `remotion-license` sebelum dipakai untuk usaha/klien.
+
+## Creative Skills Library (tambahan)
+- 14 panduan lokal untuk teknik animasi tambahan ada di `.claude/skills/creative-*/SKILL.md`; lihat [indeks](.claude/creative-skills.md) dan manifest sumber.
+- Pilih skill hanya jika relevan; pertahankan Remotion sebagai kompositor dan semua ketentuan narasi, SFX, aset, persetujuan render, serta seri di atas.
+- Sumber eksternal diambil sesuai kebutuhan pada commit yang dipatok, bukan dipasang otomatis. Hydra AGPL-3.0 memerlukan pemeriksaan lisensi dan persetujuan pemilik. Jangan menjalankan telemetry, API berbayar, atau unduhan aset tanpa izin. Status awal: panduan tersedia; engine dan render belum diuji.
