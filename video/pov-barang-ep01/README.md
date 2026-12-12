@@ -8,8 +8,9 @@ Gaya: animasi 2D vektor (stickman + mi instan berwajah) + motion graphics, palet
 - [x] 10 adegan sesuai storyboard: `src/adegan1.tsx` (01–05), `src/adegan2.tsx` (06–10)
 - [x] Musik orisinal (`musik/buat_musik.py`) + SFX (`alat/buat_sfx.py`: conveyor, kardus, bip, gelembung, fanfare, scratch …)
 - [x] Pratinjau tanpa suara (waktu PERKIRAAN)
-- [ ] Narasi asli dari pemilik → isi `public/audio/narasi.m4a`, ganti waktu di `src/waktu.ts`, `SUMBER_SUARA = "rekaman"`, jalankan ulang musik
-- [ ] Draf dengan suara → final
+- [x] Narasi suara CapCut pemilik (12 Des 2026, 123,8 dtk) → `public/audio/narasi.m4a`; waktu di `src/waktu.ts` dari jeda suara + caption CapCut; DURASI 126,5 dtk (tahan PRASARA ±3,5 dtk)
+- [x] Draf setengah resolusi dengan suara (−17,5 LUFS, puncak −1,1 dBFS; macet hanya di tahan akhir)
+- [ ] Final (crf 18) setelah disetujui pemilik
 
 ## Cara kerja waktu
 Setiap potongan subtitle punya id (`src/waktu.ts`). Adegan, isyarat visual, efek suara, dan bagian musik memakai id itu (`T("bentar")`),

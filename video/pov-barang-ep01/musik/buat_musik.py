@@ -8,7 +8,7 @@ import os, shutil, subprocess, wave
 import numpy as np
 
 SR = 44100
-DUR = 166.0
+DUR = 127.0
 N = int(DUR * SR)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "musik")
 rng = np.random.default_rng(7)
@@ -58,7 +58,7 @@ SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src",
 W = {}
 for m in re.finditer(r'^\s*(\[.*\]),\s*$', SRC, re.M):
     a = json.loads(m.group(1)); W[a[3]] = a[0]
-stop = W["bentar"] - 0.3; s6 = W["bangga"] - 0.3; s6b = W["keberatan"] - 0.3; refl = W["strategi"]; nol = W["komen"] - 0.8
+stop = W["bentar"] - 0.3; s6 = W["bangga"] - 0.3; s6b = W["keberatan"] - 0.3; refl = W["strategi"]; nol = W["penasaran"] + 1.3
 
 # 1) groovy komedi 104 bpm (F mayor jenaka), drum masuk saat antre
 G = [[65,69,72],[62,65,69],[58,62,65],[60,64,67]]

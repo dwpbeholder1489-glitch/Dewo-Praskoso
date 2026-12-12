@@ -153,16 +153,15 @@ export const S8 = () => {
   const tK = T("rakkosong");
   if (f < tK) {
     const item = ["MODAL", "HARGA JUAL", "MARGIN", "ISI KERANJANG"];
-    const c0 = T("cek");
     return (
       <Latar>
         <Kam z={interpolate(f, [0, tK], [1, 1.06], klem)} ax={77} ay={60}>
           <Stick x={830} y={1330} s={0.9} apron={C.zaitun} rambut pose={Math.floor(f / 40) % 2 ? "pegang" : "pikir"} wajah="datar" />
         </Kam>
         <Judul dari={4} teks={"CEK DULU\nSEBELUM PROMO"} ukuran={104} sorot={["DULU"]} />
-        <div style={{ position: "absolute", left: 108, top: 1270, width: 560 }}><div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 34, color: C.arang2, marginBottom: 8 }}>{Math.min(4, Math.max(0, Math.floor((f - c0 - 8) / 18) + 1))}/4 dicek</div><div style={{ height: 18, borderRadius: 9, background: C.krem2, border: `4px solid ${C.arang}` }}><div style={{ height: "100%", borderRadius: 9, background: C.hijau, width: `${Math.min(1, Math.max(0, (f - c0 - 8 + 18) / 72)) * 100}%` }} /></div></div>
+        <div style={{ position: "absolute", left: 108, top: 1270, width: 560 }}><div style={{ fontFamily: DATA, fontWeight: 700, fontSize: 34, color: C.arang2, marginBottom: 8 }}>{Math.min(4, Math.max(0, [0.33, 1.23, 2.18, 3.28].filter((o) => f >= T("cek", o) + 8).length))}/4 dicek</div><div style={{ height: 18, borderRadius: 9, background: C.krem2, border: `4px solid ${C.arang}` }}><div style={{ height: "100%", borderRadius: 9, background: C.hijau, width: `${Math.min(1, Math.max(0, [0.33, 1.23, 2.18, 3.28].filter((o) => f >= T("cek", o) + 8).length / 4)) * 100}%` }} /></div></div>
         {item.map((t, i) => {
-          const d = c0 + Math.round(i * 18);
+          const d = T("cek", [0.33, 1.23, 2.18, 3.28][i]);
           return (
             <Muncul key={t} dari={d} x={108} y={560 + i * 170}>
               <div style={{ width: 560, display: "flex", alignItems: "center", gap: 20, background: C.putih, border: `6px solid ${C.arang}`, borderRadius: 22, boxShadow: `9px 9px 0 ${C.arang}`, padding: "14px 22px" }}>
@@ -209,7 +208,7 @@ export const S9 = () => {
   const z = interpolate(f, [0, dur], [1, 1.1], klem);
   const gelap = seg(f, 0, T("produk"), (t) => t);
   const teksMuncul = T("produk", 0.3), teksHilang = T("penasaran", -0.2);
-  const pudar = 1 - seg(f, A("penasaran", 0.2), A("penasaran", 1.0), (t) => t);
+  const pudar = 1 - seg(f, A("penasaran", -0.35), A("penasaran", 0.15), (t) => t);
   return (
     <div style={{ position: "absolute", inset: 0, background: C.hitam }}>
       <div style={{ position: "absolute", inset: 0, opacity: pudar }}>

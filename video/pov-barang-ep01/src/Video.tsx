@@ -11,7 +11,7 @@ const fr = (s: number) => Math.round(s * fps);
 
 /** Adegan mulai sedikit sebelum potongan narasi pertamanya (s1 di 0). */
 const PERTAMA: [string, React.FC][] = [["s1a", S1], ["suatu", S2], ["antre", S3], ["bentar", S4], ["direbus", S5], ["bangga", S6], ["keberatan", S7], ["sebelum", S8], ["sekarang", S9], ["komen", S10]];
-export const URUTAN: [number, React.FC][] = PERTAMA.map(([id, C], i) => [i === 0 ? 0 : i === 9 ? detik(id) - 0.8 : detik(id) - 0.3, C]);
+export const URUTAN: [number, React.FC][] = PERTAMA.map(([id, C], i) => [i === 0 ? 0 : i === 9 ? detik("penasaran", "akhir") + 0.15 : detik(id) - 0.3, C]);
 
 /** Efek suara: [id narasi, geser detik, berkas, volume]. Hanya pada beat penting (dokumen: jangan tiap kata). */
 const SFX: [string, number, string, number][] = [
@@ -26,7 +26,7 @@ const SFX: [string, number, string, number][] = [
   ["direbus", 0, "gelembung", 0.45], ["mateng", 0, "whoosh", 0.3],
   ["omzet", 0, "naik", 0.35], ["gaji", 0, "kaching", 0.3], ["freedom", 0.67, "cap", 0.4],
   ["rugiberapa", 0.67, "cap", 0.3], ["beliapa", 0.6, "cap", 0.3], ["berhenti", 0.8, "cap", 0.3], ["bukan", 0, "hantam", 0.45],
-  ["cek", 0.27, "centang", 0.4], ["cek", 0.87, "centang", 0.4], ["cek", 1.47, "centang", 0.4], ["cek", 2.07, "centang", 0.4],
+  ["cek", 0.6, "centang", 0.4], ["cek", 1.5, "centang", 0.4], ["cek", 2.45, "centang", 0.4], ["cek", 3.55, "centang", 0.4],
   ["untung", 0.2, "tanya", 0.25],
 ];
 
@@ -64,7 +64,7 @@ const Subtitle: React.FC = () => {
 /** Musik: berhenti mendadak di "Tapi bentar", kembali pelan saat strategi, nol sebelum kartu akhir. */
 const volMusik = (f: number) => {
   const s = f / fps;
-  const stop = detik("bentar") - 0.3, balik = detik("strategi"), nol = detik("komen") - 0.8;
+  const stop = detik("bentar") - 0.3, balik = detik("strategi"), nol = detik("penasaran", "akhir") + 0.15;
   if (s >= stop && s < balik) return s < detik("bangga") - 0.3 ? 0 : 0.12;
   if (s >= nol - 1.5) return interpolate(s, [nol - 1.5, nol], [0.16, 0], { extrapolateRight: "clamp" });
   if (s >= balik) return 0.16;
