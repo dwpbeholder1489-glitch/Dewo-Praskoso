@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+*.blend1
+pratinjau
+__pycache__/
+*.blend
+*.blend1
+
+# dibuat ulang dari rekaman/*.m4a lewat alat/suara.py
+public/audio/baris/

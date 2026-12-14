@@ -1,0 +1,11 @@
+{
+  "name": "prasara-layar",
+  "private": true,
+  "description": "Harness render layar PRASARA (kode asli kos-hunian, hanya dibaca) dengan DATA CONTOH untuk video.",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
