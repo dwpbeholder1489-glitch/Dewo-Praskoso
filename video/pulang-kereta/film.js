@@ -223,8 +223,9 @@ function text(T){const i=Math.min(5,CUT.findIndex((c,k)=>T<CUT[k+1]));const t=T-
   let hud=smooth(.6,1.4,t)*(i==5?1-smooth(5.6,6.6,t):1);if(i>0&&i<5)hud=1;if(i==5)hud=Math.min(1,1-smooth(5.6,6.6,t));
   if(hud>0){cx.globalAlpha=hud*.95;const [n,cl,km]=TXT[i];const next=i<5?TXT[i+1][2]:0;const kk=Math.round(lerp(km,next,Math.min(1,t/L)));
     const show=n.split('').map((c,k)=>{const a=(t-.25)*22-k;return a>4?c:a>0&&c!==' '?'▪▫—/+'[Math.floor(t*48+k*3)%5]:(a>0?' ':'');}).join('');
-    cx.textBaseline='alphabetic';cx.textAlign='left';cx.font=`500 ${15*K}px Bar`;sp(show,mx,my,2.6*K);cx.font=`400 ${12.5*K}px Bar`;cx.globalAlpha=hud*.72;
-    const [hh,mm]=cl.split('.').map(Number);const mi=hh*60+mm+Math.floor(t*.6);sp(`${String(Math.floor(mi/60)).padStart(2,'0')}.${String(mi%60).padStart(2,'0')}`,mx,my+20*K,1.6*K);
+    cx.textBaseline='alphabetic';cx.textAlign='left';const tebal=i==4?4:1;if(i==4){cx.shadowColor='rgba(70,24,8,.95)';cx.shadowBlur=9*K;} // matahari pantai lewat di belakang tulisan
+    cx.font=`500 ${15*K}px Bar`;for(let q=0;q<tebal;q++)sp(show,mx,my,2.6*K);cx.font=`400 ${12.5*K}px Bar`;cx.globalAlpha=hud*.72;
+    const [hh,mm]=cl.split('.').map(Number);const mi=hh*60+mm+Math.floor(t*.6);for(let q=0;q<tebal;q++)sp(`${String(Math.floor(mi/60)).padStart(2,'0')}.${String(mi%60).padStart(2,'0')}`,mx,my+20*K,1.6*K);cx.shadowColor='rgba(0,0,0,.55)';cx.shadowBlur=10*K;
     cx.textAlign='right';cx.globalAlpha=hud*.95;cx.font=`500 ${15*K}px Bar`;sp(i==5&&t>.5?'SAMPAI':`${kk} KM`,W-mx,my,2.6*K);cx.globalAlpha=hud*.72;cx.font=`400 ${12.5*K}px Bar`;sp(i==5&&t>.5?'DI RUMAH':'KE RUMAH',W-mx,my+20*K,1.6*K);
     // garis perjalanan
     const x0=W/2-130*K,x1=W/2+130*K,yy=my-5*K;cx.shadowBlur=4*K;cx.globalAlpha=hud*.4;cx.fillRect(x0,yy,x1-x0,1.2*K);const pr=clamp((i+t/L)/5);cx.globalAlpha=hud;cx.fillStyle='#ffc470';cx.fillRect(x0,yy-.4*K,(x1-x0)*pr,2*K);for(let k=0;k<6;k++){cx.beginPath();cx.arc(lerp(x0,x1,k/5),yy+.6*K,(k==i?4.4:2.6)*K,0,7);cx.fillStyle=k<=i?'#ffc470':'rgba(255,246,230,.75)';cx.fill();}}
