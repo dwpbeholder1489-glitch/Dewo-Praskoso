@@ -11,7 +11,7 @@ await pg.goto(`http://localhost:${srv.address().port}/index.html?w=${W}&h=${H}`)
 const grab=(T,n,o={})=>pg.evaluate(([T,n,o])=>{frame(T,{n,...o});return document.getElementById('o').toDataURL('image/jpeg',.96).split(',')[1];},[T,n,o]).then(s=>Buffer.from(s,'base64'));
 const [m,a,b,c,d]=process.argv.slice(2);
 if(m==='foto'){for(const T of a.split(',')){const t0=Date.now();const x=await grab(+T,c?+c:0,JSON.parse(process.env.O||'{}'));fs.writeFileSync(b.replace('%',(+T).toFixed(2)),x);console.log(T,Date.now()-t0,'ms');}}
-else{const fr=Math.round((b?+b:0)*30),to=Math.round((c?+c:60)*30);const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf',process.env.CRF||'13','-preset','medium','-pix_fmt','yuv420p',a],{stdio:['pipe','inherit','inherit']});
+else{const fr=Math.round((b?+b:0)*30),to=Math.round((c?+c:90)*30);const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf',process.env.CRF||'13','-preset','medium','-pix_fmt','yuv420p',a],{stdio:['pipe','inherit','inherit']});
   const t0=Date.now();for(let f=fr;f<to;f++){const x=await grab(f/30,d?+d:0);if(!ff.stdin.write(x))await new Promise(r=>ff.stdin.once('drain',r));if(f%30===0)console.log(f,((Date.now()-t0)/(f-fr+1)|0)+' ms/frame');}
   ff.stdin.end();await new Promise(r=>ff.on('close',r));}
 await br.close();srv.close();

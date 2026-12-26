@@ -2,7 +2,7 @@
 # Tiap baris: potongan rekaman (dari, sampai) -> detik di film. Rekaman lain = ganti tabel ini.
 import sys,subprocess,numpy as np,wave
 SR=48000
-POT=[(0,3.90,.9),(3.90,8.67,5.25),(8.67,14.72,10.8),(14.72,18.81,17.95),(18.95,23.71,24.2),(23.71,27.91,31.0),(27.93,32.08,38.2),(32.08,39.29,45.1),(39.29,43.22,55.1)]
+POT=[(0,3.90,1.2),(3.90,8.67,8.3),(8.67,14.72,16.4),(14.72,18.81,26.7),(18.95,23.71,37.1),(23.71,27.91,49.2),(27.93,32.08,59.2),(32.08,39.29,69.6),(39.29,43.22,82.9)]
 def baca(f,ch,af='anull'):
     b=subprocess.run(['ffmpeg','-v','error','-i',f,'-af',af,'-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
     return np.frombuffer(b,np.float32).reshape(-1,ch).astype(float)
