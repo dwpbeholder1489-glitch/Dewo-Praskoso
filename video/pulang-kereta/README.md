@@ -29,3 +29,6 @@ python3 suara.py out/suara.wav                                   # butuh numpy
 
 ## Lisensi
 Three.js MIT; huruf Cormorant Garamond & Barlow (SIL OFL, lewat Fontsource). Tempat, kereta, dan jarak = fiktif. Tanpa suara manusia, tanpa logo/merek.
+
+## Narasi
+`python3 narasi.py suara.wav narasi-mono-48k.wav keluar.wav` memasang rekaman ke waktu tiap adegan (tabel `POT`), mengecilkan musik 11 dB saat ada suara, dan menormalkan ke -14 LUFS. Naskah: `naskah/pulang-kereta/narasi.md`.

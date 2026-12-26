@@ -1,6 +1,6 @@
 # PULANG — naskah narasi (52,5 detik)
 
-Status: USULAN, belum disetujui pemilik. Kalimat **tebal** = teks yang sudah tampil di layar (jangan diubah tanpa merender ulang adegannya); kalimat lain hanya diucapkan.
+Status: dipakai pemilik (rekaman dikirim 26 Des 2026). Kalimat **tebal** = teks yang sudah tampil di layar (jangan diubah tanpa merender ulang adegannya); kalimat lain hanya diucapkan.
 Tempo ±2 kata per detik. Suara pelan, dekat, seperti bicara pada diri sendiri.
 
 | No | Mulai | Paling lambat selesai | Adegan | Narasi | Arahan |
@@ -13,4 +13,4 @@ Tempo ±2 kata per detik. Suara pelan, dekat, seperti bicara pada diri sendiri.
 | 6 | 0:41,8 | 0:46,5 | Stasiun Terakhir | **Dan selalu ada yang menunggu.** Aku pulang. | jeda 0,8 dtk sebelum "Aku pulang", hampir berbisik |
 | 7 | 0:48,4 | 0:51,8 | Judul PULANG | **Sejauh apa pun, selalu ada kereta ke rumah.** | tenang, mantap |
 
-Sumber suara: belum ditentukan (suara pemilik / CapCut). Bila CapCut: narator umum dan wajib label "Konten yang dihasilkan AI" saat posting.
+Sumber suara: teks-ke-suara CapCut yang dikirim pemilik (berkas suara tidak disimpan di repo). WAJIB label "Konten yang dihasilkan AI" saat posting. Pemasangan ke film: `video/pulang-kereta/narasi.py`.
