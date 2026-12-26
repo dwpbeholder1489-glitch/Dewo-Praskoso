@@ -21,7 +21,7 @@ S[6]=()=>{const sc=new THREE.Scene();const ST=1.55;
       al*=mix(.62,1.22,smoothstep(-60.,90.,((uT-20.)/1.406-2.6)*95.-(vW.x+170.)-.25*(vW.z+60.)+40.*nz(vW.xz*.012)));`;
   const tm=(m)=>{m.material=lit({code:kode});return m;};
   sc.add(tm(terrain((x,z)=>hf(x,z),{R:236,n:600,p:1,cz:-90,col:warna})));sc.add(tm(terrain((x,z)=>H0(x,z)-(Math.max(Math.abs(x),Math.abs(z+90))<222?9:.3),{R:4600,n:420,p:2.5,cz:-90,col:(x,y,z)=>{const c=C('#fff');c.a=H0(x,z)/ST;if(wana(x,z)||Math.hypot(x,z)>1500){c.copy(C('#38592a'));c.a=-1;}return c;}})));
-  const KQ=[[0,34,176,24],[1.4,14,118,10],[2.8,-14,64,7.5],[4.1,14,10,8],[5.4,2,-44,8.5],[6.6,-24,-96,11],[7.8,-6,-142,30],[9.0,18,-168,80],[10.2,10,-196,178],[11.8,0,-252,236],[13.8,0,-318,252],[16,0,-368,264]];
+  const KQ=[[0,34,176,24],[1.4,14,118,10],[2.8,-14,64,7.5],[4.1,14,10,8],[5.4,2,-44,8.5],[6.6,-24,-96,11],[7.8,-6,-142,30],[9.0,18,-168,80],[10.2,10,-196,166],[11.4,2,-240,240],[12.2,0,-262,246],[13.8,0,-318,252],[16,0,-368,264]];
   const KP=KQ.map(([t,x,z,o])=>[t,x,(t<8?H0(x,z):lerp(H0(-6,-142),20,smooth(8,11,t)))+o,z]);const jl=jalur(KP,120);
   sc.add(jalan(rj,4.6,{y:.10,garis:0,tepi:0,col:'#77736a',st:2}));
   {const g=new GB();for(let s=1;s<rj.L;s+=1.5){const p=rj.at(s),t=rj.tan(s),an=Math.atan2(-t.z,t.x);for(const k of [-1,1]){const x=p.x-t.z*k*2.7,z=p.z+t.x*k*2.7;g.box(x,p.y+.22,z,1.56,.85,.26,'#cfcabd',[.86,0,0,0],an);if(Math.round(s/1.5)%3===0)g.box(x,p.y+.72,z,.34,.30,.34,'#e2ddd0',[.86,0,0,0],an);}}sc.add(g.mesh(kotaMat()));}
@@ -43,8 +43,8 @@ S[6]=()=>{const sc=new THREE.Scene();const ST=1.55;
   sc.add(petak(palmGeo(31,8),lit({wind:.11}),scat(34,9,r=>{const [x,z]=tp(r);return jl(x,z,12)||nr(x,z)[0]<6?null:mt(x,hf(x,z),z,0,r()*6,0,.7+r()*.4);})));
   // kampung kecil di lereng jauh
   {const L=[];const r=rng(8);for(let i=0;i<70;i++){const x=150+r()*90,z=-20+r()*90;L.push({x,z,y:H0(x,z)+.3,a:r()*6,w:8,d:7});}for(let i=0;i<60;i++){const x=-250-r()*90,z=-300+r()*120;L.push({x,z,y:H0(x,z)+.3,a:r()*6,w:8,d:7});}bangunan(sc,L,()=>false,4);}
-  sc.add(ciremai(-300,-11500,9800,3150,{y:0,c1:'#4d5358',c2:'#2c4636'}));
+  sc.add(ciremai(-300,-11500,9800,3150,{y:0,c1:'#4b5553',c2:'#2f5236'}));
   const kb=puffs(60,(i,t)=>{const x=-190+((i*67)%380),z=-420+((i*91)%560)+t*.8,y=H0(x,z)+4+(i%5)*3;return{x,y,z,r:15+(i*7)%20,a:.55*smooth(3.2,0,t)+.13+.5*smooth(8.4,10,t)};},{a:'#a9adb4',b:'#ffe6c2',dens:.42});sc.add(kb);
-  const e=env({az:-64,el:23,sun:5.4,amb:1.25,fog:[.0011,.0055,20,.95],fogk:.86,glow:1.0,u:{uFogCol:C('#c9b9b0').multiplyScalar(.82)},cloud:{y:-200,h:0,scale:.0034,soft:.035,a:C('#c3c4cc').multiplyScalar(.92),b:C('#ffd2a0').multiplyScalar(1.15),steps:24},grade:{ex:1.12,bl:.10,ray:.15}});
+  const e=env({az:-64,el:23,sun:5.4,amb:1.25,fog:[.0011,.0055,20,.95],fogk:.86,glow:1.0,u:{uFogCol:C('#c3cbd0').multiplyScalar(.84)},cloud:{y:-200,h:0,scale:.0034,soft:.035,a:C('#c3c4cc').multiplyScalar(.92),b:C('#fff1df').multiplyScalar(1.0),steps:24},grade:{ex:1.30,bl:.05,ray:.06}});
   const yq=key(KP);const cam=drone({p:KP,q:[[0,6,KP[1][2]-3,100],[1.4,-12,KP[2][2]-2,40],[2.8,10,KP[3][2]-1,-10],[4.1,6,KP[4][2]+1,-66],[5.4,-18,KP[5][2]+2,-120],[6.6,-14,KP[6][2]-6,-170],[7.8,2,KP[6][2]-14,-230],[9.0,0,KP[7][2]-22,-300],[10.2,-8,KP[8][2]+4,-420],[11.8,-14,KP[9][2]+16,-560],[13.8,-14,KP[10][2]+30,-700],[16,-14,KP[11][2]+34,-740]],f:[[0,64],[4,62],[8.5,62],[11.5,46],[16,42]],bk:.010});
-  return{scene:sc,env:e,shadow:{c:t=>{const p=yq(Math.min(t,8.5));return V(p.x,H0(p.x,p.z-30),p.z-34);},e0:52,e1:300,c1:t=>V(0,40,-120)},update(t){kb.userData.up(t);rang(t);},siap(t){const k=smooth(8.3,10.2,t);e.cloud.h=k>0?50:0;e.cloud.y=lerp(10,214,k);eng.air.uniforms.uCl.value.set(e.cloud.y,e.cloud.h,e.cloud.scale,e.cloud.soft);},camera:cam};};
+  return{scene:sc,env:e,shadow:{c:t=>{const p=yq(Math.min(t,8.5));return V(p.x,H0(p.x,p.z-30),p.z-34);},e0:52,e1:300,c1:t=>V(0,40,-120)},update(t){kb.userData.up(t);rang(t);},siap(t){const k=smooth(8.2,9.3,t);e.cloud.h=k>0?40:0;e.cloud.y=lerp(-10,116,k);eng.air.uniforms.uCl.value.set(e.cloud.y,e.cloud.h,e.cloud.scale,e.cloud.soft);},camera:cam};};
