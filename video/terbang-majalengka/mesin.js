@@ -204,7 +204,7 @@ export class Engine{
     const fs=(frag,u,extra={})=>new THREE.ShaderMaterial({uniforms:u,vertexShader:FSV,fragmentShader:frag,depthTest:false,depthWrite:false,...extra});
     // langit + lautan awan volumetrik
     this.air=fs(COMMON+/*glsl*/`
-      varying vec2 vUv;uniform sampler2D tC,tD;uniform mat4 uInv;uniform vec4 uCl;uniform vec3 uClA,uClB;uniform float uW,uSteps,uFrameJ;uniform vec4 uHolo;uniform vec3 uHoC;uniform vec2 uPx;
+      varying vec2 vUv;uniform sampler2D tC,tD;uniform mat4 uInv,uVP;uniform vec4 uCl;uniform vec3 uClA,uClB;uniform float uW,uSteps,uFrameJ;uniform vec4 uHolo;uniform vec3 uHoC;uniform vec2 uPx;
       float iz(vec2 u){vec4 q=uInv*vec4(u*2.-1.,texture(tD,u).r*2.-1.,1.);return q.w;}
       float top(vec2 p){vec2 q=p*uCl.z;q.x+=uT*uCl.z*1.6;
         float n=fb(q)*.62+nz(q*.31+4.)*.5;n+=.10*nz(q*9.)+.05*nz(q*21.);return n;}
@@ -213,7 +213,13 @@ export class Engine{
       float dens(vec3 p){float hh=uCl.x+(top(p.xz)-.62)*uCl.y*2.1;return clamp((hh-p.y)*uCl.w,0.,1.);}
       void main(){
         float z=texture(tD,vUv).r;vec4 q=uInv*vec4(vUv*2.-1.,z*2.-1.,1.);vec3 wp=q.xyz/q.w;vec3 v=wp-cameraPosition;float d=length(v);v/=d;
-        vec3 c=z>=1.?sky(v):texture(tC,vUv).rgb; if(z>=1.)d=30000.;
+        vec3 c=z>=1.?sky(v):texture(tC,vUv).rgb;
+        if(z<1.&&d<520.){ // bayangan sudut: gelap lembut di bawah atap, kolong mobil, kaki orang, sela daun
+          vec3 n=normalize(cross(dFdx(wp),dFdy(wp)));if(dot(n,v)>0.)n=-n;float r=(mod(uFrameJ,2.)<.5?1.1:4.2)*(1.+d*.006);float o=0.;
+          for(int k=0;k<7;k++){vec2 s=gl_FragCoord.xy+float(k)*vec2(5.3,9.1)+uFrameJ*vec2(17.3,41.7);float a=h21(s)*6.2832,u=h21(s+3.7)*2.-1.;vec3 e=vec3(sqrt(1.-u*u)*vec2(cos(a),sin(a)),u);e=normalize(e+n*1.02);
+            vec4 h=uVP*vec4(wp+n*.04*(1.+d*.02)+e*r*(.08+.92*h21(s+8.1)),1.);vec2 g=h.xy/h.w*.5+.5;if(g.x<0.||g.y<0.||g.x>1.||g.y>1.)continue;float sd=1./iz(g);float df=h.w-sd;o+=step(.02+d*.0012,df)*smoothstep(r*3.,r*1.2,df);}
+          float ao=1.-o/7.*.92;c*=mix(vec3(1.),mix(vec3(ao),vec3(1.),vec3(.10,.05,.02)*(1.-ao)),smoothstep(520.,200.,d));}
+        if(z>=1.)d=30000.;
         if(uCl.y>0.){
           float T=uCl.x+uCl.y*1.05,B=uCl.x-uCl.y*1.3;float t0,t1;
           if(abs(v.y)<1e-4)v.y=1e-4;float a=(T-cameraPosition.y)/v.y,b=(B-cameraPosition.y)/v.y;t0=max(min(a,b),0.);t1=min(max(a,b),d);
@@ -241,7 +247,7 @@ export class Engine{
             c=mix(g,c,real)+uHoC*band*.55*uHolo.x;}
         }
         gl_FragColor=vec4(c*uW,1.);}`,
-      {...U,tC:{value:this.main.texture},tD:{value:this.main.depthTexture},uInv:{value:new THREE.Matrix4()},uCl:{value:new THREE.Vector4(0,0,.01,.2)},uClA:{value:C('#99a')},uClB:{value:C('#fff')},uW:{value:1},uSteps:{value:22},uFrameJ:{value:0},uHolo:{value:new THREE.Vector4(0,1,0,0)},uHoC:{value:C('#ffb45c')},uPx:{value:new THREE.Vector2(1/w,1/h)}},
+      {...U,tC:{value:this.main.texture},tD:{value:this.main.depthTexture},uInv:{value:new THREE.Matrix4()},uVP:{value:new THREE.Matrix4()},uCl:{value:new THREE.Vector4(0,0,.01,.2)},uClA:{value:C('#99a')},uClB:{value:C('#fff')},uW:{value:1},uSteps:{value:22},uFrameJ:{value:0},uHolo:{value:new THREE.Vector4(0,1,0,0)},uHoC:{value:C('#ffb45c')},uPx:{value:new THREE.Vector2(1/w,1/h)}},
       {blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendEquation:THREE.AddEquation,transparent:true});
     this.down=fs(`varying vec2 vUv;uniform sampler2D t;uniform vec2 px;uniform float th;void main(){vec3 c=vec3(0.);for(int i=-1;i<=2;i++)for(int j=-1;j<=2;j++){vec3 s=texture2D(t,vUv+(vec2(i,j)-.5)*px).rgb;s=min(s,vec3(40.));c+=s;}c/=16.;float l=max(c.r,max(c.g,c.b));c*=max(l-th,0.)/max(l,1e-4);gl_FragColor=vec4(c,1.);}`,{t:{value:null},px:{value:new THREE.Vector2()},th:{value:0}});
     this.up=fs(`varying vec2 vUv;uniform sampler2D t,b;uniform vec2 px;uniform float k;void main(){vec3 c=vec3(0.);c+=texture2D(t,vUv+px*vec2(-1,-1)).rgb+texture2D(t,vUv+px*vec2(1,-1)).rgb+texture2D(t,vUv+px*vec2(-1,1)).rgb+texture2D(t,vUv+px*vec2(1,1)).rgb;c+=2.*(texture2D(t,vUv+px*vec2(0,-1)).rgb+texture2D(t,vUv+px*vec2(0,1)).rgb+texture2D(t,vUv+px*vec2(-1,0)).rgb+texture2D(t,vUv+px*vec2(1,0)).rgb)+4.*texture2D(t,vUv).rgb;gl_FragColor=vec4(texture2D(b,vUv).rgb+c/16.*k,1.);}`,{t:{value:null},b:{value:null},px:{value:new THREE.Vector2()},k:{value:1}});
@@ -252,7 +258,7 @@ export class Engine{
         vec3 c=vec3(texture2D(t,vUv+ca).r,texture2D(t,vUv).g,texture2D(t,vUv-ca).b);
         c+=texture2D(b,vUv).rgb*bl;
         if(ray>0.){vec2 dv=(sun-vUv)/40.;vec2 p=vUv+dv*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));vec3 r=vec3(0.);float w=1.;for(int i=0;i<40;i++){vec3 s=texture2D(b,clamp(p,0.,1.)).rgb;r+=min(s,vec3(3.))*w;w*=.965;p+=dv;}c+=r/40.*ray;}
-        c*=ex*(1.-.38*smoothstep(.25,1.05,length(q*vec2(1.25,1.05))*1.35));
+        c*=ex*(1.-.20*smoothstep(.25,1.05,length(q*vec2(1.25,1.05))*1.35));
         c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat);c=mix(c,c*c*(3.-2.*c),con);
         c=mix(c*tl,c*th,smoothstep(.0,.8,l));
         c=pow(clamp(c,0.,1.),vec3(1./2.2));
@@ -308,7 +314,7 @@ export class Engine{
         if(S.e1){if(!this.far||S.far1){this.shadow(shot.scene,this.s1,U.uM1,S.c1?S.c1(ts):cc,S.e1,0,0);this.far=true;}U.uShOn.value.y=1;}else U.uShOn.value.y=0;}else U.uShOn.value.set(0,0);
       shot.pre&&shot.pre(this,cam,i);
       r.setRenderTarget(this.main);r.setClearColor(0,1);r.clear();r.render(shot.scene,cam);
-      const a=this.air.uniforms;a.uInv.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);a.uW.value=1/N;a.uFrameJ.value=i+Math.floor(t*30)*7%97;
+      const a=this.air.uniforms;a.uInv.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);a.uVP.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);a.uW.value=1/N;a.uFrameJ.value=i+Math.floor(t*30)*7%97;
       this.air.uniformsNeedUpdate=true;
       // cameraPosition untuk quad: pakai kamera asli
       this.qc.matrixWorld.copy(cam.matrixWorld);this.qc.matrixWorldInverse.copy(cam.matrixWorldInverse);this.qc.matrixAutoUpdate=false;this.qc.matrixWorldAutoUpdate=false;

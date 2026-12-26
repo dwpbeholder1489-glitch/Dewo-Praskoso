@@ -9,7 +9,7 @@ S[6]=()=>{const sc=new THREE.Scene();const ST=1.55;
   const jp=[[30,190],[22,140],[-20,104],[-30,66],[4,36],[24,2],[14,-40],[-28,-66],[-34,-104],[2,-134],[30,-172],[18,-214],[-20,-242],[-16,-300]];const rj=new Path(jp.map(([x,z])=>V(x,H0(x,z)*.96+.2,z)));
   const grid=new Map();{for(let s=0;s<=rj.L;s+=1.2){const p=rj.at(s);const k=Math.floor(p.x/12)+'_'+Math.floor(p.z/12);(grid.get(k)||grid.set(k,[]).get(k)).push(p);}}
   const nr=(x,z)=>{let d=99,p=null;const a=Math.floor(x/12),b=Math.floor(z/12);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const q of grid.get((a+i)+'_'+(b+j))||[]){const e=Math.hypot(q.x-x,q.z-z);if(e<d){d=e;p=q;}}return[d,p];};
-  const teras=h=>{const v=h/ST,L=Math.floor(v),f=v-L;return(L+.10*f+.90*smooth(.66,.94,f))*ST;};
+  const teras=h=>{const v=h/ST,L=Math.floor(v),f=v-L;return(L+.62*f+.38*smooth(.60,.98,f))*ST;};
   const hf=(x,z)=>{const h=H0(x,z);const [d,p]=nr(x,z);let y=teras(h);if(d<9)y=lerp(p.y-.12,y,smooth(3.1,8.5,d));return y;};
   const wana=(x,z)=>vn(x*.010+7.3,z*.010+2)>.70||(Math.hypot(x,z+80)>330&&vn(x*.005+1,z*.005+6)>.44);
   const warna=(x,y,z)=>{const c=C('#fff');c.a=H0(x,z)/ST;if(wana(x,z)){c.copy(C('#3a5a26'));c.a=-1;}const [d]=nr(x,z);if(d<4.4){c.copy(C('#7d7564'));c.a=-1;}return c;};
@@ -20,7 +20,7 @@ S[6]=()=>{const sc=new THREE.Scene();const ST=1.55;
       float rs=smoothstep(.63,.70,f)*(1.-smoothstep(.93,.985,f));vec3 rc=mix(vec3(.115,.066,.032),vec3(.10,.17,.035),smoothstep(.35,.65,fb(vW.xz*.7+vW.y)));pl=mix(pl,rc,rs*.92);pl=mix(pl,hj*1.25,smoothstep(.56,.62,f)*(1.-smoothstep(.62,.68,f))*.7);al=pl;ro=.95;}else{al*=.6+.8*fb(vW.xz*.5);}
       al*=mix(.62,1.22,smoothstep(-60.,90.,((uT-20.)/1.406-2.6)*95.-(vW.x+170.)-.25*(vW.z+60.)+40.*nz(vW.xz*.012)));`;
   const tm=(m)=>{m.material=lit({code:kode});return m;};
-  sc.add(tm(terrain((x,z)=>hf(x,z),{R:236,n:540,p:1,cz:-90,col:warna})));sc.add(tm(terrain((x,z)=>H0(x,z)-(Math.max(Math.abs(x),Math.abs(z+90))<222?9:.3),{R:4600,n:420,p:2.5,cz:-90,col:(x,y,z)=>{const c=C('#fff');c.a=H0(x,z)/ST;if(wana(x,z)||Math.hypot(x,z)>1500){c.copy(C('#38592a'));c.a=-1;}return c;}})));
+  sc.add(tm(terrain((x,z)=>hf(x,z),{R:236,n:600,p:1,cz:-90,col:warna})));sc.add(tm(terrain((x,z)=>H0(x,z)-(Math.max(Math.abs(x),Math.abs(z+90))<222?9:.3),{R:4600,n:420,p:2.5,cz:-90,col:(x,y,z)=>{const c=C('#fff');c.a=H0(x,z)/ST;if(wana(x,z)||Math.hypot(x,z)>1500){c.copy(C('#38592a'));c.a=-1;}return c;}})));
   const KQ=[[0,34,176,24],[1.4,14,118,10],[2.8,-14,64,7.5],[4.1,14,10,8],[5.4,2,-44,8.5],[6.6,-24,-96,11],[7.8,-6,-142,30],[9.0,18,-168,80],[10.2,10,-196,178],[11.8,0,-252,236],[13.8,0,-318,252],[16,0,-368,264]];
   const KP=KQ.map(([t,x,z,o])=>[t,x,(t<8?H0(x,z):lerp(H0(-6,-142),20,smooth(8,11,t)))+o,z]);const jl=jalur(KP,120);
   sc.add(jalan(rj,4.6,{y:.10,garis:0,tepi:0,col:'#77736a',st:2}));
