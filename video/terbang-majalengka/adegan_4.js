@@ -20,7 +20,7 @@ S[6]=()=>{const sc=new THREE.Scene();const ST=1.55;
       float rs=smoothstep(.63,.70,f)*(1.-smoothstep(.93,.985,f));vec3 rc=mix(vec3(.115,.066,.032),vec3(.10,.17,.035),smoothstep(.35,.65,fb(vW.xz*.7+vW.y)));pl=mix(pl,rc,rs*.92);pl=mix(pl,hj*1.25,smoothstep(.56,.62,f)*(1.-smoothstep(.62,.68,f))*.7);al=pl;ro=.95;}else{al*=.6+.8*fb(vW.xz*.5);}
       al*=mix(.62,1.22,smoothstep(-60.,90.,(uT-3.4)*95.-(vW.x+170.)-.25*(vW.z+60.)+40.*nz(vW.xz*.012)));`;
   const tm=(m)=>{m.material=lit({code:kode});return m;};
-  sc.add(tm(terrain((x,z)=>hf(x,z),{R:236,n:620,p:1,cz:-90,col:warna})));sc.add(tm(terrain((x,z)=>H0(x,z)-(Math.max(Math.abs(x),Math.abs(z+90))<222?9:.3),{R:4600,n:420,p:2.5,cz:-90,col:(x,y,z)=>{const c=C('#fff');c.a=H0(x,z)/ST;if(wana(x,z)||Math.hypot(x,z)>1500){c.copy(C('#38592a'));c.a=-1;}return c;}})));
+  sc.add(tm(terrain((x,z)=>hf(x,z),{R:236,n:540,p:1,cz:-90,col:warna})));sc.add(tm(terrain((x,z)=>H0(x,z)-(Math.max(Math.abs(x),Math.abs(z+90))<222?9:.3),{R:4600,n:420,p:2.5,cz:-90,col:(x,y,z)=>{const c=C('#fff');c.a=H0(x,z)/ST;if(wana(x,z)||Math.hypot(x,z)>1500){c.copy(C('#38592a'));c.a=-1;}return c;}})));
   const KQ=[[0,34,176,24],[1.4,14,118,10],[2.8,-14,64,7.5],[4.1,14,10,8],[5.4,2,-44,8.5],[6.6,-24,-96,11],[7.8,-6,-142,30],[9.0,18,-168,80],[10.2,10,-196,178],[11.8,0,-252,236],[13.8,0,-318,252],[16,0,-368,264]];
   const KP=KQ.map(([t,x,z,o])=>[t,x,(t<8?H0(x,z):lerp(H0(-6,-142),20,smooth(8,11,t)))+o,z]);const jl=jalur(KP,120);
   sc.add(jalan(rj,4.6,{y:.10,garis:0,tepi:0,col:'#77736a',st:2}));

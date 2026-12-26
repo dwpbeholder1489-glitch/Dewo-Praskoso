@@ -1,6 +1,6 @@
 // Rumah, ruko, kendaraan, dan orang dengan rincian dekat.
 import {THREE,V,C,GB,mt,rng,lit,inst,vn,lerp,clamp,smooth,STD} from './mesin.js';
-import {rumah,rumahGeo,petak,tint,kotaMat,lathe} from './model.js';
+import {rumah,rumahGeo,petak,tint,kotaMat,lathe,tampak} from './model.js';
 const TM=[.86,0,0,0],BN=[.9,0,0,0],KC=[.06,.15,0,0],KY=[.6,0,0,0],BS=[.35,.6,0,0],TL=[.89,0,0,0];
 /* ---------- KENDARAAN: bodi dilengkungkan dari penampang, bukan balok ---------- */
 // potongan: [x, bawah, pinggang, atap, setengahLebar, setengahLebarAtap, jenisRuasKeBerikut]  jenis: b=bodi j=jendela d=kaca depan/belakang p=pilar
@@ -33,7 +33,7 @@ export function motorGeo(sh,hl='#202024',o={}){sh=RC(sh);const g=new GB();const 
     ruas(g,V(x+.08,1.46,0),V(x+.10,1.54,0),.05,.05,KL);const hx=x+.12;g.add(new THREE.SphereGeometry(.135,16,12),mt(hx,1.67,0,0,0,0,[1.06,1.02,.95]),C(hl),[.22,.05,0,0]);g.add(new THREE.SphereGeometry(.128,14,8,-.9,1.8,1.15,.75),mt(hx+.025,1.665,0,0,0,0,[1.06,1.0,.98]),C('#14181b'),KC);g.add(new THREE.SphereGeometry(.075,10,8),mt(hx+.075,1.60,0,0,0,0,[.8,.9,.95]),C(KL),BN);};
   if(o.kosong){ruas(g,V(-.05,.40,.1),V(-.12,.03,.30),.02,.02,'#333',BN,6);return g.geo();}orang(-.12,sh,hl,0);if(o.bonceng)orang(-.50,o.bonceng,'#c9b9a0',1);return g.geo();}
 let _T;export function arus(lal,path,o){const r=rng(o.seed||5);const T=_T||(_T=[mobilGeo('#e9e8e3'),mobilGeo('#2c2f35','sedan'),mobilGeo('#a4aab0'),mobilGeo('#8a2a24','sedan'),mobilGeo('#d9b23c','angkot'),mobilGeo('#4b8f57','angkot'),mobilGeo('#3c6ea2','truk'),mobilGeo('#c99a2a','bak'),mobilGeo('#e9e8e3','sedan'),motorGeo('#a83a30'),motorGeo('#2f5d8a','#c9c9c9',{bonceng:'#c98aa0'}),motorGeo('#4f6b52','#8a2020'),motorGeo('#c08a2c'),motorGeo('#d8d4c8','#30343a',{bonceng:'#6a4a7a'})]);const L=T.map(()=>[]);const n=Math.max(1,Math.floor(path.L/(o.jarak||22)));
-  for(const d of [1,-1]){if(o.satu&&d<0)continue;for(let i=0;i<n;i++){const sm=r()<.58;const k=sm?9+Math.floor(r()*5):Math.floor(r()*9);L[k].push({path,s:(i+r()*.5)*path.L/n,v:d*(o.v||10)*(o.sama?1:.94+.09*(i%2)),off:o.off0??(-d*((o.lajur||2.3)+(sm?r()*1.4:0)))});}}
+  for(const d of [1,-1]){if(o.satu&&d<0)continue;for(let i=0;i<n;i++){const sm=r()<.58;const k=sm?9+Math.floor(r()*5):Math.floor(r()*9);L[k].push({R:sm?260:420,path,s:(i+r()*.5)*path.L/n,v:d*(o.v||10)*(o.sama?1:.94+.09*(i%2)),off:o.off0??(-d*((o.lajur||2.3)+(sm?r()*1.4:0)))});}}
   T.forEach((g,k)=>L[k].length&&lal.tambah(g,L[k]));}
 /* ---------- ORANG: badan, kepala, lengan, dan kaki terpisah supaya langkahnya nyata ---------- */
 const Q=[ // baju, bawahan, kerudung/rambut, bentuk
@@ -49,8 +49,8 @@ function lenganGeo(q){const g=new GB(),pj=q[3]!=='l';ruas(g,V(0,0,0),V(.01,-.27,
 function kakiGeo(q){const g=new GB();ruas(g,V(0,0,0),V(0,-.42,.015),.085,.062,q[1]);ruas(g,V(0,-.42,.015),V(0,-.78,-.01),.06,.046,q[1]);g.add(new THREE.SphereGeometry(.05,10,6),mt(0,-.82,.045,0,0,0,[.85,.75,2.1]),C('#241c18'),BN);return g.geo();}
 let _O;export function keramaian(sc,n,seed,fn){const r=rng(seed);const T=_O||(_O=Q.map(q=>[badanOrang(q),lenganGeo(q),kakiGeo(q)]));const L=Q.map(()=>[]);for(let i=0;i<n;i++){const p=fn(r,i);if(p)L[Math.floor(r()*Q.length)].push({...p,ph:r()*6.3,s:(p.s||1)*(r()<.1?.66:.93+r()*.12)});}
   const M=T.map((t,k)=>{const l=L[k].length;const f=(g,c)=>{const m=inst(g,STD(),Array.from({length:c},()=>mt(0,0,0)));sc.add(m);return m;};return l?[f(t[0],l),f(t[1],2*l),Q[k][3]==='g'?null:f(t[2],2*l)]:null;});
-  const A=new THREE.Matrix4(),B=new THREE.Matrix4();return t=>{M.forEach((m,k)=>{if(!m)return;L[k].forEach((p,i)=>{const w=p.v||0,j=t*(w?5.2+w:1.1)+p.ph,sw=w?.36:.0;const bob=w?Math.abs(Math.sin(j))*.03:0;A.copy(mt(p.x+Math.sin(p.a)*w*t,(p.y||0)+bob,p.z+Math.cos(p.a)*w*t,0,p.a+(w?0:.12*Math.sin(j*.5)),0,p.s));m[0].setMatrixAt(i,A);
-      for(const s of [0,1]){const q=s?1:-1;m[1].setMatrixAt(i*2+s,B.copy(A).multiply(mt(q*.185,1.355,0,-q*Math.sin(j)*sw*.9-(p.duduk?.5:.05),0,q*.10)));if(m[2])m[2].setMatrixAt(i*2+s,B.copy(A).multiply(mt(q*.085,.86,0,p.duduk?-1.4:q*Math.sin(j)*sw,0,0)));}});for(const q of m)if(q)q.instanceMatrix.needsUpdate=true;});};}
+  const A=new THREE.Matrix4(),B=new THREE.Matrix4();return t=>{M.forEach((m,k)=>{if(!m)return;let i=-1;L[k].forEach(p=>{if(!tampak(p.x,p.y||0,p.z,210))return;i++;const w=p.v||0,j=t*(w?5.2+w:1.1)+p.ph,sw=w?.36:.0;const bob=w?Math.abs(Math.sin(j))*.03:0;A.copy(mt(p.x+Math.sin(p.a)*w*t,(p.y||0)+bob,p.z+Math.cos(p.a)*w*t,0,p.a+(w?0:.12*Math.sin(j*.5)),0,p.s));m[0].setMatrixAt(i,A);
+      for(const s of [0,1]){const q=s?1:-1;m[1].setMatrixAt(i*2+s,B.copy(A).multiply(mt(q*.185,1.355,0,-q*Math.sin(j)*sw*.9-(p.duduk?.5:.05),0,q*.10)));if(m[2])m[2].setMatrixAt(i*2+s,B.copy(A).multiply(mt(q*.085,.86,0,p.duduk?-1.4:q*Math.sin(j)*sw,0,0)));}});i++;m.forEach((q,z)=>{if(q){q.count=z?i*2:i;q.visible=i>0;q.instanceMatrix.needsUpdate=true;}});});};}
 /* ---------- RUMAH & RUKO ---------- */
 const GT=['#b06a48','#a05a40','#b9775a','#8d5440','#9c6b55','#7a5244'],TB=['#ded3ba','#c9d3c2','#e6dbc4','#d2b99a','#d3dadd','#ead2a8','#b9cfd6','#e8e4da'],KS=['#5b3a22','#e9e5db','#3f5a4a','#6a4a30','#2f3a44'];
 function jendela(g,M,w,h,kc,o={}){const A=(sx,sy,sz,x,y,z,c,m=KY,rx=0)=>g.add(new THREE.BoxGeometry(sx,sy,sz),M.clone().multiply(mt(x,y,z,rx)),C(c),m);A(w+.16,h+.16,.10,0,0,.02,kc);A(w,h,.05,0,0,.055,'#1b2428',KC);const n=o.n||2;for(let i=1;i<n;i++)A(.07,h,.07,-w/2+i*w/n,0,.07,kc);A(w,.05,.07,0,h*.22,.07,kc);A(w+.34,.08,.24,0,-h/2-.1,.08,'#d9d2c4');if(o.topi!==0)A(w+.5,.07,.5,0,h/2+.24,.22,'#cfc7b6',KY,.16);}

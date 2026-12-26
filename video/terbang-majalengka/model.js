@@ -76,11 +76,13 @@ export function badan(g,secs,col,m,seg=18,colf){const c=C(col);const P=(s,k)=>{c
   for(let i=0;i<secs.length-1;i++)for(let k=0;k<seg;k++){const a=secs[i],b=secs[i+1];const p=P(a,k),q=P(b,k),r=P(b,k+1),s=P(a,k+1);const cc=colf?colf((p.y+r.y)/2,k/seg,i):c;g.tri(p,q,r,[N(a,k),N(b,k),N(b,k+1)],cc,m);g.tri(p,r,s,[N(a,k),N(b,k+1),N(a,k+1)],cc,m);}}
 /* lempeng tipis dari 4 sudut (sayap) */
 export function lempeng(g,p,t,col,m){const n=p[1].clone().sub(p[0]).cross(p[3].clone().sub(p[0])).normalize().multiplyScalar(t/2),c=C(col);const u=p.map(q=>q.clone().add(n)),d=p.map(q=>q.clone().sub(n)),nn=n.clone().normalize();g.tri(u[0],u[1],u[2],nn,c,m);g.tri(u[0],u[2],u[3],nn,c,m);const nd=nn.clone().negate();g.tri(d[0],d[2],d[1],nd,c,m);g.tri(d[0],d[3],d[2],nd,c,m);for(let i=0;i<4;i++){const j=(i+1)%4;const e=p[j].clone().sub(p[i]).cross(nn).normalize();g.tri(u[i],d[i],d[j],e,c,m);g.tri(u[i],d[j],u[j],e,c,m);}}
+/* benda bergerak hanya digambar bila cukup dekat / di depan kamera */
+export const tampak=(x,y,z,R)=>{const c=window.ENG&&window.ENG.cam;if(!c)return true;const e=c.matrixWorld.elements,dx=x-c.position.x,dy=y-c.position.y,dz=z-c.position.z;const d=dx*dx+dy*dy+dz*dz;if(d>R*R)return false;return d<4900||-(dx*e[8]+dy*e[9]+dz*e[10])>0;};
 export class Lalin{ // arus kendaraan di sepanjang lintasan
   constructor(sc){this.sc=sc;this.k=[];}
   tambah(geo,list){const m=inst(geo,STD(),list.map(()=>mt(0,0,0)));this.sc.add(m);this.k.push([m,list]);return this;}
   // list: {path, s, v, off, tutup}
-  up(t){const M=new THREE.Matrix4();for(const [m,l] of this.k){l.forEach((c,i)=>{let s=c.s+c.v*t;const L=c.path.L;s=((s%L)+L)%L;const p=c.path.at(s),q=c.path.tan(s);const d=c.v<0?-1:1;const a=Math.atan2(-q.z*d,q.x*d);M.copy(mt(p.x-q.z*c.off,p.y+.06,p.z+q.x*c.off,0,a,c.miring||0));m.setMatrixAt(i,M);});m.instanceMatrix.needsUpdate=true;}}}
+  up(t){const M=new THREE.Matrix4();for(const [m,l] of this.k){let i=0;const R=m.geometry.attributes.position.count>0&&l[0].R||420;l.forEach(c=>{let s=c.s+c.v*t;const L=c.path.L;s=((s%L)+L)%L;const p=c.path.at(s);if(!tampak(p.x,p.y,p.z,R))return;const q=c.path.tan(s);const d=c.v<0?-1:1;const a=Math.atan2(-q.z*d,q.x*d);M.copy(mt(p.x-q.z*c.off,p.y+.06,p.z+q.x*c.off,0,a,c.miring||0));m.setMatrixAt(i++,M);});m.count=i;m.visible=i>0;m.instanceMatrix.needsUpdate=true;}}}
 
 /* bendera merah putih */
 export function bendera(g,gb,x,y,z,h,s=1){g.cyl(x,y+h/2,z,.06,h,'#d9dcdd',[.3,.6,0,0],0,0,0,8);const n=12;for(let i=0;i<n;i++)for(const [y0,y1,c] of [[.75,1.5,'#c4161c'],[0,.75,'#f2efe9']]){const a=i/n*2.2*s,b=(i+1)/n*2.2*s,q=yy=>y+h-1.55*s+yy*s;const N=V(0,0,1),cc=C(c),m=[.8,0,0,.4];gb.tri(V(x+a,q(y0),z),V(x+b,q(y0),z),V(x+b,q(y1),z),N,cc,m,[a,a],[b,b],[b,b]);gb.tri(V(x+a,q(y0),z),V(x+b,q(y1),z),V(x+a,q(y1),z),N,cc,m,[a,a],[b,b],[a,a]);}}

@@ -20,3 +20,4 @@ export function frame(T,o={}){if(o.g){Q.set('g',o.g);eng.render(window._g||(wind
   if(s.siap)s.siap(t);if(!o.nr)eng.render(s,t,o.n||s.N||8,1/FPS,op);cx.drawImage(eng.r.domElement,0,0);if(!o.nt)teks(T);}
 window.frame=frame;window.CUT=CUT;window.S=S;
 Promise.all([...['700 20px BarB','500 20px Bar'].map(f=>document.fonts.load(f)),T_.muatFont()]).then(()=>window.siap=true);
+window.ENG=eng;window.SH=shot;
