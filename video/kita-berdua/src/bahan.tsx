@@ -58,7 +58,7 @@ export const Cetak: React.FC<{ n: string; b0: number; x: number; y: number; w: n
 export const Kata: React.FC<{ b0: number; f?: string; u: number; c?: string; children: string; hentakan?: number; style?: React.CSSProperties }> = ({ b0, f = "sans", u, c = W.tinta, children, hentakan = 0.02, style }) => {
   const b = useB();
   return (
-    <span style={{ display: "inline-block", overflow: "hidden", padding: "0.12em 0.14em 0.34em", margin: "-0.12em -0.14em -0.34em", verticalAlign: "bottom", ...style }}>
+    <span style={{ display: "inline-block", overflow: "hidden", padding: "0.12em 0.22em 0.34em", margin: "-0.12em -0.22em -0.34em", verticalAlign: "bottom", ...style }}>
       <span style={{ display: "inline-block", whiteSpace: "nowrap", fontFamily: f, fontWeight: f === "sans" ? 800 : 400, fontStyle: "normal", fontSize: u, lineHeight: 1.04, letterSpacing: f === "sans" ? "-0.045em" : 0, color: c, opacity: b < b0 ? 0 : 1, transform: `translateY(${(1 - pantul(b, b0, 0.7)) * 115}%) scale(${1 + hentakan * hentak(b)})` }}>{children}</span>
     </span>
   );

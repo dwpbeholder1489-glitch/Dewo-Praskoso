@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Html5Audio, interpolate, random, staticFile, useCurrentFrame } from "remotion";
 import { Cetak, Coret, Di, Isi, Kata, ketik, Lembar, lingkar, Rekam, W } from "./bahan";
-import { T } from "./teks";
+import { KARAOKE, T } from "./teks";
 import { hentak, kameraDi, ke, KETUK, pantul, useB } from "./waktu";
 
 const WA = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
@@ -257,14 +257,33 @@ const Akhir: React.FC = () => {
   return (
     <>
       <Rekam x={5420} y={4660}>REC — bagian favoritku</Rekam>
-      <Tulis x={5700} y={4810}><Kata b0={85.4} u={140} c={W.tinta}>{T.akhir[0]}</Kata></Tulis>
+      <Tulis x={5700} y={4810}><Kata b0={85.4} u={98} c={W.tinta}>{T.akhir[0]}</Kata></Tulis>
       <Di x={5700} y={5480} w={900} h={1110} r={-1} s={1 + 0.006 * hentak(b)} style={{ background: "#fffefa", padding: "22px 22px 70px", boxSizing: "border-box", boxShadow: "0 24px 60px #0004" }}>
         <div style={{ width: "100%", height: "100%", overflow: "hidden" }}><Isi n="8801" fx={43} fy={35} zoom={1.05} filter={`grayscale(${1 - warna}) contrast(${1.08 - 0.08 * warna})`} /></div>
         <div style={{ position: "absolute", left: 26, right: 26, bottom: 20, display: "flex", justifyContent: "space-between", font: "500 25px mono", color: W.abu }}><span>KITA BERDUA</span><span style={{ color: W.merah }}>∞ / ∞ ♥</span></div>
       </Di>
-      <Tulis x={5700} y={6190}><Kata b0={87.6} f="Miring" u={172} c={W.merah} hentakan={0.012}>{T.akhir[1]}</Kata></Tulis>
-      <Coret d={lingkar(500, 125)} b0={89} b1={90.6} w={10} x={5690} y={6200} />
+      <Tulis x={5700} y={6190}><Kata b0={85.7} f="Miring" u={172} c={W.merah} hentakan={0.012}>{T.akhir[1]}</Kata></Tulis>
+      <Coret d={lingkar(500, 125)} b0={87.4} b1={89} w={10} x={5690} y={6200} />
     </>
+  );
+};
+
+/** Baris karaoke di bawah layar: kata menyala satu per satu mengikuti vokal. */
+const Karaoke: React.FC = () => {
+  const t = useCurrentFrame() / 30;
+  const baris = KARAOKE.find(([a, , z]) => t >= a - 0.08 && t < z);
+  if (!baris) return null;
+  const [a, m, z, teks] = baris;
+  const judul = teks.startsWith("Marry");
+  const kata = teks.split(" ");
+  const masuk = ke(t, a - 0.08, a + 0.16, 0, 1), keluar = ke(t, z - 0.12, z, 0, 1);
+  return (
+    <Di x={540} y={1750 + (1 - masuk) * 60} r={judul ? -2 : -1} o={masuk * (1 - keluar)} s={judul ? 1.12 : 1} style={{ background: judul ? W.merah : "#fffefa", borderRadius: 18, padding: "12px 44px 22px", boxShadow: "0 12px 34px #0005", whiteSpace: "nowrap", font: `400 ${judul ? 108 : 74}px script` }}>
+      {kata.map((k, i) => {
+        const nyala = ke(t, a + ((m - a) * i) / kata.length, a + ((m - a) * i) / kata.length + 0.12, 0, 1);
+        return <span key={i} style={{ display: "inline-block", marginRight: i < kata.length - 1 ? "0.24em" : 0, color: judul ? "#fff" : W.tinta, opacity: 0.25 + 0.75 * nyala, transform: `translateY(${(1 - nyala) * 10}px)` }}>{k}</span>;
+      })}
+    </Di>
   );
 };
 
@@ -314,6 +333,7 @@ export const Kita: React.FC = () => {
         </div>
       </Kabur>
       <AbsoluteFill style={{ background: "radial-gradient(120% 75% at 50% 48%, transparent 55%, #2b1d1444 100%)" }} />
+      <Karaoke />
       <AbsoluteFill style={{ background: "#000", opacity: interpolate(frame, [1150, 1175], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />
       <Html5Audio src={staticFile("musik/campuran.wav")} />
     </AbsoluteFill>
