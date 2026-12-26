@@ -34,3 +34,6 @@ python3 suara.py musik.wav && python3 narasi.py musik.wav rekaman.wav bernarasi.
 - Jarak antar tempat dipadatkan supaya muat 92,5 detik; landasan Kertajati didekatkan ke terminal.
 - Rumah, warna, kendaraan, dan pohon adalah tafsiran, bukan salinan bangunan tertentu.
 - Situ, curug, dan terasering dibentuk mengikuti foto, bukan data ketinggian.
+
+## Hasil akhir (26 Des 2026)
+Final 1920×1080, 30 fps, 92,5 detik (2.775 bingkai, 8 sampel/bingkai), suasana pagi cerah; ±3,75 jam render dengan 2 proses, dipecah 37 potongan 2,5 detik. Diperiksa: tidak ada bingkai macet/meloncat, suara -14,1 LUFS (narasi) dan -14,5 LUFS (tanpa narasi). MP4 dikirim ke pemilik, tidak di-commit.
