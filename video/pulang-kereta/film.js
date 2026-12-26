@@ -207,7 +207,8 @@ S[5]=()=>{const sc=new THREE.Scene();const path=new Path([V(-600,0,-60),V(-300,0
       const f=path.at(at(t));U.uSpotP.value.set(f.x-.5,2.4,f.z);U.uSpotD.value.copy(path.tan(at(t)));U.uSpotC.value.set(3.4,2.7,1.8);
       let n=0;for(const x of L){U.uLP.value[n].set(x,3.45,3.9,5.2);U.uLC.value[n].set(3.4,1.95,.85);n++;}for(const [x,z] of poles){U.uLP.value[n].set(x,4.7,z-1,6);U.uLC.value[n].set(3,1.7,.75);n++;}U.uLN.value=n;
       ff.forEach((q,i)=>{q.position.set(-14+((i*17)%60)+1.6*Math.sin(t*.5+i*2),.3+1.6*((i*7)%10)/10+.5*Math.sin(t*.7+i),-4-((i*13)%26)+Math.sin(t*.4+i));const b=Math.pow(Math.max(0,Math.sin(t*1.3+i*1.9)),3);q.material.uniforms.uC.value.set(1.3*b,1.6*b,.4*b);});},
-    camera:(()=>{const p=key([[0,V(11.2,1.85,4.4)],[4.4,V(8.6,2.0,4.1)],[4.45,V(27,4.0,-9)],[8,V(33,11,-22)],[12.5,V(39,19,-34)]]);const q=key([[0,V(-14,2.6,.9)],[4.4,V(-10,2.3,1.3)],[4.45,V(0,3.4,3)],[8,V(-4,8.5,9)],[12.5,V(-6,18,14)]]);return(t,cam)=>{look(cam,p(t).add(drift(t,.04)),q(t).add(drift(t+5,.05)),t<4.42?lerp(33,36,t/4.4):lerp(42,50,smooth(4.4,12.5,t)));return{focus:t<5?7:22,ap:t<5?.035:.01};};})()};};
+    camera:(()=>{const p=key([[0,V(11.2,1.85,4.4)],[4.4,V(8.6,2.0,4.1)],[4.45,V(27,4.0,-9)],[8,V(33,11,-22)],[12.5,V(39,19,-34)]]);const q=key([[0,V(-14,2.6,.9)],[4.4,V(-10,2.3,1.3)],[4.45,V(0,3.4,3)],[8,V(-4,8.5,9)],[12.5,V(-6,18,14)]]);return(t,cam)=>{const tk=t>4.4&&t<4.45?(t<4.442?4.4:4.45):t; // potong kamera di antara dua bingkai, bukan di tengah rana
+      look(cam,p(tk).add(drift(t,.04)),q(tk).add(drift(t+5,.05)),t<4.442?lerp(33,36,t/4.4):lerp(42,50,smooth(4.4,12.5,t)));return{focus:t<5?7:22,ap:t<5?.035:.01};};})()};};
 
 /* ---------- susunan waktu ---------- */
 export const CUT=[0,10,17.5,25,32.5,40,52.5];
