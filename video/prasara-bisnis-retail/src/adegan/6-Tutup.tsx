@@ -1,0 +1,45 @@
+import React from 'react';
+import {jalur,u,c01,mix,acak,denyut} from '../mesin/waktu';
+import {CameraRig,CAM0,Cam,Bidang,G3} from '../mesin/Kamera';
+import {buatGerak,bicara,kedip,Pemain} from '../mesin/Pemain';
+import {C,Lantai,Barang,Suasana,Jenis,Tanaman,Rak,Tirai,Ponsel,Dus,Logo} from '../mesin/Benda';
+/** 66-82: toko tutup, rekap sudah ada, lalu kartu penutup. */
+const LT=1560;
+const cam=jalur<Cam>({...CAM0,x:-300,y:960,zoom:1.15,ry:14},[[66,.6,{x:540,ry:-6,zoom:1.0},'power3.out'],[66.6,.8,{ry:0},'sine.inOut'],[67.5,.04,{gc:12},'none'],[67.55,.3,{gc:0},'none'],[67.65,.5,{ry:7,zoom:1.1,y:1010,x:560},'power3.inOut'],[68.2,1.0,{ry:3},'sine.inOut'],[69.2,.5,{ry:-5,zoom:1.14},'power3.inOut'],[69.75,.5,{zoom:.98,y:950,x:520,ry:5},'power3.inOut'],[70.3,1.7,{ry:-1,zoom:1.05},'sine.inOut']]);
+const g=buatGerak([{g:'diam',a:65,b:66.4,x:235,y:LT,tg:'lambai'},{g:'diam',a:66.4,b:67.5,x:235,y:LT,hadap:.5,tg:(b:number)=>{const k=c01((b-66.5)/1);return[-126,40,-106,96,150,mix(-40,60,k),mix(170,150,k),mix(-120,110,k)]}},{g:'diam',a:67.5,b:69.8,x:235,y:LT,hadap:.5,tg:[-160,60,-100,98,150,-6,184,-46],rem:1},{g:'diam',a:69.8,b:73,x:235,y:LT,tg:'lambai',pantul:0}],
+ t=>({kedip:kedip(t),lx:t<69.8?.8:.1,ly:t<69.8?-.2:0,mata:t>71.2?'senang':'biasa',...(bicara(t)||{})}),[67.5]);
+const RK:[string,string][]=[['Penjualan','Rp3,4 jt'],['Transaksi','86'],['Stok menipis','4 barang']];
+export const Tutup:React.FC<{t:number}>=({t})=>{let r=0;[66.5,66.75,67,67.25].forEach(a=>{r+=u(t,a-.05,.22,'power2.inOut')/4});const hp=u(t,67.8,.45,'back.out(1.3)')*(1-u(t,69.75,.35,'power2.in'));
+  return <div style={{position:'absolute',inset:0,background:'#F7B48A'}}><CameraRig cam={cam} t={t} id="a6">
+   <Bidang x={-3000} y={-1600} z={-1700} w={7000} h={3300} s={{background:'linear-gradient(180deg,#3B5B86,#8C7FA8 35%,#F2A98A 68%,#FFD9A0 88%)'}}/>{Array.from({length:14},(_,i)=><Bidang key={i} x={-700+acak(i)*2500} y={-300+acak(i+20)*620} z={-1690} w={10} h={10} s={{borderRadius:9,background:'#fff',opacity:.3+.6*Math.abs(Math.sin(t*2+i))}}/>)}
+   <Bidang x={1090} y={150} z={-1680} w={150} h={150} s={{borderRadius:99,background:'#FFF3CF',boxShadow:'0 0 90px 30px rgba(255,240,190,.5)'}}/>
+   {[[-900,520,'#6D6C93'],[-520,700,'#5C6B8A'],[1250,640,'#5C6B8A'],[1600,480,'#6D6C93']].map(([x,y,c],i)=><Bidang key={i} x={x as number} y={y as number} z={-1200} w={420} h={LT-(y as number)} s={{background:`${c}`,borderRadius:'16px 16px 0 0'}}>{Array.from({length:12},(_,j)=><div key={j} style={{position:'absolute',left:50+(j%3)*120,top:60+Math.floor(j/3)*140,width:70,height:80,borderRadius:8,background:acak(i*12+j)>.45?'#FFE2A0':'#4A5878'}}/>)}</Bidang>)}
+   <Lantai y={LT} a="#B98E8E" b="#D9B49C" garis="rgba(80,30,40,.14)"/>
+   {/* bangunan toko */}
+   <Bidang x={-60} y={470} z={-300} w={1200} h={LT-470} s={{background:'linear-gradient(180deg,#F6EBD0,#EBD3AC)',borderRadius:'22px 22px 0 0'}}/><Bidang x={-84} y={430} z={-292} w={1248} h={52} s={{background:C.hutan,borderRadius:12}}/>
+   <Bidang x={160} y={780} z={-296} w={760} h={LT-780} s={{background:'#5A3A20',overflow:'hidden'}}/>
+   {r<.99&&<><Rak x={540} w={700} atas={850} lt={LT-10} z={-284} d={8} papan={[1080,1320]} dalam="#8A5A2C"/>{(['beras','minyak','gula','kopi','mi','telur'] as Jenis[]).map((j,i)=><Barang key={i} j={j} x={320+(i%3)*220} y={i<3?1080:1320} z={-280} s={1.3}/>)}<Bidang x={160} y={780} z={-276} w={760} h={LT-780} s={{background:'radial-gradient(400px 500px at 50% 20%,rgba(255,225,140,.55),transparent)'}}/></>}
+   <Bidang x={160} y={780} z={-268} w={760} h={(LT-780)*r} s={{background:'repeating-linear-gradient(180deg,#2B8C62 0 34px,#1C6F4B 34px 40px)',boxShadow:'0 14px 18px rgba(40,10,0,.35)'}}><div style={{position:'absolute',left:300,bottom:16,width:160,height:22,borderRadius:12,background:C.kuning}}/>{r>.6&&<div style={{position:'absolute',left:0,right:0,bottom:300,display:'grid',placeItems:'center',opacity:c01((r-.6)*3)}}><Logo s={190} c={['#BFF3D6','#EAFFF3','#8EDDB3']}/></div>}</Bidang>
+   {[-1,1].map(s=><Bidang key={s} x={540+s*398-18} y={760} z={-262} w={36} h={LT-760} s={{background:'linear-gradient(90deg,#0A5A41,#15803D 50%,#0A5A41)'}}/>)}
+   <Tirai x={60} y={740} z={-130} w={960}/>
+   <Bidang x={190} y={530} z={-200} w={700} h={128} s={{background:C.hutan,borderRadius:26,boxShadow:'inset 0 0 0 8px #F7C04A,0 0 50px 10px rgba(255,225,140,.45)',color:'#fff',font:'800 60px/124px In',letterSpacing:-2.5,textAlign:'center'}}>Toko Sumber Rejeki</Bidang>
+   <Tanaman x={1010} y={LT} z={-90} t={t} s={1.35}/><Dus x={-170} y={LT} z={-190} w={230} h={190}/>
+   {hp>0&&<G3 t={`translate3d(690px,${mix(2500,1470,hp)}px,130px) rotateZ(${mix(14,2,hp)}deg) rotateY(${-6+Math.sin(t*1.5)*3}deg)`}><Ponsel w={430} h={760} layar="#EEF8F1"><div style={{position:'absolute',left:0,right:0,top:0,height:150,background:C.hutan,color:'#fff',textAlign:'center',paddingTop:58,font:'800 42px/1.1 In',letterSpacing:-1.4}}>Rekap hari ini</div>
+     {RK.map(([a,b],i)=>{const k=u(t,68.2+i*.25,.35,'back.out(1.6)');return <div key={a} style={{position:'absolute',left:28,right:28,top:176+i*134,height:118,borderRadius:26,background:'#fff',boxShadow:'0 5px 12px rgba(4,60,42,.13)',padding:'20px 26px',transform:`scale(${k})`,opacity:c01(k*2)}}><div style={{font:'600 27px/1 In',color:C.abu}}>{a}</div><div style={{font:'800 46px/1 In',letterSpacing:-2,marginTop:10,color:i===2?C.bataT:C.tinta}}>{b}</div></div>})}
+     <div style={{position:'absolute',left:28,right:28,bottom:30,height:120,display:'flex',gap:14,alignItems:'flex-end'}}>{[3,5,8,6,9,12,10,14].map((v,i)=><div key={i} style={{flex:1,height:v/14*118*u(t,68.9+i*.05,.35,'back.out(1.6)'),borderRadius:8,background:i===7?C.kuning:C.zamrud}}/>)}</div></Ponsel></G3>}
+   <Pemain g={g} t={t} z={150} s={1.06}/>
+  </CameraRig><Suasana hangat="rgba(255,210,150,.35)" gelap="rgba(60,20,50,.42)"/></div>};
+const LA=1640;
+const gL=buatGerak([{g:'diam',a:71,b:74,x:-240,y:LA},{g:'jalan',a:74,b:75.5,x:-240,x2:540,y:LA,n:4},{g:'lompat',a:75.5,b:76,x:540,x2:540,y:LA,y2:LA,h:90,siap:.12},{g:'diam',a:76,b:83,x:540,y:LA,tg:'lambai'}],t=>({kedip:kedip(t),lx:0,ly:t>76?-.2:0,mata:(t>75.6&&t<76.6)||t>80.6?'senang':'biasa',mulut:t>75.5&&t<77?'lebar':'senyum'}));
+export const Penutup:React.FC<{t:number}>=({t})=>{const bk=u(t,71.95,.5,'power2.inOut');const k=[u(t,72.0,.5,'back.out(1.6)'),u(t,72.25,.5,'back.out(1.6)'),u(t,72.5,.45,'back.out(1.8)')];const cb=u(t,76,.4,'back.out(1.8)');
+  if(bk<=0)return null;return <div style={{position:'absolute',inset:0,overflow:'hidden',clipPath:bk<1?`circle(${bk*1700}px at 540px 520px)`:undefined,background:'radial-gradient(1000px 1100px at 50% 26%,#FFFFFF,#EAF9F0 55%,#BFEBD0)'}}>
+   <svg width="1080" height="1920" style={{position:'absolute',inset:0}}><path d={`M0 ${LA-90}Q300 ${LA-150} 620 ${LA-80}T1080 ${LA-110}V1920H0Z`} fill="#7FD0A0"/><path d={`M0 ${LA-20}Q420 ${LA-70} 1080 ${LA-30}V1920H0Z`} fill="#3FAE74"/></svg>
+   <div style={{position:'absolute',left:540-135,top:250,transform:`rotate(${Math.sin(t*1.3)*1.6}deg) scale(${1+.02*denyut(t)})`}}><Logo s={270} k={k}/></div>
+   <div style={{position:'absolute',left:0,right:0,top:552,textAlign:'center',color:C.hutan,font:'800 164px/1 In',letterSpacing:-8}}>{'PRASARA'.split('').map((h,i)=>{const q=u(t,72.75+i*.05,.45,'back.out(1.7)');return <span key={i} style={{display:'inline-block',opacity:c01(q*2),transform:`translateY(${(1-q)*90}px) rotate(${(1-q)*(i%2?16:-16)}deg)`}}>{h}</span>})}</div>
+   <div style={{position:'absolute',left:0,right:0,top:722,textAlign:'center',font:'600 58px/1 In',letterSpacing:mix(30,8,u(t,73.3,.6)),opacity:u(t,73.3,.3),color:C.hijau,paddingLeft:8}}>bisnis</div>
+   <div style={{position:'absolute',left:0,right:0,top:842,textAlign:'center',font:'800 62px/1.16 In',letterSpacing:-2.6,color:C.tinta}}>{['Kasir cepat,','stok yang bisa dipercaya.'].map((s,i)=>{const q=u(t,74+i*.5,.4,'power3.out');return <div key={s} style={{opacity:q,transform:`translateY(${(1-q)*50}px)`}}>{s}</div>})}</div>
+   {cb>0&&<div style={{position:'absolute',left:140,top:1032,width:800,height:142,borderRadius:71,background:C.hijau,boxShadow:`0 14px 0 ${C.hutan},0 34px 40px rgba(4,60,42,.25)`,color:'#fff',font:'800 70px/136px In',letterSpacing:-3,textAlign:'center',transform:`scale(${cb*(1+.025*denyut(t,5))})`}}>Coba gratis 14 hari</div>}
+   <div style={{position:'absolute',left:0,right:0,top:1206,textAlign:'center',font:'600 38px/1 In',color:C.hutan,letterSpacing:-.8,opacity:u(t,76.5,.3)}}>Paket Dasar, tanpa kartu kredit</div>
+   <svg width="1080" height="1920" style={{position:'absolute',inset:0,overflow:'visible'}}>{(()=>{const G=gL.gambar(t);const w=Math.max(40,120-G.naik*.4);return <><ellipse cx={G.x} cy={LA+4} rx={w} ry={w*.13} fill={C.hutan} opacity=".25"/><g transform={`translate(${G.x} ${LA}) scale(.8) translate(${-G.x} ${-LA})`} dangerouslySetInnerHTML={{__html:G.svg}}/></>})()}</svg>
+   <div style={{position:'absolute',left:0,right:0,top:1690,textAlign:'center',font:'800 46px/1 In',letterSpacing:-1.2,color:'#fff',opacity:u(t,77.5,.4),transform:`translateY(${(1-u(t,77.5,.4,'back.out(1.6)'))*40}px)`}}>prasara-id.vercel.app</div>
+  </div>};

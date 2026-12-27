@@ -1,0 +1,51 @@
+import React from 'react';
+import {jalur,u,c01,mix,acak,rp,denyut} from '../mesin/waktu';
+import {CameraRig,CAM0,Cam,Bidang,G3} from '../mesin/Kamera';
+import {buatGerak,bicara,kedip,Pemain} from '../mesin/Pemain';
+import {C,Lantai,Dinding,Jendela,Lampu,Lembar,Kartu,BalokKata,Dus,Rak,Label,Meja,Barang,Suasana,Jenis,Tanaman} from '../mesin/Benda';
+/** 0-24: toko sesudah tutup. Uang tidak cocok, stok bolong, kasbon tersebar. */
+const LT=1560,XR=1900,XK=3500;
+const cam=jalur<Cam>({...CAM0,x:540,y:1010,zoom:1.32,rx:-3,ry:-10},[[0,2.0,{zoom:1.02,ry:5,y:950,rx:0},'power3.out'],[2.1,.5,{x:470,zoom:1.14,ry:-9,y:1000},'power3.inOut'],[2.6,1.0,{ry:-4},'sine.inOut'],[3.6,.45,{x:620,ry:8},'power3.inOut'],
+ [4.6,.5,{x:400,y:900,zoom:1.16,ry:-10},'power3.inOut'],[5.1,1.0,{ry:-5},'sine.inOut'],[6.1,.5,{x:680,ry:10},'power3.inOut'],[6.6,1.0,{ry:5},'sine.inOut'],[7.6,.42,{x:540,y:930,zoom:.96,ry:0},'power3.inOut'],[8,.04,{gc:16},'none'],[8.05,.35,{gc:0},'none'],[8.4,1.2,{zoom:1.0,ry:-4},'sine.inOut'],
+ [9.6,.5,{zoom:1.0,y:930,ry:5},'power3.inOut'],[10.2,1.4,{zoom:1.05,ry:-2},'sine.inOut'],
+ [11.75,.65,{x:XR,y:980,zoom:1.0,ry:-12},'power3.inOut'],[12.5,.9,{ry:-5},'sine.inOut'],[13.55,.5,{x:XR+8,y:1020,zoom:.93,ry:5},'power3.inOut'],[14.1,1.2,{ry:5},'sine.inOut'],[15.3,.5,{x:XR+8,zoom:.9,y:1000,ry:-5},'power3.inOut'],[15.9,.7,{ry:-3},'sine.inOut'],
+ [16.6,.65,{x:XK,y:980,zoom:1.12,ry:12},'power3.inOut'],[17.4,.5,{ry:5},'sine.inOut'],[17.9,.5,{ry:-6,zoom:1.05},'power3.inOut'],[18.9,.5,{ry:6,zoom:1.0,y:950},'power3.inOut'],[19.9,.5,{ry:-5,zoom:.98},'power3.inOut'],[20.9,.6,{ry:5,y:930,zoom:.98},'power3.inOut'],[22,.04,{gc:18},'none'],[22.05,.4,{gc:0},'none'],[22.1,1.0,{ry:-6,rz:-2},'sine.inOut'],[23.1,.95,{zoom:2.4,y:1230,rz:7,ry:0},'power3.in']]);
+const YA=1290;
+const gA=buatGerak([{g:'joget',a:-.5,b:2.4,x:500,y:YA+10,bt:.5},{g:'diam',a:2.4,b:4.55,x:500,y:YA+10,tg:[-150,-14,-132,-92,150,-14,132,-92]},{g:'jalur',a:4.55,b:4.95,f:(k:number)=>[500,mix(YA+10,1950,k*k),0,0,0],tg:'lemas'},{g:'diam',a:4.95,b:9.7,x:540,y:1950},{g:'jalur',a:9.7,b:10.15,f:(k:number)=>[540,mix(1950,YA,1-(1-k)**3),0,0,-.12*Math.sin(k*3.14)],tg:[-150,-10,-140,-90,150,-10,140,-90]},{g:'diam',a:10.15,b:12.6,x:540,y:YA,tg:[-150,10,-150,-70,150,10,150,-70],rem:1}],
+ t=>({kedip:kedip(t),lx:Math.sin(t*4)*.9,ly:-.4,mata:t<2.4?'senang':'biasa',sedih:t<4.5?0:1,alis:t<2.4?0:1,mulut:t<2.4?'lebar':t<4.6?'o':'goyah',...(bicara(t)||{})}));
+const gB=buatGerak([{g:'lari',a:12,b:13.5,x:1250,x2:2095,y:LT,n:6},{g:'diam',a:13.5,b:15.4,x:2095,y:LT,hadap:-.6,tg:[-140,10,-168,-70,126,36,112,92]},{g:'diam',a:15.4,b:17.3,x:2095,y:LT,hadap:-.3,tg:[-150,20,-176,-30,150,20,176,-30],rem:1}],
+ t=>({kedip:kedip(t),lx:-.9,ly:t<15.4?-.5:.2,sedih:t>14?1:0,alis:1,mulut:t>15.2?'goyah':'o',...(bicara(t)||{})}));
+const JAT=[18,19,20,22];
+const gC=buatGerak([{g:'diam',a:16,b:17.2,x:XK,y:LT,tg:'santai'},{g:'diam',a:17.2,b:22.1,x:XK,y:LT,tg:[-140,-50,-112,-172,140,-50,112,-172]},{g:'jalur',a:22.1,b:24.6,f:(k:number)=>{const t=22.1+k*2.5;return[XK+Math.sin(t*7)*14,LT,Math.sin(t*7+.6)*7,0,.1+.02*Math.sin(t*40)]},tg:[-140,-50,-112,-172,140,-50,112,-172]}],
+ t=>({kedip:t>22.1?t*.4:kedip(t),mata:t>22.05?'pusing':'biasa',lx:0,ly:-.8,sedih:t>18?1:0,alis:1,kacau:c01((t-22.1)*3),mulut:t>19?'goyah':'o',...(t<22?bicara(t)||{}:{})}),JAT);
+const NOTA=Array.from({length:44},(_,i)=>({a:-1.4+i*.125,x:540+(acak(i)-.5)*620,z:-60-acak(i+9)*200,r:(acak(i+4)-.5)*110}));
+const ISI:[Jenis|'',string][][]=[[['beras','12'],['kopi','?'],['gula','8'],['kaleng','?']],[['mi','24'],['','?'],['sabun','3'],['telur','?']],[['kaleng','?'],['beras','5'],['minyak','?'],['kopi','10']]];
+const PAP=[900,1165,1430],SX=[-330,-110,110,330];
+const T3:[string,string][]=[[C.zamrud,C.hutan],[C.kuning,C.kuningT],[C.biru,C.biruT],[C.bata,C.bataT]];
+export const Malam:React.FC<{t:number}>=({t})=>{const kB=u(t,5,.4,'back.out(1.6)'),kL=u(t,6.5,.4,'back.out(1.6)'),ne=u(t,7.95,.3,'back.out(2.4)'),jauh=u(t,9.8,.5,'power3.inOut');
+  return <div style={{position:'absolute',inset:0,background:'#0A2823'}}><CameraRig cam={cam} t={t} id="a1">
+   <Dinding y={LT} bg="linear-gradient(180deg,#0B3A33,#14564A 60%,#1C6A58)" kaki="linear-gradient(180deg,#0F473C,#0B3A31)"/><Lantai y={LT} a="#123F36" b="#1F6152" garis="rgba(0,20,14,.25)"/>
+   {[-500,1080,2700].map((x,i)=><Jendela key={i} x={x} y={330} w={440} h={620} t={t} malam c="#DDEBD9"/>)}
+   <Lampu x={540} y={-80} z={-160} t={t}/><Lampu x={XR+80} y={-80} z={-100} t={t}/><Lampu x={XK} y={-160} z={-120} t={t}/>
+   {/* meja dengan buku, laci, dan hujan nota */}
+   <Dus x={-190} y={LT} z={-260} w={300} h={230} k="stok?"/><Tanaman x={1240} y={LT} z={-420} t={t} s={1.6}/>
+   <Meja x={540} w={1040} y={1190} lt={LT} z={0}/>
+   <G3 t={`translate3d(270px,1186px,-70px) rotateX(64deg) rotateZ(-7deg)`}><Bidang x={-165} y={-205} z={-4} w={330} h={230} s={{background:C.hutan,borderRadius:14}}/>{[-1,1].map(s=><Bidang key={s} x={s<0?-154:0} y={-194} w={154} h={208} t={`rotateY(${s*-9}deg)`} o={s<0?'100% 50%':'0 50%'} s={{background:`repeating-linear-gradient(180deg,#FFFDF0 0 23px,#A9C6B6 23px 26px)`,borderRadius:6}}/>)}</G3>
+   <G3 t="translate3d(800px,1190px,-60px)"><Bidang x={-150} y={-104} z={-180} w={300} h={180} t="rotateX(90deg)" o="0 0" s={{background:'#5D7168'}}/><Bidang x={-150} y={-104} w={300} h={104} s={{background:'linear-gradient(180deg,#7E958B,#4C6158)',borderRadius:10}}/>
+     <G3 t={`translate3d(0,0,${u(t,2.5,.35,'back.out(1.6)')*96}px)`}><Bidang x={-136} y={-62} z={-96} w={272} h={100} t="rotateX(90deg)" o="0 0" s={{background:'#2A3B34'}}/>{[0,1,2,3,4,5].map(i=><Bidang key={i} x={-118+i*40} y={-72-(i%2)*8} z={-50+(i%3)*12} w={34} h={34} s={{borderRadius:20,background:i%2?'#F9DB8E':'#DDE5E1',boxShadow:'inset 0 0 0 5px rgba(120,80,10,.25)'}}/>)}<Bidang x={-142} y={-62} w={284} h={64} s={{background:'linear-gradient(180deg,#93AAA0,#60776D)',borderRadius:8}}/><Bidang x={-36} y={-42} z={2} w={72} h={16} s={{borderRadius:10,background:'#2A3B34'}}/></G3></G3>
+   {NOTA.map((n,i)=>{const p=u(t,n.a,i%2?.62:.75,'power1.in');if(t<n.a)return null;return <Lembar key={i} x={mix(n.x+90,n.x,p)} y={mix(150,1186-i*1.1,p)} z={n.z} w={150} r={mix(n.r+160,n.r,p)} t={`rotateX(${mix(10,78,p)}deg)`}/>})}
+   {kB>0&&<Kartu x={mix(300,285,jauh)} y={mix(1000,745-jauh*95,kB)} z={60} w={430} h={270} garis={C.zamrud} t={`scale(${kB}) rotateZ(${-3-ne*2+denyut(t)*1}deg)`} s={{textAlign:'center'}}><div style={{font:'600 40px/1 In',paddingTop:58,color:C.abu}}>Catatan</div><div style={{font:'800 62px/1 In',letterSpacing:-3,marginTop:24}}>{rp(4250000*u(t,5.05,.7))}</div></Kartu>}
+   {kL>0&&<Kartu x={mix(780,795,jauh)} y={mix(1000,745-jauh*95,kL)} z={60} w={430} h={270} garis={C.bata} t={`scale(${kL}) rotateZ(${3+ne*2-denyut(t)*1}deg)`} s={{textAlign:'center'}}><div style={{font:'600 40px/1 In',paddingTop:58,color:C.abu}}>Uang di laci</div><div style={{font:'800 62px/1 In',letterSpacing:-3,marginTop:24}}>{rp(3980000*u(t,6.55,.7))}</div></Kartu>}
+   {ne>0&&<Bidang x={540-66} y={745-178-jauh*95} z={130} w={132} h={132} t={`scale(${mix(3.4,1,ne)}) rotate(${(1-ne)*-60+Math.sin(t*5)*4}deg)`} s={{borderRadius:100,background:C.bata,opacity:c01(ne*3),boxShadow:'0 0 0 12px #FFFEFA,0 22px 30px rgba(0,0,0,.35)',display:'grid',placeItems:'center'}}><svg width="82" height="82" viewBox="-50 -50 100 100"><path d="M-34 -14H34M-34 14H34M20 -40L-20 40" stroke="#fff" strokeWidth="13" strokeLinecap="round"/></svg></Bidang>}
+   {(t<5||t>9.6)&&t<12.6&&<><Pemain g={gA} t={t} z={-370} s={1.22} bayang={0}/>{t>9.7&&<Lembar x={585} y={mix(1500,820,u(t,9.72,.45,'power3.out'))} z={-350} w={110} r={24+Math.sin(t*5)*3}/>}</>}
+   {/* rak yang angkanya tanda tanya */}
+   <Rak x={XR} w={920} atas={650} lt={LT} z={-300} papan={PAP}/>
+   {ISI.map((b,r)=>b.map(([j,k],i)=>{const x=XR+SX[i],n=r*4+i,p=u(t,12+n*.06,.35,'back.out(2)');return <React.Fragment key={n}>{j?<Barang j={j} x={x} y={PAP[r]} z={-370} s={1.42} r={(acak(n)-.5)*7}/>:<Bidang x={x-52} y={PAP[r]-178} z={-368} w={104} h={172} s={{borderRadius:18,border:`7px dashed ${C.bata}`,opacity:.65+.35*Math.cos(t*Math.PI*4)}}/>}<Label x={x} y={PAP[r]-12} z={-292} k={k} s={p*(k==='?'?1+.12*denyut(t+n*.13):1)} c={k==='?'?C.bata:C.putih} warna={k==='?'?'#fff':C.tinta}/></React.Fragment>}))}
+   {(()=>{const k=u(t,14.0,.4,'back.out(1.7)');return k>0&&<G3 t={`translate3d(${XR-115}px,1395px,90px) scale(${k}) rotateZ(${-3+Math.sin(t*2)*1}deg)`}><svg width="1" height="1" style={{overflow:'visible',position:'absolute'}}><path d="M-170 60L-250 170L-70 70Z" fill={C.putih}/></svg><Bidang x={-265} y={-78} w={530} h={168} s={{background:C.putih,borderRadius:54,font:'800 49px/1.1 In',letterSpacing:-2.2,color:C.tinta,display:'grid',placeItems:'center',textAlign:'center',boxShadow:'0 22px 34px rgba(0,20,14,.35)'}}>Minyaknya ada, Kak?</Bidang></G3>})()}
+   {t>11.8&&t<17.3&&<Pemain g={gB} t={t} z={130} s={1.12}/>}
+   {/* kasbon bertumpuk di atas kepala */}
+   {[[-420,-300,620,-8],[-300,-300,940,6],[330,-300,700,9],[440,-300,1010,-6],[-460,-300,1230,4]].map(([x,z,y,r],i)=><Lembar key={i} x={XK+x} y={y} z={-880} w={210} r={r}/>)}
+   <Dus x={XK-430} y={LT} z={-420} w={300} h={240} k="?"/><Dus x={XK+430} y={LT} z={-380} w={320} h={300} k={'nota\n2 bulan'}/>
+   {t>16&&(()=>{const g=gC.gambar(t),gy=g.x-XK,tr=1098+(t>22?u(t,22,.15)*34:0),rb=t>22?Math.sin(t*7+.6)*3.2:0;return <><Pemain g={gC} t={t} z={60} s={1}/><G3 t={`translate3d(${XK+gy}px,${LT}px,60px) rotateZ(${rb}deg)`}>{t>17.6&&<Bidang x={-210} y={tr-LT+70} z={4} w={420} h={24} s={{background:C.kayu,borderRadius:8,opacity:c01((t-17.6)*5)}}/>}{JAT.map((a,i)=>{const p=u(t,a-.3,.3,'power2.in'),h=112;return p>0?<BalokKata key={i} x={[4,-10,8,-4][i]+Math.sin(t*5)*i*1.6} y={mix(-1500,tr-LT+70-h*i,p)} z={0} w={[380,360,340,430][i]} h={i===3?140:h} c={T3[i][0]} c2={T3[i][1]} k={['di buku','di nota','di chat','di ingatan'][i]} f={i===3?84:70} r={(1-p)*30*(i%2?1:-1)+[2,-3,3,-2][i]} warna={i===1?C.tinta:'#fff'}/>:null})}</G3></>})()}
+   {t>22.4&&Array.from({length:34},(_,i)=>{const q=t-22.4-acak(i)*.7;if(q<0)return null;const a=i*2.4+q*4,R=520-q*150;return <Lembar key={i} x={XK+Math.cos(a)*R} y={1700-q*900+Math.sin(a)*60} z={150+Math.sin(a)*R*.6} w={130} r={i*40+q*260} t={`rotateY(${q*300+i*30}deg)`}/>})}
+  </CameraRig><Suasana hangat="rgba(255,226,150,.2)" gelap="rgba(0,22,16,.55)"/></div>};
