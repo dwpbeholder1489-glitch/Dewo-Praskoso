@@ -1,14 +1,16 @@
 # Video portofolio Dewo
 
 Judul kerja: "Semua Berawal dari Satu Pertanyaan". 9:16, 1080×1920, 30 fps, 60 detik, 9 adegan.
-**Status: gambar diam tiap adegan (menunggu persetujuan pemilik). Belum ada gerak, musik, atau MP4.**
+**Status: adegan 1–4 (detik 0–16) sudah bergerak sebagai contoh; adegan 5–9 masih gambar diam. Belum ada musik atau MP4 final.**
 
 Benang merah: titik biru di logo "dewo." menjadi titik ketikan chat, kursor, dan penunjuk di setiap karya.
 
 ```sh
 npm ci
 sh ambil-aset.sh ../../../Dewo-Praskoso-Source   # aset tidak ada di repo ini (repo publik)
+python3 ../../sfx/gen.py public/sfx   # efek suara buatan kode
 sh still.sh        # 9 gambar diam -> out/diam/
+npx remotion render Portofolio out/contoh.mp4 --frames=0-479 --scale=0.5
 ```
 
 | Detik | Adegan |

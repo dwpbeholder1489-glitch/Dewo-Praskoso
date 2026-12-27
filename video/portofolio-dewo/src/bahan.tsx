@@ -7,6 +7,8 @@ export const aset = (f: string) => staticFile("aset/" + f);
 
 type Gaya = React.CSSProperties;
 
+export const penuh: Gaya = { position: "absolute", width: "100%", left: 0, top: 0 };
+
 /** Elemen berposisi mutlak: x, y = kiri-atas dalam piksel 1080×1920. */
 export const Di: React.FC<{
   x: number;
