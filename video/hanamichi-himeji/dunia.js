@@ -58,7 +58,7 @@ export function pohon(sc,cam,o={}){const J_=Array.isArray(cam)?cam:[cam];const r
   const A=[],B=[];for(const [x,z,sk,s] of S){if(o.bebas&&o.bebas(x,z))continue;if(o.maks&&J_.every(c=>Math.hypot(x-c.x,z-c.z)>o.maks))continue;(sk?A:B).push([mt(x,hf(x,z)-.15,z,0,r()*6.3,0,s),x,z,Math.floor(r()*3),.94+.12*r()]);}
   const sak=J.BUNGA,W=[[42000,.082,o.hero??13],[13000,.135,o.dekat??44],[2300,.32,o.tengah??100],[420,.72,1e9]];
   for(let v=0;v<3;v++)rimba(sc,A.filter(q=>q[3]===v),W.map(([q,z,j],k)=>[J.sakura(11+v*3,q,z,{h:7.2,leb:1.03,tipis:[0,0,.05,.10][k]}),j]),()=>lit({code:sak}),['#f6dbe3','#ffffff'],2);
-  rimba(sc,B,[[1100,.42,60],[170,1.05,1e9]].map(([q,l,j])=>[treeGeo(61,q,{h:8,leaf:l,blobs:11,c1:'#1f3d18',c2:'#5e7f33'}),j]),()=>lit(),['#a9b690','#fff6dc'],1);console.log('pohon',A.length,B.length);}
+  rimba(sc,B,[...(o.halus?[[15000,.13,48]]:[]),[1100,.42,o.halus?120:60],[170,1.05,1e9]].map(([q,l,j])=>[treeGeo(61,q,{h:8,leaf:l,blobs:11,c1:'#1f3d18',c2:'#5e7f33'}),j]),()=>lit(),['#a9b690','#fff6dc'],o.halus?2:1);console.log('pohon',A.length,B.length);}
 /* rincian menurut jarak: tiap pohon memilih satu tingkat; bentuk cabang & bunga pertama sama di semua tingkat */
 function rimba(sc,L,G,bahan,warna,kS){if(!L.length)return;const n=L.length,tn=tint(n,9,...warna);const buat=(g,m)=>{const q=new THREE.InstancedMesh(g,m,n);q.setColorAt(0,tn[0]);q.frustumCulled=false;sc.add(q);return q;};const m=bahan();
   const T=G.map(([g])=>{const q=buat(g,m);q.userData.noShadow=true;return q;}),Sh=G.slice(kS).map(([g])=>{const q=buat(g,m);q.layers.set(1);return q;});const F=new THREE.Vector3();

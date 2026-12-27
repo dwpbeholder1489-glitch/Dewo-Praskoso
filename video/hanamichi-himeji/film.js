@@ -40,7 +40,7 @@ const altar=(sc,x,z,a,y)=>{const g=new GB(),f=new GB(),K=J.KY,r=rng(12);const cs
   const M=mt(x,y,z,0,a,0);for(const [q,m] of [[g,J.bahan()],[f,lit()]]){const me=q.mesh(m);me.applyMatrix4(M);sc.add(me);}return M;};
 S[4]=()=>{const sc=new THREE.Scene(),p=[-374,6.2,125.2],ax=-339,az=112.6;const an=Math.atan2(p[0]-ax,p[2]-az);D.tanah(sc,-345,112,{n:560,R:3600});D.kastel(sc,{terang:1.1});
   const r=rng(31),tb=[];for(const q of [[-326,103,1.05],[-325.5,121,1],[-319,111,1.1],[-334,72,1],[-331,81,.95],[-318,124,1],[-314,117,1.1],[-321,93,1.1],[-312,104,1.1]])tb.push([q[0],q[1],true,q[2]]);
-  D.pohon(sc,V(...p),{tambah:tb,dekat:80,tengah:200,bukit:800,kota:300,sak:.6,bebas:(x,z)=>Math.hypot(x-p[0],z-p[2])<12||(x>-374&&x<-40&&Math.abs((z-p[2])-(x-p[0])*-.335)<Math.min(6+(x+374)*.05,13)&&!(x>-332&&x<-300&&Math.abs((z-p[2])-(x-p[0])*-.335)>4.5))});
+  D.pohon(sc,V(...p),{halus:1,tambah:tb,dekat:80,tengah:200,bukit:800,kota:300,sak:.6,bebas:(x,z)=>Math.hypot(x-p[0],z-p[2])<12||(x>-374&&x<-40&&Math.abs((z-p[2])-(x-p[0])*-.335)<Math.min(6+(x+374)*.05,13)&&!(x>-332&&x<-300&&Math.abs((z-p[2])-(x-p[0])*-.335)>4.5))});
   altar(sc,ax,az,an,.55);
   // batu tepi kolam, pinus, semak bulat, lentera batu
   const bs=[1,2,3].map(J.batu),bm=[[],[],[]],sm=[],pn=[];const m=J.bahan();for(let i=0;i<5200;i++){const x=-366+r()*56,z=68+r()*92,a=D.air(x,z);if(a>.18&&a<.62&&r()<.62){const s=.28+Math.pow(r(),2.4)*.95;bm[i%3].push(mt(x,.12,z,r()*.5,r()*6,r()*.4,[s*1.2,s*.8,s]));}else if(a<.04&&D.air(x+1.6,z)+D.air(x-1.6,z)+D.air(x,z+1.6)+D.air(x,z-1.6)>.4&&r()<.22&&Math.hypot(x-p[0],z-p[2])>5&&Math.abs((z-p[2])-(x-p[0])*-.36)>3.2)sm.push(mt(x,D.hf(x,z)+.1,z,0,r()*6,0,.7+r()*.8));}
@@ -54,7 +54,7 @@ S[4]=()=>{const sc=new THREE.Scene(),p=[-374,6.2,125.2],ax=-339,az=112.6;const a
   const sp=()=>{U.uLN.value=L.length;L.forEach((q,i)=>{U.uLP.value[i].set(q.x,q.y,q.z,1.5);U.uLC.value[i].set(1.5,.75,.30);});};
   return{scene:sc,env:e,update:sp,shadow:{c:()=>V(-338,3,112),e0:30,e1:260,c1:()=>V(-180,20,60)},pre(e2,c,i){air(e2,c);},camera:kam(p,[-339,7.2,113.4],34)};};
 /* ===== FILM: awan -> jembatan -> gerbang -> kastel. Titik henti = tempat teks undangan ===== */
-export const HENTI=[6.5,14,32];const POT=7.6; // detik tertutup awan penuh
+export const HENTI=[6.5,14,32,44,54];const POT=7.6,POT2=34.4; // detik tertutup awan penuh
 const pchip=(X,Y)=>{const n=X.length,h=[],e=[],m=[];for(let i=0;i<n-1;i++){h[i]=X[i+1]-X[i];e[i]=(Y[i+1]-Y[i])/h[i];}m[0]=m[n-1]=0;for(let i=1;i<n-1;i++)m[i]=e[i-1]*e[i]<=0?0:3*(h[i-1]+h[i])/((2*h[i]+h[i-1])/e[i-1]+(h[i]+2*h[i-1])/e[i]);return x=>{x=clamp(x,X[0],X[n-1]);let i=0;while(i<n-2&&x>X[i+1])i++;const u=(x-X[i])/h[i],u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*Y[i]+(u3-2*u2+u)*h[i]*m[i]+(3*u2-2*u3)*Y[i+1]+(u3-u2)*h[i]*m[i+1];};};
 // titik jalur: [detik, x, y, z, arah(derajat, 0 utara 90 timur), tunduk(derajat), fov]
 const jalur=K=>{const c=new THREE.CatmullRomCurve3(K.map(k=>V(k[1],k[2],k[3])),false,'centripetal');c.arcLengthDivisions=3000;const n=K.length,L=c.getLengths(3000),tot=L[3000];const S_=K.map((k,i)=>L[Math.round(i/(n-1)*3000)]);const X=K.map(k=>k[0]),fs=pchip(X,S_),fy=pchip(X,K.map(k=>k[4])),fp=pchip(X,K.map(k=>k[5])),ff=pchip(X,K.map(k=>k[6]));
@@ -62,6 +62,14 @@ const jalur=K=>{const c=new THREE.CatmullRomCurve3(K.map(k=>V(k[1],k[2],k[3])),f
 const KA=jalur([[-.5,-131,46,246,25,-1,46],[2.2,-124,56,226,26,-3,45],[HENTI[0],-84,72,152,32.3,-12.5,40],[7.9,-80,66,146,32.3,-13,40]]);
 const KB=jalur([[POT-.3,-172,58,512,25,-11,60],[10.8,-133,27,463,25,-6.5,59],[HENTI[1],-105,7.6,420,23,.7,58]]);
 const KC=jalur([[HENTI[1],-105,7.6,420,23,.7,58],[16.7,-101.5,6.7,399,29,.5,60],[18.7,-91,6.0,380.5,52,.8,62],[20.6,-73.7,5.75,369.9,58,1.5,62],[22.3,-58,6.4,358,29,2.5,60],[24.3,-51,7.4,330,4,3.2,58],[27.6,-51.5,7.6,260,7,5.2,55],[HENTI[2],-46,5.2,184,15.3,9.9,50]]);
+const KD=jalur([[HENTI[2],-46,5.2,184,15.3,9.9,50],[33.3,-46.5,8.5,183,14,8,51],[35.2,-54,27,178,9,2,54]]);
+const KE=jalur([[POT2-.3,-456,47,162,71,-12.5,50],[38.4,-420,25,143.5,71.5,-9.5,46],[HENTI[3],-374,6.2,125.2,71.4,1.5,34]]);
+const KF=jalur([[HENTI[3],-374,6.2,125.2,71.4,1.5,34],[48.8,-381.5,11.5,127.8,71.6,-1.2,39],[HENTI[4],-392,18.5,131.4,72,-3.4,45]]);
+// taman Koko-en & altar; sesudah titik altar, sore perlahan menjadi malam bersinar lampu
+const SOROT=[[-48,50,30,85],[-44,56,-26,75]],TERANG=2.4;
+const FC=()=>{const s=S[4](),kl=D.hujanKelopak(s.scene,420,.05);D.kota(s.scene,{n:500,bebas:(x,z)=>x>-480&&x<-300&&z>40&&z<230});
+  const P=(k,v)=>[k,s.env.u[k].clone(),v],M=[P('uSunCol',C('#ffb27a').multiplyScalar(.42)),P('uZen',C('#1d2c5e').multiplyScalar(.55)),P('uHor',C('#7a5f8e').multiplyScalar(.62)),P('uAmb',C('#5c68a8').multiplyScalar(.52)),P('uGnd',C('#4c4452').multiplyScalar(.4)),P('uGlow',C('#c9709a').multiplyScalar(.28)),P('uFogCol',C('#54507c').multiplyScalar(.55))];
+  const up=s.update,pre=s.pre,ex0=s.env.grade.ex;return{...s,update(ts){up(ts);const k=smooth(HENTI[3]+.6,HENTI[4]-1.6,ts);M.forEach(([n,a,b])=>U[n].value.copy(a).lerp(b,k));U.uStar.value=.75*smooth(.55,1,k);U.uDisc.value=1-k;for(let i=0;i<U.uLN.value;i++)U.uLC.value[i].multiplyScalar(1+1.5*k);const n0=U.uLN.value;SOROT.forEach((q,i)=>{U.uLP.value[n0+i].set(...q);U.uLC.value[n0+i].set(1.0,.80,.58).multiplyScalar(TERANG*smooth(.35,.95,k));});U.uLN.value=n0+2;s.env.grade.ex=ex0*(1+.22*k);},pre(e,c,i){if(i%4===0)pre(e,c,i);},camera:(t,c)=>{(t<HENTI[3]?KE:KF)(t,c);kl(t,c,.6);}};};S[12]=FC;
 const FA=()=>{const s=S[1]();const kl=D.hujanKelopak(s.scene,260,.06);return{...s,camera:(t,c)=>{KA(t,c);kl(t,c,30);}};};
 const FB=()=>{const sc=new THREE.Scene(),J_=[];for(let t=KC.awal;t<=KC.akhir;t+=.25)J_.push(KC.pos(t));for(let t=11.5;t<14;t+=.5)J_.push(KB.pos(t));D.tanah(sc,-70,310,{n:600});D.kastel(sc);gerbang(sc);D.kota(sc,{n:500,bebas:(x,z)=>x>-215&&x<-95&&z>425&&z<530});
   const r=rng(5),tb=[];for(let i=0;i<34;i++){const u=i/33;tb.push([lerp(-68,4,u)+r()*4,lerp(388,340,u)-6-r()*8,true,1+r()*.3]);}for(let i=0;i<22;i++)tb.push([-158+i*4+r()*2,330+i*.9-r()*6,true,.95+r()*.4]);
@@ -73,10 +81,10 @@ const FB=()=>{const sc=new THREE.Scene(),J_=[];for(let t=KC.awal;t<=KC.akhir;t+=
   D.kelopak(sc,26000,(r,i)=>{const c=i<9000?V(-46,0,184):Jl[Math.floor(r()*Jl.length)];const d=2+r()*(i<9000?40:16),a=i<9000?(14+(r()-.5)*70)*Math.PI/180:r()*6.28,x=c.x+Math.sin(a)*d,z=c.z-Math.cos(a)*d;return D.air(x,z)>.05?null:[x,D.hf(x,z)+.09,z,1];},.042);
   D.kelopak(sc,6000,r=>{const x=-160+r()*90,z=370+r()*80;return D.air(x,z)>.9&&fbm(x*.12,z*.12,3)>.5?[x,.03,z,1]:null;},.06);
   D.tepiLuar(sc);const air=D.muka(sc,{riak:.12}),kl=D.hujanKelopak(sc,620,.052);
-  return{scene:sc,env:env({az:204,el:31,sun:4.2,zen:'#649ad2',hor:'#e2e5ec',fogc:'#d6dae3',fog:[.0010,.013,0,.88],glow:.4,grade:{ex:1.22}}),shadow:{c:t=>{const K=t<HENTI[1]?KB:KC,p=K.pos(t),q=K.pos(t+1.2);const d=q.clone().sub(p).setY(0);if(d.length()<8)d.set(.25,0,-1);d.normalize();return V(p.x+d.x*24,4,p.z+d.z*24);},e0:46,e1:330,c1:()=>V(-40,10,225)},pre(e,c,i){if(i%4===0&&U.uT.value-20<20.4)air(e,c);},camera:(t,c)=>{(t<HENTI[1]?KB:KC)(t,c);kl(t,c,2.4);}};};
+  return{scene:sc,env:env({az:204,el:31,sun:4.2,zen:'#649ad2',hor:'#e2e5ec',fogc:'#d6dae3',fog:[.0010,.013,0,.88],glow:.4,grade:{ex:1.22}}),shadow:{c:t=>{const K=t<HENTI[1]?KB:KC,p=K.pos(t),q=K.pos(t+1.2);const d=q.clone().sub(p).setY(0);if(d.length()<8)d.set(.25,0,-1);d.normalize();return V(p.x+d.x*24,4,p.z+d.z*24);},e0:46,e1:330,c1:()=>V(-40,10,225)},pre(e,c,i){if(i%4===0&&U.uT.value-20<20.4)air(e,c);},camera:(t,c)=>{(t<HENTI[1]?KB:t<HENTI[2]?KC:KD)(t,c);kl(t,c,2.4);}};};
 S[10]=()=>{const s=FA();s.env.cloud.steps=26;return s;};S[11]=FB;
 const cache={};const out=document.getElementById('o');out.width=W;out.height=H;const cx=out.getContext('2d');
 const amb=k=>cache[k]||(cache[k]=S[k]());
-window.film=(T,o={})=>{const s=amb(T<POT?10:11),op={};const d=T-POT;if(Math.abs(d)<1.2)op.wipe={k:1,p:d/1.2,d:[1,0],a:V(.80,.76,.86),b:V(1,.965,.94)};if(T<1.3)op.white=.9*(1-smooth(0,1.3,T));eng.render(s,T,o.n||6,1/30,op);cx.drawImage(eng.r.domElement,0,0);};window.HENTI=HENTI;window.KAM=[KA,KB,KC];
+window.film=(T,o={})=>{const s=amb(T<POT?10:T<POT2?11:12),op={};const d=T-(T<21?POT:POT2);if(Math.abs(d)<1.2)op.wipe={k:1,p:d/1.2,d:[1,0],a:V(.80,.76,.86),b:V(1,.965,.94)};if(T<1.3)op.white=.9*(1-smooth(0,1.3,T));eng.render(s,T,o.n||6,1/30,op);cx.drawImage(eng.r.domElement,0,0);};window.HENTI=HENTI;window.KAM=T=>T<POT?KA:T<HENTI[1]?KB:T<HENTI[2]?KC:T<POT2?KD:T<HENTI[3]?KE:KF;window.POTONG=[POT,POT2];
 window.frame=(T,o={})=>{if(Q.get('film'))return window.film(T,o);const k=Math.floor(T),s=cache[k]||(cache[k]=S[k]());if(o.p){s.camera=kam(o.p,o.q,o.f||50);}eng.render(s,T-k,o.n||8,1/30,{});cx.drawImage(eng.r.domElement,0,0);};
 window.siap=true;window.ENG=eng;
