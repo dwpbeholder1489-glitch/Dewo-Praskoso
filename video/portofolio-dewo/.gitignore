@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+*.blend1
+pratinjau
+
+# Foto & karya seni tidak diunggah (repo publik); ambil dengan ambil-aset.sh
+public/aset
