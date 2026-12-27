@@ -197,7 +197,7 @@ export class Engine{
     const sh=(n)=>{const t=new THREE.WebGLRenderTarget(n,n,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RedFormat,type:THREE.UnsignedByteType});t.depthTexture=new THREE.DepthTexture(n,n,THREE.FloatType);t.depthTexture.minFilter=t.depthTexture.magFilter=THREE.NearestFilter;return t;};
     this.s0=sh(2048);this.s1=sh(2048);U.uSh0.value=this.s0.depthTexture;U.uSh1.value=this.s1.depthTexture;
     this.depthMat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide,colorWrite:false});
-    this.shCam=new THREE.OrthographicCamera(-1,1,1,-1,.1,1000);
+    this.shCam=new THREE.OrthographicCamera(-1,1,1,-1,.1,1000);this.shCam.layers.enable(1);
     this.mips=[];let mw=w,mh=h;for(let i=0;i<6;i++){mw=Math.max(2,mw>>1);mh=Math.max(2,mh>>1);this.mips.push([new THREE.WebGLRenderTarget(mw,mh,hf),new THREE.WebGLRenderTarget(mw,mh,hf)]);}
     this.quad=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3)));this.quad.frustumCulled=false;
     this.qs=new THREE.Scene();this.qs.add(this.quad);this.qc=new THREE.Camera();
@@ -309,8 +309,8 @@ export class Engine{
         const rt=V(1,0,0).applyQuaternion(cam.quaternion),up=V(0,1,0).applyQuaternion(cam.quaternion);const roll=cam.quaternion.clone();cam.position.addScaledVector(rt,Math.cos(an)*rr).addScaledVector(up,Math.sin(an)*rr);
         const m=new THREE.Matrix4().lookAt(cam.position,f,up);cam.quaternion.setFromRotationMatrix(m);}
       cam.setViewOffset(w,h,jx-.5,jy-.5,w,h);cam.updateProjectionMatrix();cam.updateMatrixWorld();
-      const S=shot.shadow;this.i=i;
-      if(S){const cc=S.c(ts);const jr=S.soft??.006;if(S.e0){this.shadow(shot.scene,this.s0,U.uM0,cc,S.e0,(hal(i+1,5)-.5)*jr*2,(hal(i+1,7)-.5)*jr*2);U.uShOn.value.x=1;}else U.uShOn.value.x=0;
+      const S=shot.shadow;this.i=i;{const l=shot.scene.userData.lod;if(l&&i===0){const p=S.c(ts),s=!this.far;l.forEach(f=>f(cam,p,s));}const g=shot.scene.userData.dekat;g&&i===0&&g.forEach(([o,R])=>o.children.forEach(q=>{const c=q.boundingSphere.center;q.visible=Math.hypot(c.x-cam.position.x,c.z-cam.position.z)<R;}));}
+      if(S){const cc=S.c(ts);const jr=S.soft??.006;if(S.e0&&(i%2===0||N<4)){this.shadow(shot.scene,this.s0,U.uM0,cc,S.e0,(hal(i+1,5)-.5)*jr*2,(hal(i+1,7)-.5)*jr*2);U.uShOn.value.x=1;}else if(!S.e0)U.uShOn.value.x=0;
         if(S.e1){if(!this.far||S.far1){this.shadow(shot.scene,this.s1,U.uM1,S.c1?S.c1(ts):cc,S.e1,0,0);this.far=true;}U.uShOn.value.y=1;}else U.uShOn.value.y=0;}else U.uShOn.value.set(0,0);
       shot.pre&&shot.pre(this,cam,i);
       r.setRenderTarget(this.main);r.setClearColor(0,1);r.clear();r.render(shot.scene,cam);

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Hanamichi, undangan Himeji</title>
+<meta name="claude:search" content="Contoh undangan pernikahan digital berupa film drone tegak di Kastel Himeji, Jepang, di antara bunga sakura. Pengunjung mengusap ke atas untuk terbang dari lautan awan ke jembatan, gerbang, lalu kastel; teks undangan muncul di tiap perhentian. Nama dan tanggal adalah contoh.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--tinta:#33283f;--merah:#a83249;--kabut:#efe6ee}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#b9adc4;color:var(--tinta);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+main{position:relative;width:100%;height:100dvh;max-width:calc(100dvh*.6);margin:auto;overflow:hidden;background:var(--kabut);touch-action:none;user-select:none;-webkit-user-select:none}
+video,canvas,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+video{opacity:0}video.ada{opacity:1}
+canvas{z-index:3}
+section{position:absolute;z-index:4;inset:auto 0 0;padding:120px 30px 84px;text-align:center;opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .45s,transform .45s,visibility 0s .45s;background:linear-gradient(transparent,rgb(243 234 241/.84) 34%,rgb(243 234 241/.95))}
+section.tampil{opacity:1;transform:none;visibility:visible;transition:opacity 1.1s .1s,transform 1.1s .1s}
+section.atas{inset:0 0 auto;padding:64px 30px 130px;background:linear-gradient(rgb(238 238 246/.95),rgb(238 238 246/.86) 62%,transparent)}
+h1,h2{font-family:"Shippori Mincho",Georgia,serif;font-weight:500;margin:0;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(38px,12vw,54px)}h2{font-size:clamp(28px,8vw,36px)}
+p{margin:10px auto 0;max-width:32ch;text-wrap:pretty}
+.tamu{font-weight:500}.tgl{font-family:"Shippori Mincho",Georgia,serif;font-size:21px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-width:44px;min-height:44px}
+button:focus-visible{outline:3px solid var(--merah);outline-offset:3px}
+.buka{margin-top:18px;padding:10px 28px;background:var(--merah);color:#fff;border-radius:3px;font-weight:500}
+nav{position:absolute;z-index:6;right:2px;top:50%;transform:translateY(-50%);display:grid}
+nav button{display:grid;place-items:center}
+nav i{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--tinta)}
+nav [aria-current] i{background:var(--merah);box-shadow:0 0 0 1.5px #fff,0 0 0 3px var(--merah)}
+#lanjut{position:absolute;z-index:6;left:50%;bottom:38px;transform:translateX(-50%);padding:6px 20px;background:rgb(243 234 241/.92);border-radius:3px;font-weight:500;white-space:nowrap}
+#lewati{position:absolute;z-index:6;left:50%;bottom:38px;transform:translateX(-50%);padding:6px 20px;background:rgb(243 234 241/.92);border-radius:3px;font-weight:500}
+[hidden]{display:none!important}
+.kabut{position:absolute;inset:0;z-index:5;background:radial-gradient(circle at 50% 60%,#fff,#e9dde9);opacity:0;pointer-events:none;transition:opacity .35s}.kabut.tebal{opacity:1}
+small{position:absolute;z-index:6;left:0;right:0;bottom:0;padding:4px 8px;text-align:center;font-size:13px;line-height:1.4;background:rgb(243 234 241/.92)}
+small a{color:inherit}
+#muat{position:absolute;z-index:6;left:30px;right:30px;top:46%;text-align:center}
+#muat span{display:block;height:3px;margin:12px auto 0;max-width:200px;background:#fff}#muat b{display:block;height:100%;width:0;background:var(--merah)}
+</style></head><body>
+<main id="main" aria-label="Undangan Raka dan Naya">
+  <img class="poster" id="poster" src="henti1.jpg" alt="">
+  <video id="v0" muted playsinline preload="auto"></video><video id="v1" muted playsinline preload="auto"></video><video id="v2" muted playsinline preload="auto"></video>
+  <canvas id="bunga"></canvas>
+  <div id="muat" role="status">Menyiapkan penerbangan<span><b></b></span></div>
+  <section id="s0"><p class="tamu">Kepada Bapak/Ibu/Saudara/i</p><h1>Raka &amp; Naya</h1><p>Mengundang Anda menyusuri jalan bunga menuju hari bahagia kami.</p><button class="buka" id="buka">Buka undangan</button></section>
+  <section id="s1" class="atas"><h2>Dengan penuh syukur</h2><p>Kami mengundang Anda untuk hadir dan memberi doa restu pada pernikahan kami.</p></section>
+  <section id="s2"><h2>Sabtu, 10 April 2027</h2><p class="tgl">Raka Pradana &amp; Naya Lestari</p><p>Akad pukul 08.00 WIB, resepsi pukul 11.00 WIB. Perjalanan berikutnya menuju taman tepi kolam.</p></section>
+  <div class="kabut" id="kabut"></div>
+  <nav aria-label="Perhentian"><button aria-label="Lautan awan"><i></i></button><button aria-label="Jembatan dan gerbang"><i></i></button><button aria-label="Kastel dan sakura"><i></i></button></nav>
+  <button id="lanjut" hidden>Usap ke atas untuk terbang</button><button id="lewati" hidden>Lewati</button>
+  <small>Nama contoh. Peta © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></small>
+</main>
+<script>{
+const $=i=>document.getElementById(i),V=[0,1,2].map(i=>$('v'+i)),SS=[0,1,2].map(i=>$('s'+i)),tik=[...document.querySelectorAll('nav button')];
+const tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;let di=-1,tuju=-1,terbang=false,mulai=false;const siap=[];
+// unduh penuh dulu supaya lompat & putar mulus; kemajuan nyata dari jumlah byte
+const UK=[/*UKURAN*/];
+const unduh=async i=>{const r=await fetch(`film${i+1}.mp4`);if(!r.ok)throw 0;const b=r.body.getReader(),k=[];let n=0;for(;;){const {done,value}=await b.read();if(done)break;k.push(value);n+=value.length;if(!i)$('muat').querySelector('b').style.width=Math.min(100,n/UK[0]*100)+'%';}V[i].src=URL.createObjectURL(new Blob(k,{type:'video/mp4'}));};
+const tanda=i=>tik.forEach((b,k)=>k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+const lihat=i=>V.forEach((v,k)=>v.classList.toggle('ada',k===i));
+const teks=i=>{SS.forEach((s,k)=>{s.classList.toggle('tampil',k===i);s.inert=k!==i;});$('lanjut').hidden=i<0||i===0||i===2;$('lewati').hidden=true;};
+const tiba=i=>{di=tuju=i;terbang=false;tanda(i);teks(i);};
+const diam=async i=>{ // langsung ke akhir potongan, ditutup kabut
+  $('kabut').classList.add('tebal');teks(-1);terbang=true;await new Promise(r=>setTimeout(r,tenang?0:360));await siap[i];const v=V[i];v.pause();
+  if(v.readyState<1)await new Promise(r=>{v.onloadedmetadata=r;v.load();});await new Promise(r=>{v.onseeked=r;setTimeout(r,1500);v.currentTime=Math.max(0,v.duration-.04);});lihat(i);$('poster').hidden=true;$('kabut').classList.remove('tebal');tiba(i);};
+const maju=async i=>{if(terbang||i>2)return;if(tenang)return diam(i);terbang=true;tuju=i;teks(-1);tanda(i);await siap[i];const v=V[i];v.currentTime=0;v.onended=()=>{if(tuju===i&&terbang)tiba(i);};
+  v.onplaying=()=>{lihat(i);$('poster').hidden=true;$('lewati').hidden=!terbang;};try{await v.play();}catch{terbang=false;diam(i);}};
+const mundur=()=>{if(!terbang&&di>0)diam(di-1);};const lompat=i=>{if(i===di||terbang)return;i===di+1?maju(i):diam(i);};
+siap[0]=unduh(0);siap[0].then(()=>{$('muat').hidden=true;maju(0);siap[1]=unduh(1);siap[2]=siap[1].then(()=>unduh(2));}).catch(()=>{$('muat').textContent='Film gagal dimuat. Muat ulang halaman ini untuk mencoba lagi.';});siap[1]=siap[2]=siap[0];
+const lanjut=()=>di<2&&maju(di+1);$('buka').onclick=lanjut;$('lanjut').onclick=lanjut;$('lewati').onclick=()=>{const i=tuju;terbang=false;V[i].onended=null;diam(i);};tik.forEach((b,i)=>b.onclick=()=>lompat(i));
+// usap, roda, papan ketik
+let y0=null,roda=0;const m=$('main');m.addEventListener('pointerdown',e=>{y0=e.clientY;});addEventListener('pointerup',e=>{if(y0===null)return;const d=e.clientY-y0;y0=null;if(d<-45)lanjut();else if(d>45)mundur();});addEventListener('pointercancel',()=>y0=null);
+addEventListener('wheel',e=>{const t=Date.now();if(t-roda<900||Math.abs(e.deltaY)<12)return;roda=t;e.deltaY>0?lanjut():mundur();},{passive:true});
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown'].includes(e.key))lanjut();if(['ArrowUp','PageUp'].includes(e.key))mundur();});
+// kelopak yang menyingkir dari jari
+if(!tenang){const c=$('bunga'),x=c.getContext('2d');let w,h,k;const D=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),s:3.5+Math.random()*5.5,a:Math.random()*6,b:Math.random()*6,v:.35+Math.random()*.5,vx:0,vy:0}));
+  const ukur=()=>{k=Math.min(2,devicePixelRatio||1);w=c.clientWidth;h=c.clientHeight;c.width=w*k;c.height=h*k;};const ro=new ResizeObserver(ukur);ro.observe(c);ukur();
+  const jari={x:-999,y:-999,dx:0,dy:0};m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;jari.dx=X-jari.x;jari.dy=Y-jari.y;if(Math.abs(jari.dx)>80||Math.abs(jari.dy)>80)jari.dx=jari.dy=0;jari.x=X;jari.y=Y;});
+  let t0=0;const gbr=t=>{const d=Math.min(.05,(t-t0)/1000);t0=t;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,w,h);for(const p of D){let X=p.x*w,Y=p.y*h;const r=Math.hypot(X-jari.x,Y-jari.y);if(r<90){p.vx+=jari.dx*(1-r/90)*3;p.vy+=jari.dy*(1-r/90)*3;}p.vx*=.96;p.vy*=.96;X+=(16*p.v+10*Math.sin(t/900+p.a)+p.vx)*d;Y+=(34*p.v+6*Math.sin(t/700+p.b)+p.vy)*d;p.x=((X/w+.05)%1.1+1.1)%1.1-.05;p.y=((Y/h+.05)%1.1+1.1)%1.1-.05;
+      x.save();x.translate(X,Y);x.rotate(p.a+t/2600*p.v);x.scale(1,.35+.65*Math.abs(Math.sin(t/1100*p.v+p.b)));x.fillStyle='#ffe3ea';x.globalAlpha=.92;const s=p.s;x.beginPath();x.moveTo(0,s);x.bezierCurveTo(-s*1.1,s*.2,-s*.8,-s,-s*.2,-s);x.lineTo(0,-s*.72);x.lineTo(s*.2,-s);x.bezierCurveTo(s*.8,-s,s*1.1,s*.2,0,s);x.fill();x.restore();}jari.dx*=.8;jari.dy*=.8;requestAnimationFrame(gbr);};requestAnimationFrame(gbr);}
+}</script></body></html>

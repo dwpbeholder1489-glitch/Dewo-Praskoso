@@ -94,7 +94,7 @@ export function jembatan(g0,a,b,y,w=8){const L=a.distanceTo(b)+3,an=Math.atan2(-
   return gabung(g0,g,mt((a.x+b.x)/2,y,(a.z+b.z)/2,0,an,0));}
 /* pohon sakura: batang bercabang + gumpalan bunga. q = jumlah bunga, sz = besar bunga */
 export function sakura(seed,q=2600,sz=.13,o={}){const r=rng(seed),g=new GB(),bk=C('#3b2b26'),m=[.9,0,0,0],P=[];const H=o.h||7;
-  const btg=(a,b,r0,r1)=>{const d=b.clone().sub(a);g.add(new THREE.CylinderGeometry(r1,r0,d.length()*1.03,q>4000?8:5),new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()),V(1,1,1)),bk,m);};
+  const btg=(a,b,r0,r1)=>{if(r0<(o.tipis||0))return;const d=b.clone().sub(a);g.add(new THREE.CylinderGeometry(r1,r0,d.length()*1.03,q>4000?8:5),new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()),V(1,1,1)),bk,m);};
   const cab=(p,d,L,rd,n)=>{let a=p,di=d.clone();const s=n?3:2;for(let i=0;i<s;i++){const b=a.clone().addScaledVector(di,L/s);btg(a,b,rd*(1-i/s*.4),rd*(1-(i+1)/s*.4));a=b;di.add(V((r()-.5)*.5,(r()-.35)*.28-(n<2?.10:0),(r()-.5)*.5)).normalize();if(n<3)P.push([b,.55+.25*n*r()+.45*r()]);if(n>0&&i>0||n>2){const k=n>2?1:2;for(let j=0;j<k;j++)cab(b,di.clone().add(V((r()-.5)*1.9,(r()-.3)*.7,(r()-.5)*1.9)).normalize(),L*.62,rd*.52,n-1);}}if(n>0)cab(a,di,L*.6,rd*.55,n-1);};
   btg(V(0,-.6,0),V(.12,H*.24,.05),.40,.30);const nl=5;for(let i=0;i<nl;i++){const a=i/nl*2*PI+r()*.7;cab(V(.12,H*(.21+.04*r()),.05),V(Math.cos(a)*1.0,.72+.35*r(),Math.sin(a)*1.0).normalize(),H*.52,.19,2);}
   const c1=C(o.c1||'#e58fae'),c2=C(o.c2||'#fff0f3'),ct=V(0,H*.5,0);

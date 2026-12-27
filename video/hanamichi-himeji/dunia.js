@@ -46,19 +46,26 @@ export function kastel(sc,o={}){const T=o.terang||0,m=J.bahan();const g=new GB()
 /* kota di luar parit: tapak dari peta, tinggi/atap tafsiran */
 export function kota(sc,o={}){const g=new GB(),r=rng(4);const rf=['#565b60','#63676b','#4c5156','#6f6a64','#5a5350'],wl=['#d9d3c6','#c9c0b0','#e2ddd2','#b9ad9a','#a8a59e'];
   const bk=b=>{const L=b[2]*b[3];const M=[b[0],Math.max(hf(b[0],b[1]),2)-.3,b[1],b[4]];if(L<700)rumah(g,...M,{jenis:r()<.5?'pelana':'limas',w:Math.max(b[2],3.4),d:Math.max(b[3],3.4),h:L<60?3.2:5.4+r()*1.4,rh:1.5+Math.min(b[2],b[3])*.12,ov:.5,wall:wl[Math.floor(r()*5)],roof:rf[Math.floor(r()*5)]});else{const h=9+r()*5;g.box(M[0],M[1]+h/2,M[2],b[2],h,b[3],wl[Math.floor(r()*5)],[.86,0,0,0],b[4]);}};
-  for(const b of PETA.b)if(dlm(b[0],b[1])<.5&&Math.min(b[2],b[3])>2)bk(b);
+  for(const b of PETA.b)if(!(o.bebas&&o.bebas(b[0],b[1]))&&dlm(b[0],b[1])<.5&&Math.min(b[2],b[3])>2)bk(b);
   for(let i=0;i<(o.n??1500);i++){const a=r()*6.283,D=560+r()*1500,x=Math.cos(a)*D,z=Math.sin(a)*D;if(x>-540&&x<330&&z>-300&&z<490||hf(x,z)>16||z<-280&&Math.abs(x)<700)continue;bk([x,z,7+r()*9,7+r()*8,-.26+(r()<.5?0:1.57)]);}
   sc.add(g.mesh(J.bahan()));}
 /* pohon: titik dari peta; jenis sakura/hijau dipilih kreatif */
-export function pohon(sc,cam,o={}){const r=rng(21),L=[[[],[],[]],[[],[]],[[],[]],[[]]];const S=[];const ok=(x,z)=>air(x,z)<.1&&bangun(x,z)<.2;
+export function pohon(sc,cam,o={}){const J_=Array.isArray(cam)?cam:[cam];const r=rng(21),L=[[[],[],[]],[[],[]],[[],[]],[[]]];const S=[];const ok=(x,z)=>air(x,z)<.1&&bangun(x,z)<.2;
   for(const [x,z] of PETA.pohon)S.push([x,z,r()<(o.sak??.72),.85+r()*.45]);
   let n=0,g=0;while(n<(o.bukit??900)&&g++<30000){const x=-300+r()*480,z=-150+r()*330;const b=bukitM(x,z)>.5,ni=bl(mN,x,z)>.5,lereng=dlm(x,z)>.5&&z<60;if(!(b||ni||lereng)||!ok(x,z)||bl(m1,x,z)>.5||jalanM(x,z)>.2&&r()<.8)continue;S.push([x,z,r()<(b?.55:.35),.7+r()*.5]);n++;}
   n=0;g=0;while(n<(o.kota??700)&&g++<20000){const x=-600+r()*1000,z=-400+r()*950;if(dlm(x,z)>.3||!ok(x,z)||jalanM(x,z)>.1)continue;S.push([x,z,r()<.25,.7+r()*.6]);n++;}
   for(const q of o.tambah||[])S.push(q);
-  const hij=[],hijJ=[];for(const [x,z,sk,s] of S){if(o.bebas&&o.bebas(x,z))continue;const d=Math.hypot(x-cam.x,z-cam.z);if(o.maks&&d>o.maks)continue;const M=mt(x,hf(x,z)-.15,z,0,r()*6.3,0,s);if(sk){const k=d<24?3:d<(o.dekat??46)?0:d<(o.tengah??170)?1:2;const l=L[k];l[Math.floor(r()*l.length)].push(M);}else (d<130?hij:hijJ).push(M);}
-  const W=w=>lit({wind:w});[[13000,.135],[2300,.32],[420,.72],[42000,.082]].forEach(([q,z],k)=>L[k].forEach((l,i)=>{if(l.length)sc.add(petak(J.sakura(11+k*7+i*3,q,z,{h:7.2,leb:k?1.05:1}),lit({code:J.BUNGA}),l,tint(l.length,5+k+i,'#f6dbe3','#ffffff'),90));}));
-  const tg=(q,l,a)=>l.length&&sc.add(petak(treeGeo(61,q,{h:8,leaf:a,blobs:11,c1:'#1f3d18',c2:'#5e7f33'}),W(.03),l,tint(l.length,9,'#a9b690','#fff6dc'),110));tg(1100,hij,.42);tg(170,hijJ,1.05);
-  console.log('pohon',L.map(l=>l.map(a=>a.length).join('+')).join(' / '),'hijau',hij.length,hijJ.length);}
+  const A=[],B=[];for(const [x,z,sk,s] of S){if(o.bebas&&o.bebas(x,z))continue;if(o.maks&&J_.every(c=>Math.hypot(x-c.x,z-c.z)>o.maks))continue;(sk?A:B).push([mt(x,hf(x,z)-.15,z,0,r()*6.3,0,s),x,z,Math.floor(r()*3),.94+.12*r()]);}
+  const sak=J.BUNGA,W=[[42000,.082,o.hero??13],[13000,.135,o.dekat??44],[2300,.32,o.tengah??100],[420,.72,1e9]];
+  for(let v=0;v<3;v++)rimba(sc,A.filter(q=>q[3]===v),W.map(([q,z,j],k)=>[J.sakura(11+v*3,q,z,{h:7.2,leb:1.03,tipis:[0,0,.05,.10][k]}),j]),()=>lit({code:sak}),['#f6dbe3','#ffffff'],2);
+  rimba(sc,B,[[1100,.42,60],[170,1.05,1e9]].map(([q,l,j])=>[treeGeo(61,q,{h:8,leaf:l,blobs:11,c1:'#1f3d18',c2:'#5e7f33'}),j]),()=>lit(),['#a9b690','#fff6dc'],1);console.log('pohon',A.length,B.length);}
+/* rincian menurut jarak: tiap pohon memilih satu tingkat; bentuk cabang & bunga pertama sama di semua tingkat */
+function rimba(sc,L,G,bahan,warna,kS){if(!L.length)return;const n=L.length,tn=tint(n,9,...warna);const buat=(g,m)=>{const q=new THREE.InstancedMesh(g,m,n);q.setColorAt(0,tn[0]);q.frustumCulled=false;sc.add(q);return q;};const m=bahan();
+  const T=G.map(([g])=>{const q=buat(g,m);q.userData.noShadow=true;return q;}),Sh=G.slice(kS).map(([g])=>{const q=buat(g,m);q.layers.set(1);return q;});const F=new THREE.Vector3();
+  (sc.userData.lod||(sc.userData.lod=[])).push((cam,pusat,semua)=>{const e=cam.matrixWorld.elements,p=cam.position,fx=-e[8],fz=-e[10],fl=Math.hypot(fx,fz)||1,h=Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect)+.06,ch=Math.cos(h),sh=Math.sin(h);const c=T.map(()=>0),cs=Sh.map(()=>0);
+    for(let i=0;i<n;i++){const q=L[i],dx=q[1]-p.x,dz=q[2]-p.z,d=Math.hypot(dx,dz,p.y>20?p.y-6:0);const a=(dx*fx+dz*fz)/fl,b=Math.abs(dx*-fz+dz*fx)/fl;if(a*sh-b*ch>-8){let k=0;while(d*q[4]>G[k][1])k++;T[k].setMatrixAt(c[k],q[0]);T[k].setColorAt(c[k]++,tn[i]);}
+      const D=Math.hypot(q[1]-pusat.x,q[2]-pusat.z);if(D<78||semua){const k=D<78?0:Sh.length-1;Sh[k].setMatrixAt(cs[k]++,q[0]);}}
+    T.forEach((q,k)=>{q.count=c[k];q.visible=c[k]>0;q.instanceMatrix.needsUpdate=q.instanceColor.needsUpdate=true;});Sh.forEach((q,k)=>{q.count=cs[k];q.visible=cs[k]>0;q.instanceMatrix.needsUpdate=true;});});}
 /* air: cermin + riak halus */
 export function muka(sc,o={}){const uR={value:null},uRes={value:new THREE.Vector2(1,1)};const w=new THREE.PlaneGeometry(1100,1000);w.rotateX(-Math.PI/2);w.translate(-100,0,90);
   const m=new THREE.Mesh(w,new THREE.ShaderMaterial({uniforms:{...U,uR,uRes},vertexShader:'varying vec3 vW;void main(){vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}',
@@ -70,3 +77,10 @@ export function muka(sc,o={}){const uR={value:null},uRes={value:new THREE.Vector
 export const tanah=(sc,cx,cz,o={})=>sc.add(terrain(hf,{R:o.R||4200,n:o.n||520,p:o.p||2.7,cx,cz,col:warna}));
 /* kelopak beterbangan & terapung */
 export function kelopak(sc,n,fn,s=.045){const g=new GB();const c=C('#ffd9e4');const k=[[0,-1],[.62,-.35],[.7,.35],[.18,.95],[0,.75],[-.18,.95],[-.7,.35],[-.62,-.35]].map(([a,b])=>V(a,.22*a*a,b));for(let i=1;i<7;i++)g.tri(k[0],k[i],k[i+1],V(0,1,0),c,[.7,0,.12,2],[0,0],[0,0],[0,0]);const r=rng(77),m=[];for(let i=0;i<n;i++){const p=fn(r,i);if(p)m.push(mt(p[0],p[1],p[2],p[3]?0:r()*6,r()*6,p[3]?0:r()*6,s*(.7+r()*.7)));}const q=inst(g.geo(),lit(),m);q.userData.noShadow=true;sc.add(q);}
+/* kelopak hidup: kotak udara yang ikut kamera, posisi terkunci pada dunia */
+export function hujanKelopak(sc,n,s=.05,B=[56,26,56]){const g=new GB();const c=C('#ffdce6');const k=[[0,-1],[.62,-.35],[.7,.35],[.18,.95],[0,.75],[-.18,.95],[-.7,.35],[-.62,-.35]].map(([a,b])=>V(a,.22*a*a,b));for(let i=1;i<7;i++)g.tri(k[0],k[i],k[i+1],V(0,1,0),c,[.7,0,.12,2],[0,0],[0,0],[0,0]);
+  const r=rng(41),D=Array.from({length:n},()=>[r()*B[0],r()*B[1],r()*B[2],r()*6,r()*6,.6+r()*.9,.7+r()*.7]);const q=inst(g.geo(),lit(),D.map(()=>mt(0,0,0)));q.userData.noShadow=q.userData.noMirror=true;sc.add(q);const w=(a,c,b)=>a-b*Math.floor((a-c)/b+.5);
+  return(t,cam,ygr=.1)=>{const p=cam.position;D.forEach((a,i)=>{const x=w(a[0]+t*(1.1+.5*a[5])+.5*Math.sin(t*1.1+a[3]),p.x,B[0]),y=w(a[1]-t*(.55+.35*a[5])+.25*Math.sin(t*1.9+a[4]),p.y+4,B[1]),z=w(a[2]-t*.45+.4*Math.cos(t*.9+a[4]),p.z,B[2]);const dd=Math.hypot(x-p.x,y-p.y,z-p.z);const k=y<ygr?0:smooth(2.2,6,dd)*smooth(27,20,Math.max(Math.abs(x-p.x),Math.abs(z-p.z)));q.setMatrixAt(i,mt(x,y,z,a[3]+t*1.3*a[5],a[4]+t*.8,t*1.1*a[6],Math.max(1e-4,s*a[6]*k)));});q.instanceMatrix.needsUpdate=true;};}
+/* bibir batu parit sisi luar, sepanjang garis air peta */
+export function tepiLuar(sc){const g=new GB();for(const P of PETA.air){let u=0,sb=null;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);u+=L;const mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;if(L<.4||mx<-330||mx>60||mz<230||mz>470)continue;let nx=(b[1]-a[1])/L,nz=-(b[0]-a[0])/L;if(air(mx+nx*3,mz+nz*3)>.5){nx=-nx;nz=-nz;}if(dlm(mx+nx*4,mz+nz*4)>.3||air(mx-nx*3,mz-nz*3)<.5)continue;
+    const y=2.55;J.patch(g,(s,t)=>V(lerp(a[0],b[0],s)-nx*(1.9+.9*(1-t)),lerp(-2.6,y,t),lerp(a[1],b[1],s)-nz*(1.9+.9*(1-t))),Math.max(1,Math.round(L/4)),3,'#8c877b',J.BT,(s,t)=>[u+s*L,t*5]);const p=(q,k)=>V(q[0]+nx*k,y,q[1]+nz*k),A=p(a,-1.9),B=p(b,-1.9),D=p(b,4.6),E=p(a,4.6);g.tri(A,B,D,V(0,1,0),C('#a39c8a'),[.9,0,0,0]);g.tri(A,D,E,V(0,1,0),C('#a39c8a'),[.9,0,0,0]);if(sb&&sb[0].distanceTo(A)<4){const [q,w]=sb.map(v=>v.clone().setY(y-.01));for(const t of [[q,w,E],[q,E,A]])g.tri(...t,V(0,1,0),C('#a39c8a'),[.9,0,0,0]);J.patch(g,(s,t)=>q.clone().lerp(A,s).setY(lerp(-2.6,y,t)),1,2,'#8c877b',J.BT,(s,t)=>[u+s,t*5]);}sb=[B,D];}}sc.add(g.mesh(J.bahan()));}
