@@ -15,7 +15,7 @@ const ADEGAN: Record<string, React.FC<P>> = {
   peta: Ak.Peta, total: Ak.Total, pikir: Ak.Pikir, lorong: Ak.Lorong, mudah: Ak.Mudah, praktis: Ak.Praktis, efisien: Ak.Efisien, warung: Ak.Warung, galon: Ak.Galon, fair: Ak.Fair,
 };
 const GAYA: Record<string, Gaya> = {
-  eh: { y: 150 }, kenapa: { y: 70, keras: true, besar: 118 }, bumi: { y: 1510, keras: true, warna: "#8CFFD9", besar: 128 }, mars: { y: 200, keras: true, warna: "#FFD23F" }, kasir: { y: 1590, keras: true, besar: 190 },
+  eh: { y: 150 }, kenapa: { y: 70, keras: true, besar: 118 }, bumi: { y: 1510, keras: true, warna: "#8CFFD9", besar: 128 }, mars: { y: 200, keras: true, warna: "#FFD23F" }, kasir: { y: 1545, keras: true, besar: 190 },
   mantan: { y: 150 }, ternyata: { y: 90 }, data: { y: 130 }, tambah: { y: 1270 }, total: { y: 1270 }, ribu: { lewat: true }, jadi: { y: 150 }, mudah: { y: 130, keras: true }, galon: { y: 130 }, fair: { y: 170, sampai: m("fair") + 60 },
 };
 export const Film: React.FC<{ suara?: boolean; musik?: boolean; sampul?: boolean }> = ({ suara = true, musik = true, sampul }) => {
