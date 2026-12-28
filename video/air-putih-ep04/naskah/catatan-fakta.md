@@ -5,6 +5,6 @@
 - Nama awal disebut Puritas; sumber tidak seragam, tidak dipakai di video.
 - **1983**: AQUA memperkenalkan galon guna ulang (detik, Merdeka, JPNN; sebagian rilis perusahaan). Ada sumber yang menyebut galon kaca sudah ada sejak 1974, jadi jangan menulis "galon pertama".
 - **Kalimat berisiko**: "hampir semua manusia bisa dapatkan secara gratis" tidak tepat, karena banyak orang membayar atau sulit mendapat air bersih. Usulan: "cuma dengan menjual sesuatu yang di rumah aja tinggal tuang?" Pemilik tetap memakai kalimat aslinya (rekaman 28 Des 2026).
-- **Merek**: logo dan botol AQUA digambar ulang sendiri; label tetap di layar "Ilustrasi. Bukan iklan, tidak berafiliasi dengan AQUA". Botol merek lain rekaan. Harga Rp5.000 berlabel "Ilustrasi harga". Proses pabrik berlabel "Ilustrasi".
+- **Merek**: logo dan botol AQUA digambar ulang sendiri (disetujui pemilik 28 Des 2026); label tetap di layar "Ilustrasi. Bukan iklan, tidak berafiliasi dengan AQUA". Botol merek lain rekaan. Harga Rp5.000 berlabel "Ilustrasi harga". Proses pabrik berlabel "Ilustrasi".
 - Jangan mengklaim soal kesehatan/kemurnian air atau membandingkan dengan merek lain.
 - Tirto Utomo tokoh nyata: tidak digambar wajahnya; tampilkan nama dan siluet umum saja.
