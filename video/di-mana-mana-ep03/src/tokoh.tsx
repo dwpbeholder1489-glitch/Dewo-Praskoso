@@ -144,3 +144,11 @@ export const KAKEK: Bentuk = {
     </g>
   ),
 };
+/* ---------- PEMILIK WARUNG: sabar, jujur, handuk kecil di pundak ---------- */
+export const PAK: Bentuk = {
+  ...KAKEK, nama: "Pak Warung", kulit: "#C98B62", teduh: "#A86E4B", baju: "#2E9C8A", bajuT: "#1F7567", bajuK: "#4BBBA8", celana: "#5A4A6B", celanaT: "#43364F",
+  bahu: 66, perut: 14, rx: 84, ry: 88, tebal: 32, lengan: "pendek", alis: "#2B2438", tebalAlis: 10,
+  Depan: ({ lihat }) => <g transform={`translate(${lihat * 4} 0)`}><path d="M-80 -34L-74 -96Q0 -128 74 -96L80 -34Q0 -58 -80 -34Z" fill="#20202E" /><path d="M-72 -92Q0 -120 72 -92Q0 -100 -72 -92Z" fill="#41415A" /><path d="M-84 -32q-4 16 2 30l9 -28zM84 -32q4 16 -2 30l-9 -28z" fill="#6B6478" /></g>,
+  Muka: () => <path d="M-34 34Q-16 20 0 30Q16 20 34 34Q18 44 0 38Q-18 44 -34 34Z" fill="#2B2438" />,
+  Baju: () => <g><path d="M-30 -150Q0 -118 30 -150" stroke="#1F7567" strokeWidth={9} fill="none" /><path d="M34 -150Q58 -154 66 -136L74 -34L42 -28L36 -120Z" fill="#FFF4DC" /><path d="M42 -58L72 -62M43 -46L73 -50" stroke="#D81828" strokeWidth={6} /></g>,
+};

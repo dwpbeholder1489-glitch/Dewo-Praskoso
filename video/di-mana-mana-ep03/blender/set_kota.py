@@ -53,7 +53,7 @@ i = 0
 for y in (-6.5, -5.5, -3.6, -2.0, -.4, .6):
     for x in (-5.8, -4.8, -3.8, -2.8, -1.1, -.1, .9, 1.8, 3.5, 4.5, 5.5):
         i += 1
-        if any(abs(x - a) < .85 and abs(y - b) < .95 for a, b, _ in TKO) or (y > -.6 and (random.random() < .45 or -4.2 < x < -.4)) or random.random() < .1: continue
+        if any(abs(x - a) < .85 and abs(y - b) < .95 for a, b, _ in TKO) or (DEKAT and x < -3.3 and y < -5) or (y > -.6 and (random.random() < .45 or -4.2 < x < -.4)) or random.random() < .1: continue
         rumah(x + random.uniform(-.08, .08), y + random.uniform(-.06, .06), random.uniform(.82, 1.0), i, random.choice((0, 0, .1, -.1)))
 hk = mat("hijauk", "#3E8F4A", .8, noda=.4, skala=12, tonjol=.5)
 def pohonk(x, y, s): z = tz(x, y); putar(x, y, z, [(.04 * s, 0), (.03 * s, .3 * s)], mat("btk", "#7A5236", .9), 8); putar(x, y, z + .22 * s, [(.26 * s, 0), (.12 * s, .3 * s), (.2 * s, .28 * s), (.08 * s, .56 * s), (.13 * s, .54 * s), (.001, .85 * s)], hk, 12)
@@ -65,4 +65,8 @@ for x in (-6.2, -.6, 1.45, 3.05, 6.2): pohonk(x, -7.1, .8); pohonk(x, -1.6, .8)
 salin(4.6, 8.9, tz(4.6, 8.9) - .0, .24, -.2)
 if DEKAT:
     for a, b, s in TKO: salin(a, b, .02, s)
+    # pusat distribusi: gudang panjang + pintu bongkar menghadap jalan (y -5.3)
+    gd = mat("gdg", "#DDE3EA", .5, noda=.25, skala=5); balok(-4.6, -6.35, .02, 2.5, 1.5, .8, gd, .02); balok(-4.6, -6.35, .82, 2.6, 1.6, .07, biru, .01); balok(-4.6, -6.35, .5, 2.52, 1.52, .1, kuning, 0); balok(-4.6, -6.35, .6, 2.52, 1.52, .1, merah, 0)
+    for i in range(3): balok(-5.4 + i * .8, -5.59, .04, .5, .03, .42, mat("pintug", "#39465C", .5, noda=.3), 0); balok(-5.4 + i * .8, -7.11, .04, .5, .03, .42, mat("pintug"), 0)
+    papan(-4.6, -7.12, .9, 1.5, .34, gambar("pusat", .35)); mesh("lapang", [(-6.1, -5.6, .035), (-3.1, -5.6, .035), (-3.1, -4.7, .035), (-6.1, -4.7, .035)], [(0, 1, 2, 3)], mat("jalank", "#5B5E6E", .8, noda=.3, skala=8, tonjol=.3))
 lampu("SUN", 0, 0, 10, 4.2, "#FFF0D2", .03, (.75, -.35, -.5)); lampu("AREA", -8, -10, 9, 260, "#BFD8FF", 9, (.9, 0, -.6))

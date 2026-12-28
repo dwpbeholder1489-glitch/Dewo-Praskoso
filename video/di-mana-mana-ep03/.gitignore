@@ -6,3 +6,6 @@ public/plat/
 __pycache__/
 public/latar/
 public/audio/narasi.wav
+public/audio/*.wav
+public/audio/campuran.m4a
+public/audio/tanpa-musik.m4a

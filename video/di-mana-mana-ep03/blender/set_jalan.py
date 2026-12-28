@@ -77,10 +77,7 @@ for i, x in enumerate((3.85, 4.3, 4.9, 5.35)):
     kabel(((x, -3.9, 8.65 - (i % 2) * .5), (x - 16, 3 + i, 9.4 - i * .3)), .014, hitam, 1.1); kabel(((x, -3.9, 8.65), (x + 9, -2, 8.6)), .014, hitam, .5)
 balok(3.95, -3.9, 6.5, 1.3, .07, .07, hitam); balok(3.35, -3.9, 6.42, .5, .2, .09, hitam); balok(3.35, -3.9, 6.4, .4, .14, .02, mat("ljalan", "#FFD9A0", .5, pancar=30), 0)
 o = lampu("SPOT", 3.35, -3.9, 6.35, 2600, "#FFB05C", .12); o.data.spot_size = 2.1; o.data.spot_blend = .8
-# untaian bohlam
-a, b = Vector((-3.05, -2.6, 5.0)), Vector((4.55, -3.9, 5.6)); kabel((a, b), .01, hitam, .75)
-for i in range(1, 15):
-    q = i / 15; p = a.lerp(b, q); p.z -= .75 * 4 * q * (1 - q); putar(p.x, p.y, p.z - .17, [(.001, 0), (.045, .03), (.055, .08), (.025, .14), (.02, .17)], mat("bohlam", "#FFD08A", .4, pancar=22), 12)
+# untaian bohlam: digambar Remotion (src/gaya3d.tsx, Untaian) supaya tajam di setiap frame
 # pohon
 hj = mat("daun", "#2F6B45", .5, noda=.45, skala=3); putar(5.6, .8, .1, [(.24, 0), (.17, 2.2), (.13, 4.4), (.001, 4.4)], mat("kayu", "#5B4032", .85, noda=.4, skala=7, tonjol=.3), 14)
 for x, y, z, r in ((5.5, .6, 5.0, 1.6), (4.6, .2, 5.9, 1.15), (6.5, .9, 5.9, 1.5), (5.4, .9, 6.7, 1.3)): daun(x, y, z, r, 1500, hj, uk=.24)

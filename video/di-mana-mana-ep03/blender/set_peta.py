@@ -1,6 +1,6 @@
 """Peta Indonesia timbul di laut malam. Garis pantai: Natural Earth 1:10m (domain publik) lewat paket world-atlas. 1 derajat = 1 m."""
 exec(open(H + "/set_angkasa.py").read().split('langit("#080B26"')[0])
-MIST, EKS = (26, 70, .75, (.03, .07, .2)), .15
+MIST, EKS = (34, 80, .6, (.05, .1, .27)), .55
 langit("#132A5C", "#060A22", .8, 6)
 from mathutils import noise
 from mathutils.geometry import tessellate_polygon
@@ -26,4 +26,4 @@ while k < 620:
     k += 1
     if k < 55: r = random.uniform(.22, .42); putar(x, y, .28, [(r, 0), (r * .62, r * .55), (r * .2, r * 1.15), (.001, r * 1.2)], gm, 9)
     else: s = random.uniform(.7, 1.3); putar(x, y, .29, [(.09 * s, 0), (.05 * s, .12 * s), (.001, .26 * s)], ph, 7)
-lampu("SUN", 0, 0, 10, 2.1, "#B9CCFF", .04, (.8, -.3, .4)); lampu("AREA", -10, -14, 12, 1500, "#FFC98A", 14, (.7, 0, -.4))
+lampu("SUN", 0, 0, 10, 3.0, "#CFDCFF", .04, (.8, -.3, .4)); lampu("AREA", 6, 26, 14, 2600, "#FFC98A", 16, (-1.0, 0, 0))
