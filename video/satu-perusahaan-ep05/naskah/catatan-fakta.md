@@ -4,4 +4,4 @@
 - **Aplikasi 2015**: Januari 2015 (gojek.com). Layanan awal: GoRide, GoSend, GoMart; sumber berbeda soal GoFood, jadi jangan menulis GoFood ada sejak hari pertama.
 - **Perlu hati-hati**: "yang tadinya cuma mempertemukan penumpang dan pengemudi". Halaman Gojek Singapura menyebut call center 2010 sudah melayani kurir juga. Usulan: "yang tadinya dikenal sebagai layanan ojek…". Menunggu pilihan pemilik.
 - "Semua pakai motor" dan "satu perusahaan" = candaan; jangan ada data yang menyiratkan Gojek menguasai pasar. Jangan bandingkan dengan pesaing.
-- **Merek**: nama GOJEK baru muncul di bagian reveal (target detik ke-55). Sebelumnya jaket, helm, dan tas polos, jangan hijau. Logo asli hanya bila pemilik setuju; kalau tidak, tulisan biasa. Label tetap "Ilustrasi. Bukan iklan, tidak berafiliasi dengan Gojek".
+- **Merek**: nama dan logo GOJEK baru muncul di bagian reveal (rekaman detik 62-64). Sebelumnya jaket, helm, dan tas polos, jangan hijau. Pemilik menyetujui logo digambar ulang (28 Des 2026), dengan tulisan "Ilustrasi. Bukan iklan, tidak berafiliasi dengan Gojek".
