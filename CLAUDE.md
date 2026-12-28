@@ -15,6 +15,7 @@ Pemilik bekerja dari HP: semua penjelasan & instruksi dalam Bahasa Indonesia sed
 - Skill **`sakuga-vfx`** (`.claude/skills/sakuga-vfx`) = efek 2D gaya anime (ledakan, tebasan, asap gambar, huruf manga ドン/シュッ/ポン), oleh Justin Finkelman, MIT (versi `7528b25`, 10 Des 2026; file asli tidak diubah). Untuk video pakai `video.html` (resep `efek.hantam/letup/tebas/kilau/asap/pecah`, latar transparan) — cara di `VIDEO.md`. Dipasang 11 Des 2026.
 - Skill **`webgl-fluid`** (`.claude/skills/webgl-fluid`) = simulasi asap/uap/tinta WebGL, oleh Pavel Dobryakov, MIT (`vendor/script.js` versi `a2d2929`, tidak diubah) dibungkus `fluida.html` (`fluida.semprot/ledak/kepul`, adegan uap/tinta/asap). Dipasang 11 Des 2026.
 - Alat **`alat/rekam-kanvas.mjs`** = merekam halaman beranimasi (canvas/WebGL) frame demi frame dengan jam palsu → MP4/WebM transparan/MOV; benih sama = hasil sama persis. Dipakai Sakuga & Fluida (lihat SKILL masing-masing). Contoh gabungan: `video/contoh-sakuga-fluida`.
+- Contoh promo motion graphic 60 detik (Remotion + objek Blender + musik kode + `sfx/gen.py`): `video/promo-portofolio`.
 - Perbarui skill hanya atas permintaan pemilik (lihat `remotion-upgrade`), lalu baca ulang isinya sebelum commit.
 
 ## Cara kerja
