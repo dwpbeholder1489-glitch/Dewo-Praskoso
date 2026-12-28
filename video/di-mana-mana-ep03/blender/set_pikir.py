@@ -8,7 +8,7 @@ def awan(x, y, z, s, i):
     for k in range(8):
         a = k / 8 * 6.2832; r = random.uniform(.5, .85); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=r * s, location=(x + math.cos(a) * 1.05 * s, y + random.uniform(-.3, .3) * s, z + math.sin(a) * .42 * s)); o = bpy.context.object; bpy.ops.object.shade_smooth(); o.data.materials.append(aw[i % 3])
     bola(x, y, z, .85 * s, aw[i % 3], 40)
-AW = [(-2.5, 1, 4.7, .82), (2.4, 1.6, 5.3, .86), (-2.6, 1.4, 1.5, .72), (2.7, .8, 2.7, .74)]
+AW = [(-2.5, 1, 4.7, .82), (2.4, 1.6, 5.3, .86), (-2.6, 1.4, 1.5, .72), (2.3, .8, 2.7, .78)]
 for i, (x, y, z, s) in enumerate(AW): awan(x, y, z, s, i)
 for i in range(34): awan(random.uniform(-15, 15), random.uniform(7, 38), random.uniform(-4, 17), random.uniform(.6, 2.4), i)
 for i in range(14): awan(-7.2 + i * 1.1, random.uniform(-1, 3), -.95 + random.uniform(-.2, .1), random.uniform(1.1, 1.5), i)

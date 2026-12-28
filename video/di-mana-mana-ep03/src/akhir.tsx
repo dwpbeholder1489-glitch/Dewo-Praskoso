@@ -33,7 +33,7 @@ export const Peta: React.FC<P> = (q) => {
     <>
       <Lampu {...q} dari={m("tambah") + 30} sampai={s.f1 - 30} n0={120} n1={250} />
       {b > 0 ? <g transform={`translate(540 ${470 + getar(f, t + 40, 14)}) scale(${b * (1 + getar(f, t + 40, 0.08))}) rotate(-3)`}><Tx s={330} w="#FFD23F" tepi={44}>{`+${n}`}</Tx><Tx y={122} s={92} w="#fff" tepi={26}>TOKO DI 2025</Tx></g> : null}
-      <Label y={1832} teks={SUMBER} s={28} /><Label y={1776} teks="Titik lampu: ilustrasi, bukan lokasi asli" s={22} />
+      <Label y={1808} teks={SUMBER} s={28} /><Label y={1758} teks="Titik lampu: ilustrasi, bukan lokasi asli" s={22} />
       <Di pr={layar(850, 1730, 300)} di={[0, 0, 0]} tinggi={1.35} set="peta">
         <Tn f={f} p={{ mood: [[0, "senang"], [t + 30, "kaget"]], lihat: -0.6, lihatY: -1, kiri: [-235, -90 + Math.sin(f * 0.2) * 12], kanan: [205, 92] }} />
       </Di>
@@ -47,8 +47,8 @@ export const Total: React.FC<P> = (q) => {
     <>
       <Lampu {...q} dari={s.f0} sampai={t + 40} n0={250} n1={422} />
       {f >= R ? <GarisPusat f={f} x={540} y={470} kuat={0.8 * (1 - naik(f, R + 20, 14))} warna="#FFD23F" dalam={520} /> : null}
-      {b > 0 ? <g transform={`translate(540 ${450 + getar(f, t + 34, 12)}) scale(${b * g}) rotate(${-3 + getar(f, R, 7)})`}><Tx y={-196} s={74} w="#fff" tepi={22}>LEBIH DARI</Tx><Tx s={250} w={f >= R ? "#FF5A5F" : "#FFD23F"} tepi={44}>{teks}</Tx><Tx y={116} s={92} w="#fff" tepi={26}>TOKO</Tx></g> : null}
-      <Label y={1832} teks={SUMBER} s={28} /><Label y={1776} teks="Titik lampu: ilustrasi, bukan lokasi asli" s={22} />
+      {b > 0 ? <g transform={`translate(540 ${450 + getar(f, t + 34, 12)}) scale(${b * g}) rotate(${-3 + getar(f, R, 7)})`}><Tx y={-222} s={74} w="#fff" tepi={22}>LEBIH DARI</Tx><Tx s={250} w={f >= R ? "#FF5A5F" : "#FFD23F"} tepi={44}>{teks}</Tx><Tx y={116} s={92} w="#fff" tepi={26}>TOKO</Tx></g> : null}
+      <Label y={1808} teks={SUMBER} s={28} /><Label y={1758} teks="Titik lampu: ilustrasi, bukan lokasi asli" s={22} />
       <Di pr={layar(f >= R ? 540 : 850, 1730, f >= R ? 480 : 300)} di={[0, 0, 0]} tinggi={1.35} set="peta" naik={Math.abs(getar(f, R, 0.35, 0.35, 0.08))}>
         <Tn f={f} p={{ mood: [[0, "kaget"], [t + 30, "pikir"], [R - 2, "kaget"]], lihat: f >= R ? 0 : -0.6, lihatY: f >= R ? -0.4 : -1, seru: f >= R ? 1 : 0, gepeng: getar(f, R, -0.18), kiri: f >= R ? [-250, -150] : [-215, 90], kanan: f >= R ? [250, -150] : [150, 40] }} />
       </Di>
@@ -57,7 +57,7 @@ export const Total: React.FC<P> = (q) => {
   );
 };
 /* ---------- isi kepala ---------- */
-const PIKIR: [V3, string[]][] = [[[-2.5, 0.2, 4.7], ["Tadi kunci", "di mana, ya?"]], [[2.4, 0.8, 5.3], ["Ikan bisa", "haus nggak?"]], [[-2.6, 0.6, 1.5], ["Kayaknya", "kompor nyala"]], [[2.7, 0.05, 2.7], ["Kalau aku jadi", "tahu bulat?"]]];
+const PIKIR: [V3, string[]][] = [[[-2.5, 0.2, 4.7], ["Tadi kunci", "di mana, ya?"]], [[2.4, 0.8, 5.3], ["Ikan bisa", "haus nggak?"]], [[-2.6, 0.6, 1.5], ["Kayaknya", "kompor nyala"]], [[2.3, 0.05, 2.7], ["Kalau aku jadi", "tahu bulat?"]]];
 export const Pikir: React.FC<P> = ({ f, s, pr }) => {
   const B = m("benar");
   return (
@@ -131,8 +131,8 @@ export const Efisien: React.FC<P> = ({ f, s, pr }) => {
       {henti.map(([h, d], i) => <Cap key={i} pr={pr} di={d} f={f} t={Math.round(t0 + h * lama)} teks={`TOKO ${i + 1}`} warna={["#fff", "#FFD23F", "#fff"][i]} s={0.8} />)}
       <Truk pr={pr} di={p} r={r} s={1.25} />
       {n > 0 ? <g transform={`translate(540 1540) scale(${1 + getar(f, Math.round(t0 + henti[n - 1][0] * lama), 0.12)})`}><rect x={-330} y={-66} width={660} height={118} rx={30} fill={K} /><Tx y={16} s={56} w="#fff">{`1 perjalanan, ${n} toko`}</Tx></g> : null}
-      <Label y={1838} teks="Kota simulasi: ilustrasi" s={26} />
-      <Di pr={pr} di={[-2.4, -7.45, 0]} tinggi={1.35} set="kota"><Tn f={f} p={{ mood: [[0, "senang"], [m("efisien") + 150, "gembira"]], lihat: 0.6, lihatY: -0.5, kanan: [235, -50 + Math.sin(f * 0.2) * 14] }} /></Di>
+      <Label y={1800} teks="Kota simulasi: ilustrasi" s={26} />
+      <Di pr={pr} di={[-1.6, -7.45, 0]} tinggi={1.5} set="kota"><Tn f={f} p={{ mood: [[0, "senang"], [m("efisien") + 150, "gembira"]], lihat: 0.6, lihatY: -0.5, kanan: [235, -50 + Math.sin(f * 0.2) * 14] }} /></Di>
     </>
   );
 };
@@ -161,7 +161,7 @@ export const Warung: React.FC<P> = (q) => {
   );
 };
 export const Galon: React.FC<P> = (q) => {
-  const { f, pr } = q; const g = pr([-5.95, -0.75, 0.75]); const t = kata("galon", "beli galon");
+  const { f, pr } = q; const g = pr([-5.95, -0.75, 0.42]); const t = kata("galon", "beli galon");
   return (
     <>
       <Pak {...q} id="konter2" />

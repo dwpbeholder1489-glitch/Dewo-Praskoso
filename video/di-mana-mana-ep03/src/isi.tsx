@@ -42,7 +42,7 @@ const bola = (f: number, t: number, n: number) => Math.min(1, Math.max(0, (f - t
 
 export const Dekat: React.FC<P> = ({ f, s, pr }) => {
   const [t1, t2] = [s.f0 + 16, s.f0 + 30];
-  const g = pr([-3.0, 0.4, 1.1]); const h = pr([3.0, 0.4, 1.1]); const j = pop(f, s.f0 + 46);
+  const g = pr([-3.2, 0.4, 3.0]); const h = pr([3.2, 0.4, 3.0]); const j = pop(f, s.f0 + 46);
   return (
     <>
       <Cap pr={pr} di={muka(0, 0, 4.7)} f={f} t={t1} teks="INI" warna="#FFD23F" />
@@ -61,8 +61,8 @@ export const Rebut: React.FC<P> = ({ f, s, pr }) => {
   return (
     <>
       {[0, 1].map((i) => <DiToko key={i} pr={pr} i={i} z={2.15} s={pop(f, s.f0 + 2)}><Mata f={f} arah={i ? -1 : 1} marah={1} /></DiToko>)}
-      {pr2(0, s.f0 + 8, "MURAH!", "#FFD23F", 4.65, 0)}{pr2(1, s.f0 + 18, "SENYUM!", "#D81828", 4.65, 1)}{pr2(0, s.f0 + 28, "AC DINGIN!", "#fff", 5.95, 2)}{pr2(1, s.f0 + 38, "LEBIH AC!", "#FFD23F", 5.95, 3)}
-      <Di pr={pr} di={[0, -7.3, 0.03]} tinggi={1.7} set="duel" putar={Math.sin(f * 0.32) * 5}>
+      {pr2(0, s.f0 + 8, "MURAH!", "#FFD23F", 4.65, 0)}{pr2(1, s.f0 + 18, "SENYUM!", "#D81828", 4.65, 1)}{pr2(0, s.f0 + 28, "AC DINGIN!", "#fff", 0.62, 2)}{pr2(1, s.f0 + 38, "LEBIH AC!", "#FFD23F", 0.62, 3)}
+      <Di pr={pr} di={[0, -8.4, 0.03]} tinggi={1.55} set="duel" putar={Math.sin(f * 0.32) * 5}>
         <Tn f={f} p={{ mood: [[0, "cemas"]], lihat: Math.sin((f - s.f0) * 0.3) * 0.95, kiri: [-190, -120 + Math.sin(f * 0.5) * 12], kanan: [190, -120 - Math.sin(f * 0.5) * 12] }} />
       </Di>
     </>
@@ -90,7 +90,7 @@ export const Mantan: React.FC<P> = ({ f, s, pr }) => {
       {h && b > 0 ? <g transform={`translate(${h[0]} ${h[1]}) scale(${b * 1.25 + Math.max(0, Math.sin(f * 0.35)) * 0.06})`}>{[-1, 1].map((k) => <g key={k} transform={`translate(${k * retak * 20} 0) rotate(${k * retak * 9} 0 70)`}><path d={k < 0 ? "M0 -46C-22 -104 -112 -96 -112 -22C-112 38 -40 78 0 112L16 60L-14 26L12 -8Z" : "M0 -46C22 -104 112 -96 112 -22C112 38 40 78 0 112L16 60L-14 26L12 -8Z"} fill={k < 0 ? "#D81828" : "#F04452"} stroke={K} strokeWidth={9} strokeLinejoin="round" /></g>)}<path d="M-78 -46Q-62 -66 -40 -62" stroke="#FFC2C8" strokeWidth={12} strokeLinecap="round" /></g> : null}
       <Balon x={48} y={kf(f, [[t2, 1010], [t2 + 9, 985]])} t={t1} w="#fff">Kok kamu di sini?</Balon>
       <Balon x={1032} y={1130} t={t2} w="#FFD23F" kanan>Aku duluan, ya.</Balon>
-      <Di pr={pr} di={[0, -7.7, 0.03]} tinggi={1.42} set="duel">
+      <Di pr={pr} di={[0, -8.6, 0.03]} tinggi={1.42} set="duel">
         <Tn f={f} p={{ mood: [[0, "datar"], [t3, "senang"]], lihat: kf(f, [[t1, -0.8], [t2, -0.8], [t2 + 8, 0.8], [t3, 0.8], [t3 + 8, 0]]), kiri: [-60, 96], kanan: f % 40 < 14 ? [40, 30] : [96, 80] }} />
         <g transform="translate(-14 -112)"><path d="M-52 -52L-40 44H40L52 -52Z" fill="#fff" /><path d="M-52 -52L-40 44H-18L-24 -52ZM6 -52L2 44H22L32 -52Z" fill="#D81828" />{[-40, -18, 4, 26, 42, -28, 14].map((x, i) => <circle key={`j${i}`} cx={x} cy={-60 - (i % 3) * 11} r={16} fill={i % 2 ? "#FFE9A8" : "#FFF7DC"} />)}</g>
       </Di>
@@ -117,7 +117,7 @@ const Pin: React.FC<{ pr: Pr; di: V3; f: number; t: number; s?: number }> = ({ p
   const g = 1 + getar(f, t + 8, 0.22);
   return <g transform={`translate(${p[0]} ${p[1]}) scale(${(p[2] / 135) * s * (2 - g)} ${(p[2] / 135) * s * g})`}><ellipse rx={26} ry={9} fill="#000" opacity={0.35} /><path d="M0 0C-16 -44 -58 -62 -58 -106A58 58 0 0 1 58 -106C58 -62 16 -44 0 0Z" fill="#D81828" stroke={K} strokeWidth={7} /><circle cy={-106} r={27} fill="#fff" /><path d="M-30 -138Q-14 -154 8 -154" stroke="#FF9AA2" strokeWidth={8} fill="none" strokeLinecap="round" /></g>;
 };
-const Sim = <Label y={1838} teks="Kota simulasi: ilustrasi" s={26} />;
+const Sim = <Label y={1800} teks="Kota simulasi: ilustrasi" s={26} />;
 export const Sisi: React.FC<P> = ({ f, s, pr }) => (
   <>
     {TKO.map((t, i) => <Pin key={i} pr={pr} di={[t[0], t[1] + 0.4, 0.95]} f={f} t={s.f0 + 6 + i * 4} />)}
@@ -214,8 +214,8 @@ export const Ban: React.FC<P> = ({ f, s, pr }) => {
   );
 };
 export const TrukJalan: React.FC<P> = ({ f, s, pr }) => {
-  const maju = (t: number) => Math.max(0, f - s.f0 - t) * 0.115;
-  const T: V3[] = [0, 11, 22].map((t, i): V3 => { const j = maju(t) + (i === 0 ? 0.9 : 0); return [Math.min(-4.4 + j, [4.0, 0.2, -2.2][i]), -4.62, 0.07]; });
+  const maju = (t: number) => Math.max(0, f - s.f0 - t) * 0.078;
+  const T: V3[] = [0, 11, 22].map((t, i): V3 => { const j = maju(t) + (i === 0 ? 0.9 : 0); return [Math.min(-4.4 + j, [0.75, -0.55, -1.85][i]), -4.62, 0.07]; });
   const p = pr([T[0][0] - 0.15, T[0][1], 0.66]);
   return (
     <>
@@ -238,8 +238,8 @@ export const Data: React.FC<P> = ({ f, s, pr }) => {
           return <g key={n} transform={`translate(34 ${y})`} opacity={masuk}><Tx x={0} y={42} s={38} w="#DCEBFF" a="start">{n}</Tx><rect x={250} y={4} width={470} height={52} rx={14} fill="#1B3868" /><rect x={250} y={4} width={470 * v} height={52} rx={14} fill={tipis ? "#FF4D5C" : w} /><rect x={744} y={2} width={188} height={56} rx={16} fill={tipis ? (f % 14 < 7 ? "#FF4D5C" : "#8E1F2C") : "#1F8A5B"} /><Tx x={838} y={42} s={30} w="#fff">{tipis ? "ISI LAGI" : "AMAN"}</Tx></g>;
         })}
       </Tempel3>
-      <Kotak3 pr={pr} di={[1.1, 16.1, 0]} u={[1.15, 0.9, 1.0]} r={0.05} w={["#C08F52", "#DDB27A", "#A3743C"]} pita={[[0.42, 0.52, "#E9D9B0"]]} /><Kotak3 pr={pr} di={[1.1, 16.1, 1.0]} u={[1.0, 0.8, 0.95]} r={-0.06} w={["#B98446", "#D3A86E", "#9A6C36"]} pita={[[0.42, 0.52, "#E9D9B0"]]} />
-      <Di pr={pr} di={[1.1, 16.0, 1.96]} tinggi={1.3} set="gudang" bayang={0.4} naik={Math.abs(getar(f, isi + 20, 0.16, 0.35, 0.08))}>
+      <Kotak3 pr={pr} di={[0.8, 16.1, 0]} u={[1.15, 0.9, 1.0]} r={0.05} w={["#C08F52", "#DDB27A", "#A3743C"]} pita={[[0.42, 0.52, "#E9D9B0"]]} /><Kotak3 pr={pr} di={[0.8, 16.1, 1.0]} u={[1.0, 0.8, 0.95]} r={-0.06} w={["#B98446", "#D3A86E", "#9A6C36"]} pita={[[0.42, 0.52, "#E9D9B0"]]} />
+      <Di pr={pr} di={[0.8, 16.0, 1.96]} tinggi={1.3} set="gudang" bayang={0.4} naik={Math.abs(getar(f, isi + 20, 0.16, 0.35, 0.08))}>
         <Tn f={f} p={{ mood: [[0, "pikir"], [s.f0 + 52, "cemas"], [isi + 8, "gembira"]], lihat: -0.7, lihatY: -0.8, kiri: f > isi ? [-210, -120] : [-235, -70 + Math.sin(f * 0.2) * 14], kanan: f > isi ? [210, -120] : [150, 90] }} />
         <g transform="translate(-6 -262)"><path d="M-176 0Q-176 -160 0 -160T176 0" stroke="#1E2B46" strokeWidth={16} fill="none" /><rect x={-196} y={-26} width={40} height={78} rx={18} fill="#D81828" /><rect x={156} y={-26} width={40} height={78} rx={18} fill="#D81828" /><path d="M-176 48Q-160 104 -84 100" stroke="#1E2B46" strokeWidth={9} fill="none" /><circle cx={-80} cy={100} r={13} fill="#1E2B46" /></g>
       </Di>
