@@ -51,10 +51,10 @@ def arus(n, benih, v=5.2, jalur=(-4.1, -2.9, -1.75), awal=-22, buang=0):
     return L_
 ADEGAN = {
   "curiga": lambda: [(n, lingkar(2.15 if i % 2 else 3.0, i * PI / 4.5, 3.8 if i % 2 else 5.0, .08)) for i, n in enumerate(["kurir", "paket", "ojek", "kurir2", "belanja", "ojek2", "paket2", "polos", "kurir"])],
-  "keluar": lambda: [("kurir", garis_(-9, 2.3, -.02, 7.5, .1)), ("paket", garis_(9.5, 3.6, PI, 6.8, .1)), ("ojek", garis_(-2.2, 15, -PI / 2 - .05, 7.6, .12)), ("kurir2", garis_(2.3, -13, PI / 2, 9, .1, ph=1)), ("belanja", garis_(-13.5, 3.7, 0, 7, .1)), ("paket2", garis_(-1.9, 21, -PI / 2, 8, .1, ph=2)), ("polos", garis_(14, 1.9, PI, 7.2, .1))],
+  "keluar": lambda: [("kurir", garis_(-4.6, 2.0, -.02, 6.8, .1)), ("paket", garis_(5.4, 3.3, PI, 6.2, .1)), ("ojek", garis_(-2.0, 8.5, -PI / 2 - .05, 6.6, .12)), ("kurir2", garis_(2.3, -7.4, PI / 2, 7.4, .1, ph=1)), ("belanja", garis_(-8.6, 3.5, 0, 6.6, .1)), ("paket2", garis_(-3.3, 14, -PI / 2, 7.4, .1, ph=2)), ("polos", garis_(9.8, 2.0, PI, 7, .1)), ("ojek2", garis_(6.2, -2.0, PI, 6.4, .1, ph=2)), ("kurir", garis_(-9.5, -2.2, 0, 7.6, .1, ph=1))],
   "makanan": lambda: [("kurir", garis_(-3.9, -1.95, .02, 4.4, .14, 3.2)), ("kurir2", garis_(-7.6, 2.0, 0, 5.6, .1)), ("polos", garis_(8, 3.3, PI, 5, .1)), ("belanja", garis_(12, 2.2, PI, 5.4, .1, ph=1))],
   "barang": lambda: [("paket", garis_(3.6, -1.85, PI - .02, 4.6, .14, 3.4)), ("paket2", garis_(7.4, 2.2, PI, 5.4, .1)), ("kurir", garis_(-8, 3.6, 0, 5.2, .1)), ("ojek2", garis_(-11, 2.4, 0, 6, .1, ph=2))],
-  "orang": lambda: [("ojek", (lambda t: (1.75 + .25 * math.sin(1.5 * t + .4), 7.4 - 5.6 * t))), ("ojek2", garis_(-2.6, 13, -PI / 2, 5.6, .14, ph=1)), ("polos", garis_(-9, 3.2, 0, 5, .1)), ("kurir2", garis_(2.9, 17, -PI / 2, 5.6, .1))],
+  "orang": lambda: [("ojek", (lambda t: (1.75 + .15 * math.sin(1.5 * t + .4), 7.0 - 4.9 * t))), ("ojek2", garis_(-2.6, 13, -PI / 2, 5.6, .14, ph=1)), ("polos", garis_(-9, 3.2, 0, 5, .1)), ("kurir2", garis_(2.9, 17, -PI / 2, 5.6, .1))],
   "lah": lambda: arus(44, 7, 4.6),
   "aneh": lambda: [(n, rem_(x + .3, 13 + (i % 3) * 1.2, x, y, 0, 1.5 + .1 * (i % 3))) for i, (n, x, y) in enumerate([("kurir", -3.6, 2.4), ("ojek", -2.35, 2.8), ("paket", -1.1, 2.4), ("belanja", 1.1, 2.5), ("kurir2", 2.35, 2.8), ("ojek2", 3.6, 2.4), ("polos", -3.0, 5.2), ("paket2", -1.7, 5.4), ("kurir", -.3, 5.0), ("paket", 1.6, 5.3), ("polos", 2.95, 5.2)])],
   "motor": lambda: [("polos", rem_(-6.5, -1.9, -.12, -2.0, -.05, .5))],
@@ -69,7 +69,7 @@ for M, fn in M_:  # panggang gerak ke kunci
         if th0 is not None: th = th0 + (th - th0 + PI) % (2 * PI) - PI
         th0 = th; s += (p - seb).length if seb else 0; seb = p
         goy = .012 * math.sin(t * 9 + s) * min(1, v / 3)
-        jalankan(M, s, max(-.6, min(.6, math.atan(1.25 * k))) + goy, max(-.55, min(.55, math.atan(v * v * k / 9.8) * 1.15)) + goy, v < .02 and False, f)
+        jalankan(M, s, max(-.6, min(.6, math.atan(1.25 * k))) + goy, max(-.30, min(.30, math.atan(v * v * k / 9.8) * .62)) + goy, v < .02 and False, f)
         M.location = (p.x, p.y, .004 * math.sin(t * 31 + s * 5) * min(1, v / 3)); M.rotation_euler.z = th; M.keyframe_insert("location", frame=f); M.keyframe_insert("rotation_euler", frame=f); SAMP[(M.name, f)] = (p.x, p.y)
 bpy.context.view_layer.update()
 def pohon_(o): return [o] + [q for c in o.children for q in pohon_(c)]
@@ -77,6 +77,7 @@ ISI = {M.name: [o for o in pohon_(M) if o.type != "EMPTY" and not o.hide_render]
 for n, M in _c.items():
     if not sibuk[n]: [setattr(o, "hide_render", True) for o in pohon_(M)]
 bay = balok(0, 0, -.1, 120, 120, .1, putih, 0); bay.is_shadow_catcher = True
+if SH["set"] == "raya": tutup = putar(0, 0, 0, [(1.13, 0), (1.13, .32), (1.0, .42), (.62, .44), (.62, .60), (.001, .62)], putih, 64); tutup.is_holdout = True  # bundaran menutupi motor di belakangnya
 c = bpy.data.cameras.new("c"); k = bpy.data.objects.new("c", c); sc.collection.objects.link(k); sc.camera = k; c.sensor_fit = "VERTICAL"; c.sensor_height = 36; c.clip_start = .05; c.clip_end = 400
 for i, q in enumerate(SH["semua"]):  # kamera per frame
     f = F0 + i; k.location = q["p"]; k.rotation_mode = "QUATERNION"; k.rotation_quaternion = (Vector(q["t"]) - Vector(q["p"])).to_track_quat("-Z", "Y"); c.lens = q["lens"]; k.keyframe_insert("location", frame=f); k.keyframe_insert("rotation_quaternion", frame=f); c.keyframe_insert("lens", frame=f)

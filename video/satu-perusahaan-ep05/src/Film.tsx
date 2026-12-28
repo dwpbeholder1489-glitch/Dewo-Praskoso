@@ -20,7 +20,7 @@ export const Film: React.FC<{ suara?: boolean; musik?: boolean; sampul?: number;
   const M = ada as Record<string, 1>;
   return (
     <AbsoluteFill style={{ background: "#0B0D22" }}>
-      <AbsoluteFill style={{ transform: "scale(1.035)" }}>
+      <AbsoluteFill style={{ transform: "scale(1.035)", filter: "saturate(1.32) contrast(1.05)" }}>
         <Img src={staticFile(`${draf ? "draf" : "latar"}/${String(f).padStart(5, "0")}.jpg`)} style={{ position: "absolute", width: 1080, height: 1920 }} />
         <A1.Motor f={f} lap="b" ada={M} draf={draf} />
         <svg width={1080} height={1920} style={{ position: "absolute" }}><Bahan /><A f={f} s={s} pr={proyeksi(s, f)} /></svg>

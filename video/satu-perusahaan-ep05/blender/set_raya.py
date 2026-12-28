@@ -1,5 +1,5 @@
 """Persimpangan jalan kota Indonesia: aspal, zebra, trotoar, ruko berpapan, tiang listrik penuh kabel, lampu merah, tenda, gerobak. Tengah (0,0), setengah lebar jalan 5 m."""
-MIST, EKS = (26, 120, .38, (.72, .86, 1.0)), .3
+MIST, EKS = (26, 120, .38, (.72, .86, 1.0)), .12
 random.seed(5); langit("#CFEAFF", "#0F62DC", 1.0, 0, "#5FB2FF"); J = 5.; PI2 = 2 * math.pi
 balok(0, 0, -.3, 260, 260, .3, mat("aspalr", "#5B5964", .86, noda=.42, skala=2.6, tonjol=.5), 0)
 mk = mat("marka", "#EFECE2", .6, noda=.38, skala=9)
@@ -13,6 +13,16 @@ for q in range(4):
     for i in range(30):
         m_ = mat("kerbP", "#EDE9DF", .5, noda=.4, skala=7, tonjol=.15) if i % 2 else mat("kerbH", "#2A2B36", .5, noda=.3, skala=7, tonjol=.15)
         for u, v, w, d in ((J + .65 + i * 1.2, J, 1.18, .26), (J, J + .65 + i * 1.2, .26, 1.18)): x, y = g(u, v); balok(x, y, 0, w, d, .19, m_, .03, a)
+# kotak kuning persimpangan (YBJ), tutup got, tambalan, bekas rem
+yb = mat("ybj", "#F5BE1E", .6, noda=.42, skala=8); B_ = 4.7
+for s_ in (-1, 1): balok(0, s_ * B_, 0, 2 * B_ + .16, .16, .006, yb, 0); balok(s_ * B_, 0, 0, .16, 2 * B_ + .16, .006, yb, 0)
+for i in range(-5, 6):
+    for w_ in (1, -1):
+        d = i * 1.7; a_, b_ = max(-B_, -B_ - d), min(B_, B_ - d)  # garis y = ±(x + d) di dalam kotak
+        if b_ - a_ > .3: balok((a_ + b_) / 2, w_ * ((a_ + b_) / 2 + d), 0, (b_ - a_) * 1.414, .13, .006, yb, 0, w_ * math.pi / 4)
+for x, y in ((3.1, -6.0), (-6.2, 2.2), (-2.4, -9.5), (9.5, -2.6)): putar(x, y, 0, [(.42, 0), (.42, .012), (.001, .012)], mat("got", "#3A3B42", .5, .6, noda=.4, skala=20, tonjol=.4), 40); putar(x, y, 0, [(.50, 0), (.50, .008), (.001, .008)], mat("gotr", "#7C7A76", .8, noda=.3), 40)
+for x, y, w_, d_, r_ in ((-3.2, -7.6, 2.6, 1.3, .08), (6.8, 1.2, 1.5, 3.2, -.05), (2.2, 8.2, 3.0, 1.1, .04), (-8.5, -1.8, 3.2, 1.2, 0), (1.2, -12, 1.4, 4.2, .1)): balok(x, y, 0, w_, d_, .003, mat("tambal", "#383A43", .9, noda=.4, skala=5, tonjol=.4), 0, r_)
+serak(240, -7, 7, -13, 7, .004, ["#B8732E", "#8FA84A", "#E8DFC8"], .035)
 def ruko(x, y, rz, warna, tgk, papan_, tenda_="tenda", lebar=5.):
     """ruko menghadap -y lokal: pintu gulung setengah, tenda belang, jendela, balkon, AC, tandon"""
     e = bpy.data.objects.new("rk", None); sc.collection.objects.link(e); w = lebar; h = 3.3 * tgk; L_ = []; k = L_.append; ww = mat("rk" + warna, warna, .82, noda=.35, skala=1.6, tonjol=.15); kr = mat("lisr", "#EDE6D6", .7, noda=.35, skala=3)
@@ -65,6 +75,6 @@ def gerobak(x, y, rz, w):
     e = bpy.data.objects.new("gb", None); sc.collection.objects.link(e); [setattr(o, "parent", e) for o in L_]; e.location = (x, y, .14); e.rotation_euler.z = rz
 gerobak(-8.3, 5.9, .1, "#2E8FD8"); gerobak(5.95, 9.4, 1.5, "#F2B21C"); gerobak(10.5, -6.1, 3.2, "#3BA55D")
 papan(-13.5, 6.1, 3.3, 5.5, 1.0, gambar("spanduk", .35)); [balok(-13.5 + s * 2.75, 6.12, .14, .08, .08, 4.2, kayu, .01) for s in (-1, 1)]
-for i in range(9): x = -30 + i * 7.5; balok(x, 62, 0, 7, 7, random.uniform(16, 34), mat("gdj%d" % (i % 3), ["#9DB7D0", "#B9C7D6", "#87A5C2"][i % 3], .5, noda=.15), .1)
+for i in range(9): x = -30 + i * 7.5; h_ = random.uniform(12, 30); balok(x, 62, 0, 6.4, 7, h_, mat("gdj%d" % (i % 4), ["#5E9BD0", "#E8D3A8", "#4B7FB5", "#D98F6C"][i % 4], .5, noda=.2), .1); balok(x, 62, h_, 4, 4, 1.2, putih, .1); [balok(x, 58.45, 1.6 + j * 1.55, 5.6, .1, .8, mat("jdl%d" % (i % 2), ["#234E78", "#7FC4E8"][i % 2], .15), 0) for j in range(int(h_ / 1.55) - 1)]; [balok(x + k_ * 1.4, 58.38, 1, .22, .1, h_ - 1.4, putih, 0) for k_ in (-1.5, -.5, .5, 1.5)]
 serak(260, -12, 12, 5.2, 9, .145, ["#8FA84A", "#C99A3A"], .04); awan(-22, 90, 30, 4); awan(24, 95, 38, 3.4)
-lampu("SUN", 0, 0, 10, 8.4, "#FFE2AE", .02, (.62, .38, -.5)); lampu("AREA", 0, -14, 9, 500, "#EAF4FF", 14, (.95, 0, 0))
+lampu("SUN", 0, 0, 10, 6.6, "#FFDFA6", .02, (.62, .38, -.5)); lampu("AREA", 0, -14, 9, 500, "#EAF4FF", 14, (.95, 0, 0))
