@@ -56,7 +56,7 @@ export const Dekat: React.FC<P> = ({ f, s, pr }) => {
 };
 export const Rebut: React.FC<P> = ({ f, s, pr }) => {
   const pr2 = (i: number, t: number, teks: string, w: string, z: number, n: number) => (
-    <DiToko key={n} pr={pr} i={i} z={z} s={pop(f, t, 8)} putar={(i ? -1 : 1) * 5 + getar(f, t + 6, 8)}><rect x={-160} y={-62} width={320} height={124} rx={18} fill={K} /><rect x={-150} y={-52} width={300} height={104} rx={12} fill={w} /><Tx y={24} s={teks.length > 7 ? 50 : 66} w={w === "#D81828" ? "#fff" : K}>{teks}</Tx></DiToko>
+    <DiToko key={n} pr={pr} i={i} z={z} geser={i ? -0.8 : 0.8} s={pop(f, t, 8)} putar={(i ? -1 : 1) * 5 + getar(f, t + 6, 8)}><rect x={-160} y={-62} width={320} height={124} rx={18} fill={K} /><rect x={-150} y={-52} width={300} height={104} rx={12} fill={w} /><Tx y={24} s={teks.length > 7 ? 50 : 66} w={w === "#D81828" ? "#fff" : K}>{teks}</Tx></DiToko>
   );
   return (
     <>
