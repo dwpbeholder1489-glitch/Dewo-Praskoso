@@ -6,7 +6,7 @@ Video cerita vertikal 1080×1920, 30 fps, tentang kebutuhan pasar: orang tidak m
 - [x] Narasi: suara CapCut rekaman pemilik, narator 42 kalimat dan calon pengusaha 6 kalimat (kecepatan asli; versi dipercepat 15% dinilai pemilik terlalu cepat) → **wajib label "Konten yang dihasilkan AI" saat posting**
 - [x] Film penuh 2 menit 16 detik, 74 efek suara, 6 lagu asli, dan versi tanpa musik
 - [ ] Pemilik menonton & mendengarkan (suara baru diukur dengan alat, belum didengar orang)
-- [ ] Judul seri (jangan dipasang di gambar sebelum diputuskan pemilik)
+- [x] Nama seri: **"Lho, Kok Gitu?"** (dipilih pemilik 28 Des 2026, sesudah film ini dirender; belum tampil di gambar)
 
 ## Mengganti suara
 `REKAMAN` di `src/naskah.ts` berisi `[awal, akhir]` tiap kalimat di `public/audio/narasi-asli.m4a` (suara calon pengusaha ditempel mulai detik 101). Ubah angkanya, jalankan `musik/buat.sh`, lalu periksa lembar pratinjau: gambar, kamera, efek, dan musik ikut menyesuaikan. Kalimat yang diisi `null` diganti gumaman kartun buatan kode.

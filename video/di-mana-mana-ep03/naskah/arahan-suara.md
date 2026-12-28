@@ -1,4 +1,4 @@
-# Naskah rekaman · Episode 03 "Kenapa Indomaret Ada di Mana-Mana?"
+# Naskah rekaman · Lho, Kok Gitu? · Episode 03 "Kenapa Indomaret Ada di Mana-Mana?"
 
 Dua suara CapCut yang umum (bukan tiruan tokoh), kecepatan normal 1×, jeda pendek antar baris. Narator memakai suara yang sama dengan Episode 02. Saat posting, nyalakan label "Konten yang dihasilkan AI".
 

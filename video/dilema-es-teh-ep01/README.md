@@ -7,7 +7,7 @@ Video cerita vertikal 1080×1920, 30 fps, tentang dilema tahanan (Prisoner's Dil
 - [x] Narasi: suara CapCut yang direkam pemilik → **wajib label "Konten yang dihasilkan AI" saat posting**
 - [x] Film penuh 2 menit 26 detik, efek suara, musik asli, dan versi tanpa musik
 - [ ] Pemilik menonton & mendengarkan (suara baru diukur dengan alat, belum didengar orang)
-- [ ] Judul seri (jangan dipasang di gambar sebelum diputuskan pemilik)
+- [x] Nama seri: **"Lho, Kok Gitu?"** (dipilih pemilik 28 Des 2026, sesudah film ini dirender; belum tampil di gambar)
 
 ## Tokoh
 | Tokoh | Peran | Ciri |
