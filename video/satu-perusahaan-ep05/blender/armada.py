@@ -44,18 +44,22 @@ def lingkar(r, ph, v, goy=0.): return lambda t: (lambda R, a: (R * math.cos(a), 
 def rem_(x0, y0, x1, y1, t0, t1):  # datang lalu berhenti halus
     return lambda t: (lambda e: (x0 + (x1 - x0) * e, y0 + (y1 - y0) * e))(1 - (1 - min(1, max(0, (t - t0) / (t1 - t0)))) ** 2.2)
 PI = math.pi; T_ = (F1 - F0) / 30
-def arus(n, benih, v=5.2, jalur=(-4.1, -2.9, -1.75), awal=-22, buang=0):
+def arus(n, benih, v=5.2, jalur=(-4.1, -2.9, -1.75), awal=-26, buang=0):
     """arus padat dari empat arah; persimpangan dibagi menurut jalur kiri (Indonesia)"""
     r = random.Random(benih); L_ = []; N_ = ["kurir", "paket", "ojek", "kurir2", "belanja", "paket2", "ojek2", "polos"]
     for i in range(n): q = i % 4; a = q * PI / 2; j = jalur[(i // 4) % len(jalur)]; u = awal + (i // 4) * 2.9 + r.uniform(-.5, .5); c, s = math.cos(a), math.sin(a); L_.append((N_[(i * 3 + i // 4) % 8], garis_(u * c - (-j) * s, u * s + (-j) * c, a, v * r.uniform(.92, 1.1), .10, 1.5, i)))
-    return L_
+    lolos = []  # buang yang akan bertabrakan selama shot (jarak pusat < 1,75 m) atau menembus bundaran
+    for z in L_:
+        J_ = [z[1](k * .1) for k in range(int(T_ * 10) + 2)]
+        if min(math.hypot(*p) for p in J_) < 13 and all(math.hypot(*p) > 1.75 for p in J_) and all(math.dist(p, q) > 1.75 for _, K_ in lolos for p, q in zip(J_, K_)): lolos.append((z, J_))
+    print("arus", len(lolos), "dari", n); return [z for z, _ in lolos]
 ADEGAN = {
   "curiga": lambda: [(n, lingkar(2.15 if i % 2 else 3.0, i * PI / 4.5, 3.8 if i % 2 else 5.0, .08)) for i, n in enumerate(["kurir", "paket", "ojek", "kurir2", "belanja", "ojek2", "paket2", "polos", "kurir"])],
   "keluar": lambda: [("kurir", garis_(-4.6, 2.0, -.02, 6.8, .1)), ("paket", garis_(5.4, 3.3, PI, 6.2, .1)), ("ojek", garis_(-2.0, 8.5, -PI / 2 - .05, 6.6, .12)), ("kurir2", garis_(2.3, -7.4, PI / 2, 7.4, .1, ph=1)), ("belanja", garis_(-8.6, 3.5, 0, 6.6, .1)), ("paket2", garis_(-3.3, 14, -PI / 2, 7.4, .1, ph=2)), ("polos", garis_(9.8, 2.0, PI, 7, .1)), ("ojek2", garis_(6.2, -2.0, PI, 6.4, .1, ph=2)), ("kurir", garis_(-9.5, -2.2, 0, 7.6, .1, ph=1))],
   "makanan": lambda: [("kurir", garis_(-3.9, -1.95, .02, 4.4, .14, 3.2)), ("kurir2", garis_(-7.6, 2.0, 0, 5.6, .1)), ("polos", garis_(8, 3.3, PI, 5, .1)), ("belanja", garis_(12, 2.2, PI, 5.4, .1, ph=1))],
   "barang": lambda: [("paket", garis_(3.6, -1.85, PI - .02, 4.6, .14, 3.4)), ("paket2", garis_(7.4, 2.2, PI, 5.4, .1)), ("kurir", garis_(-8, 3.6, 0, 5.2, .1)), ("ojek2", garis_(-11, 2.4, 0, 6, .1, ph=2))],
   "orang": lambda: [("ojek", (lambda t: (1.75 + .15 * math.sin(1.5 * t + .4), 7.0 - 4.9 * t))), ("ojek2", garis_(-2.6, 13, -PI / 2, 5.6, .14, ph=1)), ("polos", garis_(-9, 3.2, 0, 5, .1)), ("kurir2", garis_(2.9, 17, -PI / 2, 5.6, .1))],
-  "lah": lambda: arus(44, 7, 4.6),
+  "lah": lambda: arus(120, 7, 4.6),
   "aneh": lambda: [(n, rem_(x + .3, 13 + (i % 3) * 1.2, x, y, 0, 1.5 + .1 * (i % 3))) for i, (n, x, y) in enumerate([("kurir", -3.6, 2.4), ("ojek", -2.35, 2.8), ("paket", -1.1, 2.4), ("belanja", 1.1, 2.5), ("kurir2", 2.35, 2.8), ("ojek2", 3.6, 2.4), ("polos", -3.0, 5.2), ("paket2", -1.7, 5.4), ("kurir", -.3, 5.0), ("paket", 1.6, 5.3), ("polos", 2.95, 5.2)])],
   "motor": lambda: [("polos", rem_(-6.5, -1.9, -.12, -2.0, -.05, .5))],
 }
