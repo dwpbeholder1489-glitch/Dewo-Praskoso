@@ -36,7 +36,7 @@ export const Angkasa: React.FC<P> = ({ f, s, pr }) => {
     <>
       {a && b ? Array.from({ length: 5 }, (_, i) => { const q = ((f * 0.022 + i / 5) % 1); return <ellipse key={i} cx={a[0] + (b[0] - a[0]) * q} cy={a[1] + (b[1] - a[1]) * q} rx={(1.1 + 2.3 * q) * a[2]} ry={(0.28 + 0.5 * q) * a[2]} fill="none" stroke="#CFFFF0" strokeWidth={7} opacity={0.34 * Math.sin(q * Math.PI)} />; }) : null}
       <Di pr={pr} di={[0.95, -2.35, -0.28]} tinggi={0.95} set="angkasa" bayang={0}><Alien f={f} lambai={1} /></Di>
-      <Di pr={pr} di={[-1.25 + (f - s.f0) * 0.006, -4.6, -3.0 + Math.sin(f * 0.06) * 0.16]} tinggi={1.75} set="angkasa" bayang={0} putar={-14 + Math.sin(f * 0.05) * 9}>
+      <Di pr={pr} di={[-1.0 + (f - s.f0) * 0.011, -4.6, -2.62 + Math.sin(f * 0.06) * 0.16]} tinggi={1.75} set="angkasa" bayang={0} putar={-14 + Math.sin(f * 0.05) * 9}>
         <T f={f} p={{ mood: [[0, "kaget"]], lihat: 0.6, lihatY: -0.9, kaki: 1, kiri: [-220, -60 + Math.sin(f * 0.12) * 40], kanan: [230, -100 + Math.cos(f * 0.12) * 40] }} /><Helm />
       </Di>
     </>
