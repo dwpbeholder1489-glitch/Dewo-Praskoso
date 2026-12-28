@@ -48,8 +48,9 @@ export const Mars: React.FC<P> = ({ f, s, pr }) => {
   const q = l % 1;
   const y = -9.2 + ((f - s.f0) / (s.f1 - s.f0)) * 4.4;
   const h = Math.sin(q * Math.PI) * 0.62;
-  const kaki: V3 = [0.55, y, 0.07];
-  const tanah = pr([0.55, -9.2 + ((s.f0 + Math.floor(l) * n - s.f0) / (s.f1 - s.f0)) * 4.4, 0.07]);
+  const x = (t: number) => 1.75 - 1.2 * Math.min(1, t / 3);
+  const kaki: V3 = [x(l), y, 0.07];
+  const tanah = pr([x(Math.floor(l)), -9.2 + ((s.f0 + Math.floor(l) * n - s.f0) / (s.f1 - s.f0)) * 4.4, 0.07]);
   return (
     <>
       {tanah && l > 1 && q < 0.5 ? Array.from({ length: 7 }, (_, i) => <circle key={i} cx={tanah[0] + (i - 3) * (22 + q * 120)} cy={tanah[1] - Math.abs(3 - i) * -5 - q * 60} r={(16 + (i % 3) * 7) * (1 + q)} fill="#E89262" opacity={0.6 * (1 - q * 2)} />) : null}
@@ -72,7 +73,7 @@ export const Kasir: React.FC<P> = ({ f, s, pr }) => {
           <text y={-122} fontFamily="Jakarta" fontWeight={800} fontSize={62} textAnchor="middle" fill="#0A66B2">Selamat datang,</text><text y={-48} fontFamily="Jakarta" fontWeight={800} fontSize={62} textAnchor="middle" fill="#D81828">selamat belanja!</text>
         </g>
       ) : null}
-      <Di pr={pr} di={[-0.72, -2.55, 0.1]} tinggi={1.12} set="mars" naik={Math.abs(getar(f, s.f0 + 12, 0.16, 0.35, 0.09))}>
+      <Di pr={pr} di={[-0.47, -1.95, 0.1]} tinggi={1.0} set="mars" naik={Math.abs(getar(f, s.f0 + 12, 0.16, 0.35, 0.09))}>
         <T f={f} p={{ mood: [[0, "senang"], [s.f0 + 10, "kaget"], [s.f0 + 58, "datar"]], lihat: 0.85, lihatY: -0.5, kiri: [-185, 60], kanan: f > s.f0 + 10 && f < s.f0 + 56 ? [205, -120] : [190, 95] }} /><Helm />
       </Di>
     </>

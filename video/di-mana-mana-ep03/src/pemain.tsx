@@ -20,8 +20,10 @@ export const Cap: React.FC<{ pr: Pr; di: V3; f: number; t: number; teks: string;
   const q = pop(f, t);
   if (!p || q <= 0) return null;
   const w = teks.length * 34 + 60;
+  const tepi = (w * s) / 2 + 48;
+  const x = p[0] > -320 && p[0] < 1400 ? Math.max(tepi, Math.min(1080 - tepi, p[0])) : p[0]; // jangan terpotong tepi layar
   return (
-    <g transform={`translate(${p[0]} ${p[1]}) scale(${q * s}) rotate(${-5 + getar(f, t + 6, 9)})`}>
+    <g transform={`translate(${x} ${p[1]}) scale(${q * s}) rotate(${-5 + getar(f, t + 6, 9)})`}>
       <path d="M-16 -8L0 26L16 -8Z" fill="#10143A" /><rect x={-w / 2 - 7} y={-93} width={w + 14} height={90} rx={24} fill="#10143A" /><rect x={-w / 2} y={-86} width={w} height={76} rx={18} fill={warna} />
       <text y={-29} fontFamily="Jakarta" fontWeight={800} fontSize={56} textAnchor="middle" fill={warna === "#D81828" ? "#fff" : "#10143A"}>{teks}</text>
     </g>
