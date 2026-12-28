@@ -5,7 +5,7 @@ Video cerita vertikal 1080×1920, 30 fps, 1 menit 50 detik. Latar 3D dari Blende
 ## Status
 - [x] Narasi: suara CapCut rekaman pemilik (narator + pemilik warung, dikonfirmasi pemilik 28 Des 2026), kecepatan asli → **wajib label "Konten yang dihasilkan AI" saat posting**
 - [x] 28 adegan, 7 lagu asli, 87 efek suara (`musik/efek-suara.md`)
-- [ ] Render final dan pemeriksaan
+- [x] Render final dan pemeriksaan (28 Des 2026: 1 menit 50 detik, −14 LUFS, tanpa gambar macet)
 - [ ] Pemilik mencocokkan angka 944 dan 24.000+ dengan Laporan Tahunan Indoritel 2025 (dokumennya belum bisa dibuka dari sesi ini)
 
 ## Merek
