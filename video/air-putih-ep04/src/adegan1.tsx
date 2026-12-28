@@ -60,9 +60,9 @@ export const Emas: React.FC<P> = ({ f, s, pr }) => {
   const t = kata("emas", "emas"); const e = f >= t - 3; const p = pr([0.12, -1.5, 0.72]);
   return (
     <>
-      {e && p ? <g opacity={naik(f, t - 3, 6)}><Sinar f={f} x={p[0]} y={p[1]} a="#FFD23F" b="#FFD23F00" n={16} op={0.55} laju={1.4} /></g> : null}
+      {e && p ? <g opacity={naik(f, t - 3, 6)}><Sinar f={f} x={p[0]} y={p[1]} a="#FFD23F" b="#FFD23F00" n={16} op={0.3} laju={1.4} /></g> : null}
       <Di pr={pr} di={[-0.36, -1.6, 0.545]} tinggi={1.0} set="ruang"><Tn f={f} p={{ mood: [[0, "datar"], [t - 2, "kaget"]], lihat: 0.9, lihatY: 0.3, kanan: [225, 30], kiri: e ? [-235, -100] : [-215, 90], seru: e ? 1 : 0 }} /></Di>
-      <Bd pr={pr} di={[0.16, -1.5, 0.545]} n="gelas" h={0.36} s={1 + getar(f, t, 0.18)} saring={e ? "sepia(1) saturate(5) hue-rotate(-8deg) brightness(1.12)" : undefined} />
+      <Bd pr={pr} di={[0.16, -1.5, 0.545]} n="gelas" h={0.36} s={1 + getar(f, t, 0.18)} saring={e ? "sepia(1) saturate(2.6) hue-rotate(-6deg) brightness(1.05)" : undefined} />
       {e && p ? <Hantam l={f - t} x={p[0]} y={p[1]} s={1.3} warna="#FFE27A" tepi="#F2A81D" /> : null}
       {e ? <Cap pr={pr} di={[0.36, -1.5, 1.08]} f={f} t={t + 8} teks="BUKAN!" warna="#FF6B5E" s={1.35} /> : null}
       <KilatLayar l={f - s.f0} kuat={0.25} />
@@ -72,7 +72,7 @@ export const Emas: React.FC<P> = ({ f, s, pr }) => {
 /* ---------- 2. kios ---------- */
 const KASIR: [V3, V3] = [[-1.8, -0.43, 1.14], [1.8, -0.43, 1.14]];
 const Penjual: React.FC<P & { p: React.ComponentProps<typeof Tn>["p"]; x?: number; naikT?: number }> = ({ f, pr, p, x = 0, naikT = 0 }) => (
-  <DiBalik pr={pr} a={KASIR[0]} b={KASIR[1]} id="kasir"><Di pr={pr} di={[x, 0.45, 0.26]} tinggi={1.95} set="kios" naik={naikT} bayang={0}><Tn f={f} p={p} /></Di></DiBalik>
+  <DiBalik pr={pr} a={KASIR[0]} b={KASIR[1]} id="kasir"><Di pr={pr} di={[x, 0.45, 0.62]} tinggi={1.75} set="kios" naik={naikT} bayang={0}><Tn f={f} p={p} /></Di></DiBalik>
 );
 export const Coba: React.FC<P> = (q) => {
   const { f, s, pr } = q; const t = s.f0 + 16; const j = m("jual"); const h = 0.9 * Math.sin(naik(f, t, 16, (x) => x) * Math.PI);
@@ -92,7 +92,7 @@ export const Ribu: React.FC<P> = (q) => {
     <>
       <Penjual {...q} x={0.45} p={{ mood: [[0, "senang"], [r - 2, "gembira"]], lihat: -0.7, kiri: f >= r ? [-240, -80] : [-215, 60], kanan: [215, 60] }} />
       <Bd pr={pr} di={[-0.35, -0.3, 1.14]} n="gelas" h={0.32} />
-      <Di pr={pr} di={[-1.15, -1.45, 0.14]} tinggi={1.72} set="kios"><Or b={MAS} f={f} suara="P" p={{ mood: [[0, "senang"], [r + 8, "curiga"]], lihat: 0.9, kanan: { x: 120, y: 10, bentuk: "tunjuk", arah: -20 } }} /></Di>
+      <Di pr={pr} di={[-1.15, -1.45, 0.14]} tinggi={1.72} set="kios"><Or b={MAS} f={f} suara="P" p={{ mood: [[0, "senang"], [r + 8, "curiga"]], lihat: 0.9, kanan: { x: 128, y: -10, bentuk: "tunjuk" } }} /></Di>
       {f >= r ? <Cap pr={pr} di={[0.45, 0.45, 2.5]} f={f} t={r} teks="Rp5.000" warna="#FFD23F" s={1.5} /> : null}
     </>
   );
@@ -134,9 +134,9 @@ export const Krisis: React.FC<P> = ({ f, s, pr }) => {
 export const Rumah: React.FC<P> = ({ f, pr }) => {
   const t = kata("rumah", "di rumahnya"); return (
     <>
-      <Di pr={pr} di={[-1.7, 0.9, 0.0]} tinggi={1.62} set="ruang"><Or b={IBU} f={f} p={{ mood: [[0, "senang"], [m("rumah") + 20, "gembira"]], lihat: 0.5, lihatY: 0.3, kanan: { x: 92, y: 50 + Math.sin(f * 0.12) * 10, bentuk: "genggam", benda: <g transform="translate(0 40)"><Gb n="gelas" h={104} /></g>, bendaDepan: true } }} /></Di>
-      <Di pr={pr} di={[-0.35, -0.2, 0]} tinggi={1.45} set="ruang" naik={0.9 * (1 - naik(f, m("tunggu") - 8, 9))}><Tn f={f} p={{ mood: [[0, "kaget"], [m("rumah"), "pikir"]], lihat: f < m("rumah") ? 0 : -0.7, kiri: f < m("rumah") + 6 ? [-225, -140] : [-240, 0], kanan: [220, 60], seru: f < m("rumah") ? 1 : 0, gepeng: getar(f, m("tunggu") + 1, 0.2) }} /></Di>
-      <Cap pr={pr} di={[-1.7, 0.9, 1.95]} f={f} t={t} teks="GRATIS" warna="#8CFFB0" s={1.3} />
+      <Di pr={pr} di={[-2.35, 0.6, 0.0]} tinggi={1.65} set="ruang"><Or b={IBU} f={f} p={{ mood: [[0, "senang"], [m("rumah") + 20, "gembira"]], lihat: 0.5, lihatY: 0.3, kanan: { x: 92, y: 50 + Math.sin(f * 0.12) * 10, bentuk: "genggam", benda: <g transform="translate(0 40)"><Gb n="gelas" h={104} /></g>, bendaDepan: true } }} /></Di>
+      <Di pr={pr} di={[-1.3, -0.75, 0]} tinggi={1.35} set="ruang" naik={0.9 * (1 - naik(f, m("tunggu") - 8, 9))}><Tn f={f} p={{ mood: [[0, "kaget"], [m("rumah"), "pikir"]], lihat: f < m("rumah") ? 0 : -0.7, kiri: f < m("rumah") + 6 ? [-225, -140] : [-240, 0], kanan: [220, 60], seru: f < m("rumah") ? 1 : 0, gepeng: getar(f, m("tunggu") + 1, 0.2) }} /></Di>
+      <Cap pr={pr} di={[-2.35, 0.6, 1.9]} f={f} t={t} teks="GRATIS" warna="#8CFFB0" s={1.3} />
     </>
   );
 };
