@@ -1,14 +1,11 @@
 import { loadFont } from "@remotion/fonts";
 import React from "react";
-import { Still, staticFile } from "remotion";
-import { Contoh, Gaya } from "./Gaya";
+import { Composition, staticFile } from "remotion";
+import { Film } from "./Film";
+import { DURASI, FPS } from "./naskah";
 
-loadFont({ family: "Jakarta", weight: "800", url: staticFile("fonts/plus-jakarta-sans-latin-800-normal.woff2") });
-const A: Contoh = { plat: "plat/utama.png", x: 700, y: 1492, s: 0.86, mood: "pikir", lihat: -0.7, kiri: [-215, 95], kanan: [120, 118], miring: -3, pantul: false, judul: ["kenapa ada", "DI MANA-MANA?"], ty: 118, besar: 112 };
-const B: Contoh = { plat: "plat/rendah.png", x: 380, y: 1690, s: 1.3, mood: "kaget", lihat: 0.6, kiri: [-190, -150], kanan: [190, -150], miring: 4, pantul: false, judul: ["ini minimarket, apa", "PENJAJAHAN BUMI?"], ty: 210, besar: 100 };
-export const Root: React.FC = () => (
-  <>
-    <Still id="GayaA" component={Gaya} defaultProps={A} width={1080} height={1920} />
-    <Still id="GayaB" component={Gaya} defaultProps={B} width={1080} height={1920} />
-  </>
-);
+const muat = (family: string, weight: string, file: string, style = "normal") => loadFont({ family, weight, style, url: staticFile(`fonts/${file}.woff2`) });
+muat("Jakarta", "800", "plus-jakarta-sans-latin-800-normal");
+muat("Jakarta", "600", "plus-jakarta-sans-latin-600-normal");
+muat("Playfair", "600", "playfair-display-latin-600-italic", "italic");
+export const Root: React.FC = () => <Composition id="Film" component={Film} defaultProps={{ suara: true, musik: true }} fps={FPS} durationInFrames={DURASI} width={1080} height={1920} />;

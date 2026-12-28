@@ -4,3 +4,5 @@ node_modules
 out/
 public/plat/
 __pycache__/
+public/latar/
+public/audio/narasi.wav
