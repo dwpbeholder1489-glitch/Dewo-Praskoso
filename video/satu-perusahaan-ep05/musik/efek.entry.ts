@@ -2,7 +2,7 @@
 import { writeFileSync } from "node:fs";
 import { mixSfx } from "MESIN/canvas-core/music";
 
-import { ANGIN, EFEK, HUJAN, LETAK, MESIN } from "../src/efek";
+import { ANGIN, DERING, EFEK, EMBIK, HUJAN, LETAK, MESIN } from "../src/efek";
 import { BARIS, DURASI, FPS, POTONG } from "../src/naskah";
 
 const dir = process.argv[2];
@@ -17,6 +17,6 @@ mix.placed.forEach((p) => {
   for (let i = 0; i < L.length; i++) { buf[2 * i] = L[i]; buf[2 * i + 1] = R[i]; }
   writeFileSync(`${dir}/efek-${p.i}.f32`, Buffer.from(buf.buffer));
 });
-writeFileSync(`${dir}/data.json`, JSON.stringify({ LETAK, ANGIN, HUJAN, MESIN, LAJU: 1, REKAMAN: BARIS.map(() => 1), POTONG, DURASI, FPS, EFEK, BARIS, tempat: mix.placed.map((p) => ({ i: p.i, awal: p.start / 48000, kena: p.hitS })) }));
+writeFileSync(`${dir}/data.json`, JSON.stringify({ LETAK, ANGIN, HUJAN, MESIN, DERING, EMBIK, LAJU: 1, REKAMAN: BARIS.map(() => 1), POTONG, DURASI, FPS, EFEK, BARIS, tempat: mix.placed.map((p) => ({ i: p.i, awal: p.start / 48000, kena: p.hitS })) }));
 EFEK.slice(1).forEach((e, i) => { const d = (e.f - EFEK[i].f) / FPS; if (d < 0.25) console.log("TERLALU RAPAT", d.toFixed(2), EFEK[i].untuk, "→", e.untuk); });
 console.log("efek:", EFEK.length, "jarak rata-rata", (DURASI / FPS / EFEK.length).toFixed(2), "dtk");

@@ -98,6 +98,19 @@ for a, b, k0, k1, hz, db_ in D["MESIN"]:
     y = saring(np.tanh(y * .8)[:, None], 70, 2300)[:, 0]; y *= dekat * np.minimum(1, np.minimum(u / .06, (1 - u) / .10)); y *= 10 ** ((-27 + db_) / 20) / np.sqrt((y ** 2).mean()); g_ = (k0 + (k1 - k0) * u + 1) * np.pi / 4
     i = round(a * SR); y = y[:N - i]; suasana[i:i + len(y)] += y[:, None] * np.column_stack([np.cos(g_), np.sin(g_)])[:len(y)]
 
+# bel telepon tua: dua bel dipukul bergantian 22x/detik, pola dering 0,85 dtk bunyi - 0,35 dtk diam
+for a, b, db_ in D.get("DERING", []):
+    n = np.arange(round((b - a) * SR)); q = n / SR; pukul = (q * 22) % 1; bel = np.floor(q * 22) % 2
+    y = sum(k * np.sin(2 * np.pi * np.where(bel, 1180, 1390) * h * q) * np.exp(-pukul * r) for h, k, r in ((1, 1, 2.2), (2.76, .5, 3.5), (5.4, .25, 6)))
+    y *= np.clip(np.minimum((q % 1.2) / .01, (.85 - q % 1.2) / .05), 0, 1) * np.minimum(1, (q[-1] - q) / .05); y *= 10 ** ((-29 + db_) / 20) / np.sqrt((y ** 2).mean())
+    i = round(a * SR); y = y[:N - i]; suasana[i:i + len(y)] += y[:, None]
+# embik kambing: gelombang gergaji bergetar 9 Hz lewat dua forman
+for a, db_ in D.get("EMBIK", []):
+    n = np.arange(round(.95 * SR)); u = n / len(n); nada = 330 * (1.06 - .16 * u) * (1 + .055 * np.sin(2 * np.pi * 9 * n / SR)); fase = 2 * np.pi * np.cumsum(nada) / SR
+    y = sum((1 / (1 + ((330 * h - 850) / 260) ** 2) + .7 / (1 + ((330 * h - 1900) / 330) ** 2) + .03) * np.sin(h * fase) for h in range(1, 16))
+    y *= (.62 + .38 * np.sin(2 * np.pi * 9 * n / SR + 1)) * np.minimum(1, np.minimum(u / .06, (1 - u) / .25)); y *= 10 ** ((-23 + db_) / 20) / np.sqrt((y ** 2).mean())
+    i = round(a * SR); y = y[:N - i]; suasana[i:i + len(y)] += y[:, None] * [.6, 1.]
+
 # ada suara? RMS 5 ms → 0/1 → halus
 blok = SR // 200
 r = np.sqrt((nar[: N // blok * blok, 0].reshape(-1, blok) ** 2).mean(1))

@@ -39,5 +39,23 @@ for i in range(8): balok(-8.4 + i * .42, 4.4, 1.05, .34, .03, .55, mat("jmg%d" %
 kabel(((-8.8, 4.4, 1.62), (-4.9, 4.4, 1.62)), .012, hitam, .06)
 if globals().get("MOTORNYA", True):
     M = matic("#2E8FD8", "#FFFFFF", "B 6120 PQ"); naikkan(M, "matic", jaket="#D8442F", garis="#FFFFFF", helm="#F4F4F2", garish="#D8442F"); jalankan(M, 0, .30, .0); M.location = (3.4, .5, .03); M.rotation_euler.z = math.pi + .25
-awan(-14, 60, 20, 3); awan(12, 64, 26, 3.4)
+# halaman depan (paling dekat kamera): rumpun rumput, bunga, batu, jalan setapak batu, bola plastik
+def rumpun(n, w, tg):
+    v, f = [], []
+    for _ in range(n):
+        x, y = random.uniform(-8, 8), random.uniform(-11, -3.5)
+        if abs(x - .2) < .75 and y < -3.6: continue
+        for i in range(11):
+            a, l, r = random.uniform(0, 6.28), tg * random.uniform(.6, 1.25), random.uniform(.0, .07); c, s_ = math.cos(a), math.sin(a); k = len(v); b = .009
+            for q in (0, .5, 1): g_ = r + l * .55 * q * q; e_ = b * (1 - q * .9); v += [(x + g_ * c - e_ * s_, y + g_ * s_ + e_ * c, l * q), (x + g_ * c + e_ * s_, y + g_ * s_ - e_ * c, l * q)]
+            f += [(k, k + 1, k + 3, k + 2), (k + 2, k + 3, k + 5, k + 4)]
+    mesh("rumpun", v, f, mat("rmp" + w, w, .6, noda=.25, skala=4))
+rumpun(420, "#6FA83E", .17); rumpun(300, "#8CBF4B", .12); rumpun(160, "#548C36", .22)
+for i in range(70):
+    x, y = random.uniform(-5, 5), random.uniform(-9, -3.5)
+    if abs(x - .2) < .8: continue
+    w = random.choice(("#FFFFFF", "#FFD23F", "#F08CB4")); kabel(((x, y, 0), (x + .01, y, .19)), .005, mat("tangkai", "#5C8F38", .7), 0); [bola(x + .035 * math.cos(a), y + .035 * math.sin(a), .2, .019, mat("bng" + w, w, .6), 12) for a in (0, 1.26, 2.51, 3.77, 5.03)]; bola(x, y, .206, .018, mat("putik", "#F2A91C", .6), 12)
+for i in range(9): putar(.2 + .10 * math.sin(i * 2.1), -3.75 - i * .82, 0, [(.36 + .05 * math.sin(i * 1.7), 0), (.35 + .05 * math.sin(i * 1.7), .045), (.30, .06), (.001, .062)], mat("batup%d" % (i % 3), ("#B4ADA0", "#A29C92", "#C2BAAA")[i % 3], .9, noda=.5, skala=5, tonjol=.5), 9)
+for i in range(26): x, y = random.uniform(-5, 5), random.uniform(-9, -3.5); bola(x, y, .02, random.uniform(.03, .09), mat("krkl", "#A59F94", .9, noda=.5, skala=8, tonjol=.4), 10)
+bola(-1.75, -4.1, .17, .17, mat("bolapl", "#E23B34", .35), 40); awan(-14, 60, 20, 3); awan(12, 64, 26, 3.4)
 lampu("SUN", 0, 0, 10, 6.2, "#FFD08A", .03, (.92, .30, -.7)); lampu("AREA", 0, -14, 7, 520, "#FFF0DC", 14, (1.1, 0, 0))
