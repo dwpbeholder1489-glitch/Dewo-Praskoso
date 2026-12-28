@@ -21,7 +21,7 @@ export const buka = (): Material => ({
     { kind: "drop", bars: 4, harmony: ["C7", "Bb", "F7", "C7"], comp: "x:.5 r:.5 x:.5 r:1 x:.5 r:1", lead: ["jual", "D5:.5 D5:.5 r:.5 F5:.5 Bb5:.5 F5:.5 D5:1", "jualF", "C5:.5 r:3.5"], energy: 0.74 },
   ],
 });
-/** 13,33 dtk. 139 bpm: toko dirakit, papan GRATIS jatuh tepat di birama 4; birama 6-7 licik; birama 8 hari-hari berlari. */
+/** 139 bpm: toko dirakit, papan GRATIS jatuh tepat di birama 4; birama 6-7 licik; birama 8 hari-hari berlari. */
 export const toko = (): Material => ({
   style: "playful", title: "Toko apa aja", seed: 733, mood: "playful", bpm: 139, key: "C", mode: "major", swing: 0.54, dyn: [0.6, 0.68], tail: 0.8,
   chords: {
@@ -65,9 +65,9 @@ export const detektif = (): Material => ({
     { kind: "verse", bars: 5, harmony: ["Cm9", "F13", "Ab7", "G7b9", "Cm9"], comp: ["r:1.67 x:.33 r:1.67 x:.33", "x:.33 r:1.34 x:.33 r:2"], lead: ["temu", "endus2", "temu", "tanda", "C4:.33 r:3.67"], energy: 0.62 },
   ],
 });
-/** 60,70 dtk. 113 bpm: toko SIAP HUJAN; ledakan dansa tepat saat tiga roda berputar (birama 5), berhenti mendadak waktu hujan reda. */
+/** 97 bpm: toko SIAP HUJAN; ledakan dansa tepat saat tiga roda berputar (birama 5), berhenti mendadak waktu hujan reda. */
 export const mesin = (): Material => ({
-  style: "house", title: "Mesin uang", seed: 940, mood: "joy", bpm: 113, key: "C", mode: "aeolian", dyn: [0.58, 0.76], tail: 0.6,
+  style: "house", title: "Mesin uang", seed: 940, mood: "joy", bpm: 97, key: "C", mode: "aeolian", dyn: [0.58, 0.76], tail: 0.6,
   chords: {
     Cm9: C("[Eb4 G4 Bb4 D5]", "C2:.5 C2:.5 r:.5 C2:.5 C2:.5 C2:.5 r:.5 Eb2:.5"), Fm9: C("[Eb4 G4 Ab4 C5]", "r:.5 F2:.5 r:.5 F2:.5 r:.5 F2:.5 r:.5 C2:.5"),
     Ab: C("[Eb4 G4 Ab4 C5]", "r:.5 Ab1:.5 r:.5 Ab1:.5 r:.5 Ab1:.5 r:.5 Bb1:.5"), Bb: C("[D4 F4 Bb4 C5]", "r:.5 Bb1:.5 r:.5 Bb1:.5 r:.5 Bb1:.5 r:.5 D2:.5"),
@@ -80,9 +80,9 @@ export const mesin = (): Material => ({
     { kind: "drop", bars: 3, harmony: ["Cm9", "Fm9", "Ab"], comp: "r:.75 x:.25 r:.5 x:.5 r:.75 x:.25 r:.5 x:.5", lead: ["jual", "jual2", "jual"], energy: 0.82 },
   ],
 });
-/** 80,87 dtk. 115,4 bpm, C mayor: pelajaran pelan-pelan terang; berhenti waktu ia muncul lagi. 8 birama. */
+/** 92 bpm, C mayor: pelajaran pelan-pelan terang; berhenti waktu ia muncul lagi. 8 birama. */
 export const terang = (): Material => ({
-  style: "drive", title: "Masalah yang selalu ada", seed: 361, mood: "hopeful", bpm: 115.4, key: "C", mode: "major", dyn: [0.55, 0.72], tail: 0.8, levels: { lead: 3, chords: -2, arp: -3 },
+  style: "drive", title: "Masalah yang selalu ada", seed: 361, mood: "hopeful", bpm: 92, key: "C", mode: "major", dyn: [0.55, 0.72], tail: 0.8, levels: { lead: 3, chords: -2, arp: -3 },
   chords: {
     C: C("[G3 C4 E4 G4]", "C2:.5 C2:.5 C2:.5 C2:.5 C2:.5 C2:.5 G2:.5 C2:.5"), Am: C("[E3 A3 C4 E4]", "A1:.5 A1:.5 A1:.5 A1:.5 A1:.5 A1:.5 E2:.5 A1:.5"),
     F: C("[F3 A3 C4 G4]", "F2:.5 F2:.5 F2:.5 F2:.5 F2:.5 F2:.5 C2:.5 F2:.5"), G: C("[G3 B3 D4 G4]", "G2:.5 G2:.5 G2:.5 G2:.5 G2:.5 G2:.5 D2:.5 G2:.5"),

@@ -3,8 +3,8 @@
 Video cerita vertikal 1080×1920, 30 fps, tentang kebutuhan pasar: orang tidak membeli karena tokonya bagus, tetapi karena sedang punya masalah. Dikerjakan dengan Remotion.
 
 ## Status
-- [x] Narasi: suara CapCut rekaman pemilik, narator 42 kalimat dan calon pengusaha 6 kalimat (dipercepat 15%, nada tetap) → **wajib label "Konten yang dihasilkan AI" saat posting**
-- [x] Film penuh 1 menit 56 detik, 74 efek suara, 6 lagu asli, dan versi tanpa musik
+- [x] Narasi: suara CapCut rekaman pemilik, narator 42 kalimat dan calon pengusaha 6 kalimat (kecepatan asli; versi dipercepat 15% dinilai pemilik terlalu cepat) → **wajib label "Konten yang dihasilkan AI" saat posting**
+- [x] Film penuh 2 menit 16 detik, 74 efek suara, 6 lagu asli, dan versi tanpa musik
 - [ ] Pemilik menonton & mendengarkan (suara baru diukur dengan alat, belum didengar orang)
 - [ ] Judul seri (jangan dipasang di gambar sebelum diputuskan pemilik)
 

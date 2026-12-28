@@ -76,7 +76,7 @@ export const EFEK: Efek[] = [
 type Potong = { lagu: string; mulai: number; sampai: number; dari: number; pudar?: number };
 const b = (bpm: number, n: number) => (n * 240) / bpm;
 /** pukulan utama lagu selalu jatuh di: sapuan calon pengusaha, papan GRATIS, roda usaha, ledakan "jual hujan" */
-const geserMesin = (S.roda - S.ganti) / 30 - b(113, 4);
+const geserMesin = (S.roda - S.ganti) / 30 - b(97, 4);
 export const LETAK: Potong[] = [
   { lagu: "buka", mulai: Math.max(0, S.orang / 30 - b(152, 3)), sampai: S.pede / 30 + 0.05, dari: 0 },
   { lagu: "toko", mulai: S.promo / 30 - b(139, 3), sampai: S.ayamLihat / 30, dari: 0 },
@@ -86,7 +86,7 @@ export const LETAK: Potong[] = [
   { lagu: "detektif", mulai: S.bukan / 30, sampai: S.mana / 30, dari: b(118, 1) },
   { lagu: "detektif", mulai: S.nah / 30, sampai: S.ganti / 30, dari: b(118, 7) },
   { lagu: "mesin", mulai: S.ganti / 30 + Math.max(0, geserMesin), sampai: S.reda / 30 + 0.1, dari: Math.max(0, -geserMesin) },
-  { lagu: "terang", mulai: Math.max(S.baru / 30, S.muncul / 30 - b(115.4, 8)), sampai: S.muncul / 30, dari: 0 },
+  { lagu: "terang", mulai: Math.max(S.baru / 30, S.muncul / 30 - b(92, 8)), sampai: S.muncul / 30, dari: 0 },
   { lagu: "menang", mulai: S.muncul / 30 + 0.13, sampai: S.hening / 30, dari: 0 },
 ];
 /** detik saat angin sepi terdengar */

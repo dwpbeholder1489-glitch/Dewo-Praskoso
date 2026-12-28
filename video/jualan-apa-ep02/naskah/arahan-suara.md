@@ -1,6 +1,6 @@
 # Naskah rekaman · Episode 02 "Kamu Jualan Apa?"
 
-Dua suara di CapCut: **narator** (suara umum, santai) dan **calon pengusaha** (suara umum lain, lebih cempreng dan bersemangat). Jangan memakai suara karakter atau tiruan tokoh terkenal. Kecepatan sekitar 1,1×. Beri jeda pendek antar baris; jeda lucu yang panjang ditambahkan otomatis di video. Saat posting, nyalakan label "Konten yang dihasilkan AI".
+Dua suara di CapCut: **narator** (suara umum, santai) dan **calon pengusaha** (suara umum lain, lebih cempreng dan bersemangat). Jangan memakai suara karakter atau tiruan tokoh terkenal. Kecepatan normal (1×). Beri jeda pendek antar baris; jeda lucu yang panjang ditambahkan otomatis di video. Saat posting, nyalakan label "Konten yang dihasilkan AI".
 
 | No | Suara | Kalimat | Cara baca |
 |---|---|---|---|
