@@ -61,7 +61,7 @@ def sepatu(D, p, w="#22242B"):
     o = kulit([(-.115, 0, .075, .034), (-.07, 0, .095, .042), (.0, 0, .080, .044), (.08, 0, .055, .050), (.135, 0, .045, .045), (.16, .008, .032, .026)], polos2("spt" + w, w, .55), n=2.8, nu=50, nv=40); a = kulit([(-.12, -.018, .008, .038), (-.05, -.018, .008, .046), (.08, -.018, .008, .055), (.165, -.012, .010, .028)], polos2("solsp", "#E8E6DF", .7), n=4, nu=40, nv=32)
     for k in (o, a): k.parent = D["e"]; k.matrix_basis = Matrix.Translation(p) @ Matrix.Rotation(math.copysign(.10, p[1]), 4, "Z")
 def naikkan(M, jenis, jaket="#E2502F", garis="#FFD23F", helm="#E2502F", garish="#FFFFFF", bawaan=None, penumpang=None, celana="#2C3550"):
-    U = UKUR[jenis]; D = orang_(M, U["pinggul"], jaket, garis, helm, garish, .10, celana); gl = polos2("sarung", "#1B1C22", .7); D["lengan"] = [anggota(D, (.062, .050, .036), (.29, .27), D["J"], D["J"]) for _ in (0, 1)]; D["tgn"] = []; D["U"] = U
+    U = UKUR[jenis]; D = orang_(M, U["pinggul"], jaket, garis, helm, garish, .10, celana); gl = polos2("sarung", "#1B1C22", .7); D["lengan"] = [anggota(D, (.062, .050, .036), (.315, .29), D["J"], D["J"]) for _ in (0, 1)]; D["tgn"] = []; D["U"] = U
     for q in D["lengan"]: q[2]["r"] = q[2].scale[0]; q[3]["r"] = q[3].scale[0]
     k = bpy.data.objects[M["bagian_"][0]]
     for i, s in enumerate((1, -1)):
@@ -100,6 +100,6 @@ def jalankan(M, jarak=0., belok=0., miring=0., standar=False, frame=None):
     gerak(M, jarak, belok, miring, standar, frame)
     if M.name not in DATA: return
     D = DATA[M.name]; k = bpy.data.objects[M["bagian_"][0]]; K_ = Matrix.Translation(k.location) @ k.rotation_euler.to_matrix().to_4x4()
-    for i, s in enumerate((1, -1)): pasang(D["lengan"][i], D["bahu"][i], (K_ @ D["tgn"][i].matrix_basis).translation, (.29, .27), Vector((-.25, s*.8, -.75)))
+    for i, s in enumerate((1, -1)): pasang(D["lengan"][i], D["bahu"][i], (K_ @ D["tgn"][i].matrix_basis).translation, (.315, .29), Vector((-.25, s*.8, -.75)))
     if frame is not None:
         for q in D["lengan"]: [o.keyframe_insert(a, frame=frame) for o in q for a in ("location", "rotation_euler")]
