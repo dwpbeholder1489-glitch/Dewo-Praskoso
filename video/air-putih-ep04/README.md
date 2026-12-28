@@ -3,7 +3,7 @@
 Video vertikal 1080×1920, 30 fps, sekitar 2 menit 52 detik. Status: **draf, belum dirender penuh**.
 
 ## Suara
-- Narator: rekaman pemilik (`public/audio/narasi-asli.m4a`), kecepatan asli. Sumber (CapCut atau suara asli) belum dikonfirmasi.
+- Narator: rekaman kiriman pemilik (`public/audio/narasi-asli.m4a`), kecepatan asli. Sumber: suara buatan CapCut (dikonfirmasi pemilik 28 Des 2026), jadi WAJIB label "Konten yang dihasilkan AI" saat posting.
 - **Belum direkam**: pembeli ("airnya berapa?", "hah? air?") dan penjual air hujan ("kalau begitu, gue mau jual air hujan."). Sementara diganti gumaman buatan kode. Setelah ada rekaman, isi `null` di `REKAMAN` (`src/naskah.ts`).
 
 ## Cara membuat
