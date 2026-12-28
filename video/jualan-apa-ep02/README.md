@@ -3,15 +3,16 @@
 Video cerita vertikal 1080×1920, 30 fps, tentang kebutuhan pasar: orang tidak membeli karena tokonya bagus, tetapi karena sedang punya masalah. Dikerjakan dengan Remotion.
 
 ## Status
-- [x] Film penuh 1 menit 48 detik dengan teks, 74 efek suara, dan 6 lagu asli (juga versi tanpa musik)
-- [ ] Narasi: **belum direkam**. Waktu tiap kalimat masih perkiraan. Naskah siap baca ada di `naskah/arahan-suara.md`
+- [x] Narasi narator: 42 kalimat suara CapCut yang direkam pemilik (dipercepat 15%, nada tetap) → **wajib label "Konten yang dihasilkan AI" saat posting**
+- [ ] Suara calon pengusaha: 6 kalimat **belum direkam**; sementara diisi gumaman kartun buatan kode (`gumam` di `musik/campur.py`)
+- [x] Film penuh 1 menit 54 detik, 74 efek suara, 6 lagu asli, dan versi tanpa musik
 - [ ] Pemilik menonton & mendengarkan (suara baru diukur dengan alat, belum didengar orang)
 - [ ] Judul seri (jangan dipasang di gambar sebelum diputuskan pemilik)
 
-## Memasang rekaman narasi
-1. Isi `REKAMAN` di `src/naskah.ts` dengan awal tiap kalimat di rekaman (detik, urut 48 kalimat). Gambar, kamera, efek, dan musik ikut bergeser.
-2. Isi `POTONG` di `musik/efek.entry.ts` (sekarang kosong): `[awal di rekaman, akhir di rekaman, posisi di film]` per kalimat.
-3. Jalankan `musik/buat.sh` dengan berkas rekaman; musik turun sendiri saat ada suara orang. Periksa lagi birama yang jatuh di adegan penting (`LETAK` di `src/efek.ts`).
+## Memasang suara calon pengusaha
+1. Sambungkan rekamannya di belakang `public/audio/narasi-asli.m4a`.
+2. Ganti enam `null` di `REKAMAN` (`src/naskah.ts`) dengan `[awal, akhir]` kalimatnya. Gambar, kamera, efek, musik, dan suara ikut menyesuaikan; gumaman hilang sendiri.
+3. Jalankan `musik/buat.sh`, lalu periksa lembar pratinjau.
 
 ## Isi kode
 - `src/naskah.ts` satu sumber waktu → `src/adegan.ts` saat penting, cuaca, dan kamera → `src/Film.tsx` akting → `src/Teks.tsx` kata besar
@@ -27,7 +28,7 @@ bash alat/draf.sh 14                  # lembar pratinjau seluruh film (butuh Ima
 npx remotion render Film out/final.mp4 --crf=18    # tanpa musik: --props='{"musik":false}'
 npx remotion still Sampul out/sampul.jpeg
 # menyusun ulang suara (mesin = salinan .claude/skills/anidoodle yang sudah `npm ci`; butuh numpy)
-bash musik/buat.sh <salinan-mesin> - <folder-kerja>    # "-" = tanpa narasi
+bash musik/buat.sh <salinan-mesin> public/audio/narasi-asli.m4a <folder-kerja>
 ```
 
 ## Aset

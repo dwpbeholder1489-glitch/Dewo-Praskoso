@@ -132,15 +132,15 @@ const Pemain: React.FC<{ f: number }> = ({ f }) => {
             <Bayang x={jx} z={120} w={300} />
             <Berdiri x={jx} y={-Math.max(0, 40 - (f - S.koper) * 6)} z={120} skala={1.15}><Koper buka={kf(f, [[S.bukaKoper, 0], [S.bukaKoper + 5, 1.12], [S.bukaKoper + 9, 1]])} /></Berdiri>
             {f > S.bukaKoper + 3 ? <><Berdiri x={jx} y={-120} z={130}><Asap l={f - S.bukaKoper - 3} s={0.8} warna="#E9DCC8" teduh="#C4B29A" /></Berdiri><Berdiri x={jx + Math.sin(f * 0.19) * 120} y={-150 - (f - S.bukaKoper) * 6.5} z={190} skala={0.95} putar={Math.sin(f * 0.3) * 22}><Ngengat f={f} /></Berdiri></> : null}
-            {f >= S.nol - 5 && f < m("alam") - 3 ? <Berdiri x={jx + 178} y={-kf(f, [[S.nol - 5, 900], [S.nol, 0]], (q) => q * q)} z={190} putar={getar(f, S.nol, 14)}><T s={300} w="#EF4B55" tepi={TINTA} lebarTepi={34}>0</T></Berdiri> : null}
-            <Berdiri x={jx + 178} y={-90} z={200}><Hantam l={f - S.nol} s={0.7} /></Berdiri>
+            {f >= S.nol - 5 && f < m("alam") - 3 ? <Berdiri x={jx + 120} y={-kf(f, [[S.nol - 5, 900], [S.nol, 0]], (q) => q * q)} z={190} putar={getar(f, S.nol, 14)}><T s={300} w="#EF4B55" tepi={TINTA} lebarTepi={34}>0</T></Berdiri> : null}
+            <Berdiri x={jx + 120} y={-90} z={200}><Hantam l={f - S.nol} s={0.7} /></Berdiri>
           </>
         ) : null}
         {f >= S.cv - 5 && f < S.pede ? (
-          <><Berdiri x={jx + 172} y={-90 - kf(f, [[S.cv - 5, 900], [S.cv, 0]], (q) => q * q)} z={150} putar={7 + getar(f, S.cv, 12)}>
+          <><Berdiri x={jx + 122} y={-90 - kf(f, [[S.cv - 5, 900], [S.cv, 0]], (q) => q * q)} z={150} putar={7 + getar(f, S.cv, 12)}>
             <rect x={-112} y={-300} width={224} height={300} rx={12} fill={TINTA} opacity={0.35} transform="translate(9 10)" /><rect x={-112} y={-300} width={224} height={300} rx={12} fill="#FFFBF1" stroke={TINTA} strokeWidth={6} />
             <circle cx={-66} cy={-248} r={30} fill="#BFD8FF" /><path d="M-92 -222q26 -36 52 0z" fill="#3A4FA3" /><T x={36} y={-236} s={48}>CV</T><T y={-168} s={25} tebal={600}>pengalaman:</T><T y={-62} s={116} w="#EF4B55">0</T>
-          </Berdiri><Berdiri x={jx + 172} y={-220} z={170}><Hantam l={f - S.cv} s={0.5} warna="#7FD3F0" tepi="#3A7BE8" /></Berdiri></>
+          </Berdiri><Berdiri x={jx + 122} y={-220} z={170}><Hantam l={f - S.cv} s={0.5} warna="#7FD3F0" tepi="#3A7BE8" /></Berdiri></>
         ) : null}
         {melayang ? (
           <>
@@ -539,7 +539,7 @@ const GAYA: Record<string, Gaya> = {
   lihat: { warna: "#FFD23F", keras: true, y: 230 }, hujan: { warna: "#7FD3F0", y: 190, masuk: "kiri" }, sepatu: { warna: "#7FD3F0", y: 190, masuk: "kiri", keras: true }, motor: { warna: "#FF9A5A", y: 190, masuk: "kiri", keras: true }, kardus: { warna: "#FFD23F", y: 180, keras: true }, mana: { warna: "#fff", y: 200 },
   nah: { warna: "#FFD23F", y: 120, besar: 150 }, semua: { warna: "#fff", y: 190, keras: true }, punya: { warna: "#FFD23F", y: 190 }, satu: { warna: "#FFD23F", y: 1290, keras: true }, siapa: { warna: "#FFD23F", y: 170, keras: true }, berapa: { warna: "#FFD23F", y: 210, keras: true }, untung: { warna: "#FFD23F", y: 170 },
   usaha: { warna: "#fff", y: 80, besar: 120, keras: true }, pulang: { warna: "#fff", y: 1290, keras: true, masuk: "kanan" }, dadak: { warna: "#fff", y: 1290, besar: 170 }, lho: { warna: "#FF6A66", y: 190, keras: true, sampai: S.henti }, henti: { warna: "#FF9A5A", y: 200, keras: true, sampai: S.baru },
-  baru: { warna: "#FFD23F", y: 210, keras: true }, solusi: { warna: "#FFD23F", y: 210, keras: true }, cuma: { warna: "#7FD3F0", y: 170, keras: true }, lama: { warna: "#FFD23F", y: 190 }, jangan: { warna: "#FF6A66", y: 170 }, tanya: { warna: "#FFD23F", y: 130, besar: 165 }, selalu: { warna: "#FFD23F", y: 170 }, hujanaja: { warna: "#7FD3F0", y: 100, keras: true }, rapat: { warna: "#fff", y: 150, besar: 165 },
+  baru: { warna: "#FFD23F", y: 210, keras: true }, solusi: { warna: "#FFD23F", y: 210, keras: true }, cuma: { warna: "#7FD3F0", y: 80, keras: true, besar: 130 }, lama: { warna: "#FFD23F", y: 190 }, jangan: { warna: "#FF6A66", y: 170 }, tanya: { warna: "#FFD23F", y: 130, besar: 165 }, selalu: { warna: "#FFD23F", y: 170 }, hujanaja: { warna: "#7FD3F0", y: 100, keras: true }, rapat: { warna: "#fff", y: 150, besar: 165 },
 };
 
 export const Film: React.FC<{ musik?: boolean; suara?: boolean }> = ({ musik = true, suara = true }) => {

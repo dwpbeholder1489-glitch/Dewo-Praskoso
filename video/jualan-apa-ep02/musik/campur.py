@@ -9,8 +9,8 @@ D = json.load(open(f"{kerja}/data.json"))
 N = round(D["DURASI"] / D["FPS"] * SR)
 
 
-def baca(p, kanal=2):
-    b = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", str(kanal), "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+def baca(p, kanal=2, laju=1.0):
+    b = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-af", f"atempo={laju}", "-f", "f32le", "-ac", str(kanal), "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     return np.frombuffer(b, np.float32).reshape(-1, kanal).astype(np.float64)
 
 
@@ -31,7 +31,7 @@ def halus(env, naik, turun):
 
 
 ada = rek != "-"
-asli = baca(rek, 1)[:, 0] if ada else np.zeros(1)
+asli = baca(rek, 1, D["LAJU"])[:, 0] if ada else np.zeros(1)
 nar = np.zeros(N)
 for a, b, t in D["POTONG"] if ada else []:
     x = asli[round(a * SR):round(b * SR)].copy()
@@ -39,6 +39,28 @@ for a, b, t in D["POTONG"] if ada else []:
     i = round(t * SR); nar[i:i + len(x)] += x[:N - i]
 nar = np.column_stack([nar, nar])
 if ada: nar *= 10 ** ((-15.0 - lufs(nar)[0]) / 20)
+
+
+def gumam(teks, lama, seed):
+    """Suara SEMENTARA tokoh yang belum direkam: gumaman kartun, satu bunyi per suku kata (vokal menurut huruf)."""
+    g = np.random.default_rng(seed); suku = [c for c in teks.lower() if c in "aiueo"]
+    F = dict(a=(850, 1500), i=(330, 2600), u=(370, 900), e=(560, 2100), o=(540, 1050))
+    o = np.zeros(round(lama * SR) + SR // 4); langkah = lama * 0.86 / len(suku)
+    for i, c in enumerate(suku):
+        n = np.arange(round(langkah * 0.86 * SR)); u = n / len(n)
+        nada = 235 * 2 ** ((g.uniform(-2.5, 2.5) + (5 if i == len(suku) - 1 else 0) * u) / 12) * (1 + 0.012 * np.sin(2 * np.pi * 6 * n / SR))
+        fase = 2 * np.pi * np.cumsum(nada) / SR; y = np.zeros(len(n))
+        for h in range(1, 20):
+            q = 235 * h; k = sum(a / (1 + ((q - f) / 130) ** 2) for f, a in zip(F[c], (1, .6))) + .05 / h
+            y += k * np.sin(h * fase)
+        amp = np.minimum(1, np.minimum(u / .12, (1 - u) / .3)); j = round(i * langkah * SR); o[j:j + len(n)] += y * amp
+    return o
+
+
+for k, b in enumerate(D["BARIS"]):
+    if ada and not D["REKAMAN"][k]:
+        x = gumam(b["teks"], (b["akhir"] - b["mulai"]) / D["FPS"], k); x *= 10 ** (-17 / 20) / np.sqrt((x ** 2).mean())
+        i = round(b["mulai"] / D["FPS"] * SR); x = x[:N - i]; nar[i:i + len(x)] += x[:, None]
 
 musik = np.zeros((N, 2))
 for w in D["LETAK"]:
@@ -73,7 +95,7 @@ blok = SR // 200
 r = np.sqrt((nar[: N // blok * blok, 0].reshape(-1, blok) ** 2).mean(1))
 bicara = halus((r > 10 ** (-38 / 20)).astype(float), 0.05, 0.42)
 kurva = np.interp(np.arange(N), np.arange(len(bicara)) * blok, bicara)[:, None]
-DASAR, TURUN = (-4.5, 9.5) if ada else (-3.0, 0)  # dB: musik saat hening; tambahan turun saat orang bicara
+DASAR, TURUN = (-3.5, 8.5) if ada else (-3.0, 0)  # dB: musik saat hening; tambahan turun saat orang bicara
 musik *= 10 ** ((DASAR - TURUN * kurva) / 20)
 
 # efek: tiap bunyi disetel ke keras yang sama (RMS 50 ms terkeras = -20 dB) + `keras` di src/efek.ts

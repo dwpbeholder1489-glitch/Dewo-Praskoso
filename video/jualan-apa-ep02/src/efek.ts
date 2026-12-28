@@ -75,16 +75,18 @@ export const EFEK: Efek[] = [
 /** Potongan lagu: `dari` = detik di dalam lagu. Sengaja ada lubang hening untuk ayam, hari sepi, ikan, dan akhir. */
 type Potong = { lagu: string; mulai: number; sampai: number; dari: number; pudar?: number };
 const b = (bpm: number, n: number) => (n * 240) / bpm;
+/** pukulan utama lagu selalu jatuh di: sapuan calon pengusaha, papan GRATIS, roda usaha, ledakan "jual hujan" */
+const geserMesin = (S.roda - S.ganti) / 30 - b(113, 4);
 export const LETAK: Potong[] = [
-  { lagu: "buka", mulai: 0, sampai: S.pede / 30 + 0.05, dari: 0 },
-  { lagu: "toko", mulai: S.rakit[0] / 30, sampai: S.ayamLihat / 30, dari: 0 },
+  { lagu: "buka", mulai: Math.max(0, S.orang / 30 - b(152, 3)), sampai: S.pede / 30 + 0.05, dari: 0 },
+  { lagu: "toko", mulai: S.promo / 30 - b(139, 3), sampai: S.ayamLihat / 30, dari: 0 },
   { lagu: "toko", mulai: S.khawatir / 30, sampai: S.sepi / 30, dari: b(139, 7) - (S.tiga - S.khawatir) / 30 },
   { lagu: "menang", mulai: S.sorak / 30, sampai: S.bentar / 30, dari: 0 },
   { lagu: "detektif", mulai: S.kenapa / 30, sampai: S.petir1 / 30, dari: 0 },
   { lagu: "detektif", mulai: S.bukan / 30, sampai: S.mana / 30, dari: b(118, 1) },
   { lagu: "detektif", mulai: S.nah / 30, sampai: S.ganti / 30, dari: b(118, 7) },
-  { lagu: "mesin", mulai: S.ganti / 30, sampai: S.reda / 30 + 0.1, dari: 0 },
-  { lagu: "terang", mulai: S.baru / 30, sampai: S.muncul / 30, dari: 0 },
+  { lagu: "mesin", mulai: S.ganti / 30 + Math.max(0, geserMesin), sampai: S.reda / 30 + 0.1, dari: Math.max(0, -geserMesin) },
+  { lagu: "terang", mulai: Math.max(S.baru / 30, S.muncul / 30 - b(115.4, 8)), sampai: S.muncul / 30, dari: 0 },
   { lagu: "menang", mulai: S.muncul / 30 + 0.13, sampai: S.hening / 30, dari: 0 },
 ];
 /** detik saat angin sepi terdengar */
