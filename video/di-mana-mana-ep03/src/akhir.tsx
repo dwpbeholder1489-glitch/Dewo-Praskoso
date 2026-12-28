@@ -3,6 +3,8 @@ import { Asap, GarisPusat, Hantam, KilatLayar } from "./fx";
 import { Di } from "./gaya3d";
 import { V3 } from "./jalur";
 import { BARIS, m, TUTUP } from "./naskah";
+import { Halang } from "./halang";
+import { DEPAN } from "./isi";
 import { Cap, Label, layar, Or, P, pop, Tn, Truk } from "./pemain";
 import TITIK from "./titik.json";
 import { BOCAH, IBU, MAS, PAK } from "./tokoh";
@@ -129,7 +131,7 @@ export const Efisien: React.FC<P> = ({ f, s, pr }) => {
     <>
       {jalur.map((k) => { const x = pr(diJalan(k).p); return x ? <ellipse key={k} cx={x[0]} cy={x[1]} rx={x[2] * 0.055} ry={x[2] * 0.03} fill="#FFD23F" /> : null; })}
       {henti.map(([h, d], i) => <Cap key={i} pr={pr} di={d} f={f} t={Math.round(t0 + h * lama)} teks={`TOKO ${i + 1}`} warna={["#fff", "#FFD23F", "#fff"][i]} s={0.8} />)}
-      <Truk pr={pr} di={p} r={r} s={1.25} />
+      <Halang pr={pr} di={p} id="hlt" daftar={DEPAN}><Truk pr={pr} di={p} r={r} s={1.25} /></Halang>
       {n > 0 ? <g transform={`translate(540 1540) scale(${1 + getar(f, Math.round(t0 + henti[n - 1][0] * lama), 0.12)})`}><rect x={-330} y={-66} width={660} height={118} rx={30} fill={K} /><Tx y={16} s={56} w="#fff">{`1 perjalanan, ${n} toko`}</Tx></g> : null}
       <Label y={1800} teks="Kota simulasi: ilustrasi" s={26} />
       <Di pr={pr} di={[-1.6, -7.45, 0]} tinggi={1.5} set="kota"><Tn f={f} p={{ mood: [[0, "senang"], [m("efisien") + 150, "gembira"]], lihat: 0.6, lihatY: -0.5, kanan: [235, -50 + Math.sin(f * 0.2) * 14] }} /></Di>

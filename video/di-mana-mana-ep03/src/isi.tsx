@@ -218,8 +218,8 @@ export const Ban: React.FC<P> = ({ f, s, pr }) => {
 /** gudang pusat distribusi + rumah di depan jalan (blender/set_kota.py; letak rumah dari blender/gedung.py) */
 const putarT = ([x, y, s, rz, z0]: number[], a: number, b: number, z: number): V3 => [x + (a * Math.cos(rz) - b * Math.sin(rz)) * s, y + (a * Math.sin(rz) + b * Math.cos(rz)) * s, z0 + z * s];
 const kotakT = (g: number[], a: number, b: number, z0: number, z1: number) => [z0, z1].flatMap((z) => [putarT(g, -a, -b, z), putarT(g, a, -b, z), putarT(g, a, b, z), putarT(g, -a, b, z)]);
-const DEPAN: Penghalang[] = [
-  { pusat: [-4.6, -6.35, 0], badan: [kotakT([-4.6, -6.35, 1, 0, 0], 1.3, 0.8, 0, 0.89)] }, { pusat: [0.35, -6.2, 0], badan: [kotakT([0.35, -6.2, 1, 0, 0], 0.62, 0.5, 0, 0.62)] },
+export const DEPAN: Penghalang[] = [
+  { pusat: [-4.6, -6.35, 0], badan: [kotakT([-4.6, -6.35, 1, 0, 0], 1.3, 0.8, 0, 0.89)] }, ...[[-3.9, -2.75], [0.35, -2.75], [4.6, -2.75], [0.35, -6.2]].map(([x, y]): Penghalang => ({ pusat: [x, y, 0], badan: [kotakT([x, y, 1, 0, 0], 0.62, 0.5, 0, 0.62)] })),
   ...gedung.map((g): Penghalang => ({ pusat: [g[0], g[1], 0], badan: [kotakT(g, 0.4, 0.35, 0, 0.55), [...[-0.47, 0.47].flatMap((b) => [putarT(g, -0.5, b, 0.55), putarT(g, 0.5, b, 0.55)]), putarT(g, -0.5, 0, 0.97), putarT(g, 0.5, 0, 0.97)]] })),
 ];
 export const TrukJalan: React.FC<P> = ({ f, s, pr }) => {
