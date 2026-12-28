@@ -21,6 +21,9 @@ CETAK = {
   "ojek": lambda: (bongsor("#2B3A55", "#C9CDD6", "B 5678 TR"), "bongsor", dict(jaket="#F2A91C", garis="#1B1D24", helm="#1D1F26", garish="#F2A91C", penumpang=("#C9466B", "#F2A91C", "#4A5568"))),
   "ojek2": lambda: (bebek("#1B4E9B", "#FFFFFF", "F 8812 BD"), "bebek", dict(jaket="#D8442F", garis="#FFFFFF", helm="#F4F4F2", garish="#D8442F", celana="#3B3F4C", penumpang=("#F1EDE2", "#E94F6A", "#6B4A3A"))),
   "belanja": lambda: (bongsor("#8E9299", "#E2502F", "B 9031 SN"), "bongsor", dict(jaket="#22A0B8", garis="#FFFFFF", helm="#22A0B8", bawaan=("belanja",))),
+  "sama_o": lambda: (bongsor("#C92B3A", "#FFFFFF", "B 5678 TR"), "bongsor", dict(jaket="#2F6FD8", garis="#FFFFFF", helm="#F2F2F0", garish="#2F6FD8")),
+  "sama_t": lambda: (bongsor("#C92B3A", "#FFFFFF", "B 5678 TR"), "bongsor", dict(jaket="#2F6FD8", garis="#FFFFFF", helm="#F2F2F0", garish="#2F6FD8", bawaan=("tas", "#E2502F", "#FFFFFF"))),
+  "gang": lambda: (matic("#2E8FD8", "#FFFFFF", "B 6120 PQ"), "matic", dict(jaket="#D8442F", garis="#FFFFFF", helm="#F4F4F2", garish="#D8442F")),
   "polos": lambda: (matic("#2E8FD8", "#FFFFFF", "B 6120 PQ"), "matic", dict(jaket="#6B7280", garis="#D9DBE0", helm="#2A2C33", garish="#D9DBE0")),
   "hijau_": lambda: (matic("#1D2027", "#8A8F99", "B 7741 GO"), "matic", dict(jaket="#00A13A", garis="#111317", helm="#00A13A", garish="#FFFFFF")),
 }
@@ -53,6 +56,7 @@ def arus(n, benih, v=5.2, jalur=(-4.1, -2.9, -1.75), awal=-26, buang=0):
         J_ = [z[1](k * .1) for k in range(int(T_ * 10) + 2)]
         if min(math.hypot(*p) for p in J_) < 13 and all(math.hypot(*p) > 1.75 for p in J_) and all(math.dist(p, q) > 1.75 for _, K_ in lolos for p, q in zip(J_, K_)): lolos.append((z, J_))
     print("arus", len(lolos), "dari", n); return [z for z, _ in lolos]
+GP_ = next(((F0 - s["f0"]) / 30 for s in json.load(open(JALUR)) if s["nama"] == "geprek"), 0)
 ADEGAN = {
   "curiga": lambda: [(n, lingkar(2.15 if i % 2 else 3.0, i * PI / 4.5, 3.8 if i % 2 else 5.0, .08)) for i, n in enumerate(["kurir", "paket", "ojek", "kurir2", "belanja", "ojek2", "paket2", "polos", "kurir"])],
   "keluar": lambda: [("kurir", garis_(-4.6, 2.0, -.02, 6.8, .1)), ("paket", garis_(5.4, 3.3, PI, 6.2, .1)), ("ojek", garis_(-2.0, 8.5, -PI / 2 - .05, 6.6, .12)), ("kurir2", garis_(3.7, -7.6, PI / 2, 7.4, .1, ph=1)), ("belanja", garis_(-8.6, 3.5, 0, 6.6, .1)), ("paket2", garis_(-3.3, 14, -PI / 2, 7.4, .1, ph=2)), ("polos", garis_(9.8, 2.0, PI, 7, .1)), ("ojek2", garis_(6.2, -2.0, PI, 6.4, .1, ph=2)), ("kurir", garis_(-9.5, -2.2, 0, 7.6, .1, ph=1))],
@@ -61,6 +65,9 @@ ADEGAN = {
   "orang": lambda: [("ojek", (lambda t: (1.75 + .15 * math.sin(1.5 * t + .4), 7.0 - 4.9 * t))), ("ojek2", garis_(-2.6, 13, -PI / 2, 5.6, .14, ph=1)), ("polos", garis_(-9, 3.2, 0, 5, .1)), ("kurir2", garis_(2.9, 17, -PI / 2, 5.6, .1))],
   "lah": lambda: arus(120, 7, 4.6),
   "aneh": lambda: [(n, rem_(x + .3, 13 + (i % 3) * 1.2, x, y, 0, 1.5 + .1 * (i % 3))) for i, (n, x, y) in enumerate([("kurir", -3.6, 2.4), ("ojek", -2.35, 2.8), ("paket", -1.1, 2.4), ("belanja", 1.1, 2.5), ("kurir2", 2.35, 2.8), ("ojek2", 3.6, 2.4), ("polos", -3.0, 5.2), ("paket2", -1.7, 5.4), ("kurir", -.3, 5.0), ("paket", 1.6, 5.3), ("polos", 2.95, 5.2)])],
+  "geprek": lambda: [("sama_o", lambda t: (12 + 4.6 * t, -1.9 + .06 * math.sin(1.4 * t))), ("polos", garis_(40, 2.2, PI, 5.0, .1)), ("paket", garis_(27, 3.3, PI, 5.6, .1, ph=2))],
+  "geprek2": lambda: [("sama_t", lambda t: (12 + 4.6 * (t + GP_), -1.9 + .06 * math.sin(1.4 * (t + GP_)))), ("belanja", garis_(37, 2.4, PI, 5.0, .1)), ("ojek2", garis_(47, 3.3, PI, 5.6, .1, ph=2))],
+  "jodoh": lambda: [("gang", rem_(3.4, .5, -1.9, -.2, .25, 1.9))],
   "motor": lambda: [("polos", rem_(-6.5, -1.9, -.12, -2.0, -.05, .5))],
 }
 if os.path.exists(H + "/armada2.py"): exec(open(H + "/armada2.py").read())
@@ -97,7 +104,7 @@ for f in range(FA, FB, LK):
         if os.path.exists(fp) or os.path.exists(fp + ".kosong"): continue
         ada = []
         for M, _ in M_:
-            x, y = SAMP[(M.name, f)]; depan = (x * cx + y * cyy) / n2 > .02 if NAMA not in ("motor",) else True; q = [wcv(sc, k, Vector((x + a, y + b, z))) for a in (-1.1, 1.1) for b in (-1.1, 1.1) for z in (0, 1.75)]
+            x, y = SAMP[(M.name, f)]; depan = {"motor": True, "geprek": False, "geprek2": False, "jodoh": False}.get(NAMA, (x * cx + y * cyy) / n2 > .02); q = [wcv(sc, k, Vector((x + a, y + b, z))) for a in (-1.1, 1.1) for b in (-1.1, 1.1) for z in (0, 1.75)]
             tampak = depan == (lap == "d") and any(v.z > .1 for v in q) and min(v.x for v in q if v.z > .1) < 1 and max(v.x for v in q if v.z > .1) > 0 and min(v.y for v in q if v.z > .1) < 1 and max(v.y for v in q if v.z > .1) > 0
             for o in ISI[M.name]: o.hide_render = not tampak
             if tampak: ada += [(min(max(v.x, 0), 1), min(max(v.y, 0), 1)) if v.z > .1 else (round(v.x < 0), 0) for v in q]; ada += [(0, 0), (1, 1)] if any(v.z <= .1 for v in q) else []

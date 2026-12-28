@@ -7,6 +7,13 @@ type Cahaya = { rona: string; rim: string; dari: number; arah: [number, number];
 /** cahaya tiap set: rona warna, sisi terang, arah datang */
 export const CAHAYA: Record<string, Cahaya> = {
   raya: { rona: "1.05 .03 0 0 0  .03 .98 .01 0 0  .02 .03 .94 0 0  0 0 0 1 0", rim: "#FFF0C4", dari: -140, arah: [7, 8] },
+  peta: { rona: "1.04 .02 0 0 0  .02 .99 .01 0 0  .02 .03 .98 0 0  0 0 0 1 0", rim: "#FFF4D0", dari: -130, arah: [7, 8] },
+  gang: { rona: "1.07 .04 0 0 0  .03 .95 .01 0 0  .02 .03 .84 0 0  0 0 0 1 0", rim: "#FFE0A0", dari: -140, arah: [7, 8] },
+  kantor: { rona: "1.03 .04 0 0 0  .03 .93 .01 0 0  .02 .03 .82 0 0  0 0 0 1 0", rim: "#FFE2AE", dari: 180, arah: [8, 5] },
+  panggung0: { rona: ".86 .03 0 0 0  .02 .80 .01 0 0  .02 .03 .84 0 0  0 0 0 1 0", rim: "#FFF1D0", dari: -90, arah: [2, 10] },
+  panggung: { rona: ".84 .03 0 0 0  .03 .92 .02 0 0  .02 .04 .80 0 0  0 0 0 1 0", rim: "#8CFFA8", dari: -90, arah: [-4, 10] },
+  kotahp: { rona: "1.05 .03 0 0 0  .03 .98 .01 0 0  .02 .03 .94 0 0  0 0 0 1 0", rim: "#FFF0C4", dari: -130, arah: [7, 8] },
+  kotamalam: { rona: ".80 .03 .03 0 0  .03 .74 .04 0 0  .05 .05 .98 0 .02  0 0 0 1 0", rim: "#FFD98C", dari: -90, arah: [3, 9] },
 };
 /** Bahan tanah liat + badan membulat + sapuan cahaya set. */
 export const Bahan: React.FC = () => (

@@ -14,7 +14,7 @@ export const Motor: React.FC<{ f: number; lap: "b" | "d"; ada: Record<string, 1>
 
 export const Curiga: React.FC<P> = ({ f, pr }) => { const t = kata("curiga", "satu"); return (
   <><Di pr={pr} di={TENGAH} tinggi={1.65} set="raya"><Tn f={f} p={{ mood: [[0, "pikir"], [t - 2, "kaget"], [t + 40, "pikir"]], lihat: Math.sin(f * 0.13) * 0.9, lihatY: 0.1, kiri: f < t ? [-190, 60] : [-235, -70], kanan: f < t ? [70, -10 + Math.sin(f * 0.2) * 8] : [240, -80], seru: f >= t && f < t + 40 ? 1 : 0, gepeng: getar(f, t, 0.16) }} /></Di>
-    {f < 12 ? <rect width={1080} height={1920} fill="#0B0D22" opacity={1 - naik(f, 0, 9)} /> : null}<GarisPusat f={f} kuat={f >= t && f < t + 16 ? 0.5 : 0} y={1000} dalam={560} /></>); };
+    <GarisPusat f={f} kuat={f >= t && f < t + 16 ? 0.5 : 0} y={1000} dalam={560} /></>); };
 export const Keluar: React.FC<P> = ({ f, s, pr }) => (
   <><Di pr={pr} di={TENGAH} tinggi={1.65} set="raya"><Tn f={f} p={{ mood: [[0, "senang"], [m("keluar") + 24, "kaget"]], lihat: Math.sin(f * 0.3), kiri: [-245, -110 + Math.sin(f * 0.5) * 26], kanan: [245, -110 - Math.sin(f * 0.5) * 26], gepeng: getar(f, s.f0 + 3, 0.18) }} /></Di><KilatLayar l={f - s.f0} kuat={0.35} /></>);
 const Tunjuk = (id: string, kanan: boolean): React.FC<P> => function T({ f, s, pr }) { const q = naik(f, s.f0, s.f1 - s.f0, (x) => x); const l = (kanan ? 1 : -1) * (q * 2 - 1); return (

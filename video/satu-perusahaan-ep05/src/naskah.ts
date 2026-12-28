@@ -78,7 +78,7 @@ export const a = (id: string) => cari(id).akhir;
 /** frame saat sebuah kata diucapkan (perkiraan menurut panjang kalimat) */
 export const kata = (id: string, k: string) => { const b = cari(id); const t = b.teks.replace(/\*/g, ""); const i = t.indexOf(k); if (i < 0) throw new Error(`${id}: ${k}`); return Math.round(b.mulai + (i / t.length) * (b.akhir - b.mulai - 9)); };
 export const TUTUP = a("kambing") + 45;
-export const DURASI = TUTUP + Math.round(4 * FPS);
+export const DURASI = TUTUP + Math.round(5.5 * FPS);
 export const POTONG = B.map(([, , r], i) => [Math.max(0, r[0] - 0.05), r[1] + 0.07, Math.max(0, BARIS[i].mulai / FPS - 0.05)]);
 export const bicara = (f: number, siapa?: Siapa) => {
   const b = BARIS.find((x) => x.siapa === siapa && f >= x.mulai && f < x.akhir - 7);
