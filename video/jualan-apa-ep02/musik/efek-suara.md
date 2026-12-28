@@ -22,59 +22,59 @@ Daftar dibuat dari `src/efek.ts`. Semua bunyi buatan kode (mesin skill `anidoodl
 | 17.27 | dua tanda tanya | ink/double |
 | 20.20 | sapuan ke papan promo | whoosh/fast |
 | 20.53 | papan GRATIS APA AJA jatuh | impact/boom |
-| 22.43 | langkah ayam | tap/tock |
-| 22.73 | langkah ayam | tap/tock |
-| 23.70 | ayam menatap kamera | cut-hit |
-| 25.80 | meteran khawatir | press/thock |
-| 27.20 | jarum mentok merah | notification/bar |
-| 28.30 | hari 2 | paper/flip |
-| 28.77 | hari 3 | paper/flip |
-| 31.20 | sapuan ke hari keempat | whoosh/soft |
-| 33.53 | cap LAKU 1 | press/confirm |
-| 34.07 | konfeti AKHIRNYA | impact/bloom |
-| 36.23 | piringan hitam digores: berhenti | scratch/marker |
-| 36.87 | payung direbut | swish/in |
-| 39.47 | petir pertama | impact/boom |
-| 40.40 | petir kedua | sub-drop |
-| 42.07 | papan toko miring | brick/snap |
-| 43.70 | payung mekar | pop/cork |
-| 44.87 | payung menutup layar | whoosh/deep |
-| 46.23 | kaca pembesar | chime/glint |
-| 48.00 | sepatu menginjak genangan | bubble/splash |
-| 49.90 | motor brebet | brick/tumble |
-| 50.93 | kaca bergeser ke kardus | swish/out |
-| 53.40 | ikan melompat | ink/plip |
-| 54.37 | calon pengusaha nongol | pop/pop |
-| 57.07 | mata membesar | chime/sparkle |
-| 59.00 | lautan orang abu-abu | tap/thump |
-| 61.30 | beberapa orang menyala | bubble/bubbles |
-| 62.83 | koin terangkat | chime/bell |
-| 65.70 | toko berubah jadi SIAP HUJAN | impact/bloom |
-| 67.57 | radar menemukan orang | notification/glass |
-| 69.70 | harga berputar | tick/ui |
-| 71.10 | harga ketemu | press/confirm |
-| 71.60 | uang keluar | swish/out |
-| 72.87 | uang kembali membawa teman | chime/sparkle |
-| 73.87 | masuk ke roda | whoosh/fast |
-| 74.27 | roda 2 terpasang | brick/clack |
-| 74.57 | roda 3 terpasang | brick/clack |
-| 78.97 | hujan & musik berhenti mendadak | sub-drop |
-| 80.17 | semua pelanggan pulang | whoosh/soft |
-| 83.33 | LHO?! | cut-hit |
-| 84.67 | roda macet | impact/boom |
-| 85.80 | roda KEBUTUHAN jatuh | brick/tumble |
-| 86.57 | tepuk pundak | tap/thump |
-| 87.03 | tepuk pundak | tap/thump |
-| 87.50 | tepuk pundak | tap/thump |
-| 88.40 | piala payung | chime/sparkle |
-| 90.20 | papan grafik turun | press/thock |
-| 93.30 | peta kota terbuka | paper/rustle |
-| 96.73 | narator raksasa mendarat | tap/thump |
-| 98.37 | pertanyaan lama dicoret | scratch/marker |
-| 100.67 | pin kebutuhan bermunculan | bubble/bubbles |
-| 103.90 | calon pengusaha meledak dari bawah | impact/bloom |
-| 107.60 | HENING: langkah ayam | tap/tock |
-| 107.87 | HENING: langkah ayam | tap/tock |
-| 110.87 | potong ke hitam | cut-hit |
-| 111.87 | payung terakhir membuka | pop/cork |
-| 112.27 | pertanyaan penutup | chime/glint |
+| 23.17 | langkah ayam | tap/tock |
+| 23.47 | langkah ayam | tap/tock |
+| 24.43 | ayam menatap kamera | cut-hit |
+| 26.53 | meteran khawatir | press/thock |
+| 27.93 | jarum mentok merah | notification/bar |
+| 29.03 | hari 2 | paper/flip |
+| 29.50 | hari 3 | paper/flip |
+| 31.93 | sapuan ke hari keempat | whoosh/soft |
+| 34.30 | cap LAKU 1 | press/confirm |
+| 34.83 | konfeti AKHIRNYA | impact/bloom |
+| 37.50 | piringan hitam digores: berhenti | scratch/marker |
+| 38.13 | payung direbut | swish/in |
+| 40.77 | petir pertama | impact/boom |
+| 41.70 | petir kedua | sub-drop |
+| 43.33 | papan toko miring | brick/snap |
+| 45.00 | payung mekar | pop/cork |
+| 46.13 | payung menutup layar | whoosh/deep |
+| 47.50 | kaca pembesar | chime/glint |
+| 49.27 | sepatu menginjak genangan | bubble/splash |
+| 51.17 | motor brebet | brick/tumble |
+| 52.20 | kaca bergeser ke kardus | swish/out |
+| 54.70 | ikan melompat | ink/plip |
+| 55.67 | calon pengusaha nongol | pop/pop |
+| 58.73 | mata membesar | chime/sparkle |
+| 60.67 | lautan orang abu-abu | tap/thump |
+| 62.97 | beberapa orang menyala | bubble/bubbles |
+| 64.50 | koin terangkat | chime/bell |
+| 67.37 | toko berubah jadi SIAP HUJAN | impact/bloom |
+| 69.23 | radar menemukan orang | notification/glass |
+| 71.37 | harga berputar | tick/ui |
+| 72.77 | harga ketemu | press/confirm |
+| 73.27 | uang keluar | swish/out |
+| 74.53 | uang kembali membawa teman | chime/sparkle |
+| 75.53 | masuk ke roda | whoosh/fast |
+| 75.93 | roda 2 terpasang | brick/clack |
+| 76.23 | roda 3 terpasang | brick/clack |
+| 80.63 | hujan & musik berhenti mendadak | sub-drop |
+| 81.83 | semua pelanggan pulang | whoosh/soft |
+| 85.00 | LHO?! | cut-hit |
+| 86.50 | roda macet | impact/boom |
+| 87.63 | roda KEBUTUHAN jatuh | brick/tumble |
+| 88.07 | tepuk pundak | tap/thump |
+| 88.53 | tepuk pundak | tap/thump |
+| 89.00 | tepuk pundak | tap/thump |
+| 89.90 | piala payung | chime/sparkle |
+| 91.70 | papan grafik turun | press/thock |
+| 94.80 | peta kota terbuka | paper/rustle |
+| 98.23 | narator raksasa mendarat | tap/thump |
+| 99.87 | pertanyaan lama dicoret | scratch/marker |
+| 102.17 | pin kebutuhan bermunculan | bubble/bubbles |
+| 105.40 | calon pengusaha meledak dari bawah | impact/bloom |
+| 108.97 | HENING: langkah ayam | tap/tock |
+| 109.23 | HENING: langkah ayam | tap/tock |
+| 112.23 | potong ke hitam | cut-hit |
+| 113.23 | payung terakhir membuka | pop/cork |
+| 113.63 | pertanyaan penutup | chime/glint |

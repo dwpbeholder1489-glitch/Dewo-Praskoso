@@ -3,16 +3,13 @@
 Video cerita vertikal 1080×1920, 30 fps, tentang kebutuhan pasar: orang tidak membeli karena tokonya bagus, tetapi karena sedang punya masalah. Dikerjakan dengan Remotion.
 
 ## Status
-- [x] Narasi narator: 42 kalimat suara CapCut yang direkam pemilik (dipercepat 15%, nada tetap) → **wajib label "Konten yang dihasilkan AI" saat posting**
-- [ ] Suara calon pengusaha: 6 kalimat **belum direkam**; sementara diisi gumaman kartun buatan kode (`gumam` di `musik/campur.py`)
-- [x] Film penuh 1 menit 54 detik, 74 efek suara, 6 lagu asli, dan versi tanpa musik
+- [x] Narasi: suara CapCut rekaman pemilik, narator 42 kalimat dan calon pengusaha 6 kalimat (dipercepat 15%, nada tetap) → **wajib label "Konten yang dihasilkan AI" saat posting**
+- [x] Film penuh 1 menit 56 detik, 74 efek suara, 6 lagu asli, dan versi tanpa musik
 - [ ] Pemilik menonton & mendengarkan (suara baru diukur dengan alat, belum didengar orang)
 - [ ] Judul seri (jangan dipasang di gambar sebelum diputuskan pemilik)
 
-## Memasang suara calon pengusaha
-1. Sambungkan rekamannya di belakang `public/audio/narasi-asli.m4a`.
-2. Ganti enam `null` di `REKAMAN` (`src/naskah.ts`) dengan `[awal, akhir]` kalimatnya. Gambar, kamera, efek, musik, dan suara ikut menyesuaikan; gumaman hilang sendiri.
-3. Jalankan `musik/buat.sh`, lalu periksa lembar pratinjau.
+## Mengganti suara
+`REKAMAN` di `src/naskah.ts` berisi `[awal, akhir]` tiap kalimat di `public/audio/narasi-asli.m4a` (suara calon pengusaha ditempel mulai detik 101). Ubah angkanya, jalankan `musik/buat.sh`, lalu periksa lembar pratinjau: gambar, kamera, efek, dan musik ikut menyesuaikan. Kalimat yang diisi `null` diganti gumaman kartun buatan kode.
 
 ## Isi kode
 - `src/naskah.ts` satu sumber waktu → `src/adegan.ts` saat penting, cuaca, dan kamera → `src/Film.tsx` akting → `src/Teks.tsx` kata besar
