@@ -4,7 +4,7 @@ import { Gerobak, Wajan, EsTeh } from "./benda";
 import { Balok, Bayangan, Berdiri, Bidang, Cahaya, Kamera, Lapis, LapisDatar } from "./Panggung";
 
 /** Rumah desa. (x,z) = tengah lantai, menghadap kamera. */
-const Rumah: React.FC<{ x: number; z: number; w: number; h: number; d?: number; dinding: string; sisi: string; genteng: string; gentengT: string; tingkat?: boolean }> = ({ x, z, w, h, d = 300, dinding, sisi, genteng, gentengT, tingkat }) => {
+export const Rumah: React.FC<{ x: number; z: number; w: number; h: number; d?: number; dinding: string; sisi: string; genteng: string; gentengT: string; tingkat?: boolean }> = ({ x, z, w, h, d = 300, dinding, sisi, genteng, gentengT, tingkat }) => {
   const tr = 150;
   const m = Math.hypot(d / 2 + 34, tr);
   const a = (Math.atan2(tr, d / 2 + 34) * 180) / Math.PI;
@@ -32,7 +32,7 @@ const Rumah: React.FC<{ x: number; z: number; w: number; h: number; d?: number; 
   );
 };
 
-const Pohon: React.FC<{ x: number; z: number; s?: number; f: number }> = ({ x, z, s = 1, f }) => (
+export const Pohon: React.FC<{ x: number; z: number; s?: number; f: number }> = ({ x, z, s = 1, f }) => (
   <>
     <Bayangan x={x} y={0} z={z} w={260 * s} />
     <Berdiri x={x} y={0} z={z} skala={s} hadap={1}>
@@ -48,7 +48,7 @@ const Pohon: React.FC<{ x: number; z: number; s?: number; f: number }> = ({ x, z
   </>
 );
 
-const TENGAH = 1060;
+export const TENGAH = 1060;
 export const KIRI = -290;
 export const KANAN = 290;
 /** Dunia tetap episode ini: jalan desa, dua gerobak, dan rumah tukang es batu di ujung kanan. */

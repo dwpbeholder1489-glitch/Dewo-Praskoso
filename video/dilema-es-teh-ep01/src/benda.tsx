@@ -74,7 +74,7 @@ export const Tas: React.FC = () => (
 export const Tongkat: React.FC = () => <path d="M0 146V-10Q0 -34 -22 -34T-42 -14" stroke="#7A4B35" strokeWidth={11} fill="none" strokeLinecap="round" />;
 
 /** Gerobak 3D. (x,z) = tengah lantai. Tinggi ±710. */
-export const Gerobak: React.FC<{ x: number; z: number; warna: "merah" | "hijau"; nama: string; y?: number; bagian: "belakang" | "depan" }> = ({ x, z, warna, nama, y = 0, bagian }) => {
+export const Gerobak: React.FC<{ x: number; z: number; warna: "merah" | "hijau"; nama: React.ReactNode; y?: number; bagian: "belakang" | "depan" }> = ({ x, z, warna, nama, y = 0, bagian }) => {
   const c = warna === "merah" ? { d: "#EE5B45", t: "#FF8A70", g: "#C93A2C" } : { d: "#2F9C95", t: "#5FC7BC", g: "#1F7672" };
   const w = 380;
   const d = 190;
@@ -94,7 +94,7 @@ export const Gerobak: React.FC<{ x: number; z: number; warna: "merah" | "hijau";
         <Bidang key={s} w={104} h={104} x={x + s * 118} y={y - 52} z={z + d / 2 + 5} style={{ borderRadius: "50%", background: "radial-gradient(circle, #FFF6E6 0 12%, #6B4633 13% 20%, transparent 21%), repeating-conic-gradient(#8A5A3C 0 14deg, transparent 14deg 45deg), radial-gradient(circle, transparent 0 58%, #4B3040 59%)" }} />
       ))}
       <Balok w={w} h={150} d={d} x={x} y={y - 60} z={z} depan={`linear-gradient(180deg, ${c.t}, ${c.d} 18%, ${c.g})`} atas="#F3DDB9" samping={c.g}>
-        <div style={{ position: "absolute", inset: "24px 26px 22px", borderRadius: 14, background: "#FFF6E6", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Jakarta", fontWeight: 800, fontSize: 43, letterSpacing: "-.03em", color: c.g }}>
+        <div style={{ position: "absolute", inset: "24px 26px 22px", borderRadius: 14, overflow: "hidden", background: "#FFF6E6", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Jakarta", fontWeight: 800, fontSize: 43, letterSpacing: "-.03em", color: c.g }}>
           {nama}
         </div>
       </Balok>
@@ -124,4 +124,81 @@ export const Wajan: React.FC = () => (
       <rect key={i} x={x as number} y={y as number} width={11} height={7} rx={2} fill={c as string} transform={`rotate(${i * 37} ${x} ${y})`} />
     ))}
   </svg>
+);
+
+const Papan: React.FC<{ children: React.ReactNode }> = ({ children }) => <svg width={2} height={2} style={{ position: "absolute", overflow: "visible" }}>{children}</svg>;
+/** Spanduk kain, tergantung dari (0,0) = tengah tepi atas. `p` 0..1 = terbentang. */
+export const Spanduk: React.FC<{ f: number; p: number; teks: string; warna: string; kecil?: boolean }> = ({ f, p, teks, warna, kecil }) => {
+  if (p <= 0.01) return null;
+  const n = 12;
+  const W = 396;
+  const H = 104;
+  const g = (x: number) => Math.sin(f * 0.16 + x * 0.02) * 4;
+  const xs = Array.from({ length: n + 1 }, (_, i) => -W / 2 + (W * i) / n);
+  const atas = xs.map((x) => `${x} ${g(x) * 0.3}`).join("L");
+  const bawah = [...xs].reverse().map((x) => `${x} ${H + g(x)}`).join("L");
+  return (
+    <Papan>
+      <g transform={`scale(1 ${Math.max(0.02, p)})`}>
+        <path d={`M${atas}L${bawah}Z`} fill="#B98A1E" transform="translate(4 5)" opacity={0.5} />
+        <path d={`M${atas}L${bawah}Z`} fill="#FFD75A" />
+        <path d={`M${-W / 2 + 10} 12H${W / 2 - 10}M${-W / 2 + 10} ${H - 12}H${W / 2 - 10}`} stroke={warna} strokeWidth={5} strokeDasharray="14 9" />
+        <text y={kecil ? 66 : 70} textAnchor="middle" fontFamily="Jakarta" fontWeight={800} fontSize={kecil ? 37 : 47} letterSpacing="-1.5" fill={warna} opacity={p > 0.45 ? 1 : 0}>{teks}</text>
+      </g>
+      {[-1, 1].map((s) => <circle key={s} cx={s * (W / 2 - 8)} cy={6} r={7} fill="#6B4633" />)}
+    </Papan>
+  );
+};
+export const KarungGula: React.FC = () => (
+  <Papan>
+    <path d="M-66 0C-84 -40 -80 -110 -58 -138Q-30 -152 -20 -140Q0 -156 22 -140Q38 -152 58 -138C80 -110 84 -40 66 0Q0 12 -66 0Z" fill="#FFFDF6" />
+    <path d="M30 -140Q42 -150 58 -138C80 -110 84 -40 66 0L36 5C52 -40 52 -100 30 -140Z" fill="#E6D9C6" />
+    <path d="M-54 -124Q0 -112 54 -124" stroke="#C93A2C" strokeWidth={7} fill="none" />
+    <rect x={-50} y={-92} width={92} height={50} rx={8} fill="#2F9C95" />
+    <text x={-4} y={-57} textAnchor="middle" fontFamily="Jakarta" fontWeight={800} fontSize={34} fill="#fff">GULA</text>
+  </Papan>
+);
+export const Mahkota: React.FC = () => (
+  <Papan>
+    <path d="M-58 0L-68 -58L-32 -30L0 -76L32 -30L68 -58L58 0Q0 14 -58 0Z" fill="#FFC93F" />
+    <path d="M22 -44L32 -30L68 -58L58 0L30 5Z" fill="#E29F1D" />
+    {[[-68, -60], [0, -78], [68, -60]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={9} fill="#EE5B45" />)}
+    <path d="M-54 -12Q0 2 54 -12" stroke="#FFF1C2" strokeWidth={6} fill="none" />
+  </Papan>
+);
+export const Bohlam: React.FC<{ f: number; p: number }> = ({ f, p }) => (
+  <Papan>
+    <g transform={`scale(${p})`}>
+      {Array.from({ length: 8 }, (_, i) => (
+        <path key={i} d="M0 -62V-84" stroke="#FFC93F" strokeWidth={9} strokeLinecap="round" transform={`translate(0 -34) rotate(${i * 45 + Math.sin(f * 0.2) * 6})`} opacity={i === 4 ? 0 : 1} />
+      ))}
+      <path d="M-16 0V-10C-52 -34 -40 -80 0 -80S52 -34 16 -10V0Z" fill="#FFE27A" stroke="#E2A21D" strokeWidth={5} />
+      <path d="M-15 4H15M-12 13H12" stroke="#8D7B8B" strokeWidth={8} strokeLinecap="round" />
+      <path d="M-20 -56Q-12 -68 2 -68" stroke="#fff" strokeWidth={7} strokeLinecap="round" fill="none" />
+    </g>
+  </Papan>
+);
+export const Piring: React.FC = () => (
+  <g>
+    <path d="M-52 -8Q0 26 52 -8Z" fill="#DDE4EE" />
+    <ellipse cy={-9} rx={54} ry={12} fill="#FFFFFF" />
+    <path d="M-38 -12Q-26 -40 0 -38Q28 -40 38 -12Q0 0 -38 -12Z" fill="#D98A3A" />
+    <circle cx={-10} cy={-28} r={5} fill="#5FA765" /><circle cx={14} cy={-24} r={5} fill="#EE5B45" />
+  </g>
+);
+export const Sendok: React.FC = () => (
+  <g>
+    <rect x={-3} y={-34} width={6} height={44} rx={3} fill="#AEB9C6" />
+    <ellipse cy={-42} rx={11} ry={14} fill="#D3DBE4" />
+    <ellipse cy={-46} rx={9} ry={9} fill="#D98A3A" />
+  </g>
+);
+export const GelasKosong: React.FC = () => (
+  <g>
+    <path d="M-29 -88H29L22 0Q0 6 -22 0Z" fill="#F6FCFF" opacity={0.92} stroke="#9CC4D2" strokeWidth={3.5} />
+    <path d="M10 -86L29 -88L22 0L9 3Z" fill="#BFDDE6" opacity={0.75} />
+    <path d="M-23 -16Q0 -10 23 -16L22 0Q0 6 -22 0Z" fill="#C8702A" opacity={0.75} />
+    <rect x={-13} y={-24} width={14} height={13} rx={4} fill="#fff" opacity={0.9} transform="rotate(-14 -6 -18)" />
+    <ellipse cy={-88} rx={29} ry={6} fill="#E3F3F8" stroke="#9CC4D2" strokeWidth={3.5} />
+  </g>
 );
