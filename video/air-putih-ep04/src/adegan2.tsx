@@ -5,6 +5,8 @@ import { Asap, GarisPusat, Hantam, KilatLayar, Konfeti, Sinar } from "./fx";
 import { Di, Pr } from "./gaya3d";
 import { V3 } from "./jalur";
 import { BARIS, m, TUTUP } from "./naskah";
+import gedung from "./gedung.json";
+import { Halang, rumahJadi } from "./halang";
 import { Cap, Label, layar, Or, P, pop, Tn, Truk } from "./pemain";
 import { BOCAH, IBU, JUNA, KAKEK, MAS } from "./tokoh";
 import { getar, kf, lepas, naik } from "./waktu";
@@ -16,9 +18,10 @@ type Benda = { y: number; g: React.ReactNode };
 const Urut: React.FC<{ b: Benda[] }> = ({ b }) => <>{[...b].sort((p, q) => q.y - p.y).map((x, i) => <React.Fragment key={i}>{x.g}</React.Fragment>)}</>;
 const tugu = (pr: Pr, f: number, n: NamaBenda = "botol", s = 1, h = 2.9): Benda => ({ y: 0, g: <Bd pr={pr} di={[0, 0, 0.44]} n={n} h={h} s={s} putar={f / 110} /> });
 /** iringan truk & galon mengelilingi kota */
+const GEDUNG = gedung.map(rumahJadi);
 const iring = (pr: Pr, f: number, o: { truk?: number; galon?: number; mulai?: number; laju?: number; h?: number }): Benda[] => {
   const { truk = 0, galon = 0, mulai = 200, laju = 1.6, h = 0.5 } = o; const N = truk + galon; const F = 360 / Math.max(1, N);
-  return Array.from({ length: N }, (_, i) => { const d = mulai + f * laju - i * F; const p = jalan(d); const isTruk = i < truk; return { y: p[1], g: isTruk ? <Truk pr={pr} di={p} r={d * RAD + Math.PI / 2} s={1.05} /> : <Bd pr={pr} di={p} n="galon" h={h} putar={d / 90} naik={Math.abs(Math.sin(f * 0.22 + i)) * 0.13} rot={Math.sin(f * 0.22 + i) * 7} /> }; });
+  return Array.from({ length: N }, (_, i) => { const d = mulai + f * laju - i * F; const p = jalan(d); const isTruk = i < truk; return { y: p[1], g: <Halang pr={pr} di={p} id={`hl${i}`} daftar={GEDUNG}>{isTruk ? <Truk pr={pr} di={p} r={d * RAD + Math.PI / 2} s={1.05} /> : <Bd pr={pr} di={p} n="galon" h={h} putar={d / 90} naik={Math.abs(Math.sin(f * 0.22 + i)) * 0.13} rot={Math.sin(f * 0.22 + i) * 7} />}</Halang> }; });
 };
 /* ---------- kota: tersedia di mana-mana ---------- */
 const TEMPAT: [V3, string, string][] = [[[-3.3, -5.4, 1.5], "WARUNG", "#FFD23F"], [[3.3, -5.4, 1.5], "TOKO", "#8CFFB0"], [[5.64, -2.5, 1.7], "SUPERMARKET", "#FFB08A"], [[-5.25, 2.4, 1.6], "REST AREA", "#8FDCFF"]];

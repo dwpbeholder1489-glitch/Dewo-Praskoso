@@ -18,8 +18,8 @@ const GAYA: Record<string, Gaya> = {
   eh: { y: 150 }, kenapa: { y: 70, keras: true, besar: 118 }, bumi: { y: 1510, keras: true, warna: "#8CFFD9", besar: 128 }, mars: { y: 200, keras: true, warna: "#FFD23F" }, kasir: { y: 1545, keras: true, besar: 190 },
   dekat: { y: 80, besar: 140 }, rebut: { y: 80, besar: 140 }, sisi: { y: 70, besar: 130 }, mantan: { y: 150 }, ternyata: { y: 90 }, data: { y: 130 }, tambah: { y: 1270 }, total: { y: 1270 }, ribu: { lewat: true }, jadi: { y: 150 }, mudah: { y: 130, keras: true }, galon: { y: 130 }, fair: { y: 170, sampai: m("fair") + 60 },
 };
-export const Film: React.FC<{ suara?: boolean; musik?: boolean; sampul?: boolean }> = ({ suara = true, musik = true, sampul }) => {
-  const f0 = useCurrentFrame();
+export const Film: React.FC<{ suara?: boolean; musik?: boolean; sampul?: number }> = ({ suara = true, musik = true, sampul }) => {
+  const kini = useCurrentFrame(); const f0 = sampul ?? kini;
   const f = Math.min(f0, TUTUP - 1);
   const s = shotPada(f) ?? SHOT[SHOT.length - 1];
   const A = ADEGAN[s.nama];
@@ -37,8 +37,8 @@ export const Film: React.FC<{ suara?: boolean; musik?: boolean; sampul?: boolean
       <svg width={1080} height={1920} style={{ position: "absolute" }}>
         <text x={540} y={1892} fontFamily="Jakarta" fontWeight={800} fontSize={24} fill="#fff" stroke="#10143A" strokeWidth={5} paintOrder="stroke" opacity={0.85} textAnchor="middle">Ilustrasi. Bukan iklan, tidak berafiliasi dengan Indomaret</text>
       </svg>
-      {sampul || f0 >= TUTUP ? null : <Teks f={f} gaya={GAYA} />}
-      {f0 >= TUTUP && !sampul ? <svg width={1080} height={1920} style={{ position: "absolute" }}><Ak.Penutup l={f0 - TUTUP} /></svg> : null}
+      {sampul !== undefined || f0 >= TUTUP ? null : <Teks f={f} gaya={GAYA} />}
+      {f0 >= TUTUP && sampul === undefined ? <svg width={1080} height={1920} style={{ position: "absolute" }}><Ak.Penutup l={f0 - TUTUP} /></svg> : null}
       {suara ? <Audio src={staticFile(musik ? "audio/campuran.m4a" : "audio/tanpa-musik.m4a")} /> : null}
     </AbsoluteFill>
   );

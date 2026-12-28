@@ -15,8 +15,8 @@ const ADEGAN: Record<string, React.FC<P>> = {
 const GAYA: Record<string, Gaya> = {
   emas: { keras: true }, jual: { keras: true, besar: 170 }, hah: { keras: true, besar: 260, y: 130 }, nah: { keras: true, besar: 170 }, kapan: { keras: true, besar: 190 }, sedia: { keras: true, y: 130, besar: 150, warna: "#8CFFD9" }, beda: { y: 130 }, tahun: { y: 130 }, aqua: { keras: true, y: 110, besar: 290, warna: "#8FDCFF", sampai: m("aqua") + 52 }, proses: { lewat: true }, kirim: { lewat: true }, kecil: { y: 130 }, galon: { y: 110 }, ulang: { y: 90, besar: 150 }, jaring: { y: 90, besar: 150 }, biasa: { y: 110, besar: 170 }, mudah: { y: 110, besar: 140 }, siap: { sampai: m("siap") + 70 },
 };
-export const Film: React.FC<{ suara?: boolean; musik?: boolean; sampul?: boolean; draf?: boolean }> = ({ suara = true, musik = true, sampul, draf }) => {
-  const f0 = useCurrentFrame();
+export const Film: React.FC<{ suara?: boolean; musik?: boolean; sampul?: number; draf?: boolean }> = ({ suara = true, musik = true, sampul, draf }) => {
+  const kini = useCurrentFrame(); const f0 = sampul ?? kini;
   const f = Math.min(f0, TUTUP - 1);
   const s = shotPada(f) ?? SHOT[SHOT.length - 1];
   const A = ADEGAN[s.nama];
@@ -28,8 +28,8 @@ export const Film: React.FC<{ suara?: boolean; musik?: boolean; sampul?: boolean
         <svg width={1080} height={1920} style={{ position: "absolute" }}><Bahan /><A f={f} s={s} pr={proyeksi(s, f)} /></svg>
       </AbsoluteFill>
       <svg width={1080} height={1920} style={{ position: "absolute" }}><text x={540} y={1892} fontFamily="Jakarta" fontWeight={800} fontSize={24} fill="#fff" stroke="#10143A" strokeWidth={5} paintOrder="stroke" opacity={0.85} textAnchor="middle">Ilustrasi. Bukan iklan, tidak berafiliasi dengan AQUA</text></svg>
-      {sampul || f0 >= TUTUP ? null : <Teks f={f} gaya={GAYA} />}
-      {f0 >= TUTUP && !sampul ? <svg width={1080} height={1920} style={{ position: "absolute" }}><A2.Penutup l={f0 - TUTUP} /></svg> : null}
+      {sampul !== undefined || f0 >= TUTUP ? null : <Teks f={f} gaya={GAYA} />}
+      {f0 >= TUTUP && sampul === undefined ? <svg width={1080} height={1920} style={{ position: "absolute" }}><A2.Penutup l={f0 - TUTUP} /></svg> : null}
       {suara && !draf ? <Audio src={staticFile(musik ? "audio/campuran.m4a" : "audio/tanpa-musik.m4a")} /> : null}
     </AbsoluteFill>
   );

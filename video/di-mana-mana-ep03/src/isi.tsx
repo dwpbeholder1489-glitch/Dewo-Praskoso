@@ -4,6 +4,8 @@ import { Asap, Hantam } from "./fx";
 import { Di, Pr } from "./gaya3d";
 import { V3 } from "./jalur";
 import { a, m } from "./naskah";
+import gedung from "./gedung.json";
+import { Halang, Penghalang } from "./halang";
 import { Cap, Kotak3, Label, P, pop, Tempel3, Tn, Truk } from "./pemain";
 import { getar, kf, lepas, naik } from "./waktu";
 
@@ -213,13 +215,20 @@ export const Ban: React.FC<P> = ({ f, s, pr }) => {
     </>
   );
 };
+/** gudang pusat distribusi + rumah di depan jalan (blender/set_kota.py; letak rumah dari blender/gedung.py) */
+const putarT = ([x, y, s, rz, z0]: number[], a: number, b: number, z: number): V3 => [x + (a * Math.cos(rz) - b * Math.sin(rz)) * s, y + (a * Math.sin(rz) + b * Math.cos(rz)) * s, z0 + z * s];
+const kotakT = (g: number[], a: number, b: number, z0: number, z1: number) => [z0, z1].flatMap((z) => [putarT(g, -a, -b, z), putarT(g, a, -b, z), putarT(g, a, b, z), putarT(g, -a, b, z)]);
+const DEPAN: Penghalang[] = [
+  { pusat: [-4.6, -6.35, 0], badan: [kotakT([-4.6, -6.35, 1, 0, 0], 1.3, 0.8, 0, 0.89)] }, { pusat: [0.35, -6.2, 0], badan: [kotakT([0.35, -6.2, 1, 0, 0], 0.62, 0.5, 0, 0.62)] },
+  ...gedung.map((g): Penghalang => ({ pusat: [g[0], g[1], 0], badan: [kotakT(g, 0.4, 0.35, 0, 0.55), [...[-0.47, 0.47].flatMap((b) => [putarT(g, -0.5, b, 0.55), putarT(g, 0.5, b, 0.55)]), putarT(g, -0.5, 0, 0.97), putarT(g, 0.5, 0, 0.97)]] })),
+];
 export const TrukJalan: React.FC<P> = ({ f, s, pr }) => {
   const maju = (t: number) => Math.max(0, f - s.f0 - t) * 0.078;
-  const T: V3[] = [0, 11, 22].map((t, i): V3 => { const j = maju(t) + (i === 0 ? 0.9 : 0); return [Math.min(-4.4 + j, [0.75, -0.55, -1.85][i]), -4.62, 0.07]; });
+  const T: V3[] = [0, 17, 34].map((t, i): V3 => { const j = maju(t) + (i === 0 ? 0.9 : 0); return [Math.min(-4.4 + j, [0.75, -0.7, -2.15][i]), -4.62, 0.07]; });
   const p = pr([T[0][0] - 0.15, T[0][1], 0.66]);
   return (
     <>
-      {[...T].sort((x, y) => x[0] - y[0]).map((t, i) => <Truk key={i} pr={pr} di={t} r={0} s={1.15} />)}
+      {[...T].sort((x, y) => x[0] - y[0]).map((t, i) => <Halang key={i} pr={pr} di={t} id={`hl${i}`} daftar={DEPAN}><Truk pr={pr} di={t} r={0} s={1.15} /></Halang>)}
       {p ? <Di pr={pr} di={[T[0][0] - 0.15, T[0][1], 0.66]} tinggi={0.62} set="kota" bayang={0} putar={-6 + Math.sin(f * 0.6) * 3}><Tn f={f} p={{ mood: [[0, "gembira"]], lihat: 0.9, kiri: [-215, -120], kanan: [225, -130 + Math.sin(f * 0.5) * 30] }} /></Di> : null}
       {Sim}
     </>
