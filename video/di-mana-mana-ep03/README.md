@@ -3,7 +3,7 @@
 Video cerita vertikal 1080×1920, 30 fps, 1 menit 50 detik. Latar 3D dari Blender (Cycles), tokoh dan tulisan dari Remotion.
 
 ## Status
-- [x] Narasi: rekaman pemilik (narator + pemilik warung) di kecepatan asli. Sumber suara (suara sendiri atau CapCut) harus dipastikan pemilik; bila buatan → **wajib label "Konten yang dihasilkan AI"**
+- [x] Narasi: suara CapCut rekaman pemilik (narator + pemilik warung, dikonfirmasi pemilik 28 Des 2026), kecepatan asli → **wajib label "Konten yang dihasilkan AI" saat posting**
 - [x] 28 adegan, 7 lagu asli, 87 efek suara (`musik/efek-suara.md`)
 - [ ] Render final dan pemeriksaan
 - [ ] Pemilik mencocokkan angka 944 dan 24.000+ dengan Laporan Tahunan Indoritel 2025 (dokumennya belum bisa dibuka dari sesi ini)
