@@ -28,3 +28,32 @@ python3 -I ../../sfx/gen.py public/sfx && python3 musik/buat_suara.py
 bash lembar.sh cek 30,400,850          # lembar pratinjau
 npx remotion render src/index.ts Promo out/promo.mp4 --crf=18
 ```
+
+---
+
+# Versi "beat" (komposisi `Beat`, 60 detik)
+
+Gaya dan energinya mengikuti video acuan pemilik "PRASARA promo beat pakai lagu": halaman terlempar, kamera menghentak di ketukan, judul stiker, blur gerak asli. Semua waktu dihitung dalam KETUKAN (130 BPM, 130 ketukan = 60 detik) di `src/waktu-beat.ts`; mesin gerak di `src/beat/mesin.tsx`, adegan di `src/beat/Beat.tsx`.
+
+| Ketukan | Babak |
+|---|---|
+| 0–12 | Obrolan "bisa bikin website?" |
+| 12–28 | Dewo Prakoso, lalu alamat situs diketik |
+| 28–52 | Warung kelontong → PRASARA: kasir, stok, kas, laba (data contoh) |
+| 52–88 | Undangan, Kos Hunian, Si Revisi |
+| 88–104 | Empat demo website (merek fiktif) |
+| 104–130 | Ide dari Dewo dibantu tim AI, empat layanan, penutup |
+
+**Lagu**: audio dari mp4 yang dikirim pemilik (28 Des 2026). Judul, pencipta, dan izinnya BELUM diketahui, jadi tidak di-commit. Sebelum posting untuk promosi bisnis, pastikan haknya atau ganti dari Pustaka Musik Komersial TikTok. Lirik sengaja tidak ditulis di layar. Efek suara: `CUE` di `musik/buat_beat.py`, kerasnya disetel terhadap lagu.
+
+**Huruf** (SIL OFL 1.1, lewat Fontsource): Bricolage Grotesque, Fraunces, Caveat, Instrument Sans.
+
+```bash
+A=../../../dewo-portfolio/aset/film
+for e in ep2 ep4 ep5; do mkdir -p public/klip; ffmpeg -i $A/$e.mp4 -t 3 -vf fps=30,scale=450:-2 -q:v 3 public/klip/$e-%02d.jpg; done
+for i in 0 1 2 3 4 5; do ffmpeg -i $A/undangan-3.mp4 -t 6 -vf "crop=418:558:$((i%3*420)):$((i/3*560)),fps=15" -q:v 3 public/klip/u$i-%02d.jpg; done
+ffmpeg -i <mp4 berisi lagu> -vn -ac 2 -ar 44100 public/musik/lagu.wav
+python3 -I ../../sfx/gen.py public/sfx && python3 musik/buat_beat.py
+bash lembar.sh cek 8,17,55 Beat     # angka = ketukan
+bash render-beat.sh                 # 9.000 gambar → 1.800 frame dengan blur gerak
+```

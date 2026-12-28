@@ -51,6 +51,11 @@ S['truk'] = lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .5 + lp(rng.stan
 d = t(.12); S['pop'] = env(np.sin(2 * np.pi * (300 + 900 * d / .12) * d), a=.002, r=.04)
 S['tik'] = env(lp(rng.standard_normal(int(.05 * SR)), .5) + tone(1800, .05, .01), a=.001, r=.01)
 
+d = t(.34); sw = np.sin(np.pi * (d / .34) ** .6) ** 2; S['desir'] = (lp(rng.standard_normal(len(d)), .08 + .5 * sw) - lp(rng.standard_normal(len(d)), .03)) * sw
+d = t(.5); S['hantam'] = env(np.sin(2 * np.pi * (52 * d + 6 * (1 - np.exp(-d * 30)))), a=.001, r=.13) + env(lp(rng.standard_normal(len(d)), .35), a=.001, r=.03) * .7
+S['klik'] = np.concatenate([env(tone(2400, .03, .006) + rng.standard_normal(int(.03 * SR)) * .3, a=.0005, r=.005), np.zeros(int(.035 * SR)), env(tone(1700, .05, .008), a=.0005, r=.008)])
+S['kilau'] = mix(*[np.concatenate([np.zeros(int(i * .055 * SR)), tone(f, .7, .22, (1, 2.01))]) * .8 ** i for i, f in enumerate([1568, 1976, 2349, 3136])])
+
 gap = np.zeros(int(.6 * SR)); demo = []
 for k, v in S.items(): demo += [save(k, v), gap]
 save('_contoh_semua', np.concatenate(demo))

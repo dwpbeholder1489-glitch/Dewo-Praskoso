@@ -1,7 +1,7 @@
 import React from 'react';
 import { Img, useCurrentFrame } from 'remotion';
 import { BIRU, dua, gbr, k, Kata, KERTAS, keluar, lenting, Objek, Penuh, TINTA } from './alat';
-import { LANGKAH, MULAI } from './waktu';
+import { LANGKAH as bawaan, MULAI } from './waktu';
 
 // Potongan layar asli PRASARA yang terangkat dari HP: sama dengan POTONGAN di situs portofolio.
 type G = [number, number, number, number];
@@ -14,9 +14,9 @@ const POTONGAN: [number, number, number, number, number, Record<number, G>][] = 
   [2, 33, 268, 716, 980, { 4: [0.16, 1.02, 0, 0] }], [2, 50, 690, 690, 410, { 4: [0.46, 1.1, 0.1, 0.04] }],
 ];
 const MIRING = [[26, -25, 11], [22, 26, -10], [30, -24, 11], [22, 25, -9], [28, -25, 10]], NOL: G = [0, 1, 0, 0];
-const berkas = (l: number, f: number) => gbr(`${LAYAR[l]}${(l === 0 && f >= LANGKAH[3] + 24) || (l === 1 && f >= LANGKAH[2] + 24) ? '2' : ''}.webp`); // angka di kartu ikut berubah
-const W = 600, T = 1.8; // T: potongan digambar lebih besar supaya tetap tajam
-const Hp: React.FC<{ f: number }> = ({ f }) => {
+export const W = 600, T = 1.8; // T: potongan digambar lebih besar supaya tetap tajam
+export const Hp: React.FC<{ f: number; LANGKAH?: number[] }> = ({ f, LANGKAH = bawaan }) => {
+  const berkas = (l: number, f: number) => gbr(`${LAYAR[l]}${(l === 0 && f >= LANGKAH[3] + 24) || (l === 1 && f >= LANGKAH[2] + 24) ? '2' : ''}.webp`); // angka di kartu ikut berubah
   const n = Math.max(0, LANGKAH.filter((x) => f >= x).length - 1), a = LANGKAH[n], p = k(f, a, a + 26, 0, 1, keluar), buka = k(f, LANGKAH[0], LANGKAH[0] + 28, 0, 1), dulu = n ? MIRING[n - 1] : [0, 0, 0], r = MIRING[n].map((x, i) => dulu[i] + (x - dulu[i]) * p + Math.sin((f + i * 30) / 34) * 1.6 * buka);
   return <div style={{ position: 'absolute', inset: 0, transformStyle: 'preserve-3d', transform: `rotateX(${r[0]}deg) rotateY(${r[1]}deg) rotateZ(${r[2]}deg)` }}>
     {[-34, -17].map((z, i) => <div key={z} style={{ position: 'absolute', inset: 0, borderRadius: 62, background: i ? '#1b1e26' : '#8b919d', transform: `translateZ(${z}px)` }} />)}
@@ -28,7 +28,7 @@ const Hp: React.FC<{ f: number }> = ({ f }) => {
     })}</div></div>;
 };
 // Angka raksasa: hanya digit yang berubah yang berputar.
-const Angka: React.FC<{ f: number; a: number; b: number; label: string; depan: string; dari: string; ke: string; ket: string; u: number }> = ({ f, a, b, label, depan, dari, ke, ket, u }) => {
+export const Angka: React.FC<{ f: number; a: number; b: number; label: string; depan: string; dari: string; ke: string; ket: string; u: number }> = ({ f, a, b, label, depan, dari, ke, ket, u }) => {
   if (f < a || f > b + 8) return null; const o = k(f, b, b + 7, 1, 0);
   return <div style={{ position: 'absolute', left: 90, top: 300, color: TINTA, opacity: o, transform: `translateY(${(1 - o) * -50}px)` }}>
     <div style={{ fontSize: 60, fontWeight: 600, letterSpacing: '-0.035em', opacity: k(f, a + 2, a + 12, 0, 1) }}>{label}</div>
@@ -38,7 +38,7 @@ const Angka: React.FC<{ f: number; a: number; b: number; label: string; depan: s
     <div style={{ fontSize: 46, fontWeight: 500, letterSpacing: '-0.03em', color: '#565b66', marginTop: 26, opacity: k(f, a + 10, a + 22, 0, 1) }}>{ket}</div></div>;
 };
 export const Prasara: React.FC = () => {
-  const l = useCurrentFrame(), f = l + MULAI.prasara - 12, z = k(f, 322, 360, 0, 1, dua), [j, a, b, c, d] = LANGKAH, kasih = k(f, 768, 780, 0, 1, (x) => x * x);
+  const l = useCurrentFrame(), f = l + MULAI.prasara - 12, z = k(f, 322, 360, 0, 1, dua), LANGKAH = bawaan, [j, a, b, c, d] = LANGKAH, kasih = k(f, 768, 780, 0, 1, (x) => x * x);
   return <Penuh warna={KERTAS}>
     <div style={{ position: 'absolute', left: 90, top: 225, fontSize: 42, fontWeight: 600, letterSpacing: '-0.03em', opacity: k(f, j, j + 10, 0, 1), color: TINTA }}>PRASARA Business <span style={{ fontWeight: 500, color: '#6b707a', marginLeft: 14 }}>Ilustrasi, data contoh</span></div>
     <Objek n="donat" x={960} y={820} u={250} muncul={34} /><Objek n="kubus" x={110} y={1130} u={210} fase={5} muncul={40} /><Objek n="limas" x={960} y={1620} u={230} fase={9} muncul={46} laju={-1} />

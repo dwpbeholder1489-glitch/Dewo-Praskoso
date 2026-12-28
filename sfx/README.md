@@ -20,6 +20,12 @@ python3 -I sfx/gen.py video/<proyek>/public/sfx    # buat semua WAV ke folder pr
 | `whoosh` | 0,7 dtk | desir | pindah adegan / benda melintas |
 | `kardus` | 0,4 dtk | dentum tumpul | dus diletakkan/jatuh |
 | `truk` | 2,5 dtk | dengung mesin | pengiriman supplier (paling kurang meyakinkan, pakai pelan) |
+| `desir` | 0,34 dtk | desir cepat | kartu/halaman terlempar, video bertempo cepat |
+| `hantam` | 0,5 dtk | dentum + ketuk | judul/logo mendarat tepat di ketukan |
+| `klik` | 0,12 dtk | klik tetikus | kursor menekan tombol |
+| `kilau` | 0,9 dtk | empat denting naik | konfeti, logo, "selesai" |
+
+Empat efek terakhir ditambahkan 28 Des 2026 untuk `video/promo-portofolio`; belum didengar pemilik.
 
 Efek ini terdengar "digital" (bukan rekaman asli) — sudah diterima pemilik (5 Des 2026). Claude TIDAK bisa mendengar audio: setiap perubahan bunyi wajib didengar pemilik dulu.
 
