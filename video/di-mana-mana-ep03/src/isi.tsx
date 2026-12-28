@@ -62,7 +62,7 @@ export const Rebut: React.FC<P> = ({ f, s, pr }) => {
     <>
       {[0, 1].map((i) => <DiToko key={i} pr={pr} i={i} z={2.15} s={pop(f, s.f0 + 2)}><Mata f={f} arah={i ? -1 : 1} marah={1} /></DiToko>)}
       {pr2(0, s.f0 + 8, "MURAH!", "#FFD23F", 4.65, 0)}{pr2(1, s.f0 + 18, "SENYUM!", "#D81828", 4.65, 1)}{pr2(0, s.f0 + 28, "AC DINGIN!", "#fff", 0.62, 2)}{pr2(1, s.f0 + 38, "LEBIH AC!", "#FFD23F", 0.62, 3)}
-      <Di pr={pr} di={[0, -8.4, 0.03]} tinggi={1.55} set="duel" putar={Math.sin(f * 0.32) * 5}>
+      <Di pr={pr} di={[-0.12, -8.2, 0.03]} tinggi={1.3} set="duel" putar={Math.sin(f * 0.32) * 5}>
         <Tn f={f} p={{ mood: [[0, "cemas"]], lihat: Math.sin((f - s.f0) * 0.3) * 0.95, kiri: [-190, -120 + Math.sin(f * 0.5) * 12], kanan: [190, -120 - Math.sin(f * 0.5) * 12] }} />
       </Di>
     </>
