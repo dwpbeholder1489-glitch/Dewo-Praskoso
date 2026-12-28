@@ -39,13 +39,13 @@ def tutup(x, y, z, r, t, warna):
     for i in range(36): a = i * math.pi / 18; bpy.ops.mesh.primitive_cube_add(size=1, location=(x + r*math.cos(a), y + r*math.sin(a), z + t*.45)); o = bpy.context.object; o.scale = (.018, .012, t*.7); o.rotation_euler[2] = a; o.data.materials.append(m)
 def isi_(prof, atas, x, y, z, warna):
     p = [(max(r - .035, .01), h + (.04 if i == 0 else 0)) for i, (r, h) in enumerate(prof) if h < atas]; putar(p + [(p[-1][0], atas)], bahan("air" + warna, warna, 0, 1, 1.33), x, y, z)
-def botol(x=0, y=0, z=0, rz=0.):
+def botol(x=0, y=0, z=0, rz=0., lb="label"):
     """botol plastik 600 ml: tinggi 2,25"""
     ruas = []
     for i in range(5): h = .16 + i * .125; ruas += [(.325, h), (.306, h + .062)]
     p = [(.2, 0), (.3, .02), (.325, .08)] + ruas + [(.325, .8), (.316, .84), (.316, 1.36), (.326, 1.42), (.32, 1.55), (.26, 1.74), (.16, 1.9), (.135, 1.96), (.135, 2.08)]
     p = p[:2] + halus(p[2:], 5); putar(p, bahan("plastik", "#F2FBFF", .03, 1, 1.12), x, y, z); isi_(p, 1.82, x, y, z, "#E8F7FF")
-    putar([(.324, .85), (.324, 1.35)], bahan("label", kasar=.32, gbr="label"), x, y, z, uv=1, rz=rz); tutup(x, y, z + 2.02, .155, .2, "#1E6FC4")
+    putar([(.324, .85), (.324, 1.35)], bahan(lb, kasar=.32, gbr=lb), x, y, z, uv=1, rz=rz); tutup(x, y, z + 2.02, .155, .2, "#1E6FC4")
 def botol_kaca(x=0, y=0, z=0, rz=0.):
     """botol kaca 950 ml era 1970-an: tinggi 2,75"""
     p = [(.3, 0), (.42, .02), (.45, .09)] + halus([(.45, .1), (.45, 1.5), (.43, 1.68), (.33, 1.95), (.19, 2.2), (.155, 2.4), (.15, 2.55)], 7) + [(.18, 2.56), (.18, 2.63), (.15, 2.65)]
@@ -57,7 +57,7 @@ def galon(x=0, y=0, z=0, rz=0.):
     for i in range(3): h = .3 + i * .42; p += [(1.35, h), (1.35, h + .24), (1.27, h + .3), (1.27, h + .36)]
     p += [(1.35, 1.62), (1.33, 1.7), (1.33, 2.95), (1.35, 3.03), (1.35, 3.12), (1.27, 3.2), (1.27, 3.28), (1.35, 3.36), (1.32, 3.6), (1.05, 4.0), (.55, 4.3), (.31, 4.42), (.29, 4.7)]
     p = halus(p, 4); putar(p, bahan("galon", "#8CCBF5", .05, 1, 1.15), x, y, z); isi_(p, 3.95, x, y, z, "#A9DBFA")
-    putar([(1.345, 1.75), (1.345, 2.9)], bahan("label", kasar=.32, gbr="label"), x, y, z, uv=2, rz=rz); tutup(x, y, z + 4.6, .33, .34, "#1E6FC4")
+    putar([(1.345, 1.75), (1.345, 2.9)], bahan(lb, kasar=.32, gbr=lb), x, y, z, uv=2, rz=rz); tutup(x, y, z + 4.6, .33, .34, "#1E6FC4")
 if __name__ == "__main__":
     OUT = sys.argv[1]; W = int(sys.argv[2]) if len(sys.argv) > 2 else 540; SP = int(sys.argv[3]) if len(sys.argv) > 3 else 32
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
