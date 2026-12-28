@@ -1,0 +1,6 @@
+public/sfx/
+public/musik/*.wav
+node_modules
+out/
+public/plat/
+__pycache__/

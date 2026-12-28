@@ -33,7 +33,7 @@ Dicatat 6 Des 2026 setelah video "sebungkus mie instan" dihapus TikTok dengan al
 2. **Label promosi**: video menyebut/mengajak ke PRASARA → nyalakan *Pengungkapan konten → promosi bisnis sendiri*.
 3. **Musik**: hanya musik buatan kode studio ini, atau lagu dari Pustaka Musik Komersial TikTok. JANGAN lagu tren/musik CapCut biasa (tidak untuk promosi bisnis).
 4. **Suara**: narator umum, bukan tiruan tokoh/karakter terkenal.
-5. **Merek & uang**: tanpa kemasan/nama merek asli, tanpa uang rupiah asli, tanpa aset game/tokoh asli.
+5. **Merek & uang**: tanpa kemasan/nama merek asli, tanpa uang rupiah asli, tanpa aset game/tokoh asli. Pengecualian atas permintaan pemilik (28 Des 2026): Ep 03 "Lho, Kok Gitu?" memakai tampilan Indomaret yang digambar ulang karena videonya membahas Indomaret; wajib tulisan "Ilustrasi. Bukan iklan, tidak berafiliasi dengan Indomaret".
 6. **Angka**: semua angka contoh berlabel "Angka simulasi"/"Ilustrasi harga".
 7. **Video yang pernah dihapus**: jangan unggah ulang file yang sama; tunggu hasil banding, lalu unggah versi yang sudah diperbaiki.
 Bila TikTok menghapus video lagi, minta pemilik mengirim screenshot alasan (termasuk "Lihat lainnya") dan catat temuannya di sini.
