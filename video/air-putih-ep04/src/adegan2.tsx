@@ -60,7 +60,7 @@ export const Tahun: React.FC<P> = ({ f, s, pr }) => {
   const t = kata("tahun", "1973"); const w = naik(f, s.f0, 26, (q) => q); const p = pr([0, 2.8, 2.75]); const th = Math.round(kf(f, [[s.f0, 2026], [s.f0 + 24, 1973]], (q) => q));
   return (
     <>
-      <Di pr={pr} di={[-0.95, -2.0, 0]} tinggi={1.55} set="lama"><Tn f={f} p={{ mood: [[0, "kaget"], [m("tahun") + 10, "gembira"]], lihat: 0.6, lihatY: -0.7, kiri: [-220, -60], kanan: [235, -150], rambut: f < s.f0 + 26 ? Math.sin(f) * 26 : 6 }} /></Di>
+      <Di pr={pr} di={[-0.55, -1.25, 0.98]} tinggi={0.85} set="lama"><Tn f={f} p={{ mood: [[0, "kaget"], [m("tahun") + 10, "gembira"]], lihat: 0.6, lihatY: -0.7, kiri: [-220, -60], kanan: [235, -150], rambut: f < s.f0 + 26 ? Math.sin(f) * 26 : 6 }} /></Di>
       {w < 1 ? <g><rect width={1080} height={1920} fill="#2A1238" opacity={0.86 * (1 - w * w)} />{Array.from({ length: 16 }, (_, i) => { const u = ((i / 16 + (f - s.f0) * 0.045) % 1); return <ellipse key={i} cx={540} cy={880} rx={1300 * u * u} ry={1500 * u * u} fill="none" stroke={i % 2 ? "#FFB02E" : "#E4572E"} strokeWidth={10 + 60 * u} opacity={0.75 * (1 - w)} transform={`rotate(${i * 9 + f * 3} 540 880)`} />; })}<g transform="translate(540 940) rotate(-4)"><Tx s={300} w="#FFD23F" tepi={40}>{String(th)}</Tx></g></g> : null}
       {f >= t && p ? <><GarisPusat f={f} x={p[0]} y={p[1]} kuat={0.8 * (1 - naik(f, t + 16, 14))} warna="#FFE27A" dalam={430} /><Hantam l={f - t} x={p[0]} y={p[1]} s={1.5} /></> : null}
       <Label y={1800} teks="1973: perusahaan berdiri" s={30} />
@@ -71,7 +71,7 @@ export const Tirto: React.FC<P> = ({ f, pr }) => {
   const t = kata("tirto", "Tirto"); return (
     <>
       <DiBalik pr={pr} a={[-1.7, -1.8, 0.98]} b={[1.7, -1.8, 0.98]} id="meja7"><Di pr={pr} di={[0.05, 0.1, 0]} tinggi={1.95} set="lama" bayang={0}><Siluet tanya={0} dasi /></Di></DiBalik>
-      <Di pr={pr} di={[-1.2, -2.2, 0]} tinggi={1.45} set="lama"><Tn f={f} p={{ mood: [[0, "senang"]], lihat: 0.7, lihatY: -0.3, kiri: [-215, 80], kanan: [240, -80] }} /></Di>
+      <Di pr={pr} di={[-0.92, -1.25, 0.98]} tinggi={0.85} set="lama"><Tn f={f} p={{ mood: [[0, "senang"]], lihat: 0.7, lihatY: -0.3, kiri: [-215, 80], kanan: [240, -80] }} /></Di>
       <Label y={1800} teks="Siluet umum, bukan potret asli" s={26} />
       {f >= t ? <Cap pr={pr} di={[0.75, 0.1, 2.05]} f={f} t={t + 4} teks="PENDIRI" warna="#FFD23F" s={1.05} /> : null}
     </>
@@ -86,7 +86,7 @@ export const Dirikan: React.FC<P> = ({ f, pr }) => {
         <g filter="url(#b-lama)"><path d="M-200 30Q-190 -160 -150 -330Q-60 -470 30 -400Q150 -430 160 -280Q210 -140 200 30Q90 70 0 40Q-90 70 -200 30Z" fill="#F4EBD6" /><path d="M-150 -330Q-120 -120 -140 40M30 -400Q-20 -200 10 40M160 -280Q100 -120 130 40" stroke="#CDBB97" strokeWidth={9} fill="none" /></g>
         <Tx y={-130} s={190} w="#E4572E" tepi={24}>?</Tx>
       </g> : null}
-      <Di pr={pr} di={[-1.05, -2.1, 0]} tinggi={1.5} set="lama"><Tn f={f} p={{ mood: [[0, "senang"], [a, "pikir"], [a + 34, "gembira"]], lihat: 0.7, kiri: [-215, 80], kanan: f > a + 30 ? [250, -60] : [220, 40], miring: f > a + 30 ? 5 : 0 }} /></Di>
+      <Di pr={pr} di={[-0.78, -1.25, 0.98]} tinggi={0.85} set="lama"><Tn f={f} p={{ mood: [[0, "senang"], [a, "pikir"], [a + 34, "gembira"]], lihat: 0.7, kiri: [-215, 80], kanan: f > a + 30 ? [250, -60] : [220, 40], miring: f > a + 30 ? 5 : 0 }} /></Di>
       <Label y={1800} teks="1973: perusahaan berdiri" s={30} />
     </>
   );
@@ -127,7 +127,7 @@ export const Sulit: React.FC<P> = ({ f, s, pr }) => {
     <g key={2}><circle r={86} fill="#FFD23F" stroke={K} strokeWidth={10} /><Tx y={32} s={92}>Rp</Tx></g>];
   return (
     <>
-      <Di pr={pr} di={[0, -0.6, ATAS]} tinggi={1.55} set="studio"><Tn f={f} p={{ mood: [[0, "pikir"], [n + 20, "senang"], [t[2] + 26, "datar"]], lihat: f < t[0] ? 0 : f < t[1] ? -0.7 : f < t[2] ? 0 : 0.7, lihatY: f > t[0] ? -0.7 : 0, kiri: f < t[0] ? [-215, 60] : [-240, -140], kanan: f < t[0] ? [130, -60] : [240, -140] }} /></Di>
+      <Di pr={pr} di={[0, -0.6, ATAS]} tinggi={1.55} set="studio2"><Tn f={f} p={{ mood: [[0, "pikir"], [n + 20, "senang"], [t[2] + 26, "datar"]], lihat: f < t[0] ? 0 : f < t[1] ? -0.7 : f < t[2] ? 0 : 0.7, lihatY: f > t[0] ? -0.7 : 0, kiri: f < t[0] ? [-215, 60] : [-240, -140], kanan: f < t[0] ? [130, -60] : [240, -140] }} /></Di>
       {isi.map((g, i) => { const q = pop(f, t[i], 12); const y = 800 + (jatuh ? Math.pow(Math.max(0, f - t[2] - 26 - i * 4), 2) * 2.4 : Math.sin(f * 0.12 + i * 2) * 14); return q > 0 && y < 2100 ? <g key={i} transform={`translate(${p[i]} ${y}) scale(${q * 1.12}) rotate(${jatuh ? (f - t[2] - 26) * (i - 1.4) * 5 : Math.sin(f * 0.09 + i) * 4})`}><circle r={136} fill="#fff" opacity={0.92} stroke={K} strokeWidth={11} />{g}<g transform="translate(-104 -112)"><circle r={36} fill="#E0342B" stroke={K} strokeWidth={8} /><Tx y={17} s={48} w="#fff">{i + 1}</Tx></g></g> : null; })}
       {!jatuh ? [0, 1].map((i) => { const q = naik(f, t[i + 1] - 8, 10); return q > 0 ? <path key={i} d={`M${p[i] + 142} 800h${q * 0 + 0.1}l0 0`} /> : null; }) : null}
       <KilatLayar l={f - s.f0} kuat={0.35} />
@@ -138,7 +138,7 @@ export const Sumber: React.FC<P> = ({ f, s, pr }) => (
   <>
     {Array.from({ length: 26 }, (_, i) => { const u = ((f * 0.03 + i * 0.37) % 1); const p = pr([((i * 0.73) % 2.4) - 1.2, 4.2, 6 * (1 - u * u)]); return p ? <ellipse key={i} cx={p[0]} cy={p[1]} rx={3.5} ry={20 + u * 30} fill="#fff" opacity={0.65} /> : null; })}
     {[-1, 0, 1].map((i) => { const p = pr([i * 1.1, 3.9, 0]); return p ? <Asap key={i} l={(f + i * 5) % 16} x={p[0]} y={p[1]} s={0.9} warna="#F4FCFF" teduh="#C9ECF8" /> : null; })}
-    <Di pr={pr} di={[-2.15, -1.7, 0.42]} tinggi={1.5} set="sumber"><Tn f={f} p={{ mood: [[0, "gembira"]], lihat: 0.6, lihatY: -0.4, kiri: [-215, 60], kanan: [240, -130] }} /></Di>
+    <Di pr={pr} di={[-1.45, -1.7, 0.42]} tinggi={1.4} set="sumber"><Tn f={f} p={{ mood: [[0, "gembira"]], lihat: 0.6, lihatY: -0.4, kiri: [-215, 60], kanan: [240, -130] }} /></Di>
     <Cap pr={pr} di={[1.5, 1, 3.2]} f={f} t={s.f0 + 12} teks="SUMBER AIR" warna="#8FDCFF" s={1.25} /><KilatLayar l={f - s.f0} kuat={0.5} />
   </>
 );
@@ -152,7 +152,7 @@ export const Proses: React.FC<P> = ({ f, s, pr }) => (
 );
 export const Kirim: React.FC<P> = ({ f, s, pr }) => (
   <>
-    <Di pr={pr} di={[0.85, -4.4, 0]} tinggi={1.6} set="gudang4"><g transform="translate(0 -150)"><g transform="translate(0 -120)"><Keringat f={f} x={0} y={-160} /></g></g><Tn f={f} p={{ mood: [[0, "cemas"]], lihat: -0.4, langkah: f * 0.4, kiri: [-120, -90], kanan: [120, -90], miring: Math.sin(f * 0.4) * 4 }} /><g transform="translate(0 -40)"><Gb n="galon" h={330} putar={0} /></g></Di>
+    <Di pr={pr} di={[0.62, -2.9, 0]} tinggi={1.6} set="gudang4"><g transform="translate(0 -150)"><g transform="translate(0 -120)"><Keringat f={f} x={0} y={-160} /></g></g><Tn f={f} p={{ mood: [[0, "cemas"]], lihat: -0.4, langkah: f * 0.4, kiri: [-120, -90], kanan: [120, -90], miring: Math.sin(f * 0.4) * 4 }} /><g transform="translate(0 -40)"><Gb n="galon" h={330} putar={0} /></g></Di>
     <Langkah i={0} f={f} t={kata("kirim", "kemasan")} teks="KEMASAN" /><Langkah i={1} f={f} t={kata("kirim", "transportasi")} teks="TRANSPORTASI" /><Langkah i={2} f={f} t={kata("kirim", "distribusi")} teks="DISTRIBUSI" /><KilatLayar l={f - s.f0} kuat={0.5} />
   </>
 );
@@ -215,10 +215,10 @@ export const Biasa: React.FC<P> = ({ f, pr }) => {
 };
 /* ---------- pelajaran ---------- */
 export const Ajar: React.FC<P> = ({ f, s, pr }) => {
-  const t = m("ajar"); const p = pr([0, 0.6, 2.35]); const q = pop(f, s.f0 + 4); return (
+  const t = m("ajar"); const p = pr([0.1, 0.6, 2.05]); const q = pop(f, s.f0 + 4); return (
     <>
       {p && q > 0 ? <g transform={`translate(${p[0]} ${p[1]}) scale(${q})`}><circle r={150} fill="#FFE27A" opacity={0.35 + 0.1 * Math.sin(f * 0.3)} /><path d="M-70 60Q-120 0 -96 -66Q-60 -140 0 -140Q60 -140 96 -66Q120 0 70 60Z" fill="#FFD23F" stroke={K} strokeWidth={12} /><path d="M-52 66H52V120Q0 150 -52 120Z" fill="#AEB6C2" stroke={K} strokeWidth={12} /><path d="M-52 92H52" stroke={K} strokeWidth={8} /><path d="M-30 50L-36 -20L0 14L36 -20L30 50" stroke={K} strokeWidth={8} fill="none" /></g> : null}
-      <Di pr={pr} di={[0, -2.35, 0]} tinggi={1.45} set="ruang"><Tn f={f} p={{ mood: [[0, "senang"], [t + 16, "gembira"]], lihat: 0, lihatY: f < t + 10 ? -0.8 : 0, kiri: [-225, 50], kanan: [150, -210], gepeng: getar(f, s.f0 + 8, 0.12) }} /></Di>
+      <Di pr={pr} di={[-0.1, -2.2, 0]} tinggi={1.2} set="ruang"><Tn f={f} p={{ mood: [[0, "senang"], [t + 16, "gembira"]], lihat: 0, lihatY: f < t + 10 ? -0.8 : 0, kiri: [-225, 50], kanan: [150, -210], gepeng: getar(f, s.f0 + 8, 0.12) }} /></Di>
       <KilatLayar l={f - s.f0} kuat={0.35} />
     </>
   );
@@ -231,15 +231,15 @@ export const Peluang: React.FC<P> = ({ f, s, pr }) => {
   const b = kata("peluang", "belum pernah"); return (
     <>
       {ANEH.map((g, i) => { const q = pop(f, m("peluang") + 10 + i * 13); const x = pop(f, b + 10 + i * 7, 8); return q > 0 ? <g key={i} transform={`translate(${[230, 540, 850][i]} ${[880, 780, 880][i] + Math.sin(f * 0.11 + i * 2) * 20}) scale(${q * 1.35}) rotate(${Math.sin(f * 0.08 + i) * 8})`}>{g}{x > 0 ? <g transform={`scale(${x})`}><path d="M-92 -92L92 92M92 -92L-92 92" stroke="#fff" strokeWidth={42} strokeLinecap="round" /><path d="M-92 -92L92 92M92 -92L-92 92" stroke="#E0202F" strokeWidth={26} strokeLinecap="round" /></g> : null}</g> : null; })}
-      <Di pr={pr} di={[0, -0.6, ATAS]} tinggi={1.6} set="studio"><Tn f={f} p={{ mood: [[0, "gembira"], [b, "datar"]], lihat: Math.sin(f * 0.09) * 0.7, lihatY: -0.8, kiri: f < b ? [-235, -150] : [-200, 100], kanan: f < b ? [235, -150] : [200, 100] }} /></Di><KilatLayar l={f - s.f0} kuat={0.35} />
+      <Di pr={pr} di={[0, -0.6, ATAS]} tinggi={1.6} set="studio2"><Tn f={f} p={{ mood: [[0, "gembira"], [b, "datar"]], lihat: Math.sin(f * 0.09) * 0.7, lihatY: -0.8, kiri: f < b ? [-235, -150] : [-200, 100], kanan: f < b ? [235, -150] : [200, 100] }} /></Di><KilatLayar l={f - s.f0} kuat={0.35} />
     </>
   );
 };
 export const Butuh: React.FC<P> = ({ f, s, pr }) => {
   const t = kata("butuh", "sudah"); const p = pr([0.16, -1.5, 0.75]); return (
     <>
-      {p ? <Sinar f={f} x={p[0]} y={p[1]} a="#FFE27A" b="#FFE27A00" n={18} op={0.4 * naik(f, t, 14)} laju={0.8} /> : null}
-      <Di pr={pr} di={[-0.36, -1.62, 0.545]} tinggi={0.95} set="ruang"><Tn f={f} p={{ mood: [[0, "senang"], [t, "gembira"]], lihat: 0.8, lihatY: 0.2, kiri: [-215, 80], kanan: [240, 0] }} /></Di>
+      {p ? <Sinar f={f} x={p[0]} y={p[1]} a="#FFE27A" b="#FFE27A00" n={18} op={0.2 * naik(f, t, 14)} laju={0.8} /> : null}
+      <Di pr={pr} di={[-0.27, -1.62, 0.545]} tinggi={0.72} set="ruang"><Tn f={f} p={{ mood: [[0, "senang"], [t, "gembira"]], lihat: 0.8, lihatY: 0.2, kiri: [-215, 80], kanan: [240, 0] }} /></Di>
       <Bd pr={pr} di={[0.16, -1.5, 0.545]} n="gelas" h={0.35} s={1 + getar(f, t, 0.14)} /><KilatLayar l={f - s.f0} kuat={0.3} />
     </>
   );

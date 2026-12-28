@@ -11,6 +11,7 @@ export const CAHAYA: Record<string, Cahaya> = {
   hujan: { rona: ".86 .03 .03 0 0  .02 .9 .05 0 0  .03 .06 1 0 .02  0 0 0 1 0", rim: "#D6E6FF", dari: -90, arah: [0, 9] },
   terik: { rona: "1.08 .04 0 0 .01  .03 .97 0 0 0  .02 .02 .88 0 0  0 0 0 1 0", rim: "#FFF0B8", dari: -60, arah: [-7, 8] },
   studio: { rona: ".96 .02 .03 0 0  .02 .98 .04 0 0  .03 .05 1.05 0 .02  0 0 0 1 0", rim: "#FFF6E0", dari: -60, arah: [-6, 9] },
+  studio2: { rona: ".96 .02 .03 0 0  .02 .98 .04 0 0  .03 .05 1.05 0 .02  0 0 0 1 0", rim: "#FFF6E0", dari: -60, arah: [-6, 9] },
   kota5: { rona: "1 .02 0 0 0  .02 .99 .02 0 0  .02 .03 .98 0 0  0 0 0 1 0", rim: "#FFF6DC", dari: -140, arah: [7, 8] },
   museum: { rona: ".98 .02 .02 0 0  .02 .92 .03 0 0  .03 .04 .98 0 .01  0 0 0 1 0", rim: "#FFE3A8", dari: -90, arah: [0, 9] },
   museum0: { rona: ".98 .02 .02 0 0  .02 .92 .03 0 0  .03 .04 .98 0 .01  0 0 0 1 0", rim: "#FFE3A8", dari: -90, arah: [0, 9] },

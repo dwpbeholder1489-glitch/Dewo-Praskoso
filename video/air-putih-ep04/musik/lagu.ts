@@ -9,7 +9,7 @@ const C = (voicing: string, bass: string): ComposedChord => ({ voicing, bass });
 const q8 = (a: string, b = a) => `${a}:.5 r:.5 ${b}:.5 r:.5 ${a}:.5 r:.5 ${b}:.5 r:.5`;
 /** 104 bpm: usil, gelas di meja lalu kios. */
 export const tetes = (): Material => ({
-  style: "playful", title: "Tetes", seed: 41, mood: "mischief", bpm: 104, key: "C", mode: "major", swing: 0.6, dyn: [0.52, 0.68], tail: 0.8, voices: { lead: "clarinet" }, levels: { lead: 2 },
+  style: "playful", title: "Tetes", seed: 41, mood: "mischief", bpm: 104, key: "C", mode: "major", swing: 0.6, dyn: [0.52, 0.68], tail: 0.8, voices: { lead: "pluck" }, levels: { lead: 2 },
   chords: { C6: C("[G3 A3 C4 E4]", q8("C3", "G2")), A7: C("[G3 C#4 E4]", q8("A2", "E2")), Dm: C("[A3 D4 F4]", q8("D3", "A2")), G7: C("[G3 B3 F4]", q8("G2", "D3")) },
   motifs: { tetes: "G5:.5 r:.5 C5:.5 r:.5 E5:.33 r:.17 G5:.5 r:1", tetes2: "A5:.5 r:.5 C#5:.5 r:.5 E5:.5 G5:.5 r:1", jalan: "F5:.5 D5:.5 A4:.5 D5:.5 F5:.5 E5:.5 D5:1", tanya: "B4:.5 D5:.5 F5:.5 r:.5 G#5:.5 r:1.5" },
   grooves: { main: { family: "skip", density: 0.45, variation: 0.35 }, ramai: { family: "bounce", density: 0.62, variation: 0.4, fill: true } },
@@ -95,7 +95,7 @@ export const terang = (): Material => ({
 });
 /** 90 bpm: hujan, bocor, lucu-sedih; birama 6 = jingle penutup. */
 export const gerimis = (): Material => ({
-  style: "playful", title: "Air hujan segar", seed: 233, mood: "mischief", bpm: 90, key: "C", mode: "major", swing: 0.6, dyn: [0.5, 0.66], tail: 1.6, voices: { lead: "clarinet" },
+  style: "playful", title: "Air hujan segar", seed: 233, mood: "mischief", bpm: 90, key: "C", mode: "major", swing: 0.6, dyn: [0.5, 0.66], tail: 1.6, voices: { lead: "pluck" },
   chords: { C6: C("[G3 A3 C4 E4]", q8("C3", "G2")), Fm: C("[Ab3 C4 F4]", q8("F2", "C3")), G7: C("[G3 B3 F4]", q8("G2", "D3")), Akhir: C("[G3 C4 E4 A4]", "C3:.5 r:.5 G2:.5 r:.5 C3:1 r:1") },
   motifs: { tetes: "G5:.5 r:.5 C5:.5 r:.5 E5:.5 r:1.5", turun: "Ab5:.5 G5:.5 F5:.5 Eb5:.5 C5:.5 r:1.5", tanya: "D5:.5 F5:.5 B4:.5 r:.5 G4:.5 r:1.5", lho: "C5:.5 E5:.5 G5:.5 r:.5 F#5:.25 G5:.75 C6:1" },
   grooves: { main: { family: "skip", density: 0.36, variation: 0.3 } },
