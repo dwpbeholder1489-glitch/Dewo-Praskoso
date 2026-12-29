@@ -23,7 +23,7 @@ def pohon_akhir(jarak):
 T1, T2 = pohon_akhir(False), pohon_akhir(True)
 # benda statis yang bening tidak ikut peta jarak; TAHAN = benda statis yang harus menutupi benda bergerak di lapisan "gerak"
 bening = [o for o in STATIS if o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith(("kaca", "api"))]
-TAHAN = {}.get(SET, ()); TANAH = {"ruang": .002, "kampung": .006, "pagar": .002}.get(SET)
+TAHAN = {}.get(SET, ()); TANAH = {"ruang": .002, "tembok": .002, "tembok2": .002, "halaman": .002, "halaman2": .031, "halaman3": .031, "kampung": .006, "buka": .006, "pagar": .002, "pagarb": .002, "atas": None, "studio": .002, "jalan": .031}.get(SET)
 os.makedirs(OUT, exist_ok=True); I = sc.render.image_settings
 SH = [s for s in json.load(open(JALUR)) if s["set"] == SET]; MODE = "diam" if TEPAT is not None else "gerak" if LAPIS else "kunci"
 if MODE == "diam": s = next(s for s in SH if s["f0"] <= TEPAT < s["f1"]); kerja = [(f"{OUT}/{TEPAT:05d}", s["semua"][TEPAT - s["f0"]])]; AKSI[s["nama"]](s)(TEPAT)

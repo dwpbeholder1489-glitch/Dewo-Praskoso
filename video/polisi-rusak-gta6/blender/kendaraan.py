@@ -44,9 +44,8 @@ def mobil(nama, cat, jenis="sedan", polisi=False):
         for y in (-.42, .42): balok(2.66, y, .26, .06, .07, .62, ge, .02)
         for z in (.34, .62, .82): o = balok(2.67, 0, z, .05, 1.0, .055, ge, .02)
         # rusak: kap terangkat miring, bemper lepas sebelah, asap lewat aksi
-        o = balok(1.72, 0, 1.0, 1.25, 1.5, .035, hi, .015); o.rotation_euler = (.05, -.17, .02); o = balok(2.6, .1, .2, .1, 1.75, .13, hi, .04); o.rotation_euler = (.13, 0, .05)
-    for o in k.objects:
-        if o.type == "MESH" and False: pass
+        if polisi != "baik":
+            o = balok(1.72, 0, 1.0, 1.25, 1.5, .035, hi, .015); o.rotation_euler = (.05, -.17, .02); o = balok(2.6, .1, .2, .1, 1.75, .13, hi, .04); o.rotation_euler = (.13, 0, .05)
     akar = bpy.data.objects.new("akar" + nama, None); k.objects.link(akar)
     for o in list(k.objects):
         if o != akar and o.parent is None: o.parent = akar
@@ -80,3 +79,19 @@ def menara_kaca(x, y, w, n, cat="#EAF3F6"):
     kc = licin("kacatinggi", "#4C9CC0", .05); pt_ = mat("lantaiapt", cat, .5, noda=.05); balok(x, y, 0, w * .86, w * .86, n * .42, kc, .05)
     for k in range(n): g = .1 * math.sin(k * .55 + x); balok(x + g, y, .4 + k * .42, w * (1.0 + .05 * math.cos(k * .4)), w * 1.02, .07, pt_, .03)
     balok(x, y, n * .42 + .3, w * .5, w * .5, .5, pt_, .05)
+WARNA_ = [("#F7A8B8", "#FF3E9A"), ("#9FE0D6", "#22E6D8"), ("#FFD58A", "#FF8A1E"), ("#B9C7F2", "#5A7BFF"), ("#FFC2A0", "#FF4A6A"), ("#C9EBC0", "#35F08A")]; NAMA_ = ["HOTEL", "OCEAN", "SUNSET", "PALMA", "FLAMINGO", "MARINA"]
+tb = [mat("tbk%d" % k, c, .75, noda=.2, skala=1.5) for k, c in enumerate(("#F6E3BC", "#BFDDE6", "#F2C6B4"))]; gt = mat("genteng", "#C24A2C", .65, noda=.35, skala=5, tonjol=.2)
+def genteng_(x, y, r, k, u=1.):
+    balok(x, y, 0, 3.4 * u, 3 * u, 1.9 * u, tb[k % 3], .03).rotation_euler.z = r
+    for s in (-1, 1): o = balok(x - s * math.sin(r) * 1.0 * u, y + s * math.cos(r) * .95 * u, 2.2 * u, 4.0 * u, 2.3 * u, .14, gt, .04); o.rotation_euler = (-s * .6, 0, r)
+    for a in (-.9, .9): balok(x + a * u, y - 1.52 * u, .6 * u, .7 * u, .06, .8 * u, mat("jdk", "#5B7FA0", .2), .01)
+def papan_nama(teks, x, y, z, w, h, dasar, huruf, ukuran, tiang=True):
+    """papan bertiang menghadap kamera (-y)"""
+    balok(x, y, z, w, .1, h, mat("pp" + dasar, dasar, .4, noda=.1), .04); balok(x, y + .01, z - .05, w + .1, .08, h + .1, mat("pptepi", "#FFF9EF", .5), .05); tulis(teks, x, y - .06, z + h / 2, ukuran, mat("hp" + huruf, huruf, .4), (math.pi / 2, 0, 0), .012)
+    if tiang: [balok(x + s * w * .36, y + .06, 0, .09, .09, z, mat("tiangp", "#C9CDD4", .3, .7), .02) for s in (-1, 1)]
+def daun_gerbang(nama, s):
+    """satu daun gerbang papan, engsel di 0,0"""
+    k = kumpul(nama); kd = [mat("kardus%d" % i, c, .85, noda=.4, skala=2, tonjol=.15) for i, c in enumerate(("#C99A62", "#B98850", "#D8AD76"))]
+    for i in range(5): balok(-s * (.34 + i * .68), 0, .1, .655, .16, 4.3 + .1 * math.sin(i * 3), kd[i % 3], .015)
+    for z in (.9, 3.5): balok(-s * 1.7, -.12, z, 3.4, .1, .3, kd[1], .01)
+    o = balok(-s * 1.7, -.14, 2.1, 3.9, .08, .28, kd[1], .01); o.rotation_euler.y = s * .65; selesai(k); return k
