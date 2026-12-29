@@ -31,7 +31,7 @@ export const EFEK: Efek[] = [
   e(s("sisa") + 22, "tap", "thump", 1, "mesin"), ...[0, 1, 2, 3, 4].map((i) => e(s("sisa") + 38 + i * 9, "brick", "clack", -2 + i * 0.6, `suku cadang ${i + 1}`)), ...[0, 1, 2, 3, 4, 5].map((i) => e(k("sisa", 7) + i * 7, "tick", "ui", i * 0.5, `minggu ${i + 1}`)),
   e(k("tutup", -2) + 6, "brick", "clack", 5, "papan TUTUP jatuh"),
   w(s("berhasil") + 2, "roket melesat ke orbit", "deep", 4), e(k("nasa", 1) + 8, "chime", "sparkle", 3, "berhasil"),
-  e(koin, "pop", "pop", 1, "papan kontrak"), ...[0, 1, 2, 3, 4].map((i) => e(koin + 26 + i * 8, "chime", "glint", -1 + i * 0.5, `koin jatuh ${i + 1}`)),
+  ...[0, 1, 2].map((i) => e(m("nasa") + 45 + i * 16, "tick", "ui", i * 0.5, `bulan ${i + 1}`)), e(koin, "pop", "pop", 1, "papan kontrak"), ...[0, 1, 2, 3, 4].map((i) => e(koin + 26 + i * 8, "chime", "glint", -1 + i * 0.5, `koin jatuh ${i + 1}`)),
   ...[10, 30].map((d, i) => e(k("julukan", 1) + d, "brick", "clack", 2 + i, "lengan menjepit")), e(p("julukan", 1) + 8, "pop", "pop", 2, "cap CHOPSTICKS"),
   w(s("tangkap"), "turun dari langit", "deep", 1), e(tangkap2 - 9, "swish", "in", 1, "lengan menutup"), e(tangkap2 + 1, "impact", "boom", 7, "tangkapan sungguhan"),
   e(k("akhir", 3) + 14, "ink", "plip", 2, "daun baru tumbuh"), e(k("akhir", -3) + 4, "chime", "bell", 0, "titik Mars"),

@@ -130,14 +130,14 @@ def sisa(s):
     return g
 @aksi
 def bocor(s):
-    T = Tabung(.36, POT); G = Tabung(.36, POTG); fb = kata("bocor", 5); ft = kata("bocor", -1); jl = Asap(46, "#4A4048", "hitam", 4); jp_ = Asap(26, "#FFFFFF", "uap", 6); bb = Butir(90, licin("bensin", "#E9B04A", .1, .2)); u = jatuhan(90, 7)
+    T = Tabung(.36, POT); G = Tabung(.36, POTG); fb = kata("bocor", 5); ft = kata("bocor", -1); jl = Asap(40, "#6A5F66", "hitam", 4); jp_ = Asap(26, "#FFFFFF", "uap", 6); bb = Butir(90, licin("bensin", "#E9B04A", .1, .2)); u = jatuhan(90, 7)
     pa = isi(APIK, simpul(), 0, 0, 0, .5); pb = isi(APIK, simpul(), 0, 0, 0, .34); li = lampu("POINT", 0, -1, 2, 0, "#FF7A2A", .3)
     def g(f):
         k = jp(f, fb, ft); w = .05 + .09 * k; x = .16 * math.sin(f * .16) + .05 * k * math.sin(f * 1.7); z = .35 + .3 * math.sin(f * .1) + 1.4 * (1 - lps(f, s["f0"], s["f0"] + 22)) * -1; r = .1 + w * math.sin(f * .21); gos = f >= ft + 6
         for o, y in ((T, gos), (G, not gos)): o.atur(x, 0, z if not y else -500, r, f * .012, None, 1.1, f)
         A = lambda h, d=0: (x + math.sin(r) * h * .36 + d, -.36, z + math.cos(r) * h * .36); S1, S2 = A(6.4, .28), A(10.5, -.2); kb = lps(f, ft, ft + 10); pa.location = S1; pa.rotation_euler = (.5, -1.15, 0); pa.scale = (.6 * kb + .001, .6 * kb + .001, (.55 + .1 * math.sin(f * 2.1)) * kb + .001); pb.location = S2; pb.rotation_euler = (.4, .95, 0); pb.scale = (.42 * kb + .001,) * 2 + ((.4 + .08 * math.sin(f * 2.7)) * kb + .001,); hilang(pa, kb <= 0); hilang(pb, kb <= 0); li.data.energy = 260 * kb * (1 + .2 * math.sin(f * 2)); li.location = (S1[0], -1.4, S1[2])
         t = (u[:, 0] + f / 30 * 1.7) % 1; bb.atur(np.stack([S1[0] + t * (.9 + u[:, 1]) * .9, -.36 - t * u[:, 2] * .8, S1[2] + .3 * t - 3.2 * t * t], 1), (.018 + .04 * u[:, 3]) * (u[:, 4] < jp(f, fb, fb + 8)))
-        jl.atur(lambda i, v: (lambda t: (S1[0] + .3 + t * 1.6 + v[1] * .4 * t, .2 + v[2] * .6, S1[2] - 5.4 * t, (.16 + .55 * t) * (1 - t * .3)) if f > ft + t * 24 else None)(((v[0] + f / 30 * .8) % 1)))
+        jl.atur(lambda i, v: (lambda t: (S1[0] + .3 + t * (1.2 + 1.8 * v[1]) + .25 * math.sin(t * 7 + v[3] * 6), .3 + v[2] * 1.4 * t, S1[2] - (4.2 + 1.8 * v[4]) * t, (.12 + .95 * t) * (.45 + .75 * v[5]) * (1 - hl(t, .7, 1))) if f > ft + t * 24 else None)(((v[0] + f / 30 * .8) % 1)))
         jp_.atur(lambda i, v: (lambda t: (x - math.sin(r) * .4 + (v[1] - .5) * 1.2 * t, .3 + v[2] * .4, z - 1.3 - 4.5 * t, .15 + .8 * t))(((v[0] + f / 30 * .9) % 1)))
     return g
 CELENGAN = kumpul("celengan"); pk = licin("merahjambu", "#F58FB0", .35, .2); kpk = bola(0, 0, .42, .38, pk, 40); kpk.scale = (1.22, .95, 1)
@@ -267,8 +267,9 @@ def sendiri(s): n = s["f0"]; return rakit(s, (n + 14, n + 34, n + 54), .25)
 def mur(s):
     R_ = bpy.data.materials.new("karat"); R_.use_nodes = True; t = R_.node_tree; N, L = t.nodes, t.links; b = N["Principled BSDF"]; c = N.new("ShaderNodeTexCoord"); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 3.2; n.inputs["Detail"].default_value = 9; r = N.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].position = .35; r.color_ramp.elements[0].color = hexa("#5E2410"); r.color_ramp.elements[1].position = .66; r.color_ramp.elements[1].color = hexa("#D8702C"); L.new(c.outputs["Object"], n.inputs[0]); L.new(n.outputs[0], r.inputs[0]); L.new(r.outputs[0], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = .85; u_ = N.new("ShaderNodeBump"); u_.inputs["Strength"].default_value = .7; u_.inputs["Distance"].default_value = .06; L.new(n.outputs[0], u_.inputs["Height"]); L.new(u_.outputs[0], b.inputs["Normal"])
     M = simpul(); o = putar(0, 0, -.52, [(.95, 0), (1.12, .1), (1.12, .94), (.95, 1.04), (.6, 1.04)], R_, 6); o.data.polygons.foreach_set("use_smooth", [False] * len(o.data.polygons)); o.parent = M; q = o.modifiers.new("b", "BEVEL"); q.width = .035; q.segments = 3
-    rt = [[batang([((x + i * dx, -1.115 + .0 * i, .46 - i * .155), (x + (i + 1) * dx * (-1) ** i, -1.115, .46 - (i + 1) * .155))], .02 + .006 * (i % 2), licin("mata", "#1A0E0A", .9)) for i in range(6)] for x, dx in ((.0, .05),)]; MR = simpul(M); [(setattr(z, "parent", MR), setattr(z, "location", z.location + Vector((0, .115, 0)))) for v in rt for z in v]
-    te = Butir(150, licin("bensin", "#F0B040", .08, .2, .3), 3); u = jatuhan(150, 3); f1, f2 = pot_("mur", 1), kata("mur", -3); APM = kumpul("apimakro"); [nyala_api(x, y, 0, .3, 3.2 + .5 * i, "#FF8A1E", "#FFD36A", 1.1) for i, (x, y) in enumerate(((0, -.1), (-.42, .15), (.42, .15)))]; selesai(APM); AP = isi(APM, simpul(), 0, -1.2, .3, 1.); li = lampu("POINT", .4, -2.4, -.6, 0, "#FF7A2A", .4); A = Asap(30, "#4A4048", "hitam", 4); f3 = kata("mur", -1) + 4
+    q_ = [(-.05, .5), (.1, .34), (-.09, .2), (.12, .03), (-.03, -.12), (.13, -.27), (.04, -.44)]; ht = licin("retakmur", "#120805", 1.); rt = [[batang([((a[0], -1.1, a[1]), (b[0], -1.1, b[1]))], .026 + .008 * (i % 2), ht) for i, (a, b) in enumerate(zip(q_, q_[1:]))]]
+    MR = simpul(M); [(setattr(z, "parent", MR), setattr(z, "location", z.location + Vector((0, .115, 0)))) for v in rt for z in v]
+    te = Butir(150, licin("bensin", "#F0B040", .08, .2, .3), 3); u = jatuhan(150, 3); f1, f2 = pot_("mur", 1), kata("mur", -3); APM = kumpul("apimakro"); [nyala_api(x, y, 0, r, p, "#FF6200", "#FFB02A", .8) for x, y, r, p in ((0, -.15, .26, 3.6), (-.36, 0, .22, 2.6), (.36, 0, .22, 2.9), (-.62, .2, .16, 1.7), (.62, .2, .16, 1.9))]; selesai(APM); AP = isi(APM, simpul(), 0, -1.2, .3, 1.); li = lampu("POINT", .4, -2.4, -.6, 0, "#FF7A2A", .4); A = Asap(30, "#4A4048", "hitam", 4); f3 = kata("mur", -1) + 4
     def g(f):
         q = lps(f, f2, f2 + 14); M.rotation_euler.z = gtr(f, f1, .05, 1.2, .08); M.location.x = gtr(f, f2, .03, 1.5, .1)
         for v in rt:
