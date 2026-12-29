@@ -1,7 +1,7 @@
 """Frame di antara gambar kunci: tiap piksel dipindah menurut jaraknya ke posisi kamera baru, dua kunci terdekat dipadukan.
 python antara.py <jalur.json> <folder kunci> <folder keluar> [nama shot]"""
 import os, sys, json, OpenEXR, numpy as np, cv2, numba as nb
-J, KD, OUT = sys.argv[1:4]; PILIH = sys.argv[4] if len(sys.argv) > 4 else ""; W, H = 1080, 1920; os.makedirs(OUT, exist_ok=True)
+J, KD, OUT = sys.argv[1:4]; PILIH = sys.argv[4] if len(sys.argv) > 4 else ""; W = int(os.environ.get("LEBAR", 1080)); H = W * 16 // 9; os.makedirs(OUT, exist_ok=True)
 def matriks(k):
     p, t = np.array(k["p"], float), np.array(k["t"], float); d = t - p; d /= np.linalg.norm(d); r = np.cross(d, [0, 0, 1]); r /= np.linalg.norm(r); return p, np.stack([r, np.cross(r, d), d]), k["lens"] / 36 * H
 @nb.njit(parallel=False, fastmath=True, cache=True)

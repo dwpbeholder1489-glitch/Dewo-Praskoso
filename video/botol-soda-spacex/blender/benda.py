@@ -42,7 +42,7 @@ def kepul(x, y, z, r, m, benih=0, gepeng=.85, rinci=5):
         n = v.co.normalized(); g = Vector((benih * 7.1, benih * 3.3, 0)); q = sum(abs(noise.noise(n * k + g)) * a for k, a in ((1.6, .55), (3.4, .3), (7., .13)))
         v.co = n * r * (.72 + q * 1.25)
     o.scale.z = gepeng; o.data.materials.append(m); o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); return o
-def api(x, y, z, r, pjg, luar="#FF6A12", inti="#FFE9A8", kuat=9):
+def nyala_api(x, y, z, r, pjg, luar="#FF6A12", inti="#FFE9A8", kuat=9):
     """semburan ke bawah: selubung jingga yang memudar di tepi + inti terang"""
     for n, c, k, R, P in (("api_l" + luar, luar, kuat, r, pjg), ("api_i" + inti, inti, kuat * 3, r * .55, pjg * .62)):
         if n not in _m:
@@ -119,3 +119,18 @@ for i in range(7): a = i / 6 * 6.283; x, y = (0, 0) if i == 6 else (.62 * math.c
 for i in range(4):  # sirip kisi di atas
     a = i / 4 * 6.283 + .5; c, s = math.cos(a), math.sin(a); P_ = lambda u, h: (c * (1 + u) - s * 0, s * (1 + u), 12.95 + h); batang([(P_(.04, 0), P_(.95, 0)), (P_(.04, .5), P_(.95, .5)), (P_(.95, 0), P_(.95, .5))] + [(P_(.04 + k * .152, 0), P_(.04 + (k + 1) * .152, .5)) for k in range(6)] + [(P_(.04 + k * .152, .5), P_(.04 + (k + 1) * .152, 0)) for k in range(6)], .025, bj)
 selesai(TABUNG)
+# bagian terpisah: mesin (bawah) dan badan, untuk adegan merakit
+MESIN, BADAN = bpy.data.collections.new("mesin"), bpy.data.collections.new("badan")
+for k in (MESIN, BADAN): sc.collection.children.link(k); sc.view_layers[0].layer_collection.children[k.name].exclude = True
+for o in TABUNG.objects: (MESIN if o.location.z + max(v[2] for v in o.bound_box) < 1.8 else BADAN).objects.link(o)
+KAKI = kumpul("kaki")  # engsel di 0, menjulur ke +z; diputar ke luar saat terbuka
+batang([((0, -.32, 0), (0, -.09, 3.7)), ((0, .32, 0), (0, .09, 3.7)), ((0, -.32, 0), (0, .32, 0)), ((0, -.25, 1.2), (0, .25, 1.2)), ((0, -.18, 2.3), (0, .18, 2.3))], .085, gl); mesh("sayap", [(.03, -.3, 0), (.03, .3, 0), (.03, .09, 3.6), (.03, -.09, 3.6)], [(0, 1, 2, 3)], pt).modifiers.new("t", "SOLIDIFY").thickness = .06
+balok(0, 0, 3.6, .22, .6, .3, jg, .05); selesai(KAKI)
+APIK = kumpul("apik")
+for i in range(7): a = i / 6 * 6.283; x, y = (0, 0) if i == 6 else (.62 * math.cos(a), .62 * math.sin(a)); nyala_api(x, y, .08, .36, 3.1 if i < 6 else 4.2)
+selesai(APIK)
+def kumpul_kepul(n, m, kali):
+    out = []
+    for i in range(kali):
+        k = kumpul(f"{n}{i}"); o = kepul(0, 0, 0, 1, m, i * 3 + 1, .85, 4); [c.objects.unlink(o) for c in list(o.users_collection)]; k.objects.link(o); selesai(k); out.append(k)
+    return out

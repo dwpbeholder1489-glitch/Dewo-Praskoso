@@ -10,6 +10,6 @@ muat("Jakarta", "600", "plus-jakarta-sans-latin-600-normal");
 muat("Playfair", "600", "playfair-display-latin-600-italic", "italic");
 export const Root: React.FC = () => (
   <>
-    <Composition id="Film" component={Film} defaultProps={{ teks: true }} fps={FPS} durationInFrames={DURASI} width={1080} height={1920} />
+    <Composition id="Film" component={Film} defaultProps={{ teks: true, suara: true, gerak: true }} fps={FPS} durationInFrames={DURASI} width={1080} height={1920} />
   </>
 );

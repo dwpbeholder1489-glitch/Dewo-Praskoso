@@ -15,13 +15,13 @@ const bagi = (k: Kata[], maks: number): Kata[][] => {
   k.forEach((x, i) => { n += x.t.length + 1; const d = Math.abs(n - total / 2); if (i < k.length - 1 && d < beda) { beda = d; pilih = i + 1; } });
   return [k.slice(0, pilih), k.slice(pilih)];
 };
+/** kalimat yang kata kuncinya cukup satu baris */
+const SATU = new Set(["uang", "gedung", "nasa", "akhir", "nyala", "berat"]);
 const susun = (b: (typeof BARIS)[number]): Layar[] => {
-  const bicara = Math.max(8, b.akhir - b.mulai - 13);
-  const total = b.teks.replace(/\*/g, "").length;
   let n = 0;
   const bagian: Potong[] = b.teks.split("*").map((s, i) => ({ kunci: i % 2 === 1, s })).filter((x) => x.s.trim()).map(({ kunci, s }) => {
-    const kata = s.trim().split(/\s+/).map((t) => { const f = Math.round(b.mulai + (n / total) * bicara); n += t.length + 1; return { t, f }; });
-    return { kunci, baris: kunci ? bagi(kata, 12) : [kata] };
+    const kata = s.trim().split(/\s+/).map((t) => { return { t, f: b.kata[n++] }; });
+    return { kunci, baris: kunci ? bagi(kata, SATU.has(b.id) ? 20 : 12) : [kata] };
   });
   const layar: Potong[][] = [[]];
   bagian.forEach((x, i) => {
@@ -35,7 +35,7 @@ const SEMUA = BARIS.map((b) => ({ b, l: susun(b) }));
 
 export const Judul: React.FC<{ warna: string; ukuran: number; keras?: boolean; children: React.ReactNode }> = ({ warna, ukuran, keras, children }) => {
   const u = Math.max(3, ukuran * 0.035);
-  const gaya: React.CSSProperties = keras ? { fontFamily: "Jakarta", fontWeight: 800, textTransform: "uppercase", letterSpacing: "-.055em" } : { fontFamily: "Playfair", fontStyle: "italic", fontWeight: 600, letterSpacing: "-.01em" };
+  const gaya: React.CSSProperties = keras ? { fontFamily: "Jakarta", fontWeight: 800, letterSpacing: "-.055em" } : { fontFamily: "Playfair", fontStyle: "italic", fontWeight: 600, letterSpacing: "-.01em" };
   return (
     <div style={{ position: "relative", whiteSpace: "nowrap", fontSize: ukuran, lineHeight: keras ? 1.02 : 1.14, ...gaya }}>
       <div style={{ color: TINTA, WebkitTextStroke: `${ukuran * 0.15}px ${TINTA}`, strokeLinejoin: "round", textShadow: [1, 2, 3].map((i) => `${i * u * 0.75}px ${i * u}px 0 ${TINTA}`).join(",") }}>{children}</div>
@@ -75,7 +75,7 @@ export const Teks: React.FC<{ f: number; gaya: Record<string, Gaya> }> = ({ f, g
                     const s = c === "jatuh" ? kf(h, [[0, 2.6], [5, 0.9], [8, 1.07], [12, 1]]) : c === "mantul" ? kf(h, [[0, 0.2], [6, 1.2], [10, 0.95], [14, 1]]) : 1;
                     const geser = c === "kiri" ? kf(h, [[0, -900], [7, 36], [11, 0]], lepas) : c === "kanan" ? kf(h, [[0, 900], [7, -36], [11, 0]], lepas) : 0;
                     const goy = Math.sin(f * 0.13 + n * 1.3) * (h > 12 ? 1.1 : 0);
-                    return <span key={n} style={{ display: "inline-block", whiteSpace: "pre", marginRight: g.keras && n < r.length - 1 ? "0.13em" : 0, opacity: naik(h, 0, 3), transform: `translateX(${geser}px) translateY(${h > 12 ? Math.sin(f * 0.17 + n) * 4 : 0}px) rotate(${goy + (c === "mantul" ? (1 - naik(h, 0, 9)) * 16 : 0)}deg) skewX(${geser * -0.04}deg) scale(${s})` }}>{x.t + (n < r.length - 1 ? " " : "")}</span>;
+                    return <span key={n} style={{ display: "inline-block", whiteSpace: "pre", marginRight: n < r.length - 1 ? (g.keras ? "0.13em" : "0.09em") : 0, opacity: naik(h, 0, 3), transform: `translateX(${geser}px) translateY(${h > 12 ? Math.sin(f * 0.17 + n) * 4 : 0}px) rotate(${goy + (c === "mantul" ? (1 - naik(h, 0, 9)) * 16 : 0)}deg) skewX(${geser * -0.04}deg) scale(${s})` }}>{x.t + (n < r.length - 1 ? " " : "")}</span>;
                   })}
                 </Judul>
               ));

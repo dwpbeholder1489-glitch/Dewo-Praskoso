@@ -29,18 +29,4 @@ def pohon(x, y, s, w):
 pohon(3.9, 8.6, 1.25, "#4FA83E"); pohon(6.6, 14, 1.7, "#3B8F3C"); pohon(-9.5, 17, 2., "#3B8F3C"); pohon(1.2, 20, 1.7, "#5CAF48")
 for x, y, s in ((-7.4, 4.6, .7), (3.1, 4.75, .55), (4.4, 4.6, .8), (-2.2, 4.85, .45)): kepul(x, y, .3 * s, s, licin("semak", "#3F9A3A"), x, .8)
 for i in range(6): kepul(-14 + i * 6.5 + random.uniform(-2, 2), 70, 24 + random.uniform(-6, 9), random.uniform(4, 7), licin("awan", "#FFFFFF", .9, .4), i + 40, .5)
-# botol + pot terbang
-X, Y, Z, T = .3, -.9, 1.62, .15
-R = pasang(ROKET, X, Y, Z, 1.12, (0, T, -.25)); random.seed(21)
-bs = licin("busa", "#FFE2B8", .25, .5); bs2 = licin("busa2", "#FF9A3C", .15, .35)
-def sembur(n, lebar0, lebar1, r0, r1):
-    q = []
-    for _ in range(n):
-        t_ = random.random() ** .8; a = random.uniform(0, 6.283); g = (lebar0 + (lebar1 - lebar0) * t_ ** 1.4) * random.random() ** .55; q.append((X - math.sin(T) * t_ * Z * .9 + math.cos(a) * g, Y + math.sin(a) * g, Z * (1 - t_) + .03, random.uniform(r0, r1) * (.55 + .9 * t_)))
-    return q
-butiran(sembur(1500, .04, .24, .022, .062), bs); butiran(sembur(700, .05, .30, .016, .05), bs2); butiran(sembur(260, .1, .75, .008, .024), bs)
-cx = X - math.sin(T) * Z * .9
-for m, n in ((bs, 1300), (bs2, 480)): butiran([(cx + math.cos(a) * g, Y + math.sin(a) * g, .03 + max(0, .42 - g * .36) * random.random(), random.uniform(.03, .095) * (1.25 - g * .5)) for a, g in ((random.uniform(0, 6.283), 1.15 * random.random() ** .7) for _ in range(n))], m)
-butiran([(cx + math.cos(a) * (.5 + 1.5 * h), Y + math.sin(a) * (.5 + 1.5 * h), .1 + 2.6 * h * (1 - h) * k, random.uniform(.012, .04)) for a, h, k in ((random.uniform(0, 6.283), random.random(), random.uniform(.2, .9)) for _ in range(170))], bs2)
-butiran([(X + random.gauss(0, .3), Y + random.gauss(0, .2), Z + random.uniform(.9, 1.7), random.uniform(.008, .022)) for _ in range(40)], tn, 1)
 lampu("SUN", 0, 0, 10, 4.2, "#FFE6BE", .02, (.75, .25, .7)); lampu("AREA", -3.5, -5.5, 3.2, 130, "#FFF0DA", 3, (1.15, 0, -.6))

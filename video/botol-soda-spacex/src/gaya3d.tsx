@@ -5,8 +5,12 @@ export type Pr = ReturnType<typeof proyeksi>;
 export const pakai = (s: Shot, f: number) => proyeksi(s, f);
 type Cahaya = { rona: string; rim: string; dari: number; arah: [number, number]; gelap?: number };
 /** cahaya tiap set: rona warna, sisi terang, arah datang */
+const terang = { rona: "1.04 .02 0 0 0  .02 .98 .01 0 0  .02 .03 .92 0 0  0 0 0 1 0", rim: "#FFF3CF", dari: -130, arah: [7, 8] as [number, number] };
 export const CAHAYA: Record<string, Cahaya> = {
-  halaman: { rona: "1.04 .02 0 0 0  .02 .98 .01 0 0  .02 .03 .92 0 0  0 0 0 1 0", rim: "#FFF3CF", dari: -130, arah: [7, 8] },
+  halaman: terang, landas: terang, kota: terang, laut: { ...terang, rona: "1 .02 0 0 0  .02 .98 .03 0 0  .02 .05 .98 0 0  0 0 0 1 0" },
+  salju: { rona: ".95 .02 .03 0 .01  .02 .95 .05 0 0  .04 .06 1.02 0 .03  0 0 0 1 0", rim: "#EAF2FF", dari: -120, arah: [6, 8] },
+  bengkel: { rona: "1.04 .04 0 0 0  .03 .86 0 0 0  .02 .03 .74 0 0  0 0 0 1 0", rim: "#FFD79A", dari: -90, arah: [0, 10] },
+  mars: { rona: "1.05 .04 0 0 .01  .04 .84 0 0 0  .03 .03 .78 0 0  0 0 0 1 0", rim: "#FFD9A8", dari: -150, arah: [8, 7] },
   menara: { rona: "1.02 .04 .02 0 0  .03 .8 .03 0 0  .04 .05 .82 0 .02  0 0 0 1 0", rim: "#FFC07A", dari: -80, arah: [3, 10] },
 };
 /** Bahan tanah liat + badan membulat + sapuan cahaya set. */
