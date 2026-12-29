@@ -7,7 +7,7 @@ Video cerita vertikal 1080×1920, 30 fps, ±1 menit 47 detik: 12 langkah cerita,
 - [x] Fakta dicek: kontrak NASA 1,6 miliar dolar, mur berkarat, rakitan sekitar enam minggu
 - [x] Narasi: suara CapCut pilihan pemilik (`public/audio/narasi-asli.m4a`), kecepatan asli. Saat posting wajib label "Konten yang dihasilkan AI"
 - [x] 28 shot, akting tokoh, efek suara
-- [ ] Render final
+- [x] Render final 1080×1920, 106,8 detik, −14,1 LUFS, tanpa gambar macet. Belum didengar Claude; dinilai pemilik
 - [ ] Musik (belum diminta)
 
 ## Cara kerja
