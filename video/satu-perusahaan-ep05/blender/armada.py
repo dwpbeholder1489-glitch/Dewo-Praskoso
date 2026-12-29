@@ -7,7 +7,7 @@ H = os.path.dirname(os.path.abspath(__file__)); __file__ = H + "/dasar.py"
 for q in ("dasar", "motor", "pengendara"): exec(open(f"{H}/{q}.py").read())
 sc.view_layers[0].layer_collection.children["toko"].exclude = True
 SH = next(s for s in json.load(open(JALUR)) if s["nama"] == NAMA); F0, F1 = SH["f0"], SH["f1"]; FA, FB = (int(AR[6]), int(AR[7])) if len(AR) > 7 else (F0, F1)
-src = open(f"{H}/set_{SH['set']}.py").read(); lama = set(bpy.data.objects)  # hanya langit & lampu set yang dipakai
+src = open(f"{H}/set_{SH['set'].replace('gangk', 'gang')}.py").read(); lama = set(bpy.data.objects)  # hanya langit & lampu set yang dipakai
 for b in src.split("\n"):
     if b.startswith("MIST"): exec(b)
 for b in src.replace("; ", "\n").split("\n"):
