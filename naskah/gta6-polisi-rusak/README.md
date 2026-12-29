@@ -9,7 +9,7 @@ Konsep disetujui pemilik 29 Des 2026. Format sama dengan `video/botol-soda-space
 - Polisi menabrak karena kesalahan program, dan game pertama hampir dibatalkan: ingatan Gary Penn, lewat [PC Gamer](https://www.pcgamer.com/the-original-grand-theft-auto-was-almost-axed-saved-by-psycho-police-car-bug/). Kodenya belum pernah dipublikasikan.
 - Tidak ada yang mau jadi polisi: David Jones, lewat [GamesRadar](https://www.gamesradar.com/making-of-grand-theft-auto)
 - Penjualan ritel hari pertama 3,79 miliar dolar: perkiraan perusahaan, [dokumen 8-K](https://www.sec.gov/Archives/edgar/data/0000946581/000162828026075217/exhibit9918k.htm). Layar wajib menulis "perkiraan perusahaan".
-- GTA 5 rilis September 2013 (belum dicek ulang ke sumber), GTA 6 rilis 19 November 2026.
+- GTA 5 rilis 17 September 2013 ([Aftermath](https://aftermath.site/grand-theft-auto-v-was-released-on-september-17-2013/)), GTA 6 rilis 19 November 2026.
 - Langkah 1 sampai 9 karangan: tulis "Cerita disederhanakan" di layar.
 
 ## Batas aman
