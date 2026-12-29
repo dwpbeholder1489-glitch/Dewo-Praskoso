@@ -1,0 +1,14 @@
+public/sfx/
+public/musik/*.wav
+node_modules
+out/
+public/plat/
+__pycache__/
+public/latar/
+public/audio/narasi.wav
+public/audio/*.wav
+public/audio/campuran.m4a
+public/audio/tanpa-musik.m4a
+public/gerak/
+public/latar
+public/gerak
