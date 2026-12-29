@@ -5,10 +5,12 @@ Video cerita vertikal 1080×1920, 30 fps: 12 langkah cerita, lalu fun fact. Nama
 ## Status
 - [x] Naskah disetujui pemilik, narasi suara CapCut (`public/audio/narasi-asli.m4a`), waktu dikunci di `src/naskah.ts`. Saat posting wajib label "Konten yang dihasilkan AI"
 - [x] Gambar pratinjau baris 1, 8, dan 10
-- [ ] Pemilik menyetujui gaya gambar dan tokoh mobil polisi
-- [ ] Adegan lain, efek suara, render final
+- [x] Pemilik menyetujui gaya (mobil patroli dan kota gaya Miami) dan draf penuh 94 detik
+- [x] 22 adegan (`src/jalur.ts`, `src/adegan.tsx`, `blender/aksi.py`) dan 108 efek suara (`src/efek.ts`)
+- [ ] Render final 1080×1920 (`alat/render3d.sh`, `alat/antara.py`, `alat/draf.sh`)
+- [ ] Musik: belum diminta
 
-Mesin dan cara render sama dengan `video/botol-soda-spacex` (lihat README di sana). Set: `ruang`, `kampung`, `pagar`. `musik/` masih salinan dan menunggu `src/efek.ts` untuk video ini.
+Mesin dan cara render sama dengan `video/botol-soda-spacex` (lihat README di sana). Set ada di `blender/set_*.py`; mobil, hotel, palem, dan gerbang di `blender/kendaraan.py`. Suara dibuat dengan `musik/buat.sh`.
 
 ## Aset & merek
 Semua gambar dibuat dari kode. Tanpa logo, tokoh, peta, musik, atau cuplikan game. Tanpa senjata dan darah. Tulisan "Tidak berafiliasi dengan Rockstar Games" tampil sejak langkah 11.
