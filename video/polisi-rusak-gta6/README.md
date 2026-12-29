@@ -7,7 +7,7 @@ Video cerita vertikal 1080×1920, 30 fps: 12 langkah cerita, lalu fun fact. Nama
 - [x] Gambar pratinjau baris 1, 8, dan 10
 - [x] Pemilik menyetujui gaya (mobil patroli dan kota gaya Miami) dan draf penuh 94 detik
 - [x] 22 adegan (`src/jalur.ts`, `src/adegan.tsx`, `blender/aksi.py`) dan 108 efek suara (`src/efek.ts`)
-- [ ] Render final 1080×1920 (`alat/render3d.sh`, `alat/antara.py`, `alat/draf.sh`)
+- [x] Render final 1080×1920, 94,2 detik, −14,0 LUFS, tanpa gambar macet. Belum didengar Claude; dinilai pemilik
 - [ ] Musik: belum diminta
 
 Mesin dan cara render sama dengan `video/botol-soda-spacex` (lihat README di sana). Set ada di `blender/set_*.py`; mobil, hotel, palem, dan gerbang di `blender/kendaraan.py`. Suara dibuat dengan `musik/buat.sh`.
