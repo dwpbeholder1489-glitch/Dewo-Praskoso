@@ -1,0 +1,5 @@
+// huruf A Q U A dari garis tebal: kotak 0..100 tinggi
+const A = (x) => `<path d="M${x} 100L${x + 34} 0H${x + 66}L${x + 100} 100H${x + 72}L${x + 66} 80H${x + 34}L${x + 28} 100ZM${x + 40} 59H${x + 60}L${x + 50} 25Z" fill-rule="evenodd"/>`;
+const Q = (x) => `<path d="M${x + 54} -3C${x + 86} -3 ${x + 107} 20 ${x + 107} 50C${x + 107} 63 ${x + 103} 74 ${x + 96} 83L${x + 110} 97L${x + 94} 113L${x + 77} 97C${x + 70} 101 ${x + 62} 103 ${x + 54} 103C${x + 22} 103 ${x + 1} 80 ${x + 1} 50C${x + 1} 20 ${x + 22} -3 ${x + 54} -3ZM${x + 54} 24C${x + 39} 24 ${x + 29} 35 ${x + 29} 50C${x + 29} 65 ${x + 39} 76 ${x + 54} 76C${x + 69} 76 ${x + 79} 65 ${x + 79} 50C${x + 79} 35 ${x + 69} 24 ${x + 54} 24Z" fill-rule="evenodd"/>`;
+const U = (x) => `<path d="M${x} 0H${x + 28}V56C${x + 28} 70 ${x + 35} 77 ${x + 47} 77C${x + 59} 77 ${x + 66} 70 ${x + 66} 56V0H${x + 94}V57C${x + 94} 87 ${x + 76} 103 ${x + 47} 103C${x + 18} 103 ${x} 87 ${x} 57Z"/>`;
+export const logo = (cx, cy, s, w, tepi = "") => `<g transform="translate(${cx - 212 * s} ${cy - 50 * s}) scale(${s})" fill="${w}" ${tepi}>${A(0)}${Q(100)}${U(219)}${A(322)}</g>`;

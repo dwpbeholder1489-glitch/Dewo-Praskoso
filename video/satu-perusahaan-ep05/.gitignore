@@ -1,0 +1,12 @@
+node_modules
+out
+public/latar
+__pycache__
+public/audio/*.wav
+public/audio/campuran.m4a
+public/audio/tanpa-musik.m4a
+public/draf
+public/motor
+public/drafmotor
+public/mini
+public/motorf
