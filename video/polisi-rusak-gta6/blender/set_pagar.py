@@ -19,6 +19,8 @@ for i in range(12):
     for q in L_[1:]:
         for s in (-1, 1): helai(q, s * 1.2 + random.uniform(-.4, .4), random.uniform(.16, .26), .12, .04, lm, .4)
 for i in range(60): x, y = random.uniform(-6, 6), random.uniform(-1.5, 2.2); [helai((x, y, 0), random.uniform(0, 6.28), random.uniform(.15, .35), .05, .06, licin("rumputl", "#6FA045", .9), 1.) for _ in range(3)] if abs(x) > 2.9 or y > 1.6 else None
-# siluet kota di balik gerbang + pohon palem
-for i in range(15): x = -13 + i * 1.9; h = random.uniform(6, 13); balok(x, 14 + (i % 3) * 3, 0, 1.6, 1.6, h, mat("siluet", "#7A3F78", .8, noda=.2), .02); [balok(x + a, 13.15 + (i % 3) * 3, z, .28, .05, .36, mat("jendnyala", "#FFD07A", .4, pancar=2.), 0) for a in (-.4, .1, .5) for z in range(5, int(h) - 1) if random.random() < .5]
+# kota berneon di balik gerbang
+for i, (x, w, n) in enumerate(((-7.6, 3, 9), (-3.6, 2.6, 13), (-.2, 2.4, 9), (3.3, 2.7, 14), (7.4, 3, 10))): menara_kaca(x, 15 + (i % 2) * 3, w, n * 2 + 12)
+for i, (x, a, b, t) in enumerate(((-3.1, "#F7A8B8", "#FF3E9A", "OCEAN"), (1.6, "#9FE0D6", "#22E6D8", "HOTEL"), (5.0, "#FFD58A", "#FF8A1E", "SUNSET"))): deco(x, 9.5, 3, 2.4, 14 + i % 2, a, b, t)
+for i, (x, h) in enumerate(((-4.3, 8.4), (-1.9, 9.6), (4.2, 9.0))): palem(x, 6.2 + i % 2, h, i + 3, .19)
 lampu("SUN", 0, 0, 10, 2.8, "#FFC08A", .04, (1.05, .1, -.7)); lampu("AREA", 2.5, -8, 5, 420, "#FFE0C8", 4, (1.05, 0, .25)); lampu("AREA", -6, -2, 3, 120, "#FF7FA8", 3, (1.3, 0, -1.2)); lampu("AREA", 0, 7, 5, 500, "#FFB070", 5, (-1.3, 0, 0))

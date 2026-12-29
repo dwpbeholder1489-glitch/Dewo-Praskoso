@@ -6,7 +6,7 @@ import sys, os, json
 AR = [a for a in sys.argv[1:] if a != "--"]; SET, JALUR, OUT = AR[:3]; LEBAR = int(AR[3]) if len(AR) > 3 else 1080; SPL = int(AR[4]) if len(AR) > 4 else 8; TEPAT = int(AR[5]) if len(AR) > 5 and AR[5].isdigit() else None; LAPIS = AR[6] if len(AR) > 6 and AR[5] == "gerak" else None
 H = os.path.dirname(os.path.abspath(__file__)); __file__ = H + "/dasar.py"
 MIST, EKS = (15, 60, .42, (.115, .14, .36)), .2
-exec(open(H + "/dasar.py").read()); exec(open(H + "/benda.py").read()); exec(open(f"{H}/set_{SET}.py").read()); STATIS = set(bpy.data.objects); exec(open(H + "/aksi.py").read())
+exec(open(H + "/dasar.py").read()); exec(open(H + "/benda.py").read()); exec(open(H + "/kendaraan.py").read()); exec(open(f"{H}/set_{SET}.py").read()); STATIS = set(bpy.data.objects); exec(open(H + "/aksi.py").read())
 cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); sc.collection.objects.link(co); sc.camera = co; cam.sensor_fit = "VERTICAL"; cam.sensor_height = 36; cam.clip_end = 2000; cam.clip_start = .02
 sc.render.engine = "CYCLES"; cy = sc.cycles; cy.samples = SPL; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02; cy.max_bounces = 8; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 8; cy.transparent_max_bounces = 16; cy.sample_clamp_indirect = 3; cy.sample_clamp_direct = 12; cy.caustics_reflective = cy.caustics_refractive = False; cy.blur_glossy = .6; cy.seed = 3
 sc.render.resolution_x = LEBAR; sc.render.resolution_y = LEBAR * 16 // 9; sc.render.threads_mode = "AUTO"; sc.render.use_persistent_data = True

@@ -44,23 +44,7 @@ def jatuhan(n, benih): r = np.random.default_rng(benih); return r.random((n, 8))
 AKSI = {}
 def aksi(fn): AKSI[fn.__name__] = fn; return fn
 # ---------- benda cerita ----------
-def mobil(nama, cat, atap, polisi=False):
-    """mobil mainan kaleng, depan = +x, panjang 1.55; lampu depan = mata"""
-    k = kumpul(nama); c = mat("cat" + nama, cat, .28, noda=.22, skala=5, tonjol=.05); a = mat("atap" + nama, atap, .3, noda=.2, skala=5); kc = licin("kacamobil", "#22324F", .06); bn = mat("banm", "#1D1F26", .8, noda=.2); pr = mat("krom", "#D8DCE2", .22, .8, noda=.1); pt_ = licin("putihmata", "#FFFFFF", .2); ht = licin("hitammata", "#15131F", .15)
-    balok(0, 0, .2, 1.55, .8, .36, c, .13); balok(-.08, 0, .52, .86, .7, .36, a, .13); balok(-.08, 0, .6, .7, .72, .2, kc, .05); balok(-.08, 0, .6, .88, .56, .2, kc, .05)
-    for x in (-.48, .48):
-        for y in (-.4, .4): o = putar(x, y + .08, .2, [(.001, 0), (.2, 0), (.215, .03), (.215, .13), (.2, .16), (.001, .16)], bn, 28); o.rotation_euler.x = math.pi / 2; o = putar(x, y + (.09 if y > 0 else -.07), .2, [(.001, 0), (.11, 0), (.11, .02), (.001, .03)], pr, 20); o.rotation_euler.x = -math.pi / 2 if y > 0 else math.pi / 2
-    for x in (-.78, .78): balok(x, 0, .2, .1, .74, .1, pr, .04)
-    for y in (-.24, .24): bola(.735, y, .47, .165, ht, 24); bola(.765, y, .47, .15, pt_, 24); bola(.885, y * .94, .46, .06, ht, 16)
-    if polisi:
-        bi = mat("birupol", "#1F4FC4", .3, noda=.2); balok(0, 0, .3, 1.57, .815, .1, bi, .04); balok(-.08, 0, .88, .16, .52, .06, pr, .02)
-        for y, w, n in ((-.14, "#FF2A2A", "sirm"), (.14, "#2A6BFF", "sirb")): balok(-.08, y, .92, .15, .22, .13, mat(n, w, .2, pancar=2.2), .05)
-        # rusak: alis galak, plester, bemper miring, kap penyok
-        for y in (-.24, .24): o = balok(.84, y, .6, .1, .3, .06, ht, .02); o.rotation_euler.x = .42 if y > 0 else -.42
-        for r_ in (.7, -.7): o = balok(.3, -.415, .4, .3, .02, .09, mat("plester", "#F2C79A", .7), .02); o.rotation_euler.y = r_
-        o = balok(.86, .06, .1, .07, .8, .09, pr, .03); o.rotation_euler.x = .2
-    selesai(k); return k
-POLISI = mobil("polisi", "#F4F1E8", "#F4F1E8", True); MERAH = mobil("merah", "#E8432E", "#E8432E"); KUNING = mobil("kuning", "#F5BE35", "#F5BE35"); HIJAU = mobil("hijaum", "#3FA66B", "#3FA66B")
+POLISI = mobil("polisi", "#101218", polisi=True); MERAH = mobil("merah", "#D8202A", "sport"); KUNING = mobil("kuning", "#F2B81E", "sport"); PUTIH = mobil("putihm", "#E9EDF0"); TEAL = mobil("teal", "#1FA7A0")
 def orangan(nama, baju, rambut, janggut=0., kulit="#E9B48A"):
     """orang-orangan kayu; janggut = panjang janggut putih"""
     k = kumpul(nama); m = licin("kl" + kulit, kulit, .45, .15); b = mat("bj" + baju, baju, .55, noda=.2, skala=5); r = licin("rb" + rambut, rambut, .6); ht = licin("hitammata", "#15131F", .15)
@@ -76,19 +60,19 @@ TUA = [orangan(f"tua{i}", b, "#F1EEE6", j, k) for i, (b, j, k) in enumerate((("#
 # ---------- adegan ----------
 @aksi
 def lantai(s):
-    p = pasang(POLISI, 0, 0, 0, .92); A = Asap(10, "#EDE4D6", "debu", 3)
-    def g(f): q = (f % 26) / 26; m_ = lps(q, 0, .5) if q < .5 else 1 - hl(q, .5, 1); taruh_di(p, 1.0 - .4 * m_, -1.75 + .16 * m_, .02 + .05 * abs(math.sin(f * .9)) * (q < .55), (0, -.05 * (q > .42) * (q < .6), math.pi + .75)); A.atur(lambda i, u: (1.5 + u[0] * .5 + .2 * q, -1.1 + (u[1] - .5) * .5, .06 + .1 * u[2], .12 * u[3] * (1 - q)))
+    p = pasang(POLISI, 0, 0, 0, 1.38); A = Asap(10, "#EDE4D6", "debu", 3)
+    def g(f): q = (f % 26) / 26; m_ = lps(q, 0, .5) if q < .5 else 1 - hl(q, .5, 1); taruh_di(p, 1.2 - .4 * m_, -1.75 + .16 * m_, .02 + .05 * abs(math.sin(f * .9)) * (q < .55), (0, -.05 * (q > .42) * (q < .6), math.pi + .62)); A.atur(lambda i, u: (1.5 + u[0] * .5 + .2 * q, -1.1 + (u[1] - .5) * .5, .06 + .1 * u[2], .12 * u[3] * (1 - q)))
     return g
 @aksi
 def kampung(s):
-    p = pasang(POLISI, 0, 0, 0, .62); C = [pasang(k, 0, 0, 0, .6) for k in (MERAH, KUNING, HIJAU)]; r = random.Random(4); O_ = [(pasang(OR[i % 5], 0, 0, 0, .62), r.random(), r.choice((-1, 1)), r.uniform(-7, 9)) for i in range(26)]
+    p = pasang(POLISI, 0, 0, 0, .82); C = [pasang(k, 0, 0, 0, .78) for k in (MERAH, PUTIH, KUNING, TEAL)]; r = random.Random(4); O_ = [(pasang(OR[i % 5], 0, 0, 0, .62), r.random(), r.choice((-1, 1)), r.uniform(-7, 9)) for i in range(26)]
     def g(f):
         t = f / 30
-        for i, o in enumerate(C): taruh_di(o, -.45 if i % 2 else .45, (-5 + i * 4.3 + t * (1.2 if i % 2 == 0 else -1.2)) % 14 - 1.5, .02, (0, 0, math.pi / 2 * (1 if i % 2 == 0 else -1)))
+        for i, o in enumerate(C): taruh_di(o, -.45 if i % 2 else .45, (-5 + i * 3.4 + t * (1.2 if i % 2 == 0 else -1.2)) % 14 - 1.5, .02, (0, 0, math.pi / 2 * (1 if i % 2 == 0 else -1)))
         taruh_di(p, .3, -5.6 + .1 * math.sin(t * 9), .02, (0, .04 * math.sin(t * 20), math.pi / 2 + .1 * math.sin(t * 5)))
         for o, u, sd, y in O_: taruh_di(o, sd * (1.35 + .35 * u), y + .5 * math.sin(t * (.5 + u) + u * 9), .08 + .03 * abs(math.sin(t * 6 + u * 9)), (0, 0, u * 6.28))
     return g
 @aksi
 def tunggu(s):
-    pasang(POLISI, 1.75, -1.7, 0, .72, (0, 0, 3.9)); D = [(-1.55, .3, .9, 0), (-.55, .1, .95, 1), (.45, .35, .88, 2), (1.35, .05, .92, 3), (-2.4, .9, .9, 2), (2.15, .8, .9, 0)]; O_ = [pasang(TUA[i], x, y, 0, z * 1.25, (0, 0, .25 * math.sin(x * 5))) for x, y, z, i in D]
+    pasang(POLISI, 1.75, -1.75, 0, .95, (0, 0, 3.85)); D = [(-1.55, .3, .9, 0), (-.55, .1, .95, 1), (.45, .35, .88, 2), (1.35, .05, .92, 3), (-2.4, .9, .9, 2), (2.15, .8, .9, 0)]; O_ = [pasang(TUA[i], x, y, 0, z * 1.25, (0, 0, .25 * math.sin(x * 5))) for x, y, z, i in D]
     return lambda f: [setattr(o, "rotation_euler", (0, .03 * math.sin(f * .05 + i), .25 * math.sin(i * 5) + .06 * math.sin(f * .04 + i * 2))) for i, o in enumerate(O_)]
