@@ -3,7 +3,7 @@ import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { Nyala, P, Soda, Sumpit } from "./adegan";
 import { Bahan } from "./gaya3d";
 import { proyeksi, shotPada } from "./jalur";
-import { a } from "./naskah";
+import { a, m } from "./naskah";
 import { Gaya, Teks } from "./Teks";
 
 const ADEGAN: Record<string, React.FC<P>> = { soda: Soda, nyala: Nyala, sumpit: Sumpit };
@@ -20,7 +20,7 @@ export const Film: React.FC<{ teks?: boolean }> = ({ teks = true }) => {
         <svg width={1080} height={1920} style={{ position: "absolute" }}><Bahan /><A f={f} s={s} pr={proyeksi(s, f)} /></svg>
       </AbsoluteFill>
       <svg width={1080} height={1920} style={{ position: "absolute" }}>
-        <text x={540} y={1892} fontFamily="Jakarta" fontWeight={800} fontSize={24} fill="#fff" stroke="#10143A" strokeWidth={5} paintOrder="stroke" opacity={0.85} textAnchor="middle">Cerita disederhanakan. Tidak berafiliasi dengan SpaceX atau NASA</text>
+        <text x={540} y={1892} fontFamily="Jakarta" fontWeight={800} fontSize={24} fill="#fff" stroke="#10143A" strokeWidth={5} paintOrder="stroke" opacity={0.85} textAnchor="middle">{f < m("spacex") ? "Ilustrasi. Cerita disederhanakan" : "Cerita disederhanakan. Tidak berafiliasi dengan SpaceX atau NASA"}</text>
       </svg>
       {teks ? <Teks f={f} gaya={GAYA} /> : null}
     </AbsoluteFill>

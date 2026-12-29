@@ -24,4 +24,4 @@ alat/pratinjau.sh <python> menara 1541   # baris 11
 ```
 
 ## Aset & merek
-Semua gambar dibuat dari kode, tanpa logo SpaceX, NASA, atau merek minuman. Font Plus Jakarta Sans dan Playfair Display (SIL OFL 1.1). Tulisan "Cerita disederhanakan. Tidak berafiliasi dengan SpaceX atau NASA" tampil sepanjang video.
+Semua gambar dibuat dari kode, tanpa logo SpaceX, NASA, atau merek minuman. Font Plus Jakarta Sans dan Playfair Display (SIL OFL 1.1). Tulisan "Cerita disederhanakan. Tidak berafiliasi dengan SpaceX atau NASA" baru tampil sejak langkah 12 supaya namanya tidak bocor; sebelumnya "Ilustrasi. Cerita disederhanakan".
