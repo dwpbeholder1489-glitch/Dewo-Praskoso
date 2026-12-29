@@ -84,7 +84,7 @@ def kampung(s):
     p = pasang(POLISI, 0, 0, 0, .62); C = [pasang(k, 0, 0, 0, .6) for k in (MERAH, KUNING, HIJAU)]; r = random.Random(4); O_ = [(pasang(OR[i % 5], 0, 0, 0, .62), r.random(), r.choice((-1, 1)), r.uniform(-7, 9)) for i in range(26)]
     def g(f):
         t = f / 30
-        for i, o in enumerate(C): taruh_di(o, -.45 if i % 2 else .45, (-5 + i * 4.3 + t * (1.2 if i % 2 == 0 else -1.2)) % 17 - 6, .02, (0, 0, math.pi / 2 * (1 if i % 2 == 0 else -1)))
+        for i, o in enumerate(C): taruh_di(o, -.45 if i % 2 else .45, (-5 + i * 4.3 + t * (1.2 if i % 2 == 0 else -1.2)) % 14 - 1.5, .02, (0, 0, math.pi / 2 * (1 if i % 2 == 0 else -1)))
         taruh_di(p, .3, -5.6 + .1 * math.sin(t * 9), .02, (0, .04 * math.sin(t * 20), math.pi / 2 + .1 * math.sin(t * 5)))
         for o, u, sd, y in O_: taruh_di(o, sd * (1.35 + .35 * u), y + .5 * math.sin(t * (.5 + u) + u * 9), .08 + .03 * abs(math.sin(t * 6 + u * 9)), (0, 0, u * 6.28))
     return g
