@@ -80,7 +80,7 @@ def lantai(s):
         else: q = ((f - T) % 26) / 26; m_ = lps(q, 0, .5) if q < .5 else 1 - hl(q, .5, 1); taruh_di(p, 1.2 - .4 * m_, -1.75 + .16 * m_, .02 + .05 * abs(math.sin(f * .9)) * (q < .55), (0, -.05 * (q > .42) * (q < .6), math.pi + .62))
         asap_kap(A, f, p.location.x - .45, p.location.y - .3, .5) if f >= B else A.atur(lambda i, u: None)
     return g
-def putaran(f, t0, cx=0, cy=-.5, rx=1.75, ry=.95, laju=.085): a = (f - t0) * laju; return cx + rx * math.cos(a), cy + ry * math.sin(a), math.atan2(ry * math.cos(a), -rx * math.sin(a))
+def putaran(f, t0, cx=-.45, cy=-.5, rx=1.35, ry=.95, laju=.085): a = (f - t0) * laju; return cx + rx * math.cos(a), cy + ry * math.sin(a), math.atan2(ry * math.cos(a), -rx * math.sin(a))
 @aksi
 def seru(s):
     p = pasang(POLISI, 0, 0, 0, 1.15); t = pasang(TONG, 1.55, -1.5, 0, .95); T = kata("seru", 3); A = Asap(8, "#D8D2CA", "debu", 3)

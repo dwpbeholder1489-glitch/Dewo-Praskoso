@@ -54,7 +54,7 @@ export const Lantai: React.FC<P> = ({ f, pr }) => {
 };
 export const Seru: React.FC<P> = ({ f, pr }) => {
   const T = k("seru", 3); const a = (f - T - 20) * 0.085 + 1.25; const lari = f > T + 14;
-  const x = lari ? 1.75 * Math.cos(a) : 0.45; const y = lari ? -0.5 + 0.95 * Math.sin(a) : -1.55; const n = lari ? Math.abs(Math.sin(f * 0.42)) * 0.12 : f > T ? Math.sin(Math.min(1, (f - T) / 14) * Math.PI) * 0.35 : 0;
+  const x = lari ? -0.45 + 1.35 * Math.cos(a) : 0.45; const y = lari ? -0.5 + 0.95 * Math.sin(a) : -1.55; const n = lari ? Math.abs(Math.sin(f * 0.42)) * 0.12 : f > T ? Math.sin(Math.min(1, (f - T) / 14) * Math.PI) * 0.35 : 0;
   return <Di pr={pr} di={[x, y, 0.03]} tinggi={1.35} naik={n} putar={lari ? (Math.sin(a) > 0 ? -7 : 7) : 0} set="ruang"><Tn f={f} p={{ mood: [[0, "datar"], [T, "kaget"], [k("seru", 5), "gembira"]], langkah: lari ? f * 0.62 : undefined, lihat: lari ? (Math.sin(a) > 0 ? -0.8 : 0.8) : 0.8, lihatY: lari ? 0 : -0.7, kiri: lari ? [-220, -60 + go(f, 60, 0.6)] : [-205, 90], kanan: lari ? [220, -60 - go(f, 60, 0.6)] : f < T ? [215, -190 + go(f, 14, 0.8)] : [225, -120] }} /></Di>;
 };
 export const Tembok: React.FC<P> = ({ f, s, pr }) => {
@@ -77,9 +77,9 @@ export const Utang: React.FC<P> = ({ f, pr }) => {
     {f > b && f < c + 4 ? H.map((h, i) => (h ? <Hati key={i} x={h[0]} y={h[1] - (f - b) * 1.6} s={pop(f, b + i * 5) * (1.3 + go(f, 0.12, 0.5))} /> : null)) : null}</>;
 };
 export const Kampung: React.FC<P> = ({ f, pr }) => { const l = Math.abs(Math.sin(f * 0.33)); return <Di pr={pr} di={[0.25 + 0.1 * Math.sin(f * 0.1), -3.9, 0.02]} tinggi={1.55} naik={l * 0.16} set="kampung"><Tn f={f} p={{ mood: [[0, "kaget"]], langkah: f * 0.7, lihat: 0.2, lihatY: 0.5, kiri: [-230, -120 + go(f, 40, 0.7)], kanan: [230, -120 - go(f, 40, 0.7)] }} /></Di>; };
-const DiPagar: React.FC<P & { t: number }> = ({ f, pr, t }) => { const c = pr([0.9, 2.6, 6.0]); return <><Di pr={pr} di={[-0.5, 2.6, 4.28]} tinggi={1.35} set="pagar" bayang={0}><Tn f={f} p={{ mood: [[0, "senang"]], lihat: 0.1, lihatY: 0.5, kiri: [-205, 60], kanan: f > t - 6 ? [235, -100 + go(f, 18, 0.25)] : [205, 80] }} /></Di>{c ? <Balon f={f} t={t} x={Math.min(770, c[0] + 90)} y={c[1] - 40} teks="sebentar lagi" s={0.86} /> : null}</>; };
-export const Antre: React.FC<P> = (q) => <DiPagar {...q} t={k("antre", 9) - 2} />;
-export const Tunggu: React.FC<P> = (q) => { const { f, s } = q; const n = Math.round(kf(f, [[s.f0 + 4, 1], [k("tunggu", 4) + 8, 13]], (x) => x)); return <><DiPagar {...q} t={s.f0 - 30} /><Kalender f={f} n={n} q={pop(f, s.f0 + 2)} x={540} y={1610} kata="tahun" goyang={n < 13} /></>; };
+const DiPagar: React.FC<P & { t: number; set: string }> = ({ f, pr, t, set }) => { const c = pr([0.9, 2.6, 6.0]); return <><Di pr={pr} di={[-0.5, 2.6, 4.28]} tinggi={1.35} set={set} bayang={0}><Tn f={f} p={{ mood: [[0, "senang"]], lihat: 0.1, lihatY: 0.5, kiri: [-205, 60], kanan: f > t - 6 ? [235, -100 + go(f, 18, 0.25)] : [205, 80] }} /></Di>{c ? <Balon f={f} t={t} x={Math.min(770, c[0] + 90)} y={c[1] - 40} teks="sebentar lagi" s={0.86} /> : null}</>; };
+export const Antre: React.FC<P> = (q) => <DiPagar {...q} set="halaman" t={k("antre", 9) - 2} />;
+export const Tunggu: React.FC<P> = (q) => { const { f, s } = q; const n = Math.round(kf(f, [[s.f0 + 4, 1], [k("tunggu", 4) + 8, 13]], (x) => x)); return <><DiPagar {...q} set="pagar" t={s.f0 - 30} /><Kalender f={f} n={n} q={pop(f, s.f0 + 2)} x={540} y={1610} kata="tahun" goyang={n < 13} /></>; };
 export const Buka: React.FC<P> = ({ f, pr }) => {
   const T = k("gta", 2); const q = Math.min(1, Math.max(0, (f - T - 20) / 60)); const G = k("gta", 7);
   return <Di pr={pr} di={[0, -10.3 + q * 5.2, 0.03]} tinggi={1.6} naik={(q > 0 && q < 1) || f > G ? Math.abs(Math.sin(f * 0.3)) * 0.22 : 0} set="buka"><Tn f={f} p={{ mood: [[0, "senang"], [T, "gembira"]], langkah: q > 0 && q < 1 ? f * 0.6 : undefined, lihat: 0, lihatY: 0, kiri: [-235, f < T ? 0 : -130 + go(f, 24, 0.4)], kanan: [235, f < T ? 0 : -130 - go(f, 24, 0.4)] }} /></Di>;
@@ -92,7 +92,7 @@ export const Masih: React.FC<P> = ({ f, pr }) => {
 // ---------- bagian 2: kisah nyata ----------
 export const Nyata: React.FC<P> = ({ f, pr }) => {
   const a = k("nyata", 1); const b = pt("nyata", 1); const c = k("nyata", 5);
-  return <><Di pr={pr} di={[-0.95, 0.0, 0.03]} tinggi={1.5} naik={getar(f, c + 4, 0.12, 0.5)} set="ruang"><Tn f={f} p={{ mood: [[0, "senang"], [a, "datar"], [b, "pikir"], [c, "kaget"]], lihat: f > b ? 0.8 : 0.1, lihatY: 0.6, kanan: f > b ? [230, -30] : [205, 90] }} /></Di>{f < b + 2 ? <Stempel f={f} t={a} x={540} y={1370} teks="BOHONG" warna="#D81828" s={0.95} /> : null}<Stempel f={f} t={c} x={540} y={1470} teks="KISAH NYATA" warna="#1E8E4E" s={0.82} r={-6} /></>;
+  return <><Di pr={pr} di={[-0.95, 0.0, 0.03]} tinggi={1.5} naik={getar(f, c + 4, 0.12, 0.5)} set="ruang"><Tn f={f} p={{ mood: [[0, "senang"], [a, "datar"], [b, "pikir"], [c, "kaget"]], lihat: f > b ? 0.8 : 0.1, lihatY: 0.6, kanan: f > b ? [230, -30] : [205, 90] }} /></Di>{f < b + 2 ? <Stempel f={f} t={a} x={540} y={1500} teks="BOHONG" warna="#D81828" s={0.95} /> : null}<Stempel f={f} t={c} x={540} y={1470} teks="KISAH NYATA" warna="#1E8E4E" s={0.82} r={-6} /></>;
 };
 const Pemain: React.FC<{ f: number; mood: [number, Mood][]; seru?: boolean; naikF?: number }> = ({ f, mood, seru, naikF = 0 }) => <g transform={`translate(540 ${1905 - naikF}) scale(1.0) rotate(${go(f, seru ? 3 : 1, seru ? 0.4 : 0.06)})`} filter="url(#b-ruang)"><Tn f={f} p={{ mood, lihat: 0, lihatY: -0.9, kiri: [-150, 130], kanan: [150, 130] }} /><Stik tekan={seru ? go(f, 7, 0.9) : 0} /></g>;
 export const Bosan: React.FC<P> = ({ f, s, pr }) => {
@@ -112,11 +112,11 @@ export const Salah: React.FC<P> = ({ f, pr }) => {
 };
 export const Biar: React.FC<P> = ({ f, pr }) => {
   const B = k("biar", 3); const D = k("biar", 5); const c = pr([-0.7, -2.6, 2.6]); const r = kf(f, [[B - 10, -8], [B + 6, 28], [D - 4, 20], [D + 8, 150]]);
-  return <><Di pr={pr} di={[1.55, -2.9, 0.02]} tinggi={1.55} set="studio" naik={f > D + 6 ? Math.abs(go(f, 0.12, 0.27)) : 0}><Tn f={f} p={{ mood: [[0, "pikir"], [B + 8, "kaget"], [D, "gembira"]], lihat: -0.7, lihatY: -0.3, kiri: [-215, f > D ? -120 : 60], kanan: [225, f > D ? 60 : -40] }} />{f < D + 12 ? <g transform={`translate(225 ${f > D ? -160 : -260})`}><Kunci r={r} /></g> : null}</Di>{c ? <Balon f={f} t={B} x={Math.max(390, c[0])} y={c[1]} teks="jangan diperbaiki!" s={0.95} /> : null}</>;
+  return <><Di pr={pr} di={[1.15, -2.9, 0.02]} tinggi={1.5} set="studio" naik={f > D + 6 ? Math.abs(go(f, 0.12, 0.27)) : 0}><Tn f={f} p={{ mood: [[0, "pikir"], [B + 8, "kaget"], [D, "gembira"]], lihat: -0.7, lihatY: -0.3, kiri: [-215, f > D ? -120 : 60], kanan: [225, f > D ? 60 : -40] }} />{f < D + 12 ? <g transform={`translate(225 ${f > D ? -160 : -260})`}><Kunci r={r} /></g> : null}</Di>{c ? <Balon f={f} t={B} x={Math.max(390, c[0])} y={c[1]} teks="jangan diperbaiki!" s={0.95} /> : null}</>;
 };
 export const Mau: React.FC<P> = ({ f, pr }) => {
   const a = k("mau", 3); const T = pt("mau", 1);
-  return <Di pr={pr} di={[-0.62, -1.5, 0.02]} tinggi={1.35} naik={f > a && f < T ? Math.abs(go(f, 0.1, 0.25)) : 0} set="pagar"><Tn f={f} p={{ mood: [[0, "senang"], [a, "gembira"], [T + 4, "kaget"], [T + 24, "datar"]], lihat: f > T ? 0.9 : -0.2, lihatY: 0, kiri: [-205, 80], kanan: f > a && f < T ? [150, -210] : [205, 90] }} /><g transform={`translate(0 ${-420 * (1 - kf(f, [[m("mau"), 0], [m("mau") + 12, 1]], mantul))})`}><TopiPolisi /></g></Di>;
+  return <Di pr={pr} di={[-0.62, -1.5, 0.02]} tinggi={1.35} naik={f > a && f < T ? Math.abs(go(f, 0.1, 0.25)) : 0} set="halaman"><Tn f={f} p={{ mood: [[0, "senang"], [a, "gembira"], [T + 4, "kaget"], [T + 24, "datar"]], lihat: f > T ? 0.9 : -0.2, lihatY: 0, kiri: [-205, 80], kanan: f > a && f < T ? [150, -210] : [205, 90] }} /><g transform={`translate(0 ${-420 * (1 - kf(f, [[m("mau"), 0], [m("mau") + 12, 1]], mantul))})`}><TopiPolisi /></g></Di>;
 };
 export const Jarak: React.FC<P> = ({ f, pr }) => {
   const x = jarakX(f); const q = x / 26; const n = Math.min(13, Math.floor(q * 13 + 0.05)); const jln = Math.min(1, (jarakX(f + 1) - jarakX(f - 1)) * 2);
@@ -124,7 +124,7 @@ export const Jarak: React.FC<P> = ({ f, pr }) => {
 };
 export const Jual: React.FC<P> = ({ f, pr }) => {
   const T = k("jual", 4) - 6; const L = k("jual", 6); const q = Math.min(1, Math.max(0, (f - T - 10) / 82)); const w = pop(f, L);
-  return <><Di pr={pr} di={[-1.55, -4.3, 0.03]} tinggi={1.35} naik={f > T ? Math.abs(go(f, 0.18, 0.26)) : 0} set="buka"><Tn f={f} p={{ mood: [[0, "senang"], [T, "kaget"], [T + 30, "gembira"]], lihat: 0.7, lihatY: -q, kiri: f > T ? [-230, -140 + go(f, 30, 0.5)] : [-205, 90], kanan: f > T ? [230, -140 - go(f, 30, 0.5)] : [205, 90] }} /></Di>
+  return <><Di pr={pr} di={[-1.15, -4.5, 0.03]} tinggi={1.35} naik={f > T ? Math.abs(go(f, 0.18, 0.26)) : 0} set="buka"><Tn f={f} p={{ mood: [[0, "senang"], [T, "kaget"], [T + 30, "gembira"]], lihat: 0.7, lihatY: -q, kiri: f > T ? [-230, -140 + go(f, 30, 0.5)] : [-205, 90], kanan: f > T ? [230, -140 - go(f, 30, 0.5)] : [205, 90] }} /></Di>
     {w > 0 ? <g transform={`translate(540 1560) scale(${w}) rotate(${-2 + go(f, 0.6, 0.12)})`}><rect x={-370} y={-112} width={740} height={208} rx={36} fill={TINTA} /><rect x={-356} y={-98} width={712} height={180} rx={26} fill="#fff" /><text y={-8} fontFamily="Jakarta" fontWeight={800} fontSize={92} letterSpacing={-3} textAnchor="middle" fill={TINTA}>US$ 3,79 miliar</text><text y={54} fontFamily="Jakarta" fontWeight={800} fontSize={38} letterSpacing={-0.8} textAnchor="middle" fill="#5B5F7A">hari pertama, perkiraan perusahaan</text></g> : null}</>;
 };
 export const Akhir: React.FC<P> = ({ f, pr }) => {
