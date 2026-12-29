@@ -101,9 +101,9 @@ def bobol(s):
     T = kata("bobol", 2) + 4; r = random.Random(3); BT = []; t1, t2 = mat("temb", "#F3C77E", .8, noda=.12, skala=1), mat("bata", "#B5533A", .85, noda=.3)
     for i in range(8):
         for j in range(8): x = -1.4 + .35 * (i + .5); z = .3375 * j; o = balok(0, 0, 0, .35, .3, .3375, t1 if (i + j) % 3 else t1, 0); BT.append((o, x, z, r.uniform(-1, 1), r.uniform(.4, 1.6), r.uniform(-.25, .25), r.random() * 3))
-    A = Asap(22, "#F1E3CC", "debu", 5); p = pasang(POLISI, 0, 0, 0, 1.3); ps = [balok(0, 3.0 + i * 1.05, .0, 2.0, 1.0, .06, mat("aspalm", "#4B4F5E", .8, noda=.3, skala=2), .02) for i in range(8)]; J = kata("bobol", 5)
+    A = Asap(22, "#F1E3CC", "debu", 5); p = pasang(POLISI, 0, 0, 0, 1.3); ps = [balok(0, 3.0 + i * 1.05, .0, 2.0, 1.0, .06, mat("aspalm", "#4B4F5E", .8, noda=.3, skala=2), .02) for i in range(8)]; J = kata("bobol", 5); LS = [balok(x, 1.985, .5, .34, .02, 2.2, mat("garist", "#F8D79A", .8), 0) for x in (-1, 0, 1)] + [balok(0, 1.96, 0, 2.8, .1, .5, mat("lisp", "#FBF6EA", .5), 0)]
     def g(f):
-        sirene(f); q = (f - T) / 30
+        sirene(f); q = (f - T) / 30; [hilang(o, f >= T) for o in LS]
         for o, x, z, a, v, w, c in BT:
             if q <= 0: taruh_di(o, x + gtr(f, T - 14, .01, 2), 2.15, z, (0, 0, 0))
             else: t = q; y = 2.15 + (1.6 + 2.6 * v) * t; h = z + (.4 + z * .7 + v) * t * 1.6 - 5.2 * t * t; taruh_di(o, x + a * 1.6 * t, y, max(.02 + .1 * w, h), (c * t * 3, a * t * 5, w * t * 4)); hilang(o, t > 1.6)
@@ -174,9 +174,9 @@ def tunggu(s):
     return lambda f: (sirene(f), [setattr(o, "rotation_euler", (0, .06 * math.sin(f * .07 + i), .25 * math.sin(i * 5) + .1 * math.sin(f * .06 + i * 2))) for i, o in enumerate(O_)])
 @aksi
 def buka(s):
-    G_ = [(pasang(daun_gerbang("dg%d" % (q > 0), q), q * 3.6, -9, 0), q) for q in (-1, 1)]; T = kata("gta", 2); r = random.Random(2); O_ = [(pasang(TUA[i % 4] if i < 8 else OR[i % 5], 0, 0, 0, .95), (-2.6 + (i % 6) * 1.04) + r.uniform(-.2, .2), -12.6 - (i // 6) * 1.0 - r.random() * .5, r.random()) for i in range(15)]; C = [pasang(k, 0, 0, 0, .8) for k in (MERAH, PUTIH, KUNING, TEAL)]; p = pasang(POLISI, 0, 0, 0, .95); r2 = random.Random(4); W2 = [(pasang(OR[i % 5], 0, 0, 0, .62), r2.random(), r2.choice((-1, 1)), r2.uniform(-5, 9)) for i in range(16)]
+    G_ = [(pasang(daun_gerbang("dg%d" % (q > 0), q), q * 3.42, -9, 0), q) for q in (-1, 1)]; T = kata("gta", 2); r = random.Random(2); O_ = [(pasang(TUA[i % 4] if i < 8 else OR[i % 5], 0, 0, 0, .95), (-2.6 + (i % 6) * 1.04) + r.uniform(-.2, .2), -12.6 - (i // 6) * 1.0 - r.random() * .5, r.random()) for i in range(15)]; C = [pasang(k, 0, 0, 0, .8) for k in (MERAH, PUTIH, KUNING, TEAL)]; p = pasang(POLISI, 0, 0, 0, .95); r2 = random.Random(4); W2 = [(pasang(OR[i % 5], 0, 0, 0, .62), r2.random(), r2.choice((-1, 1)), r2.uniform(-5, 9)) for i in range(16)]
     def g(f):
-        sirene(f); q = lps(f, T, T + 26); [taruh_di(o, d * 3.6, -9, 0, (0, 0, -d * 1.75 * q)) for o, d in G_]; t = f / 30
+        sirene(f); q = lps(f, T, T + 26); [taruh_di(o, d * 3.42, -9, 0, (0, 0, -d * 1.75 * q)) for o, d in G_]; t = f / 30
         for i, o in enumerate(C): taruh_di(o, -.45 if i % 2 else .45, (-5 + i * 3.4 + t * (1.2 if i % 2 == 0 else -1.2)) % 14 - 2.5, .02, (0, 0, math.pi / 2 * (1 if i % 2 == 0 else -1)))
         for o, u, sd, y in W2: taruh_di(o, sd * (1.35 + .35 * u), y + .5 * math.sin(t * (.5 + u) + u * 9), .08, (0, 0, u * 6.28))
         for o, x, y, u in O_: h = max(0, f - T - 16 - u * 12); d = h * .115; ny = min(y + d, -3.2 + u * 6); taruh_di(o, lerp(x, (.55 + u * .5) * (1 if x > 0 else -1) * 1.45, jp(d, 0, 5)), ny, .02 + (.28 * abs(math.sin(f * .33 + u * 9)) if h > 0 else .1 * abs(math.sin(f * .3 + u * 9))), (0, 0, math.pi + .2 * math.sin(f * .3 + u * 9)))

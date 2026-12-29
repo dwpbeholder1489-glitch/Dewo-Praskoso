@@ -3,9 +3,9 @@ MIST, EKS = (20, 95, .3, (1., .62, .55)), .05
 langit("#FF9A4A", "#4A3FB8", .8, 0, "#FF5F94"); random.seed(8)
 mesh("tanah", [(-60, -30, 0), (60, -30, 0), (60, 90, 0), (-60, 90, 0)], [(0, 1, 2, 3)], mat("rumputk", "#5CA545", .9, noda=.45, skala=.9, tonjol=.25))
 asp = mat("aspalm", "#4B4F5E", .8, noda=.3, skala=2, tonjol=.15); kd = [mat("kardus%d" % i, c, .85, noda=.28, skala=3, tonjol=.12) for i, c in enumerate(("#C99A62", "#B98850", "#D8AD76"))]; kt = mat("tepikardus", "#E6C794", .85, noda=.2, skala=9); lk = mat("lakban", "#E9D9A8", .3, noda=.1); pgr = mat("garisj", "#F4EFE2", .7)
-balok(0, 8, .0, 2.0, 44, .02, asp, 0); balok(0, 2.6, .0, 26, 1.8, .021, asp, 0); balok(0, 12, .0, 26, 1.8, .021, asp, 0)
-for s in (-1, 1): balok(s * 1.5, 8, 0, .95, 44, .08, kt, .01)
-for i in range(26): balok(0, -12 + i * 1.6, .02, .08, .8, .005, pgr, 0)
+Y0_ = -9 if SET == "buka" else -14; balok(0, (Y0_ + 30) / 2, .0, 2.0, 30 - Y0_, .02, asp, 0); balok(0, 2.6, .0, 26, 1.8, .021, asp, 0); balok(0, 12, .0, 26, 1.8, .021, asp, 0)
+for s in (-1, 1): balok(s * 1.5, (Y0_ + 30) / 2, 0, .95, 30 - Y0_, .08, kt, .01)
+for i in range(2 if SET == "buka" else 0, 26): balok(0, -12 + i * 1.6, .02, .08, .8, .005, pgr, 0)
 # rumah genteng asli di antara kardus
 # deretan hotel deco & apartemen di kiri-kanan jalan, rumah genteng warga terjepit di antaranya
 i = 0; TUMBUH = []
