@@ -4,7 +4,7 @@ const TINTA = "#2B1F3A";
 import { kf, lepas, naik } from "./waktu";
 
 /** Tata teks: kata biasa di label, kata kunci raksasa yang membentur, terlempar, atau memantul. */
-export type Gaya = { y?: number; warna?: string; keras?: boolean; lewat?: boolean; sampai?: number; masuk?: "jatuh" | "kiri" | "kanan" | "mantul"; besar?: number };
+export type Gaya = { y?: number; warna?: string; keras?: boolean; /** huruf tebal tanpa dijadikan kapital */ biasa?: boolean; lewat?: boolean; sampai?: number; masuk?: "jatuh" | "kiri" | "kanan" | "mantul"; besar?: number };
 type Kata = { t: string; f: number };
 type Potong = { kunci: boolean; baris: Kata[][] };
 type Layar = { mulai: number; akhir: number; isi: Potong[] };
@@ -33,9 +33,9 @@ const susun = (b: (typeof BARIS)[number]): Layar[] => {
 };
 const SEMUA = BARIS.map((b) => ({ b, l: susun(b) }));
 
-export const Judul: React.FC<{ warna: string; ukuran: number; keras?: boolean; children: React.ReactNode }> = ({ warna, ukuran, keras, children }) => {
+export const Judul: React.FC<{ warna: string; ukuran: number; keras?: boolean; biasa?: boolean; children: React.ReactNode }> = ({ warna, ukuran, keras, biasa, children }) => {
   const u = Math.max(3, ukuran * 0.035);
-  const gaya: React.CSSProperties = keras ? { fontFamily: "Jakarta", fontWeight: 800, letterSpacing: "-.055em" } : { fontFamily: "Playfair", fontStyle: "italic", fontWeight: 600, letterSpacing: "-.01em" };
+  const gaya: React.CSSProperties = keras ? { fontFamily: "Jakarta", fontWeight: 800, textTransform: biasa ? "none" : "uppercase", letterSpacing: "-.055em" } : { fontFamily: "Playfair", fontStyle: "italic", fontWeight: 600, letterSpacing: "-.01em" };
   return (
     <div style={{ position: "relative", whiteSpace: "nowrap", fontSize: ukuran, lineHeight: keras ? 1.02 : 1.14, ...gaya }}>
       <div style={{ color: TINTA, WebkitTextStroke: `${ukuran * 0.15}px ${TINTA}`, strokeLinejoin: "round", textShadow: [1, 2, 3].map((i) => `${i * u * 0.75}px ${i * u}px 0 ${TINTA}`).join(",") }}>{children}</div>
@@ -68,7 +68,7 @@ export const Teks: React.FC<{ f: number; gaya: Record<string, Gaya> }> = ({ f, g
               const maks = Math.max(...p.baris.map((r) => r.map((x) => x.t).join(" ").length));
               const uk = Math.min(g.besar ?? 205, (g.keras ? 1220 : 1600) / maks);
               return p.baris.map((r, z) => (
-                <Judul key={`${q}${z}`} warna={g.warna ?? "#FFD23F"} ukuran={uk} keras={g.keras}>
+                <Judul key={`${q}${z}`} warna={g.warna ?? "#FFD23F"} ukuran={uk} keras={g.keras} biasa={g.biasa}>
                   {r.map((x, n) => {
                     const h = f - x.f + 3;
                     const c = g.masuk ?? (g.keras ? "jatuh" : "mantul");
