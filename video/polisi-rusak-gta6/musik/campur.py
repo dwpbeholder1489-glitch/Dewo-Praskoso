@@ -1,0 +1,102 @@
+"""Menyusun narasi (dengan jeda), efek suara, dan suasana (angin, gemuruh mesin) jadi satu jalur tanpa musik. Narasi = pemimpin."""
+import json, subprocess, sys
+import numpy as np
+
+rek, kerja, keluar = sys.argv[1:4]
+SR = 48000
+D = json.load(open(f"{kerja}/data.json"))
+N = round(D["DURASI"] / D["FPS"] * SR)
+
+
+def baca(p, kanal=2, laju=1.0):
+    b = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-af", f"atempo={laju}", "-f", "f32le", "-ac", str(kanal), "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(b, np.float32).reshape(-1, kanal).astype(np.float64)
+
+
+def lufs(x):
+    p = subprocess.run(["ffmpeg", "-v", "info", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", "-", "-af", "ebur128=peak=true", "-f", "null", "-"], input=x.astype(np.float32).tobytes(), capture_output=True).stderr.decode()
+    r = p[p.rindex("Integrated loudness"):]
+    return float(r.split("I:")[1].split()[0]), float(r.split("Peak:")[1].split()[0])
+
+
+def halus(env, naik, turun):
+    """amplop dengan waktu serang/lepas (dtk) pada laju 200 Hz"""
+    o = np.zeros_like(env); y = 0.0
+    ka, kr = np.exp(-1 / (200 * naik)), np.exp(-1 / (200 * turun))
+    for i, v in enumerate(env):
+        k = ka if v > y else kr
+        y = v + (y - v) * k; o[i] = y
+    return o
+
+
+asli = baca(rek, 1)[:, 0]
+nar = np.zeros(N)
+for a, b, t in D["POTONG"]:
+    x = asli[round(a * SR):round(b * SR)].copy()
+    n = round(0.012 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+    i = round(t * SR); nar[i:i + len(x)] += x[:N - i]
+nar = np.column_stack([nar, nar])
+nar *= 10 ** ((-15.0 - lufs(nar)[0]) / 20)
+
+
+# suasana buatan kode: angin di ruang terbuka, gemuruh selama api menyala
+rng = np.random.default_rng(2)
+
+
+def saring(x, lo, hi):
+    X = np.fft.rfft(x, axis=0); q = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(X * (1 / (1 + (lo / np.maximum(q, 1)) ** 4) / (1 + (q / hi) ** 4))[:, None], len(x), axis=0)
+
+
+t = np.arange(N) / SR
+angin = saring(rng.normal(size=(N, 2)), 180, 520); angin /= np.sqrt((angin ** 2).mean()); angin *= (0.65 + 0.35 * np.sin(2 * np.pi * 0.43 * t))[:, None]
+ag = np.zeros(N)
+for a, b in D["ANGIN"]: ag = np.maximum(ag, np.clip(np.minimum((t - a) / 0.4, (b - t) / 0.15), 0, 1))
+gm = saring(rng.normal(size=(N, 2)), 45, 420) + .12 * saring(rng.normal(size=(N, 2)), 500, 2600); gm /= np.sqrt((gm ** 2).mean()); gm *= (1 + .22 * np.sin(2 * np.pi * 11 * t) * np.sin(2 * np.pi * 2.3 * t))[:, None]
+gg = np.zeros(N)
+for a, b, d in D["GEMURUH"]: gg = np.maximum(gg, np.clip(np.minimum((t - a) / .1, (b - t) / .3), 0, 1) * 10 ** (d / 20))
+suasana = angin * ag[:, None] * 10 ** (-34 / 20) + gm * gg[:, None]
+
+# ada suara? RMS 5 ms → 0/1 → halus
+blok = SR // 200
+r = np.sqrt((nar[: N // blok * blok, 0].reshape(-1, blok) ** 2).mean(1))
+bicara = halus((r > 10 ** (-38 / 20)).astype(float), 0.05, 0.42)
+kurva = np.interp(np.arange(N), np.arange(len(bicara)) * blok, bicara)[:, None]
+# efek: tiap bunyi disetel ke keras yang sama (RMS 50 ms terkeras = -20 dB) + `keras` di src/efek.ts
+def puncak50(x):
+    n = SR // 20; k = max(1, len(x) // n); y = np.pad(x, ((0, max(0, k * n - len(x))), (0, 0)))[: k * n]
+    return np.sqrt((y.reshape(k, n * 2) ** 2).mean(1)).max()
+
+
+ef = np.zeros((N, 2))
+for t in D["tempat"]:
+    x = np.fromfile(f"{kerja}/efek-{t['i']}.f32", np.float32).reshape(-1, 2).astype(np.float64)
+    x *= 10 ** ((-20 + D["EFEK"][t["i"]]["keras"]) / 20) / max(1e-6, puncak50(x))
+    x *= min(1, 0.42 / np.abs(x).max())  # bunyi tajam jangan melewati suara orang
+    i = round(t["awal"] * SR); k = max(0, -i); i = max(0, i); j = min(N, i + len(x) - k); ef[i:j] += x[k:k + j - i]
+ef *= 10 ** (-1.5 * kurva / 20)
+
+
+def selesai(x, nama):
+    g = 10 ** ((-14.0 - lufs(x)[0]) / 20); x = x * g
+    # pembatas puncak: lihat ke depan 4 ms, batas -1,6 dBFS
+    batas = 10 ** (-1.6 / 20); p = np.abs(x).max(1)
+    b = p[: N // blok * blok].reshape(-1, blok).max(1)
+    butuh = np.minimum(1, batas / np.maximum(b, 1e-9))
+    geser = np.minimum.reduce([np.roll(butuh, k) for k in (-1, 0, 1)])
+    red = 1 - halus(1 - geser, 0.0005, 0.08); red = np.minimum(red, geser)
+    x = x * np.interp(np.arange(N), (np.arange(len(red)) + 0.5) * blok, red)[:, None]
+    x = np.clip(x, -batas, batas)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", "-", "-c:a", "aac", "-b:a", "256k", f"{keluar}/{nama}.m4a"], input=x.astype(np.float32).tobytes(), check=True)
+    i, k = lufs(x); print(f"{nama}: {i:.1f} LUFS, puncak {k:.1f} dBTP, pembatas maks {20*np.log10(red.min()):.1f} dB")
+    return g
+
+
+selesai(nar + ef + suasana, "tanpa-musik")
+db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
+s = kurva[:, 0] > 0.9
+print(f"saat bicara: narasi {db(nar[s]):.1f} dB, efek {db(ef[s]):.1f} dB, suasana {db(suasana[s]):.1f} dB")
+for t in D["tempat"]:
+    e = D["EFEK"][t["i"]]; i, j = round(t["awal"] * SR), min(N, round((t["awal"] + 0.5) * SR))
+    lain = nar[i:j]
+    print(f"  {e['f']/30:7.2f}  {e['untuk'][:44]:44} efek {db(ef[i:j]):6.1f}  lain {db(lain):6.1f}")
