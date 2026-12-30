@@ -51,7 +51,7 @@ for i, (a, s) in enumerate(NARASI):
         u = t + (b - a) * k / tot
         SUB.append((T(t) if t > 0 else 0., T(u) + (.10 if g is bg[-1] else 0), g))
         t = u
-FAKTA = [(T(44.9), T(48.0), "Rumah berumput Islandia sudah ada sejak abad ke-9"), (T(82.1), T(89.1), "Coober Pedy, Australia. Suhu di dalam hampir selalu 23°C"), (T(98.9), T(103.3), "Ribuan daun palsu, tampil hanya 11 detik")]
+FAKTA = [(T(44.9), T(48.0), "Rumah berumput Islandia sudah ada sejak abad ke-9"), (T(82.1), 90.05, "Coober Pedy, Australia. Suhu di dalam hampir selalu 23°C"), (T(98.9), T(103.3), "Ribuan daun palsu, tampil hanya 11 detik")]
 JUDUL = (0.12, 3.7)
 
 

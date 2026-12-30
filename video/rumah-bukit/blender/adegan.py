@@ -1076,7 +1076,7 @@ def suhu():
     lampu("AREA", (1.2, 1.2, 1.6), 9, "#A9CFFF", .8, (0, DALAM, 1.4))
 
     def gerak(t):
-        ub(.205 + .012 * math.sin(t * 3))
+        ub(.47 + .012 * math.sin(t * 3))
     return dict(kam=kam(2.2, (.0, DALAM, 1.22), (.18, -1, .02), 60), gerak=gerak, obj=lambda: anak(tm), zoom=(1., 1.14, .5, .42))
 
 
