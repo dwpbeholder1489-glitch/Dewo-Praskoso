@@ -99,7 +99,7 @@ def s12a():
 @shot(W.lama(12) - 1.25)
 def s12b():
     K.kamar("sore")
-    o, k = Orang(), Kambing(False)
+    o, k = Orang(jelaga=1.), Kambing(False)
     lampu("AREA", (-.9, -1.3, 1.9), 24, "#FFE6C4", .8, (0, .1, 1.35))
     lampu("AREA", (1.1, -.6, 1.5), 12, "#BFD8FF", .7, (0, .1, 1.35))
     dsr = dict(p=(0, .15, 0), condong=4, tk=(-.13, -.27, 1.02), ark=(.5, -.2, .8), jk=.8, tl=(.26, -.10, .78), bahu=.2)
