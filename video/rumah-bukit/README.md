@@ -35,3 +35,9 @@ Pratinjau satu gambar: `$PY blender/film.py kambing $O 360 8 15 2.4`. Hasil rend
 
 ## Sumber fakta (dari naskah pemilik; tidak diperiksa ulang di sesi ini)
 Rumah berumput Islandia (Wikipedia: Icelandic turf house) · Coober Pedy (NASA Earth Observatory) · daun palsu, tampil 11 detik (NZ Herald) · International Traveller · Hobbiton Movie Set (Wikiwand).
+
+## Status
+Film penuh selesai dirender 30 Des 2026: 34 shot, 128,6 dtk, 1080×1920 30 fps, −14,2 LUFS. Narasi = suara buatan (wajib label AI saat posting), tanpa musik.
+Menyusun ulang tanpa menghitung semua bagian: `LANJUT=1 $PY alat/susun.py …` (hapus dulu `<keluar>.bagian/<shot>.mp4` yang berubah).
+Noda hitam di lengan kursi shot `tanya` ditambal langsung di gambar hasil render; bila shot itu dirender ulang, tambal lagi atau perbaiki modelnya.
+Fakta di layar memakai sumber dalam naskah pemilik; belum diperiksa ulang.
