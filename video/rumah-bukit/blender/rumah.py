@@ -154,7 +154,7 @@ def lengkung(y0=-.02, tebal=.24, muncul=None):
     k = 8
     for i in range(k):
         for s in (-1, 1):
-            o = balok((s * (R_ + tebal / 2), y0 + .16, S_ / k * (i + .5)), (tebal, .36, S_ / k * .92), m, .014, n="pasak")
+            o = balok((s * (R_ + .008 + tebal / 2), y0 + .16, S_ / k * (i + .5)), (tebal, .36, S_ / k * .92), m, .014, n="pasak")
             o["urut"] = i
             objs.append(o)
     balok_siar = mesh  # siar = cincin tipis di belakang bata

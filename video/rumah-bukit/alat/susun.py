@@ -311,6 +311,7 @@ class Shot:
                 k1 = n // 2 + sd * 2
                 kn = 2 if sd < 0 else n - 3
                 Q = P[k1:kn - 1 if kn > 1 else None:sd]
+                Q = Q[:max(3, int(np.sum((Q[:, 0] > 85) & (Q[:, 0] < W - 85))))]
                 m = max(2, int(len(Q) * u))
                 Q = Q[:m]
                 cv2.polylines(L, [np.int32(Q * 16)], False, 255, 17, cv2.LINE_AA, 4)
