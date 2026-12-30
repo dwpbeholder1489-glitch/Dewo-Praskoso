@@ -1338,7 +1338,7 @@ def tanya():
 
     def gerak(t):
         kambing_kursi(g, t, toleh=-16 + 3 * math.sin(t * 3), rahang=(.5 + .5 * math.sin(t * 21)) * (t < 1.05), mata=.50)
-    return dict(kam=kam(1.55, (.52, 1.6, .98), (-.02, -1, .03), 50), gerak=gerak, obj=g.objek, zoom=(1.04, 1.14, .5, .4))
+    return dict(kam=kam(1.55, (.52, 1.6, .98), (-.02, -1, .03), 50), gerak=gerak, obj=g.objek, zoom=(1.12, 1.20, .5, .4))
 
 
 @shot

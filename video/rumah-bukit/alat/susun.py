@@ -137,10 +137,10 @@ def teks(im, tf):
         if a <= tf < b:
             def buat(d, _):
                 f = huruf(38, 600)
-                br = bungkus(d, s, f, 700)
+                br = bungkus(d, s, f, 480 if i == 2 else 700)
                 hh = 74 + 52 * len(br) + 30
                 w = max(max(d.textlength(x, f) for x in br) + 80, 330)
-                x0 = 505 + 15 - w / 2
+                x0 = 505 + 15 - w / 2 if i < 2 else 1020 - w  # yang ketiga ke kanan: jangan menutup wajah
                 d.rounded_rectangle((x0 + 3, 250 + 8, x0 + w + 3, 250 + hh + 8), 30, fill=(0, 0, 0, 70))
                 d.rounded_rectangle((x0, 250, x0 + w, 250 + hh), 30, fill=(255, 250, 240, 246))
                 d.rounded_rectangle((x0 + 32, 250 + 24, x0 + 32 + 138, 250 + 24 + 44), 22, fill=ORN + (255,))
@@ -439,8 +439,9 @@ if __name__ == "__main__":
         a, b = SH[n]
         f0, f1 = math.ceil(a * 30 - 1e-6), math.ceil(b * 30 - 1e-6)
         J.append((n, f"{tm}/{n}.mp4", f0, f1))
+    baru = [j for j in J if not (os.environ.get("LANJUT") and os.path.exists(j[1]))]  # LANJUT=1: pakai bagian yang sudah ada
     with ProcessPoolExecutor(int(os.environ.get("KERJA", 4))) as ex:
-        list(ex.map(kerja, sorted(J, key=lambda j: j[2] - j[3])))
+        list(ex.map(kerja, sorted(baru, key=lambda j: j[2] - j[3])))
     open(f"{tm}/daftar.txt", "w").write("".join(f"file '{os.path.abspath(j[1])}'\n" for j in J))
     lengkap = len(J) == len(NM)
     au = ["-ss", str(J[0][2] / 30), "-i", sys.argv[2]]
