@@ -18,7 +18,7 @@ Pemilik bekerja dari HP: semua penjelasan & instruksi dalam Bahasa Indonesia sed
 - Perbarui skill hanya atas permintaan pemilik (lihat `remotion-upgrade`), lalu baca ulang isinya sebelum commit.
 
 ## Cara kerja
-- **Standar animasi** untuk video baru (ditetapkan pemilik 30 Des 2026): baca `naskah/STANDAR-ANIMASI.md` sebelum membuat shot list. Tiru mutu & ritmenya, bukan tokoh/mereknya.
+- **Standar animasi** untuk video baru (ditetapkan pemilik 30 Des 2026): baca `naskah/STANDAR-ANIMASI.md` sebelum membuat shot list. Tokoh wajib ekspresif seperti Si Revisi dan Si Tanya, geraknya tidak kaku. Tiru mutu & ritmenya, bukan tokoh/mereknya.
 - Satu video = satu folder proyek di `video/<nama>` (dibuat dengan `remotion-create`). Jangan campur aset antar proyek.
 - Sesi ini berjalan di cloud tanpa browser untuk pemilik: Remotion Studio tidak bisa dibuka pemilik. Untuk pratinjau, render **gambar diam** (`npx remotion still`) atau beberapa frame, kirim ke pemilik, baru render MP4 bila pemilik meminta.
 - Render: ikuti `remotion-render`. Bila browser bawaan Remotion gagal diunduh karena jaringan, laporkan dulu ke pemilik; pemakaian Chromium lain (`/opt/pw-browsers/chromium` lewat `--browser-executable`) hanya dengan persetujuan pemilik.

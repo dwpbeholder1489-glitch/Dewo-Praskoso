@@ -57,3 +57,14 @@ Sebelum episode berikutnya: ukur dulu satu shot, lalu sampaikan perkiraan waktun
 - [ ] Ada perubahan ruang dari awal ke akhir
 - [ ] Subtitle 1–3 kata, sinkron, tidak menutupi wajah atau tangan
 - [ ] Tidak ada merek, tokoh, atau aset milik kreator lain
+
+## Tokoh: ekspresif dan tidak kaku (permintaan pemilik 30 Des 2026)
+
+Acuannya tokoh buatan pemilik sendiri: **Si Revisi** (`dewo-portfolio`, episode Si Revisi) dan **Si Tanya** (`src/Tanya.tsx` di episode Tanya).
+
+- **Wajah terbaca di layar kecil**: mata dan kepala besar, alis tebal, mulut elastis, pipi merona. Setiap shot punya satu perasaan yang jelas, dan bila ada kejadian, perasaannya berganti di dalam shot.
+- **Gerak pegas, bukan geser lurus**: `gerak.py` (`Main`) membuat pinggul memimpin, lalu kepala, tangan, dan jambul menyusul, lewat sedikit, kemudian diam.
+- **Ancang-ancang dan memantul**: jongkok sebelum melompat, badan memendek saat mendarat dan memanjang saat kaget.
+- **Tidak pernah beku total**: ada napas, kedip, dan goyangan berat badan. Diam hanya sebagai lelucon (senyum membeku), dan matanya tetap bergerak.
+- **Pose tidak simetris**, kecuali memang untuk lelucon.
+- Periksa sebagai klip bergerak, bukan hanya gambar diam.
