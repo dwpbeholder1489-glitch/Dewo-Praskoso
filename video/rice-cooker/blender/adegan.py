@@ -73,12 +73,12 @@ def s12a():
     K.kecap((-.34, .32, mz))
     lampu("AREA", (.5, -.7, mz + .55), 9, "#FFF3E0", .35, (0, .25, mz + .1))
     lampu("AREA", (-.7, -.3, mz + .3), 3, "#BFD8FF", .4, (0, .25, mz + .1))
-    U = [uap(A_, x, -.012, .085, kuat=.22) for x in (-.07, -.02, .03, .08)]
+    U = [uap(A_, x, -.012, .085, kuat=.10) for x in (-.07, -.02, .03, .08)]
     # beberapa butir keras yang melompat kecil di atas
     kb = A._butir("lompat", "#E9DDB4", .0042, .38, .3, .3)
     L = [taruh(bpy.data.objects.new("l", kb.objects[i % 3].data)) for i in range(16)]
     r = random.Random(3)
-    B = [(r.uniform(-.10, .10), r.uniform(0, .06), r.uniform(0, 1.0), r.uniform(.012, .034)) for _ in L]
+    B = [(r.uniform(-.10, .10), r.uniform(0, .06), r.uniform(0, 1.0), r.uniform(.020, .050)) for _ in L]
     for o in L:
         o.parent = A_
 
@@ -90,8 +90,8 @@ def s12a():
             o.location = (x + .004 * u, y - .004, .161 + 4 * h * u * (1 - u))
             o.rotation_euler = (u * 7 + f * 9, f * 20, u * 4)
         q = halus(0, 1.25, t)
-        z = mz + campur(.080, .150, q)
-        R.bidik((campur(.10, -.09, q), campur(-.70, -.42, q), z + .10), (0, .25, z + .012), 45, campur(-2, 2, q), fokus=(0, .25, z), fstop=2.4)
+        z = mz + campur(.085, .122, q)
+        R.bidik((campur(.12, -.07, q), campur(-.62, -.30, q), z + campur(.10, .05, q)), (campur(0, .02, q), .25, z + .004), campur(48, 62, q), campur(-2, 2, q), fokus=(0, .25, z), fstop=2.4)
     return atur
 
 

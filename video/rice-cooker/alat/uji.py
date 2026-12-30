@@ -10,6 +10,9 @@ F, W, H = 24, 1080, 1920
 ft = ImageFont.truetype(f"{D}/font/PlusJakartaSans-800.ttf", 74)
 G = potong()
 cad = {}
+_l = Image.new("L", (W, 70))
+ImageDraw.Draw(_l).text((W / 2, 35), "Ilustrasi, jangan dibongkar", font=ImageFont.truetype(f"{D}/font/PlusJakartaSans-600.ttf", 40), fill=255, anchor="mm")
+KET = np.asarray(_l, np.float32)[..., None] / 255 * .9
 
 
 def tulis(im, t):
@@ -37,9 +40,12 @@ for a in sys.argv[4:]:
     S.append((t0, len(f) / F))
     for i, x in enumerate(f):
         im = cv2.resize(cv2.imread(x), (W, H), interpolation=cv2.INTER_LANCZOS4)
-        p.stdin.write(tulis(im.copy(), t0 + i / F).tobytes())
+        im = tulis(im.copy(), t0 + i / F)
+        if 26 <= int(n) <= 28:       # diminta naskah
+            im[190:260] = np.clip(im[190:260] * (1 - .55 * KET) + 235 * KET, 0, 255)
+        p.stdin.write(im.tobytes())
 p.stdin.close()
 p.wait()
-fl = ";".join(f"[1]atrim={a}:{a + d},asetpts=N/SR/TB,afade=in:d=.01,afade=out:st={d - .02}:d=.02[a{i}]" for i, (a, d) in enumerate(S))
+fl = ";".join(f"[1]atrim={a}:{a + d},asetpts=N/SR/TB,afade=in:d=0.01,afade=out:st={d - .02}:d=0.02[a{i}]" for i, (a, d) in enumerate(S))
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", out + ".v.mp4", "-i", wav, "-filter_complex", fl + ";" + "".join(f"[a{i}]" for i in range(len(S))) + f"concat=n={len(S)}:v=0:a=1[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
 os.remove(out + ".v.mp4")
