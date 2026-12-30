@@ -1,5 +1,5 @@
 """Shot Eps 4. Tiap @shot(lama) membangun set lalu mengembalikan atur(t) yang menggerakkan tokoh, benda, dan kamera."""
-import dasar as D, render as R
+import dasar as D, render as R, waktu as W
 from dasar import *
 from orang import *
 from gerak import Main
@@ -95,7 +95,7 @@ def s12a():
     return atur
 
 
-@shot(1.75)
+@shot(W.lama(12) - 1.25)
 def s12b():
     K.kamar("sore")
     o, k = Orang(), Kambing(False)
@@ -104,26 +104,26 @@ def s12b():
     dsr = dict(p=(0, .15, 0), condong=4, tk=(-.13, -.27, 1.02), ark=(.5, -.2, .8), jk=.8, tl=(.26, -.10, .78), bahu=.2)
     KN = [(0, rasa("senang", **dsr, kepala=(6, 2, 4), lihat=(-.2, .3)))]
     t = 0.
-    for i in range(3):       # mengunyah lahap: rahang berputar, pipi naik turun
+    for i in range(4):       # mengunyah lahap: rahang berputar, pipi naik turun
         KN += [(t, rasa("senang", **dsr, mulut=.0, lebar=.62, serong=.9, senyum=.5, gkep=-.035, kepala=(6, 2, 7), lihat=(-.2, .3), rona=.7)),
                (t + .13, rasa("senang", **dsr, mulut=.32, lebar=.55, serong=-.9, senyum=.4, gkep=.04, kepala=(4, -2, 1), lihat=(-.2, .3), rona=.7))]
         t += .26
-    KN += [(.80, rasa("kaget", **dsr, mulut=.0, lebar=.5, serong=.7, senyum=-.3, gkep=-.02, alis=.9, kepala=(5, 0, 4), lihat=(-.1, .1), mata=1.25, ciut=.8)),     # KRIUK: berhenti
-           (1.12, rasa("datar", **dsr, mata=.95, serong=.5, senyum=-.35, lebar=.55, alis=.2, alis_b=.8, alis_m=.3, kepala=(5, 0, 5), lihat=(.12, -.05), ciut=.9))]     # hanya mata ke kamera
-    M = Main(KN, kedip=(.95,), hidup=.35)
+    KN += [(1.14, rasa("kaget", **dsr, mulut=.0, lebar=.5, serong=.7, senyum=-.3, gkep=-.02, alis=.9, kepala=(5, 0, 4), lihat=(-.1, .1), mata=1.25, ciut=.8)),     # KRIUK: berhenti
+           (1.50, rasa("datar", **dsr, mata=.95, serong=.5, senyum=-.35, lebar=.55, alis=.2, alis_b=.8, alis_m=.3, kepala=(5, 0, 5), lihat=(.12, -.05), ciut=.9))]     # hanya mata ke kamera
+    M = Main(KN, kedip=(1.36,), hidup=.35)
 
     def atur(t):
         o.atur(M(t))
         y = kunyah(t, 3.1)
         k.atur((.47, .62, .55), -20, kepala=(6 * math.sin(t * 9), 8 + 5 * y, 7 * math.sin(t * 9.7)), rahang=.15 + .85 * y, mata=.28 + .1 * y, telinga=10 * math.sin(t * 8), badan=(0, 0, .50 + .012 * y))
-        q = halus(.75, 1.0, t)
+        q = halus(1.1, 1.4, t)
         z = 1.455
-        R.bidik((campur(.10, .04, q), campur(-1.52, -1.16, pegas(t, .78, 2.6, .6)), z + .02), (.075, .1, z - .06), 50, fokus=(0, -.02, z), fstop=2.0)
+        R.bidik((campur(.10, .04, q), campur(-1.52, -1.16, pegas(t, 1.12, 2.6, .6)), z + .02), (.075, .1, z - .06), 50, fokus=(0, -.02, z), fstop=2.0)
     return atur
 
 
 # ------------------------------------------------------------------ 26: magnet menempel
-@shot(2.8)
+@shot(W.lama(26))
 def s26():
     m = A.Magnet()
     w = bpy.data.worlds.new("gelap")
@@ -163,7 +163,7 @@ def s26():
 
 
 # ------------------------------------------------------------------ 40: dari dalam panci
-@shot(2.4)
+@shot(W.lama(40))
 def s40():
     """panci direbahkan: sumbunya ke arah +Y, tokoh tetap tegak di depannya"""
     ct = polos("plafon", "#D9E2CC", .9)

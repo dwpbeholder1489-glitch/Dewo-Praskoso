@@ -1,6 +1,11 @@
 # Eps 4: Rice Cooker
 
-Status: tahap tokoh. Naskah dan shot list dari dokumen pemilik (42 shot, ±116,5 detik). Narasi audio belum diterima.
+Status: tahap uji shot. Naskah dan shot list dari dokumen pemilik (42 shot). Narasi diterima 30 Des 2026 (130 detik, dipakai 1x); film ±136 detik.
+
+Sumber suara: rekaman kiriman pemilik (sumber pastinya belum dikonfirmasi; bila suara buatan CapCut, video wajib diberi label AI saat posting).
+
+- `narasi/`: rekaman dan waktu per kata. `blender/waktu.py`: waktu tiap shot dan hening tambahan sesudah lelucon.
+- `suara/suara.py`: narasi + efek suara dari rumus. `alat/teks.py`: subtitle 1-3 kata. `alat/uji.py`: penyusun klip uji.
 
 - `blender/orang.py`: tokoh "Kamu" versi ekspresif, `rasa("kaget")` dan 10 perasaan lain.
 - `blender/gerak.py`: gerak pegas.
