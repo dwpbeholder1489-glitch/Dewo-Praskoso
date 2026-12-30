@@ -377,8 +377,8 @@ class Shot:
         if "gelap" in s.p:
             k = hal(s.p["gelap"] - .25, s.p["gelap"] + .55, t)
             g = o.mean(2, keepdims=True)
-            o = o * (1 - .62 * k) + g * .62 * k
-            o *= 1 - k * (1 - np.float32([.74, .66, .60]))
+            o = o * (1 - .42 * k) + g * .42 * k
+            o *= 1 - k * (1 - np.float32([.96, .90, .84]))
         x = np.clip(o / 255, 0, 1.2)
         l = (x @ np.float32([.114, .587, .299]))[..., None]
         x = l + (x - l) * sat
