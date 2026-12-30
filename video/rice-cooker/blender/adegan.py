@@ -190,7 +190,7 @@ def s40():
         A.lathe([(.1212, z), (.1212, z + .0014), (.1226, z + .0014), (.1226, z)], polos("garis", "#4A4E55", .5), 60 + 4 * (i % 2), 88, induk=s_, n=12)
     tt = kosong("tutup", s_, (0, .150, .205))
     A.lathe(A.KUBAH, polos("krem", A.KREM, .28), induk=tt, n=80).location.y = -.150
-    o, k = Orang(), Kambing(False)
+    o, k = Orang(gaya="basah"), Kambing(False)
     # sendok nasi
     sd = kosong("sendok")
     ms = polos("sendok", "#F2EFE6", .3)

@@ -119,7 +119,7 @@ def batang_panas(p, tinggi=.26):
     def isi(s, b):
         s.isi(b.inputs["Base Color"], "#30100A")
         s.isi(b.inputs["Emission Color"], s.campur(s.nilai("merah", 0.), "#FF8A1E", "#FF1E0C"))
-        b.inputs["Emission Strength"].default_value = 3.2
+        b.inputs["Emission Strength"].default_value = 1.25
     k = putar([(0, 0), (.0225, 0), (.0225, .92), (.018, .985), (0, 1.)], bahan("isi_batang", isi), 28, induk=g)
 
     def atur(h, merah=0., x=0.):

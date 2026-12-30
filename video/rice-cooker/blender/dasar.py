@@ -238,13 +238,16 @@ def bata_satu():
     return bahan("bata_satu", f)
 
 
-def kain(n, warna, sk=1., lipat=.0, dua=None):
+def kain(n, warna, sk=1., lipat=.0, dua=None, bunga=False):
     """kain: anyaman halus + lipatan lebar"""
     def f(s, b):
         c = s.koor()
         an = s.bising(s.skala(c, (1, 1, 1)), 190 * sk, 2)
         lp = s.bising(s.skala(c, (1, 1, .45)), 5, 3, .5, .6)
         w = warna if not dua else s.campur(s.peta(s.hit("SINE", s.hit("MULTIPLY", s.xyz(c)[2], 46.)), -.1, .1), warna, dua)
+        if bunga:      # daster: bercak bunga
+            w = s.campur(s.peta(s.bising(c, 21, 1), .60, .63), warna, dua)
+            w = s.campur(s.peta(s.bising(c, 21, 1), .70, .72), w, "#E2453A")
         s.isi(b.inputs["Base Color"], s.campur(.35, w, s.campur(an, "#9a9a9a", "#ffffff"), "MULTIPLY"))
         b.inputs["Roughness"].default_value = .88
         b.inputs["Sheen Weight"].default_value = .35

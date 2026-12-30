@@ -577,6 +577,6 @@ def s13():
         # kambing masuk dari kanan lalu menaruh dagu
         s_ = pegas(t, 2.75, 1.25, .7)
         d = pegas(t, 3.25, 2., .55)
-        dagu(k, (campur(.95, .085, s_), .05, campur(.80, mz + .262, d)), p=(.7, .3, 0), hadap=-80, badan=(0, 0, .3), kepala=(10, -4, 6 * d), leher=campur(0, 26, d), rahang=.05, mata=campur(.45, 1.0, halus(3.35, 3.7, t)), lihat=(0, -.2), telinga=4 * math.sin(t * 5), kaki=dict(dk=(-30, 60), dl=(-30, 60), bk=(-30, 60), bl=(-30, 60)))
+        dagu(k, (campur(.95, .085, s_), .05, campur(.80, mz + .262, d)), p=(.7, .3, 0), hadap=-80, badan=(0, 0, .3), kepala=(10, -4, 6 * d), leher=campur(0, 26, d), rahang=.05, mata=campur(.45, .0, halus(3.35, 3.7, t)), lihat=(0, -.2), telinga=4 * math.sin(t * 5), kaki=dict(dk=(-30, 60), dl=(-30, 60), bk=(-30, 60), bl=(-30, 60)))
         R.bidik((-.06, campur(-1.02, -1.45, halus(1.2, 3.8, t)), mz + .10), (campur(-.02, .06, halus(2.6, 3.4, t)), .3, campur(.68, .72, t / 4)), 33, fokus=(0, .3, .75), fstop=4)
     return atur

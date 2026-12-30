@@ -221,7 +221,7 @@ class Orang:
         s.gaya, s.ibu = "ibu" if ibu else gaya, ibu
         s.akar = kosong(nama)
         ku = s.kulit = kulit_()
-        s.baju = Lunak("baju", kain("kaus" + baju, baju, 1, .3, dua), s.akar, .017, 9)
+        s.baju = Lunak("baju", kain("kaus" + baju, baju, 1, .3, dua, ibu), s.akar, .017, 9)
         s.celana = Lunak("celana", kain("celana", "#3A3E47", .8, .3), s.akar, .018, 7)
         s.btk = Lunak("kaki", ku, s.akar, .011, 6)
         s.tgn = {"k": Lunak("tangan_k", ku, s.akar, .0085, 5), "l": Lunak("tangan_l", ku, s.akar, .0085, 5)}
@@ -320,13 +320,12 @@ class Orang:
         E_ = lambda t, p, k=1.: Vector((.158 * k * math.sin(t) * math.cos(p), .014 + .165 * k * math.sin(t) * math.sin(p), .038 + .180 * k * math.cos(t)))
         if s.gaya == "acak":          # helai mencuat ke segala arah
             Q = random.Random(11)
-            for i in range(24):
-                t_, p_ = Q.uniform(.25, 1.25), Q.uniform(-.3, 3.45) if i % 3 else Q.uniform(3.6, 5.8)
-                a, n_ = E_(t_, p_, .97), E_(t_, p_, 1.) - Vector((0, .014, .038))
-                n_ = n_.normalized()
-                sm = Vector((Q.uniform(-1, 1), Q.uniform(-1, 1), Q.uniform(-.2, .8)))
-                pj, r = Q.uniform(.06, .125), Q.uniform(.011, .017)
-                pipa([a + n_ * pj * q + sm * pj * .55 * q * q for q in (0, .35, .7, 1)], [r, r * .8, r * .42, r * .05], mb, s.jbl if i % 4 == 0 and False else s.kepala, "acak", 8)
+            for i in range(34):
+                t_, p_ = Q.uniform(.15, 1.15), Q.uniform(-.4, 3.5) if i % 3 else Q.uniform(3.7, 5.7)
+                a, n_ = E_(t_, p_, .985), (E_(t_, p_, 1.) - Vector((0, .014, .038))).normalized()
+                sm = Vector((Q.uniform(-1, 1), Q.uniform(-1, .6), Q.uniform(-.6, .3)))
+                pj, r = Q.uniform(.035, .068), Q.uniform(.013, .019)
+                pipa([a + n_ * pj * (q - .35 * q * q) + sm * pj * .9 * q * q for q in (0, .3, .6, .85, 1)], [r, r * .95, r * .7, r * .38, r * .08], mb, s.kepala, "acak", 8)
         if s.gaya == "basah":         # belah samping, disisir rapat
             for i in range(15):
                 y0 = -.118 + i * .017
@@ -338,14 +337,27 @@ class Orang:
                     P.append(Vector((x, y0 + .004 * math.sin(u), .042 + .188 * math.sqrt(max(.03, d_)))))
                 pipa(P, [.006, .011, .012, .012, .012, .012, .011, .009, .003], mb, s.kepala, "sisir", 8)
         if s.ibu:
-            bola((0, .135, .155), (.085, .075, .075), mb, s.kepala, 24, 14, "sanggul")
+            bola((0, .045, .262), (.080, .072, .062), mb, s.kepala, 28, 16, "sanggul")
+            for i in range(5):
+                a = i * math.pi / 5
+                pipa([(.081 * math.cos(b) * math.cos(a), .045 + .073 * math.cos(b) * math.sin(a), .262 + .063 * math.sin(b)) for b in [j * math.pi / 12 for j in range(13)]], .006, mb, s.kepala, "lilit", 8)
+            pipa([(-.13, .03, .275), (0, .0, .270), (.13, .05, .255)], [.004, .006, .010], polos("tusuk", "#E8B83A", .25, 1.), s.kepala, "tusuk")
+            for x in (-1, 1):          # rambut samping sampai rahang
+                for j in range(4):
+                    y = -.055 + j * .040
+                    pipa([(x * (.135 + .008 * j), y, .13), (x * (.166 + .004 * j), y, .04), (x * (.170 + .002 * j), y + .004, -.05), (x * (.150), y + .012, -.125 - .008 * j)], [.020, .024, .020, .004], mb, s.kepala, "samping", 10)
+            mk = polos("kacamata", "#5A2A6E", .25)
+            for x in (-1, 1):
+                pipa([(x * .068 + .062 * math.cos(a), -.158 + .018 * abs(math.cos(a)) * (1 if math.cos(a) * x > 0 else 0), .030 + .052 * math.sin(a)) for a in [i * 2 * math.pi / 28 for i in range(29)]], .0042, mk, s.kepala, "bingkai", 8)
+                pipa([(x * .130, -.142, .036), (x * .170, -.05, .030)], .0038, mk, s.kepala, "gagang_k", 8)
+            pipa([(-.008, -.158, .036), (0, -.162, .040), (.008, -.158, .036)], .004, mk, s.kepala, "jembatan", 8)
             for x in (-1, 1):
                 bola((x * .168, .008, -.055), .013, polos("anting", "#E8B83A", .2, 1.), s.kepala, 14, 10, "anting")
         # mulut
         s.mlt = mesh("mulut", [(0, 0, 0)] * 3, [(0, 1, 2)], polos("mulut_dalam", "#3A0F0E", .6), True, s.kepala)
         s.gigi = mesh("gigi", [(0, 0, 0)] * 3, [(0, 1, 2)], polos("gigi", "#F4EFE4", .25, variasi=.03), True, s.kepala)
         s.lidah = mesh("lidah", [(0, 0, 0)] * 3, [(0, 1, 2)], polos("lidah", "#C2504A", .4), True, s.kepala)
-        s.bibir = mesh("bibir", [(0, 0, 0)] * 3, [(0, 1, 2)], polos("bibir", "#9C4F3C", .42, variasi=.05), True, s.kepala)
+        s.bibir = mesh("bibir", [(0, 0, 0)] * 3, [(0, 1, 2)], polos("bibir", "#9C4F3C" if not s.ibu else "#C23A48", .42, variasi=.05), True, s.kepala)
 
     def _arah_sisir(s, t):
         """semua helai menghadap arah sisir (ke depan-samping), bukan acak penuh"""
