@@ -130,7 +130,7 @@ def teks(im, tf):
                 while max(d.textlength(x.replace("*", ""), huruf(sz)) for x in g) > 830:
                     sz -= 2
                 for k, x in enumerate(g):
-                    baris_kaya(d, 1342 + k * 80 - (len(g) - 1) * 22, x, huruf(sz))
+                    baris_kaya(d, 1388 + k * 80 - (len(g) - 1) * 22, x, huruf(sz))
             u = min(1, (tf - a) / .13)
             tempel(im, lapisan(("s", i), buat), min(1, u * 1.6), 0, 0, 1 - .10 * (1 - u) ** 2 if u < 1 else 1.)
     for i, (a, b, s) in enumerate(FAKTA):
@@ -259,7 +259,7 @@ class Shot:
                 m = m * np.clip((X - s.w * .32) / 40, 0, 1) if True else m
             im = cv2.remap(im, X + (dx * m).astype(np.float32), Y, 1, borderMode=1)
         o = cv2.warpAffine(im, np.float32([[k, 0, ox], [0, k, oy]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=1).astype(np.float32)
-        o += .55 * (o - cv2.GaussianBlur(o, (0, 0), 1.5))
+        o += .36 * (o - cv2.GaussianBlur(o, (0, 0), 1.5))
         s.efek(o, t)
         return s.warna(o, t)
 
