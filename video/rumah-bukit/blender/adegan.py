@@ -999,7 +999,7 @@ def cerobong():
             q.hide_render = t < t0
         o.atur(antara([(0., a), (t0 + .7, a), (t0 + 1.2, b)], t))
         kb.atur(p=(.42, 1.0, .03), hadap=-16, kepala=(-10, 14 * halus(t0 + .6, t0 + 1., t), 0), mata=.5)
-    return dict(kam=kam(7.4, (0, 0, 1.75), (0, -1, .08), 60), gerak=gerak, obj=lambda: o.objek() + kb.objek() + [bd] + tp, asap=((.95, .16, z1 + .4), t0 + .8), zoom=(1., 1.04, .55, .45))
+    return dict(kam=kam(8.7, (0, 0, 2.2), (0, -1, .08), 60), gerak=gerak, obj=lambda: o.objek() + kb.objek() + [bd] + tp, asap=((.95, .16, z1 + .4), t0 + .8), zoom=(1., 1.04, .55, .45))
 
 
 # ================================================================== 9

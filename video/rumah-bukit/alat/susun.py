@@ -152,8 +152,8 @@ def teks(im, tf):
     a, b = JUDUL
     if a <= tf < b:
         def buat(d, _):
-            baris_kaya(d, 262, "Dari *lubang*", huruf(92), garis=12)
-            baris_kaya(d, 368, "jadi *rumah di dalam bukit*", huruf(60), garis=10)
+            baris_kaya(d, 205, "Dari *lubang*", huruf(92), garis=12)
+            baris_kaya(d, 311, "jadi *rumah di dalam bukit*", huruf(60), garis=10)
         u, v = hal(a, a + .3, tf), hal(b - .3, b, tf)
         tempel(im, lapisan("j", buat), u * (1 - v), 0, -30 * (1 - u))
 
