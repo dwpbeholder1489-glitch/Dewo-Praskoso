@@ -7,6 +7,7 @@ from kambing import Kambing
 import alat_masak as A
 import kos as K
 import perabot as F
+from barang import *
 
 SHOT = {}
 
@@ -201,7 +202,7 @@ def s40():
           (.85, rasa("gembira", **P, condong=17, kepala=(-4, 8, -8), pinggul=(.01, -.06, .83), tawa=0., mata=1.2, ciut=1.4, mulut=.85, lebar=1.45)),
           (1.42, rasa("gembira", **P, condong=17, kepala=(0, 6, 0), pinggul=(0, -.05, .82), tawa=0., mata=1.42, ciut=.55, mulut=.5, lebar=1.35, senyum=.9, alis=.8, alis_m=.9, rona=.3, gkep=-.05)),   # senyum membeku
           (1.92, rasa("cemas", **P, condong=16, kepala=(0, 5, 3), pinggul=(0, -.05, .82), mata=1.38, ciut=.5, mulut=.12, lebar=1.2, senyum=.15, serong=.5, alis=.6, alis_m=1.5, rona=.15))]
-    M = Main(KN, kedip=(.30, 2.05), hidup=.4)
+    M = Main(KN, kedip=(.30,), hidup=.4)
 
     def atur(t):
         tt.rotation_euler.x = math.radians(118 * pegas(t, .10, 1.5, .55))

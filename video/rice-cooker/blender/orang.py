@@ -32,7 +32,8 @@ DIAM = dict(p=(0, 0, 0), hadap=0., rot=(0, 0, 0), pinggul=(0, 0, .80), condong=0
             kepala=(0, 0, 0), tk=(-.27, -.04, .74), tl=(.27, -.04, .74), sk=(-.6, .5, 0), sl=(.6, .5, 0),
             ak=(-.105, 0, 0), al=(.105, 0, 0), lk=(0, -1, 0), ll=(0, -1, 0), jk=0., jl=0.,
             ark=(0, 0, -1), arl=(0, 0, -1), alis=0., alis_m=0., mata=1., lihat=(0, 0), mulut=0., senyum=.35, lebar=1., bahu=0.,
-            alis_b=0., tawa=0., serong=0., rona=.35, gepeng=0., gkep=0., jambul=0., ciut=1.)
+            alis_b=0., tawa=0., serong=0., rona=.35, gepeng=0., gkep=0., jambul=0., ciut=1., jt_k=0., jt_l=0.)
+# jt_k/jt_l: jari yang tetap lurus saat menggenggam: + telunjuk, - kelingking (0..1)
 # alis_b: + alis kiri tokoh naik sendiri; tawa: mata melengkung; serong: mulut mencong; rona: pipi merah; gepeng/gkep: badan/kepala memendek (+) atau memanjang (-)
 # jambul: ayunan rambut (derajat); ciut: besar pupil
 # condong: badan maju (derajat); bungkuk: lengkung punggung; tk/tl: posisi pergelangan; sk/sl: arah siku; ak/al: kaki; lk/ll: arah lutut
@@ -176,7 +177,12 @@ def kulit_muka():
         dz = s.hit("DIVIDE", s.hit("ADD", z, .046), .030)
         d = s.hit("SQRT", s.hit("ADD", s.hit("POWER", s.hit("ABSOLUTE", dx), 2.), s.hit("POWER", s.hit("ABSOLUTE", dz), 2.)))
         k = s.hit("MULTIPLY", s.hit("MULTIPLY", s.peta(d, 1.15, .2), s.peta(y, -.03, -.06)), s.nilai("rona", .35))
-        s.isi(b.inputs["Base Color"], s.campur(k, w, "#E0402E"))
+        w = s.campur(k, w, "#E0402E")
+        jx = s.hit("DIVIDE", s.hit("SUBTRACT", x, .098), .046)      # noda jelaga di pipi kiri tokoh
+        jz = s.hit("DIVIDE", s.hit("ADD", z, .022), .026)
+        jd = s.hit("ADD", s.hit("SQRT", s.hit("ADD", s.hit("POWER", s.hit("ABSOLUTE", jx), 2.), s.hit("POWER", s.hit("ABSOLUTE", jz), 2.))), s.hit("MULTIPLY", s.bising(c, 42, 4, .7), 1.1))
+        jk = s.hit("MULTIPLY", s.hit("MULTIPLY", s.peta(jd, 1.65, 1.05), s.peta(y, -.02, -.05)), s.nilai("jelaga", 0.))
+        s.isi(b.inputs["Base Color"], s.campur(s.hit("MULTIPLY", jk, .85), w, "#241C18"))
         s.isi(b.inputs["Roughness"], s.peta(n2, .3, .7, .42, .58))
         b.inputs["Specular IOR Level"].default_value = .4
         b.inputs["Subsurface Weight"].default_value = .25
@@ -210,16 +216,19 @@ def bola_mata(induk, p, r, iris="#4A2A16", datar=False, besar=1.):
 class Orang:
     BA, BB, KA, KB = .25, .235, .36, .345
 
-    def __init__(s, nama="kamu"):
+    def __init__(s, nama="kamu", gaya="rapi", jelaga=0., baju="#E25A10", dua=None, ibu=False):
+        """gaya rambut: rapi | acak (malam) | basah (disisir). ibu: sanggul, anting, daster"""
+        s.gaya, s.ibu = "ibu" if ibu else gaya, ibu
         s.akar = kosong(nama)
         ku = s.kulit = kulit_()
-        s.baju = Lunak("baju", kain("kaus", "#E25A10", 1, .3), s.akar, .017, 9)
+        s.baju = Lunak("baju", kain("kaus" + baju, baju, 1, .3, dua), s.akar, .017, 9)
         s.celana = Lunak("celana", kain("celana", "#3A3E47", .8, .3), s.akar, .018, 7)
         s.btk = Lunak("kaki", ku, s.akar, .011, 6)
         s.tgn = {"k": Lunak("tangan_k", ku, s.akar, .0085, 5), "l": Lunak("tangan_l", ku, s.akar, .0085, 5)}
         s.leher = mesh("leher", [(0, 0, 0)] * 3, [(0, 1, 2)], ku, True, s.akar)
         s.kepala = kosong("kepala", s.akar)
         s._kepala()
+        setel('kulit_muka', 'jelaga', jelaga)
         s.bot = {k: s._bot(k) for k in "kl"}
         s.alat = {}
 
@@ -265,7 +274,7 @@ class Orang:
             bl = pipa([(.0585 * 1.075 * math.cos(math.pi * i / 12) * -1, -.0585 * 1.085 * math.sin(math.pi * i / 12), .001) for i in range(13)], [.0016 + .0030 * math.sin(math.pi * i / 12) for i in range(13)], polos("bulu", "#120D0B", .6), s.klp[-2][0], "bulumata", 6)
             s.bl.append(bl)
         # alis
-        mb = polos("rambut", "#1A1412", .62, tonjol=.7, sk=90)
+        mb = polos("rambut", "#1A1412", .62 if s.gaya != "basah" else .22, tonjol=.7, sk=90)
         s.alis = []
         for x in (-1, 1):
             o = mesh("alis", [(0, 0, 0)] * 3, [(0, 1, 2)], mb, True, s.kepala)
@@ -306,7 +315,32 @@ class Orang:
         for i, (a, pj, r) in enumerate(((-34, .085, .017), (-12, .125, .021), (12, .105, .019), (36, .070, .015), (-2, .080, .018))):
             c, w = math.radians(a), Vector((0, -.01 if i < 4 else .03, 0))
             P = [w + Vector((math.sin(c) * pj * q, -.055 * q * q * (1 if i < 4 else -1), pj * math.cos(c) * (q - .28 * q * q))) for q in (0, .3, .6, .85, 1)]
-            pipa(P, [r, r * .95, r * .7, r * .38, r * .06], mb, s.jbl, "jambul", 10)
+            if s.gaya in ("rapi", "acak"):
+                pipa(P, [r, r * .95, r * .7, r * .38, r * .06], mb, s.jbl, "jambul", 10)
+        E_ = lambda t, p, k=1.: Vector((.158 * k * math.sin(t) * math.cos(p), .014 + .165 * k * math.sin(t) * math.sin(p), .038 + .180 * k * math.cos(t)))
+        if s.gaya == "acak":          # helai mencuat ke segala arah
+            Q = random.Random(11)
+            for i in range(24):
+                t_, p_ = Q.uniform(.25, 1.25), Q.uniform(-.3, 3.45) if i % 3 else Q.uniform(3.6, 5.8)
+                a, n_ = E_(t_, p_, .97), E_(t_, p_, 1.) - Vector((0, .014, .038))
+                n_ = n_.normalized()
+                sm = Vector((Q.uniform(-1, 1), Q.uniform(-1, 1), Q.uniform(-.2, .8)))
+                pj, r = Q.uniform(.06, .125), Q.uniform(.011, .017)
+                pipa([a + n_ * pj * q + sm * pj * .55 * q * q for q in (0, .35, .7, 1)], [r, r * .8, r * .42, r * .05], mb, s.jbl if i % 4 == 0 and False else s.kepala, "acak", 8)
+        if s.gaya == "basah":         # belah samping, disisir rapat
+            for i in range(15):
+                y0 = -.118 + i * .017
+                P = []
+                for u in range(9):
+                    x = -.055 + (.205 * u / 8 if i % 2 == 0 or True else 0)
+                    x = min(x, .152)
+                    d_ = 1 - (x / .162) ** 2 - ((y0 - .014) / .172) ** 2
+                    P.append(Vector((x, y0 + .004 * math.sin(u), .042 + .188 * math.sqrt(max(.03, d_)))))
+                pipa(P, [.006, .011, .012, .012, .012, .012, .011, .009, .003], mb, s.kepala, "sisir", 8)
+        if s.ibu:
+            bola((0, .135, .155), (.085, .075, .075), mb, s.kepala, 24, 14, "sanggul")
+            for x in (-1, 1):
+                bola((x * .168, .008, -.055), .013, polos("anting", "#E8B83A", .2, 1.), s.kepala, 14, 10, "anting")
         # mulut
         s.mlt = mesh("mulut", [(0, 0, 0)] * 3, [(0, 1, 2)], polos("mulut_dalam", "#3A0F0E", .6), True, s.kepala)
         s.gigi = mesh("gigi", [(0, 0, 0)] * 3, [(0, 1, 2)], polos("gigi", "#F4EFE4", .25, variasi=.03), True, s.kepala)
@@ -448,7 +482,7 @@ class Orang:
             B.tabung([T[4] + dada @ Vector((tanda * .06, 0, -.03)), bh] + [bh.lerp(sk, u) for u in (.25, .5, .72)], [(.075, .075), (.074, .074), .069, .070, .074], acu)
             A = s.tgn[k]
             A.tabung(P, [campur(.052, .034, i / (n - 1)) for i in range(n)], acu)
-            s._tangan(A, k, tanda, pg, (pg - sk).normalized(), Vector(q["ar" + k]), q["j" + k])
+            s._tangan(A, k, tanda, pg, (pg - sk).normalized(), Vector(q["ar" + k]), q["j" + k], q["jt_" + k])
             A.jadi()
             # kaki
             pa = Vector(q["a" + k]) + Vector((0, 0, 0))
@@ -479,7 +513,7 @@ class Orang:
         s.kepala.scale = (1.42 * (1 + gk * .6), 1.42 * (1 + gk * .6), 1.42 * (1 - gk))
         s._wajah(q)
 
-    def _tangan(s, A, k, tanda, pg, lengan, arah, j):
+    def _tangan(s, A, k, tanda, pg, lengan, arah, j, jt=0.):
         """telapak + 4 jari + jempol. arah = arah telapak; j = genggam"""
         d = (arah.normalized() * .75 + lengan * .25).normalized()
         sisi = Vector((0, -1, 0)) if abs(d.y) < .8 else Vector((0, 0, 1))      # arah jempol
@@ -493,7 +527,7 @@ class Orang:
             pj = (.062, .070, .065, .050)[i]
             P, arahj, p = [a], d.copy(), a
             for r in range(3):
-                th = j * (1.25, 1.5, 1.0)[r] + .08
+                th = j * (1 - max(0, jt if i == 0 else -jt if i == 3 else 0)) * (1.25, 1.5, 1.0)[r] + .08
                 ax = arahj.cross(tb).normalized()
                 arahj = (Matrix.Rotation(th, 3, ax) @ arahj)
                 p = p + arahj * pj * 1.2 / 3

@@ -128,7 +128,8 @@ def kecap(p):
     return g
 
 
-def kamar(waktu="siang"):
+def kamar(waktu="siang", kosong_=False):
+    """kembalikan lampu-lampu utama (untuk timelapse) + 'jam'"""
     ct = cat_()
     balok((0, 0, -.03), (2 * LX, 2 * LY + 3, .06), ubin_(), 0)
     balok((0, LY + .05, TG / 2), (2 * LX + .2, .1, TG), ct, 0)
@@ -156,7 +157,8 @@ def kamar(waktu="siang"):
     bantal((kx + .30, ky + .50, .165), (.12, 0, -.07), "#F0E8D8", 5)
     kulkas((-LX + .30, LY - .28, 0), 0)
     galon((-LX + .73, LY - .19, 0))
-    F.jam((-.25, LY - .03, 1.95), 11.8)
+    global JAM
+    JAM = F.jam((-.25, LY - .03, 1.95), 11.8)
     for x, w in ((.55, "#F2F0EA"), (.86, "#3F6FA8"), (1.17, "#C8443A")):
         baju_gantung(x, 1.86, w, LY)
     balok((.86, LY - .012, 1.88), (.95, .02, .05), kayu("papan_gantung", "#8A5A33", "#5A3519", (1, 12, 12)), .004)
@@ -185,7 +187,7 @@ def kamar(waktu="siang"):
         a = R.uniform(-1, 1)
         pipa([(LX - .10, LY - .10, .27), (LX - .11 + a * .06, LY - .11 + R.uniform(-.02, .02), .14), (LX - .12 + a * .11, LY - .12 + R.uniform(-.03, .03), .005)], .003, sp, nama="ijuk", n=5)
     F.lampu_gantung((0, .2, TG), .45, 0, waktu != "siang")
-    cahaya(waktu)
+    return cahaya(waktu)
 
 
 def cahaya(w):
@@ -196,14 +198,14 @@ def cahaya(w):
     warna, kuat = dict(siang=("#DDEBFF", 1.1), sore=("#FFB877", .8), malam=("#1C2B52", .30))[w]
     b.inputs[0].default_value, b.inputs[1].default_value = hexa(warna), kuat
     if w == "malam":
-        lampu("POINT", (0, .2, 1.95), 42, "#FFC07A", .06)
-        lampu("AREA", (-1.9, .35, 1.5), 14, "#7FA6FF", .8, (0, .2, .5))
+        return dict(dunia=b, bohlam=lampu("POINT", (0, .2, 1.95), 42, "#FFC07A", .06), jendela=lampu("AREA", (-1.7, .35, 1.5), 14, "#7FA6FF", .8, (0, .2, .5)),
+                    isi=lampu("AREA", (.3, -2.6, 2.0), 16, "#FFD2A0", 1.8, (0, .3, .7)))
     else:
         s, a = dict(siang=("#FFF1D6", 4.2), sore=("#FF9A4A", 4.6))[w]
         l = lampu("SUN", (-4, -.6, 4), a, s, .02)
         l.rotation_euler = (Vector((.6, .25, .15)) - Vector((-LX, .35, 1.55))).to_track_quat("-Z", "Y").to_euler()
-        lampu("AREA", (-LX + .05, .35, 1.45), 26, s, .8, (0, .3, .6))
-        lampu("AREA", (.2, -2.6, 2.2), 58, "#FFEFD8", 1.8, (0, .3, .7))      # isi lembut dari sisi kamera
+        return dict(dunia=b, sun=l, jendela=lampu("AREA", (-LX + .05, .35, 1.45), 26, s, .8, (0, .3, .6)),
+                    isi=lampu("AREA", (.2, -2.6, 2.2), 58, "#FFEFD8", 1.8, (0, .3, .7)))      # isi lembut dari sisi kamera
 
 
 def sc_():

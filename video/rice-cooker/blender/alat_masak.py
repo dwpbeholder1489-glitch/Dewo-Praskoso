@@ -47,29 +47,32 @@ def panci(induk=None, potong=False):
     return lathe(_tebal(PANCI, .003), logam_(), *((0, 180) if potong else (0, 360)), induk=induk, nama="panci")
 
 
-def penanak(p=(0, 0, 0), hadap=0., tutup=0., potong=False, nyala=False, saklar=False):
-    """rice cooker krem bulat. tutup: 0 rapat .. 1 terbuka. g['tutup'], g['tuas'] = nama objek yang bisa digerakkan"""
+def penanak(p=(0, 0, 0), hadap=0., tutup=0., potong=False, nyala=False, saklar=False, tahap=4, isi=True):
+    """rice cooker krem bulat. tahap: 2 badan luar saja, 3 + tutup, 4 + saklar & lampu. tutup: 0 rapat .. 1 terbuka. g['tutup'], g['tuas'] = nama objek yang bisa digerakkan"""
     g = kosong("penanak", None, p)
     g.rotation_euler.z = math.radians(hadap)
     mk = polos("krem", KREM, .28, kilap=.6, variasi=.03)
     mt = polos("krem_tua", KREM2, .4, variasi=.04)
     a = (0, 180) if potong else (0, 360)
     lathe(_tebal(BADAN, .006), mk, *a, induk=g, nama="badan")
-    panci(g, potong)
+    if isi:
+        panci(g, potong)
     for x in (-1, 1):
         pipa([(x * .158, -.035, .150), (x * .192, -.032, .156), (x * .200, 0, .158), (x * .192, .032, .156), (x * .158, .035, .150)], .0105, mt, g, "gagang", 14)
     for x, y in ((-.085, -.085), (.085, -.085), (-.085, .085), (.085, .085)):
         y = abs(y) if potong else y
         bola((x, y, .006), (.014, .014, .008), polos("karet", "#2B2724", .8), g, 12, 8)
-    if not potong:       # panel depan: lampu + tuas
+    if not potong and tahap >= 4:       # panel depan: lampu + tuas
         q = kosong("panel", g, (0, -.166, .075))
         balok((0, 0, 0), (.062, .012, .082), mt, .006, induk=q)
         balok((0, -.0055, -.010), (.022, .006, .044), polos("lubang", "#3A332B", .7), .003, induk=q)
         t = kosong("tuas", q, (0, -.007, -.010))
         balok((0, -.008, 0), (.018, .020, .014), polos("tuas", "#D9482B", .35), .004, induk=t)
         t.location.z = -.022 if saklar else .004
-        bola((0, -.007, .028), (.0075, .005, .0075), pancar("lampu_masak", "#FF3B1E", 6) if nyala else polos("lampu_mati", "#6B2A1E", .2), q, 16, 10, "lampu")
+        bola((0, -.007, .028), (.0075, .005, .0075), lampu_panel(nyala), q, 16, 10, "lampu")
         g["tuas"] = t.name
+    if tahap < 3:
+        return g
     k = kosong("tutup", g, (0, .148, .204))
     lathe(KUBAH, mk, *a, induk=k, nama="kubah").location.y = -.148
     if not potong:
@@ -79,6 +82,105 @@ def penanak(p=(0, 0, 0), hadap=0., tutup=0., potong=False, nyala=False, saklar=F
     k.rotation_euler.x = -math.radians(100 * tutup)
     g["tutup"] = k.name
     return g
+
+
+def lampu_panel(nyala=False):
+    """lampu depan: setel('lampu_panel', 'warna', 0 merah .. 1 oranye), ('lampu_panel', 'kuat', 0..)"""
+    def f(s, b):
+        s.isi(b.inputs["Base Color"], "#5A241A")
+        b.inputs["Roughness"].default_value = .2
+        s.isi(b.inputs["Emission Color"], s.campur(s.nilai("warna", 0.), "#FF2A12", "#FF9A1E"))
+        s.isi(b.inputs["Emission Strength"], s.nilai("kuat", 6. if nyala else 0.))
+    return bahan("lampu_panel", f)
+
+
+def panci_masak(p=(0, 0, 0)):
+    """panci aluminium bertelinga. setel('panci_masak', 'naik', tinggi m) = batas panas oranye yang merambat"""
+    def f(s, b):
+        c = s.koor()
+        z = s.xyz(c)[2]
+        n1 = s.bising(s.skala(c, (1, 1, 9)), 14, 4)
+        b.inputs["Metallic"].default_value = 1.
+        s.isi(b.inputs["Roughness"], s.peta(n1, .3, .7, .22, .40))
+        k = s.peta(s.hit("ADD", z, s.hit("MULTIPLY", s.bising(c, 16, 3), .03)), s.nilai("naik", -1.), s.hit("SUBTRACT", s.nilai("naik2", -1.), .15))
+        s.isi(b.inputs["Emission Color"], s.campur(k, "#B01000", "#FF4A08"))
+        s.isi(b.inputs["Emission Strength"], s.hit("MULTIPLY", k, 1.0))
+        s.isi(b.inputs["Base Color"], s.campur(k, s.campur(s.peta(n1, .3, .7), "#B9BDC2", "#D9DCDF"), "#7A2408"))
+    g = kosong("panci_masak", None, p)
+    m = bahan("panci_masak", f)
+    lathe(_tebal([(0, 0), (.115, 0)] + busur(.115, .02, .02, -90, 0, 5) + [(.135, .145), (.142, .149)], .003), m, induk=g, nama="panci")
+    for x in (-1, 1):
+        pipa([(x * .134, -.035, .115), (x * .168, -.032, .120), (x * .176, 0, .121), (x * .168, .032, .120), (x * .134, .035, .115)], .008, m, g, "telinga", 12)
+    return g
+
+
+def panas_panci(h):
+    setel("panci_masak", "naik", h)
+    setel("panci_masak", "naik2", h)
+
+
+def kompor(p=(0, 0, 0)):
+    """kompor gas portabel. g['api'] = induk lidah api (atur skala z)"""
+    g = kosong("kompor", None, p)
+    m, mt = polos("kompor", "#3F7F74", .35, kilap=.6), polos("besi_kompor", "#24262A", .5, .8, tonjol=.3, sk=50)
+    balok((0, 0, .032), (.36, .30, .05), m, .012, induk=g)
+    lathe([(.05, .057), (.125, .057), (.130, .064), (.05, .064)], polos("tatakan", "#C9CCD0", .3, 1.), induk=g)
+    lathe([(0, .057), (.042, .057), (.046, .078), (.030, .084), (0, .084)], mt, induk=g, n=36)
+    for i in range(4):
+        a = math.pi / 4 + i * math.pi / 2
+        balok((.082 * math.cos(a), .082 * math.sin(a), .094), (.095, .010, .010), mt, .002, (0, 0, a), g)
+        balok((.124 * math.cos(a), .124 * math.sin(a), .076), (.010, .010, .036), mt, .002, (0, 0, a), g)
+    putar([(.026, 0), (.026, .016), (.020, .022), (0, .022)], polos("knob", "#E9E4D6", .35), 28, (.115, -.150, .034), (math.pi / 2, 0, 0), g)
+    for x in (-.14, .14):
+        for y in (-.11, .11):
+            putar([(.012, 0), (.012, .01), (0, .01)], mt, 16, (x, y, 0), induk=g)
+    a_ = kosong("api", g, (0, 0, .078))
+    for i in range(18):
+        a = i * 2 * math.pi / 18
+        P = [Vector((r * math.cos(a), r * math.sin(a), z)) for r, z in ((.040, 0), (.056, .008), (.066, .020), (.069, .034))]
+        pipa(P, [.0065, .0085, .0055, .0005], pancar("api_biru", "#3C7BFF", 7), a_, "api", 8)
+        pipa([P[0], P[1], P[2]], [.004, .0045, .0008], pancar("api_dalam", "#BFE3FF", 9), a_, "api", 6)
+    g["api"] = a_.name
+    return g
+
+
+def pelat(p=(0, 0, 0)):
+    """pemanas listrik. setel('pelat_nyala', 'panas', 0..1)"""
+    g = kosong("pelat", None, p)
+    balok((0, 0, .026), (.34, .30, .042), polos("pelat_badan", "#ECEAE3", .35, kilap=.6, variasi=.03), .014, induk=g)
+    lathe([(0, .046), (.128, .046), (.134, .050), (.134, .060), (0, .060)], panas_("pelat_nyala", "#4A4C50", .6, .5), induk=g, nama="piring_panas")
+    for r in (.035, .065, .095):
+        lathe([(r, .060), (r + .004, .060), (r + .004, .0612), (r, .0612)], polos("alur", "#26282B", .6), induk=g)
+    putar([(.022, 0), (.022, .016), (0, .018)], polos("knob_pelat", "#D9482B", .35), 28, (.12, -.150, .026), (math.pi / 2, 0, 0), g)
+    pipa([(0, .15, .02), (.02, .30, .006), (-.10, .50, .006), (-.25, .85, .006)], .005, polos("kabel", "#22201E", .5), g, "kabel")
+    return g
+
+
+def air_(n="air", w="#7FC4E8", a=.42):
+    def f(s, b):
+        b.inputs["Base Color"].default_value = hexa(w)
+        b.inputs["Roughness"].default_value = .05
+        b.inputs["Alpha"].default_value = a
+        s.isi(b.inputs["Normal"], s.timbul(s.bising(s.koor(), 26, 3), .15, .004))
+    return bahan(n, f)
+
+
+def air_potongan(induk, z0=.049):
+    """air di panci terpotong; kembalikan fungsi(z1)"""
+    o = mesh("air", [(0, 0, 0)] * 3, [(0, 1, 2)], air_(), False, induk)
+    R = lambda z: (.122 if z > .075 else .092 + .030 * math.sqrt(max(0, 1 - ((.075 - z) / .030) ** 2))) - .001
+
+    def atur(z1):
+        zs = [z0 + (z1 - z0) * i / 6 for i in range(7)]
+        n = 24
+        v = [(R(z) * math.cos(math.pi * i / n), .0035 + (R(z) - .004) * math.sin(math.pi * i / n), z) for z in zs for i in range(n + 1)]
+        f = [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(6) for i in range(n)]
+        f += [tuple(6 * (n + 1) + i for i in range(n + 1))]
+        f += [(j * (n + 1), (j + 1) * (n + 1), (j + 1) * (n + 1) + n, j * (n + 1) + n) for j in range(6)]
+        ganti(o, v, f)
+        o.data.polygons.foreach_set("use_smooth", [False] * len(o.data.polygons))
+    atur(z0 + .001)
+    return atur
 
 
 # ------------------------------------------------------------------ nasi
@@ -177,3 +279,17 @@ class Magnet:
         a, b, L = -1.19, z - .435, 6.5
         P = [Vector((s.RP * math.cos(2 * math.pi * L * u), s.RP * math.sin(2 * math.pi * L * u), a + (b - a) * u)) for u in [i / 260 for i in range(261)]]
         ganti(s.per, *selongsong(P, [.030] * len(P), 10, Vector((0, 0, 1))))
+
+
+def panah_celah(induk, x):
+    """penanda celah udara: titik-titik biru muda naik turun di antara panci dan badan luar. atur(ada, t)"""
+    B = [bola((0, 0, 0), .0042, pancar("celah", "#7FD4FF", 2.2), induk, 10, 8, "celah") for _ in range(6)]
+
+    def atur(ada, t):
+        for i, o in enumerate(B):
+            u = (i / 6 + t * .12) % 1
+            o.location = (x * (.139 + .003 * math.sin(i * 2 + t * 4)), -.004, .055 + .13 * u)
+            r = max(0, ada) * math.sin(math.pi * u) ** .4
+            o.scale = (r, r, r)
+            o.hide_render = r < .02
+    return atur
