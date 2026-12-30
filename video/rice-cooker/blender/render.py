@@ -15,7 +15,8 @@ def siap(sc, lebar=1080, spl=16, eks=.45, bloom=.35, ambang=1.2, kontras="AgX - 
     c = sc.cycles
     c.samples, c.use_adaptive_sampling, c.adaptive_threshold = spl, True, .03
     c.use_denoising, c.denoiser, c.denoising_quality = True, "OPENIMAGEDENOISE", "BALANCED"
-    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces, c.volume_bounces = 5, 3, 3, 3, 12, 0
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces, c.volume_bounces = 3, 2, 2, 2, 12, 0
+    c.use_light_tree = False          # +-30% lebih cepat, gambar nyaris sama (diuji di shot 1 & 26)
     c.sample_clamp_indirect, c.sample_clamp_direct, c.blur_glossy, c.seed = 3, 12, .6, 3
     c.caustics_reflective = c.caustics_refractive = False
     r = sc.render

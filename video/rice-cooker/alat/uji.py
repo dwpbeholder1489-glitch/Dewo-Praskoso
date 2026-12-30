@@ -35,7 +35,7 @@ p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt
 S = []
 for a in sys.argv[4:]:
     n, k = a.split(":")
-    f = [x for g in k.split(",") for x in sorted(glob.glob(f"{fol}/{g}/*.png"))]
+    f = [x for g in k.split(",") for x in sorted(glob.glob(f"{fol}/{g}/*.jpg") + glob.glob(f"{fol}/{g}/*.png"))]
     t0 = SHOT[int(n)][0]
     S.append((t0, len(f) / F))
     for i, x in enumerate(f):
