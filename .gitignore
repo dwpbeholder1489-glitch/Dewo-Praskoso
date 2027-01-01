@@ -5,3 +5,7 @@ out/
 *.webm
 .env
 .DS_Store
+video/**/_draft/
+video/**/_smooth/
+video/**/_final/
+video/**/_prova/
