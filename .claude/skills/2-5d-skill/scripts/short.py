@@ -180,6 +180,9 @@ def join(h, out, comp, kind, step, size):
     if src.count("ProcessPoolExecutor(10)") != 1 or src.count(le) != 1: sys.exit("The engine's join script changed; cannot continue.")
     src = src.replace("ProcessPoolExecutor(10)", f"ProcessPoolExecutor({max(2, min(6, (os.cpu_count() or 4) // 2))})")
     if step > 1: src = src.replace(le, f"def le(c,q): q0,q1=plano.CLIPES[c]['q']; q=min(max(q,q0),q1); q-=q%{step}; q=q if q>=q0 else q+{step}; a=cv2.imread(")
+    pick = "        for e in EM: c=e[1] if q>=e[2] else c\n"      # straight cuts: where no transition covers a frame, use the scene that owns it
+    if src.count("c=EM[0][0]") != 1 or src.count(pick) != 1: sys.exit("The engine's join script changed; cannot continue.")
+    src = src.replace("c=EM[0][0]", "c=EM[0][0] if EM else next(iter(plano.CLIPES))").replace(pick, pick + "        if not plano.CLIPES[c]['q'][0]<=q<=plano.CLIPES[c]['q'][1]: c=max((k for k in plano.CLIPES if plano.CLIPES[k]['q'][0]<=q),key=lambda k: plano.CLIPES[k]['q'][0])\n")
     m = os.path.join(MOT, f"monta_{kind}.py"); open(m, "w", encoding="utf-8").write(src)
     pic = os.path.join(out, "picture.mp4"); film = os.path.join(h, os.path.basename(h) + ("" if kind == "final" else "-" + kind) + ".mp4"); mix = os.path.join(h, "som", "mix.wav")
     run("picture", [m, h, comp, pic, "--esc", size, "--sem-som"])

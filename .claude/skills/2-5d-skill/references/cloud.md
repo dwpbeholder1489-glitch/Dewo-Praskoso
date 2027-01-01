@@ -27,3 +27,6 @@ Selesai ±15 detik, ±1,8 GB di `~/.2-5d-skill` (di luar repo, hilang bersama co
 
 ## Yang berbeda dari zip asli
 Ditambah: `blender_shim.py`, `pasang_cloud.sh`, berkas ini, perintah `smooth`, dan pencarian Blender di `~/.2-5d-skill/bin`. `SKILL.md` ditambah satu bagian penunjuk. Selain itu sama dengan zip pemilik. Mesin LABS tidak disalin ke repo; diunduh pada versi terkunci `684de45`.
+
+## Potongan langsung tanpa transisi (1 Jan 2027)
+`EMENDAS = []` di `plano.py` sekarang boleh. Mesin asli berhenti di tahap penggabungan bila tidak ada transisi; `short.py` (fungsi `join`) mengatasinya pada salinan skrip, bukan pada berkas mesin. Terbukti di `video/kloset-ep05` shot 5.

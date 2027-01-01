@@ -23,7 +23,7 @@ SHOT=05 python .../short.py smooth .                     # pratinjau halus
 Tanpa `SHOT`, semua adegan dirender. Untuk pemilik kirim `proof` atau `smooth`, bukan `draft` (patah-patah).
 
 ## Status
-- Shot 5: gerak sudah disusun, menunggu penilaian pemilik.
+- Shot 5: video halus 5,3 detik sudah dikirim 1 Jan 2027 (tanpa suara), menunggu penilaian pemilik. Di close-up kaus tokoh masih terlihat; naskah meminta hanya kepala yang tampak di atas semak.
 - Shot 17 dan 41: baru susunan gambar uji; geraknya belum dinilai.
 - Shot lain, narasi, subtitle dan suara: belum dibuat.
 - Shot 38–39: tangki penuh masih bisa menyiram sekali saat air mati. Perbaiki lewat gambar: siraman pertama berhasil, tangki tidak terisi lagi, tekanan kedua kosong. Narasi tetap.
