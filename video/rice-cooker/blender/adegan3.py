@@ -281,7 +281,7 @@ def s33():
     lampu("AREA", (-.9, -1.2, 1.2), 10, "#FFC890", .6, (0, 0, .35))
     U = uap(None, -.185, -.30, zc + .264, kuat=.35)
     P = dict(p=(-1.24, .02, .40), rot=(0, 90, 0), kepala=(0, -8, -24), sk=(-1, .1, -.3), sl=(1, -.3, -.3), jk=.25, jl=.2)
-    M = Main([(0, rasa("nikmat", **P, senyum=.9, tawa=.5, lebar=.85)), (.75, rasa("nikmat", **{**P, "kepala": (0, -10, -29)}, senyum=1.2, tawa=.6, lebar=.9, gkep=.03))], kedip=(), hidup=1.4)
+    M = Main([(0, rasa("nikmat", **P, senyum=.9, tawa=.6, lebar=.85)), (.75, rasa("nikmat", **{**P, "kepala": (0, -10, -29)}, senyum=1.2, tawa=.6, lebar=.9, gkep=.03))], kedip=(), hidup=1.4)
 
     def atur(t):
         q = M(t)
