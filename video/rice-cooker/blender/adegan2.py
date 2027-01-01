@@ -407,15 +407,22 @@ def s22a():
     K.kamar("malam")
     c = A.penanak((0, .1, K.meja_rendah((0, .1, 0))), hadap=0, nyala=True, saklar=True)
     setel("lampu_panel", "kuat", 7)
-    v = Vector((.055, .07, .30 + .264))
+    bpy.context.view_layer.update()
+    kena, v, nm, *_ = D.sc.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((.055, .07, 1.2)), Vector((0, 0, -1)))      # titik tepat di permukaan tutup
+    R.cam.data.clip_start = .003
     U = uap(None, v.x, v.y, v.z - .004, kuat=.55)
     lampu("AREA", (-.6, -.7, 1.3), 9, "#FFD9A8", .5, (0, .1, .5))
-    ht = putar([(.0064, .0), (0, .0)], polos("lubang_hitam", "#0A0806", 1.), 20, tuple(v - Vector((0, 0, .0045))))
+    ht = putar([(0, .0007), (.0066, .0007), (.0066, .0), (0, .0)], pancar("lubang_hitam", "#000000", 0), 28)
+    bb = putar([(.0064, .0002), (.0068, .0016), (.0086, .0016), (.0096, -.0006)], polos("bibir_lubang", "#D9C7A2", .45), 28)
+    for x in (ht, bb):
+        x.location, x.rotation_euler = v, nm.to_track_quat("Z", "Y").to_euler()
 
     def atur(t):
         U(t, .16, .010, .7)
         q = halus(0, 1.12, t) ** 1.7
-        R.bidik(Vector((.10, -.95, .95)).lerp(v + Vector((.0, -.002, .010)), q), Vector((0, .1, .46)).lerp(v - Vector((0, -.002, .1)), halus(0, .6, t)), campur(38, 24, q), 25 * q, fokus=v, fstop=8)
+        p0, p1, p2 = Vector((.10, -.95, .95)), v + Vector((.02, -.10, .42)), v + nm * .0085      # lewat atas, lalu menukik ke lubang
+        p = p0 * (1 - q) ** 2 + p1 * 2 * q * (1 - q) + p2 * q * q
+        R.bidik(p, Vector((0, .1, .46)).lerp(v, halus(0, .45, t)), campur(38, 30, q), 22 * q, fokus=v, fstop=8)
     return atur
 
 
