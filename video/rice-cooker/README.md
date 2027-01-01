@@ -1,6 +1,6 @@
 # Eps 4: Rice Cooker
 
-Status: kode 42 shot dan efek suara lengkap; render final (720×1280, 24 fps, dinaikkan ke 1080×1920) sedang berjalan. Naskah dan shot list dari dokumen pemilik (42 shot). Narasi diterima 30 Des 2026 (130 detik, dipakai 1x); film ±136 detik.
+Status: kode 42 shot dan efek suara lengkap; render final (720×1280, 24 fps, dinaikkan ke 1080×1920) SELESAI 1 Jan 2027, dikirim ke pemilik dan menunggu penilaian. Susun ulang: `alat/gabung.sh` lalu `alat/kirim.sh` (ubah folder kerja S). Naskah dan shot list dari dokumen pemilik (42 shot). Narasi diterima 30 Des 2026 (130 detik, dipakai 1x); film ±136 detik.
 
 Sumber suara: rekaman kiriman pemilik (sumber pastinya belum dikonfirmasi; bila suara buatan CapCut, video wajib diberi label AI saat posting).
 
