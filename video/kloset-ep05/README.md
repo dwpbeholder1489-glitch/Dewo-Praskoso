@@ -9,24 +9,30 @@ Tokoh kartun datar di panggung 3D, memakai skill `2-5d-skill`. Gaya 2.5D dipilih
 | `mundo.py` | Latar 3D: halaman belakang, potongan pipa S, bilik saat senja |
 | `plano.py` | Waktu dan kamera tiap adegan |
 | `cena2d.py` | Gerak tokoh dan efek tiap adegan |
+| `waktu.py` | Awal dan panjang tiap shot |
+| `som/narasi.mp3`, `som/kata.json` | Narasi dan waktu tiap kata |
+| `som/campur.py`, `som/siapkan.py` | Efek suara; menyiapkan suara dan subtitle sebelum render |
 
-Nama adegan = nomor shot + huruf, misalnya `s05a`. Penandaan waktu masih sementara dan akan digeser mengikuti rekaman narasi (kecepatan asli, 1×).
+Nama adegan = nomor shot + huruf, misalnya `s05a`. Waktu 41 shot mengikuti narasi (`waktu.py`, satu kalimat = satu shot, film 143,2 detik). Di dalam kode, frame ditulis lokal: 0 = awal shot.
 
 ## Cara render
 Pasang alatnya dulu: `.claude/skills/2-5d-skill/scripts/pasang_cloud.sh`, lalu dari folder ini:
 
 ```
+SHOT=05 python som/siapkan.py                           # suara + subtitle shot ini, wajib sebelum render
 SHOT=05 python .../short.py proof . s05a:30 s05c:118     # gambar diam
 SHOT=05 python .../short.py smooth .                     # pratinjau halus
 ```
 
+Ganti shot atau waktunya? Hapus dulu `_smooth/`, karena frame lama dipakai ulang.
+
 Tanpa `SHOT`, semua adegan dirender. Untuk pemilik kirim `proof` atau `smooth`, bukan `draft` (patah-patah).
 
 ## Status
-- Shot 5: video halus 5,3 detik sudah dikirim 1 Jan 2027 (tanpa suara), menunggu penilaian pemilik. Di close-up kaus tokoh masih terlihat; naskah meminta hanya kepala yang tampak di atas semak.
+- Shot 5: geraknya disetujui pemilik 1 Jan 2027. Versi kedua memakai suara, subtitle, dan semak lebih tinggi sehingga hanya kepala yang tampak.
 - Shot 17 dan 41: baru susunan gambar uji; geraknya belum dinilai.
-- Narasi (suara Brian, 2 menit 21 detik) dan efek suara: sudah ada di `som/`, menunggu didengar pemilik. Waktu di `plano.py` belum disesuaikan.
-- Shot lain, subtitle dan musik: belum dibuat.
+- Narasi (suara Brian) dan efek suara: disetujui pemilik 1 Jan 2027. Waktu efek digeser lagi mengikuti gambar tiap shot.
+- Shot lain dan musik: belum dibuat.
 - Shot 38–39: tangki penuh masih bisa menyiram sekali saat air mati. Perbaiki lewat gambar: siraman pertama berhasil, tangki tidak terisi lagi, tekanan kedua kosong. Narasi tetap.
 - Naskah dan arahan suara: `naskah/kloset-ep05/`. Tahun 1775 dan 1980 sudah dicek; fakta lain belum.
 

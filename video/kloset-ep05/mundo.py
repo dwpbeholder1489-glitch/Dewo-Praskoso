@@ -113,9 +113,9 @@ def kebun(sore=False):
 def bunga(x,y,seed=1,n=12):
     r=rg(seed)
     for i in range(n): a,b=x+r.normal(0,.22),y+r.normal(0,.16); h=r.uniform(.16,.34); tubo('tgb',[(a,b,0),(a+.02,b,h)],.007,mat('tgb','#5A8E3A'),6); cil('kl',.040,.014,(a+.02,b-.01,h),mat('kl'+str(i%3),('#F46A9A','#FFD24A','#FFFFFF')[i%3],rug=.6),(1.1,0,0),n=10); cil('pt',.016,.022,(a+.02,b-.015,h+.002),mat('ptk','#F0A020'),(1.1,0,0),n=10)
-def _siang():
-    kebun(); rumah(.9,9.0); pisang(-2.0,3.4,1.15,2); pagar((-3.6,1.35),(-.72,1.35),.98,2); semak(1.16,.62,.70,.40,1.02,4,21000); jemuran(-.6,2.6,5.6,1.95)
-def s05a(): _siang()
+def _siang(semak_h=1.02):
+    kebun(); rumah(.9,9.0); pisang(-2.0,3.4,1.15,2); pagar((-3.6,1.35),(-.72,1.35),.98,2); semak(1.16,.62,.70,.40,semak_h,4,21000); jemuran(-.6,2.6,5.6,1.95)
+def s05a(): _siang(1.26)          # di gambar dekat kamera lebih tinggi, jadi semak ditinggikan: hanya kepala yang tampak
 def s05b(): _siang()
 def s05c():
     _siang(); sandal(.52,-.75,.5); ember(-1.0,.55,.9); bunga(-1.55,-.75,4,14); bunga(1.30,-.55,8,12); JO.frente('verde',[(-1.55,-2.3,.42),(1.55,-2.5,.46),(1.35,-2.1,.32)])

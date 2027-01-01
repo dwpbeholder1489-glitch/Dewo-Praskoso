@@ -3,6 +3,8 @@ from ajuda import *
 import ator
 from ator25 import Ator2 as Ator, parede
 import plano, pemain
+O=plano.O                            # awal tiap shot di film; kunci gerak di bawah ditulis lokal
+def gs(n,K): return {k+O[n]:v for k,v in K.items()} if isinstance(K,dict) else [(k+O[n],*v) for k,*v in K]
 from pemain import kambing, buntalan, kaos, KULIT, GARIS, _membro
 import pose3
 LANGIT=(-.3,-2.5,9.)
@@ -26,23 +28,23 @@ def pegas(q,q0,f=1.5,z=.33):
 L_=(-.42,.92); R_=(.42,.92)
 @uma
 def _pria():   # dipakai di s05a dan s05c
-    return Ator('kamu',[(0,(1.08,1.22))],{
-        0:dict(E=L_,D=R_,r=4), 7:dict(ag=.10,cab=-3,ramp=4), 12:dict(ag=-.05,r=-26,cab=7,ramp=5), 18:dict(ag=0), 27:dict(cab=-4,s=-.03,inc=2), 34:dict(cab=3),
-        83:dict(r=-22,cab=4,ag=.02), 89:dict(ag=.16,cab=8,ramp=4), 94:dict(ag=-.06,r=6,cab=-12,inc=-3,D=(.60,-.25),ramp=5), 101:dict(ag=0), 112:dict(cab=-6,inc=2,D=(.66,-.45)), 124:dict(cab=-13,inc=-3,D=(.58,-.20)), 137:dict(cab=3,r=-14,ramp=4), 145:dict(cab=-12,r=6,ag=.06,ramp=4), 150:dict(ag=0)},
-        [(0,'waspada'),(10,'lirik'),(27,'telan'),(83,'lirik'),(95,'siul2'),(137,'kikuk'),(145,'siul')],0,160,U=.60,sem=2,
-        extra=dict(lihat=jalur((0,(.5,.25)),(8,(-1.15,.05)),(83,(-1.15,.05)),(92,(.15,-1.15)),(108,(.55,-1.05)),(122,(-.35,-1.1)),(135,(-1.2,.15)),(143,(.2,-1.15)))))
+    return Ator('kamu',[(O[5],(1.08,1.22))],gs(5,{
+        0:dict(E=L_,D=R_,r=4), 7:dict(ag=.10,cab=-3,ramp=4), 12:dict(ag=-.05,r=-26,cab=7,ramp=5), 18:dict(ag=0), 24:dict(cab=-4,s=-.03,inc=2), 34:dict(cab=3),
+        75:dict(r=-22,cab=4,ag=.02), 95:dict(ag=.16,cab=8,ramp=4), 100:dict(ag=-.06,r=6,cab=-12,inc=-3,D=(.60,-.25),ramp=5), 107:dict(ag=0), 118:dict(cab=-6,inc=2,D=(.66,-.45)), 130:dict(cab=-13,inc=-3,D=(.58,-.20)), 143:dict(cab=3,r=-14,ramp=4), 151:dict(cab=-12,r=6,ag=.06,ramp=4), 156:dict(ag=0)}),
+        gs(5,[(0,'waspada'),(10,'lirik'),(24,'telan'),(75,'lirik'),(101,'siul2'),(143,'kikuk'),(151,'siul')]),O[5],O[5]+185,U=.60,sem=2,
+        extra=dict(lihat=jalur(*gs(5,((0,(.5,.25)),(8,(-1.15,.05)),(75,(-1.15,.05)),(98,(.15,-1.15)),(114,(.55,-1.05)),(128,(-.35,-1.1)),(141,(-1.2,.15)),(149,(.2,-1.15)))))))
 @uma
 def _ttg():    # dipakai di s05b dan s05c
-    return Ator('tetangga',[(0,(-1.18,1.85))],{
-        0:dict(E=L_,D=(.60,-.30),r=6), 48:dict(ag=.12,cab=4,ramp=4), 53:dict(ag=-.05,r=24,cab=-7,D=(.66,-.55),ramp=5), 59:dict(ag=0), 66:dict(D=(.58,.10),cab=5,inc=-2), 74:dict(cab=-3,D=(.50,.45)),
-        83:dict(r=20,cab=-3,D=(.50,.45)), 89:dict(ag=.16,cab=-8,ramp=4), 94:dict(ag=-.06,r=-4,cab=12,inc=3,D=(.72,-.95),E=(-.36,.55),ramp=5), 101:dict(ag=0), 115:dict(cab=5,inc=-2,D=(.64,-.85)), 128:dict(cab=13,inc=3,D=(.74,-.98)), 140:dict(cab=9)},
-        [(0,'waspada'),(51,'lirik'),(66,'kikuk'),(83,'lirik'),(95,'siul'),(126,'siul2')],0,160,U=.60,sem=4,
-        extra=dict(lihat=jalur((0,(-.5,.3)),(49,(1.15,.05)),(83,(1.15,.05)),(92,(-.1,-1.15)),(112,(-.6,-1.05)),(127,(.35,-1.1)),(140,(-.1,-1.15)))))
+    return Ator('tetangga',[(O[5],(-1.18,1.85))],gs(5,{
+        0:dict(E=L_,D=(.60,-.30),r=6), 39:dict(ag=.12,cab=4,ramp=4), 44:dict(ag=-.05,r=24,cab=-7,D=(.66,-.55),ramp=5), 50:dict(ag=0), 57:dict(D=(.58,.10),cab=5,inc=-2), 65:dict(cab=-3,D=(.50,.45)),
+        75:dict(r=20,cab=-3,D=(.50,.45)), 95:dict(ag=.16,cab=-8,ramp=4), 100:dict(ag=-.06,r=-4,cab=12,inc=3,D=(.72,-.95),E=(-.36,.55),ramp=5), 107:dict(ag=0), 121:dict(cab=5,inc=-2,D=(.64,-.85)), 134:dict(cab=13,inc=3,D=(.74,-.98)), 146:dict(cab=9)}),
+        gs(5,[(0,'waspada'),(42,'lirik'),(57,'kikuk'),(75,'lirik'),(101,'siul'),(132,'siul2')]),O[5],O[5]+185,U=.60,sem=4,
+        extra=dict(lihat=jalur(*gs(5,((0,(-.5,.3)),(40,(1.15,.05)),(75,(1.15,.05)),(98,(-.1,-1.15)),(118,(-.6,-1.05)),(133,(.35,-1.1)),(146,(-.1,-1.15)))))))
 def s05a(Q,q): pinta(Q,q,[_pria()])
 def s05b(Q,q): pinta(Q,q,[_ttg()])
 def s05c(Q,q):
-    pinta(Q,q,[_pria(),_ttg()]); up=pegas(q,108); cari=np.interp(q,[122,126,133,137,146,150],[.5,1.1,1.1,-.9,-.9,.6]); x0=np.interp(q,[95,98],[.9,.2])   # kambing terlambat ikut, lalu sungguh-sungguh mencari
-    sprite(Q,q,(.0,.0,0),.40,lambda c:kambing(c,q/30.,52*up+5*math.sin((q-126)*.22)*(q>126),lirik=(x0*(1-up)+cari*up,-.7*up),alis=.34*min(up,1),kedip=1. if 103<=q<107 else 0.,kunyah=.014*math.sin(q*.55)*(q<103),kuping=-16*pegas(q,100,2.6,.2)*(1-pegas(q,112,2.,.5))),(-1.2,1.5,-3.2,.15),chao=0)
+    pinta(Q,q,[_pria(),_ttg()]); k=q-O[5]; up=pegas(k,112); cari=np.interp(k,[124,128,138,142,158,162],[.5,1.1,1.1,-.9,-.9,.6]); x0=np.interp(k,[101,104],[.9,.2])   # kambing terlambat ikut, lalu sungguh-sungguh mencari
+    sprite(Q,q,(.0,.0,0),.40,lambda c:kambing(c,q/30.,52*up+5*math.sin((k-130)*.22)*(k>130),lirik=(x0*(1-up)+cari*up,-.7*up),alis=.34*min(up,1),kedip=1. if 107<=k<111 else 0.,kunyah=.014*math.sin(k*.55)*(k<107),kuping=-16*pegas(k,104,2.6,.2)*(1-pegas(k,116,2.,.5))),(-1.2,1.5,-3.2,.15),chao=0)
     sprite(Q,q,(-.60,-.15,0),.42,buntalan,(-.6,.6,-.95,.1),chao=0)
 # ---------------------------------------------------------------- shot 17
 LBR=.145; Y0=.0
@@ -104,7 +106,7 @@ def gambar17(c,t,fase):
         for i in range(62): a=i*.13; q.lineTo(x+.105*math.cos(3.1*a+.4)*(.75+.25*math.sin(a)),y+.080*math.sin(2.3*a)*(.8+.2*math.cos(1.7*a)))
         c.drawPath(q,S(.034,"#F4FFD0")); c.drawPath(q,S(.014,"#2A3A1E"))
 def s17a(Q,q):
-    fase=float(np.interp(q,[159,183,198,213,238],[0,1,1.5,2,3])); parede(Q,q,(.02,0,0),1.,lambda c:gambar17(c,q/30.,fase),(-.75,1.5,-1.25,1.05))
+    fase=float(np.interp((q-O[17])*1.32,[0,24,39,54,79],[0,1,1.5,2,3])); parede(Q,q,(.02,0,0),1.,lambda c:gambar17(c,q/30.,fase),(-.75,1.5,-1.25,1.05))
 # ---------------------------------------------------------------- shot 41
 def rumput_seikat(c,x,y,k=1.):
     c.save(); c.translate(x,y); c.scale(k,k); r=random.Random(3)
@@ -116,7 +118,7 @@ def hape(c,x,y,k=1.):
         for j in range(3): cr=('#FF7A6A','#FFD24A','#6CD07A','#FFFFFF','#B08AF0')[(i*2+j)%5]; c.drawPath(ret(-.105+j*.075,-.42+i*.10,-.055+j*.075,-.365+i*.10,.012),F(cr))
     c.drawPath(pol([(-.10,-.50),(-.03,-.50),(-.135,-.20),(-.135,-.36)]),F('#FFFFFF',.55)); c.restore()
 def s41a(Q,q):
-    q=q+2; hp=q>=335; maju=float(np.interp(q,[281,290,318,328,338,348],[0,1,1,0,0,1])); maju=maju*maju*(3-2*maju)
+    k=q-O[41]; hp=k>=72; maju=float(np.interp(k,[18,27,55,65,75,85],[0,1,1,0,0,1])); maju=maju*maju*(3-2*maju)
     X=.48; U=.62
     def lengan(c):
         x=-.50*maju; T=np.array([x,.02]); _membro(c,(1.6,.34),T,.02,.120,.0,manga='#F47C20')
