@@ -8,7 +8,10 @@ Tokoh kartun datar di panggung 3D, memakai skill `2-5d-skill`. Gaya 2.5D dipilih
 | `pemain.py` | Tokoh: `kamu` (kaus oranye), `tetangga` (topi jerami), kambing, buntalan merah |
 | `mundo.py` | Latar 3D: halaman belakang, potongan pipa S, bilik saat senja |
 | `plano.py` | Waktu dan kamera tiap adegan |
-| `cena2d.py` | Gerak tokoh dan efek tiap adegan |
+| `adegan.py` | Gerak tokoh dan efek shot 1–4, 6–16, 18–40 |
+| `cena2d.py` | Gerak shot 5, 17, 41; menggabungkan `adegan.py` |
+| `cena2d_dasar.py` | Alat gerak bersama: mata, pegas, waktu lokal |
+| `alat.py` | Benda 2D: pipa, tangki, uap, tangan, sekop, gayung, dan lainnya |
 | `waktu.py` | Awal dan panjang tiap shot |
 | `som/narasi.mp3`, `som/kata.json` | Narasi dan waktu tiap kata |
 | `som/campur.py`, `som/siapkan.py` | Efek suara; menyiapkan suara dan subtitle sebelum render |
@@ -30,10 +33,10 @@ Tanpa `SHOT`, semua adegan dirender. Untuk pemilik kirim `proof` atau `smooth`, 
 
 ## Status
 - Shot 5: geraknya disetujui pemilik 1 Jan 2027. Versi kedua memakai suara, subtitle, dan semak lebih tinggi sehingga hanya kepala yang tampak.
-- Shot 17 dan 41: baru susunan gambar uji; geraknya belum dinilai.
+- Semua 41 shot (64 potongan) sudah punya latar, kamera, dan gerak; tiap potongan dicek lewat gambar diam 1 Jan 2027. Geraknya belum dinilai pemilik selain shot 5.
 - Narasi (suara Brian) dan efek suara: disetujui pemilik 1 Jan 2027. Waktu efek digeser lagi mengikuti gambar tiap shot.
-- Shot lain dan musik: belum dibuat.
-- Shot 38–39: tangki penuh masih bisa menyiram sekali saat air mati. Perbaiki lewat gambar: siraman pertama berhasil, tangki tidak terisi lagi, tekanan kedua kosong. Narasi tetap.
+- Musik: belum dibuat.
+- Shot 38–39: tangki penuh masih bisa menyiram sekali saat air mati. Sudah diatasi lewat gambar: siraman pertama berhasil, tangki tidak terisi lagi, tekanan berikutnya kosong. Narasi tetap.
 - Naskah dan arahan suara: `naskah/kloset-ep05/`. Tahun 1775 dan 1980 sudah dicek; fakta lain belum.
 
 ## Kredit
