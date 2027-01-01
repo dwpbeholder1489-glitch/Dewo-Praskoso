@@ -9,3 +9,5 @@ video/**/_draft/
 video/**/_smooth/
 video/**/_final/
 video/**/_prova/
+__pycache__/
+video/**/prova.jpg
