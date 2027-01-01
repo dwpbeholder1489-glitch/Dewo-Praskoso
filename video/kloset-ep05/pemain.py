@@ -74,9 +74,14 @@ def awan(c,x,y,rx,ry,n=13,amp=.10,t=0.,cor=BULU):
     P=[]
     for i in range(n*2): a=math.pi*i/n; k=1+(amp if i%2 else 0)+.012*math.sin(t*3+i); P.append((x+rx*k*math.cos(a),y+ry*k*math.sin(a)))
     q=cur(P,True,.9); c.drawPath(q,F(cor[1],1,gl((x-rx*.4,y-ry),(x+rx*.3,y+ry),list(cor),[0,.55,1]))); c.drawPath(q,S(.045)); return q
-def kambing(c,t=0.,dongak=0.,buang=0,lirik=(0,0),mulut='datar',alis=0.,kedip=0.,kunyah=0.,kuping=0.):
-    """dongak: derajat kepala mendongak; buang=1: kepala menoleh ke belakang (buang muka)"""
-    def kaki(x,d): traco(c,[(x,-.72),(x+.02,-.36),(x,-.07)],[.19,.135,.125],TR,1,20); traco(c,[(x,-.72),(x+.02,-.36),(x,-.10)],[.145,.090,.082],'#D8CCD0' if d else '#F1E8DE',1,20); q=pol([(x-.065,-.11),(x+.065,-.11),(x+.085,0),(x-.075,0)]); c.drawPath(q,F('#4A3A3E')); c.drawPath(q,S(.026))
+def kambing(c,t=0.,dongak=0.,buang=0,lirik=(0,0),mulut='datar',alis=0.,kedip=0.,kunyah=0.,kuping=0.,jalan=None,duduk=0.,angkat=0.,bawa=None):
+    """dongak: derajat kepala mendongak; buang=1: kepala menoleh ke belakang (buang muka); jalan: fase langkah; duduk 0..1: badan turun; angkat: kaki depan terangkat; bawa: gambar di punggung"""
+    c.save(); c.translate(0,.50*duduk)
+    def kaki(x,d):
+        if duduk>.02 or jalan is not None or (angkat and x==.30):
+            f=0. if jalan is None else math.sin(2*math.pi*(jalan+(.5 if (x>0)!=bool(d) else 0.))); n=0. if jalan is None else max(0,math.cos(2*math.pi*(jalan+(.5 if (x>0)!=bool(d) else 0.)))); h=1-.72*duduk; c.save(); c.translate(x,-.72); c.rotate(-20*f-(78*angkat if x==.30 else 0)); c.scale(1,h*(1-.14*n)); c.translate(-x,.72); _kaki(x,d); c.restore(); return
+        _kaki(x,d)
+    def _kaki(x,d): traco(c,[(x,-.72),(x+.02,-.36),(x,-.07)],[.19,.135,.125],TR,1,20); traco(c,[(x,-.72),(x+.02,-.36),(x,-.10)],[.145,.090,.082],'#D8CCD0' if d else '#F1E8DE',1,20); q=pol([(x-.065,-.11),(x+.065,-.11),(x+.085,0),(x-.075,0)]); c.drawPath(q,F('#4A3A3E')); c.drawPath(q,S(.026))
     kaki(-.26,1); kaki(.44,1)
     c.save(); c.translate(-.66,-1.08); c.rotate(7*math.sin(t*9)*max(0,math.sin(t*1.7))); c.translate(.66,1.08); e=cur([(-.62,-1.14),(-.84,-1.34),(-.90,-1.20),(-.78,-1.06),(-.62,-.98)],True,.9); c.drawPath(e,F(BULU[1])); c.drawPath(e,S(.042)); c.restore()
     nx=.46; hx_,hy=(.66,-1.78) if not buang else (.50,-1.80)
@@ -84,6 +89,7 @@ def kambing(c,t=0.,dongak=0.,buang=0,lirik=(0,0),mulut='datar',alis=0.,kedip=0.,
     traco(c,[(nx-.06,-1.06),(nx+.10,-1.38),(hx_-.06,hy+.10)],[.52,.355,.28],BULU[1],1,24)
     kaki(-.42,0); kaki(.30,0); awan(c,-.02,-.96,.60,.37,t=t)
     for x,y in ((-.30,-1.02),(-.05,-.86),(.18,-1.04),(.02,-1.12),(-.22,-.80)): c.drawPath(cur([(x-.05,y),(x,y+.035),(x+.05,y)],False,.9),S(.016,'#B8A4B0',.8))
+    bawa and (c.save(),c.translate(-.10,-1.28),bawa(c),c.restore())
     c.save(); c.translate(hx_,hy); c.scale(-1 if buang else 1,1); c.rotate(-dongak)
     # tanduk, telinga jauh, kepala bermoncong
     for dx in (.06,-.06): traco(c,[(dx,-.16),(dx-.06,-.34),(dx-.20,-.44)],[.130,.100,.03],TR,1,16); traco(c,[(dx,-.16),(dx-.06,-.34),(dx-.19,-.43)],[.085,.060,.012],'#B8A07E',1,16)
@@ -95,7 +101,7 @@ def kambing(c,t=0.,dongak=0.,buang=0,lirik=(0,0),mulut='datar',alis=0.,kedip=0.,
     e=el(.10,-.035,.092,.088); c.drawPath(e,F('#FFF6D8')); c.save(); c.clipPath(e,doAntiAlias=True); lx,ly=lirik; c.drawPath(ret(.10+lx*.035-.048,-.02+ly*.06-.022,.10+lx*.035+.048,-.02+ly*.06+.024,.012),F('#2A1C22')); lid=-.035-.088+.176*max(kedip,.46-alis) if max(kedip,.46-alis)>.22 else -.3; c.drawRect(skia.Rect.MakeLTRB(-.1,-.2,.3,lid),F('#E4D6CC')); c.drawLine(-.1,lid,.3,lid,S(.026)); c.restore(); c.drawPath(e,S(.024))
     # telinga cokelat (dekat)
     c.save(); c.translate(-.13,-.06); c.rotate(18+3*math.sin(t*2)+kuping); q=cur([(.03,-.05),(-.16,-.07),(-.33,.02),(-.36,.11),(-.20,.13),(.01,.07)],True,.9); c.drawPath(q,F('#8A5230',1,gl((0,-.1),(0,.12),['#B87848','#8A5230','#5E3420'],None))); c.drawPath(q,S(.038)); c.drawPath(cur([(-.05,.01),(-.18,.02),(-.27,.07)]),S(.030,'#E0A48A',.8)); c.restore()
-    c.restore()
+    c.restore(); c.restore()
 def buntalan(c):
     q=cur([(-.34,-.06),(-.38,-.30),(-.18,-.50),(.0,-.54),(.20,-.50),(.38,-.28),(.34,-.05),(.0,.0)],True,.8); c.drawPath(q,F('#D8303E',1,gl((-.3,-.5),(.3,0),['#F4646A','#D8303E','#96182A'],[0,.5,1]))); c.drawPath(q,S(.045))
     for s in (-1,1): k=cur([(0,-.50),(s*.16,-.74),(s*.32,-.72),(s*.24,-.56),(s*.04,-.48)],True,.8); c.drawPath(k,F('#E8485A' if s<0 else '#C0283A')); c.drawPath(k,S(.038))
