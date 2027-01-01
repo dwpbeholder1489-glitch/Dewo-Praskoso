@@ -262,21 +262,23 @@ class Magnet:
         # rumah magnet
         lathe([(.40, -.30), (.44, -.30), (.44, -1.35), (.12, -1.35), (.12, -1.29), (.40, -1.29)], polos("rumah", "#D8B25A", .3, 1., variasi=.06), 0, 360, induk=g, nama="rumah").hide_render = True
         lathe([(.10, -1.30), (.52, -1.30), (.55, -1.27), (.55, -1.20), (.10, -1.20)], polos("dudukan", "#C79A3C", .3, 1.), induk=g, nama="dudukan")
+        # cincin tetap: penahan ujung atas per; magnet lewat di tengahnya
+        lathe([(.262, -.145), (.63, -.145), (.64, -.135), (.64, -.105), (.63, -.095), (.262, -.095)], polos("cincin", "#C79A3C", .3, 1.), induk=g, nama="cincin")
         s.mag = kosong("magnet", g)
-        lathe([(0, 0), (.225, 0), (.24, -.015), (.24, -.36), (.225, -.375), (0, -.375)], polos("magnet", "#34373D", .32, .7, variasi=.1), induk=s.mag, nama="magnet")
-        lathe([(.239, -.13), (.247, -.135), (.247, -.225), (.239, -.23)], polos("pita_merah", "#D8321E", .35), induk=s.mag, nama="pita")
-        lathe([(.0, -.37), (.34, -.37), (.35, -.39), (.35, -.43), (.0, -.43)], polos("piring_per", "#C79A3C", .3, 1.), induk=s.mag, nama="piring_per")
+        lathe([(0, 0), (.225, 0), (.24, -.015), (.24, -.50), (.225, -.51), (0, -.51)], polos("magnet", "#34373D", .32, .7, variasi=.1), induk=s.mag, nama="magnet")
+        lathe([(.239, -.025), (.247, -.03), (.247, -.085), (.239, -.09)], polos("pita_merah", "#D8321E", .35), induk=s.mag, nama="pita")
+        lathe([(.0, -.50), (.34, -.50), (.35, -.515), (.35, -.55), (.0, -.55)], polos("piring_per", "#C79A3C", .3, 1.), induk=s.mag, nama="piring_per")
         lathe([(0, -.42), (.055, -.42), (.055, -1.9), (0, -1.9)], polos("batang", "#BFC3C8", .25, 1.), induk=s.mag, nama="batang")
         s.per = mesh("per", [(0, 0, 0)] * 3, [(0, 1, 2)], polos("baja_per", "#DADDE1", .18, 1.), True, g)
         s.atur(1.)
 
     def atur(s, celah, panas=0., getar=0., regang=0.):
-        """celah: 0 menempel .. 1 turun; per ditarik tegang saat menempel"""
+        """celah: 0 menempel .. 1 turun; per tertekan saat menempel, memanjang & mendorong magnet turun saat lepas"""
         z = -.52 * celah + getar
         s.mag.location = (getar * .4, 0, z)
         s.mag.scale = (1 - regang * .5, 1 - regang * .5, 1 + regang)
         setel("cakram", "panas", panas)
-        a, b, L = -1.19, z - .435, 6.5
+        a, b, L = -.175, z - .47 * (1 + regang), 4.5
         P = [Vector((s.RP * math.cos(2 * math.pi * L * u), s.RP * math.sin(2 * math.pi * L * u), a + (b - a) * u)) for u in [i / 260 for i in range(261)]]
         ganti(s.per, *selongsong(P, [.030] * len(P), 10, Vector((0, 0, 1))))
 

@@ -76,7 +76,7 @@ def s28a():
             c = 0
         else:
             c = pegas(u, 0, 5.5, .30)
-            m.atur(.08 + .92 * c, 1. - .4 * min(1, u * 2), 0, regang=.12 * math.exp(-u * 14))
+            m.atur(min(1.24, .08 + .92 * c), 1. - .4 * min(1, u * 2), 0, regang=.12 * math.exp(-u * 14))
         tu.rotation_euler.y = math.radians(campur(-3, 13, c))
         l.data.energy = 26
         g = .05 * math.exp(-max(0, u) * 10) * math.sin(max(0, u) * 70) * (u > 0)
