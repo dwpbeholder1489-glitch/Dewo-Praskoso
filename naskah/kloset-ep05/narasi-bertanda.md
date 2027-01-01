@@ -36,8 +36,25 @@ Hening di adegan 11 jangan dipotong: punchline bergantung di situ. Kalau kepanja
 **11. Damai, lalu hening**
 > Selamat, / kloset-mu jadi. // Pintu terkunci, / HP penuh, / hidup terasa **damai.** // Kamu pencet tombolnya. /// Airnya **mati.** // Kambingmu punya satu ember. // Tapi **nggak gratis.**
 
-## Catatan suara ElevenLabs (contoh, suara belum dipilih pemilik)
-- Nada yang diminta pemilik: serius, tetapi ada nuansa komedinya.
-- Lewat Composio, model `eleven_multilingual_v2`, ±US$0,08 per 1.000 karakter. Contoh dibuat dengan Daniel, Brian, George; adegan 6 dan 11 dengan Brian.
-- Jeda ditulis `<break time="0.7s" />`, lalu dirapikan ke panjang tepat sesudahnya. Model ini tidak punya tanda penekanan kata.
-- Ejaan agar terbaca benar: WC = `wésé`, HP = `ha-pe`.
+## Suara final (dipilih pemilik 1 Jan 2027)
+Suara **Brian** dari ElevenLabs: serius, tetapi ada nuansa komedinya. Hasil: `video/kloset-ep05/som/narasi.mp3`, 141,4 detik, kecepatan asli.
+
+| Adegan | Mulai | Selesai |
+|---|---|---|
+| 1 | 0,30 | 8,08 |
+| 2 | 8,93 | 18,33 |
+| 3 | 19,18 | 29,43 |
+| 4 | 30,28 | 39,38 |
+| 5 | 40,23 | 51,20 |
+| 6 | 52,05 | 69,28 |
+| 7 | 70,13 | 84,54 |
+| 8 | 85,39 | 96,63 |
+| 9 | 97,48 | 108,34 |
+| 10 | 109,19 | 125,47 |
+| 11 | 126,32 | 139,94 |
+
+Cara membuat ulang satu kalimat:
+- Lewat Composio, voice ID `nPczCjzI2devNBz1zQrb`, model `eleven_multilingual_v2`, stability 0,45-0,65, style 0,1-0,25. Biaya US$0,08 per 1.000 karakter.
+- Jeda ditulis `<break time="0.7s" />`, lalu dirapikan ke panjang tepat. Model ini tidak punya tanda penekanan kata.
+- Ejaan agar terbaca benar: WC = `wésé`, HP = `ha-pe`, septic tank = `septik teng`, S = `es`, seember = `se-émber`.
+- Video wajib diberi label "Konten yang dihasilkan AI" saat posting.

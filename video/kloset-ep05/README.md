@@ -25,9 +25,10 @@ Tanpa `SHOT`, semua adegan dirender. Untuk pemilik kirim `proof` atau `smooth`, 
 ## Status
 - Shot 5: video halus 5,3 detik sudah dikirim 1 Jan 2027 (tanpa suara), menunggu penilaian pemilik. Di close-up kaus tokoh masih terlihat; naskah meminta hanya kepala yang tampak di atas semak.
 - Shot 17 dan 41: baru susunan gambar uji; geraknya belum dinilai.
-- Shot lain, narasi, subtitle dan suara: belum dibuat.
+- Narasi (suara Brian, 2 menit 21 detik) dan efek suara: sudah ada di `som/`, menunggu didengar pemilik. Waktu di `plano.py` belum disesuaikan.
+- Shot lain, subtitle dan musik: belum dibuat.
 - Shot 38–39: tangki penuh masih bisa menyiram sekali saat air mati. Perbaiki lewat gambar: siraman pertama berhasil, tangki tidak terisi lagi, tekanan kedua kosong. Narasi tetap.
-- Narasi siap direkam di `naskah/kloset-ep05/`. Tahun 1775 dan 1980 sudah dicek; fakta lain belum.
+- Naskah dan arahan suara: `naskah/kloset-ep05/`. Tahun 1775 dan 1980 sudah dicek; fakta lain belum.
 
 ## Kredit
 Mesin 2.5D "Histórias em código" oleh LABS (github.com/paullabs). Gratis termasuk untuk video monetisasi, tidak boleh dijual. Syarat lengkap ada di LICENSE skill. Semua tokoh dan latar episode ini digambar dengan kode; langit dan tekstur bawaan berasal dari mesin tersebut.
