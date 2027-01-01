@@ -209,7 +209,8 @@ def s31():
         U(t * 1.5, campur(.34, .05, g), .030 * (1 - halus(1.2, 2.6, t)) + 1e-5, .7)
         # selimut ditarik sedikit demi sedikit ke kambing
         h = sum(.25 * pegas(t, x, 2.2, .6) for x in (.75, 1.30, 1.85, 2.45))
-        sl.location = (campur(1.0, .36, h), campur(.42, .52, h), campur(.40, .36, h))
+        sl.location = (campur(1.0, .36, h), campur(.42, .50, h), campur(.66, .60, h))      # dilihat dari atas: selimut cukup tinggi supaya lutut & tangan tidak menembus
+        sl.scale = (.90, .90, 1)
         sl.rotation_euler = (0, campur(0, .10, h), campur(0, .22, h) + .05 * math.sin(t * 8) * (1 - h))
         k.atur((.36, .56, .0), 176 if False else 168, badan=(0, 0, .19 + .008 * math.sin(t * 5)), kaki=dict(dk=(-78, 20), dl=(-78, 20), bk=(-78, 20), bl=(-78, 20)), leher=40, kepala=(10 * math.sin(t * 1.5), -10, 0), mata=0., rahang=.08 + .08 * math.sin(t * 5), telinga=4 * math.sin(t * 7))
         d = halus(1.5, 3.6, t)
