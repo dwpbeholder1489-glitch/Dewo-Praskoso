@@ -313,11 +313,11 @@ def s34a():
     """padang merah Australia, satu bilik sendirian"""
     mundo('ceu_limpo',amb='#FFC8A0',forca=.75,rot=30,chao='#C8643A'); sol((-.62,.55,-.5),4.6,'#FFE0B0'); langit_kosong('#2A78D8','#7AB8F0','#FFE8C8'); m=chao4('merah',('#8A3418','#B84C24','#D0683A','#E8925A'),1.,racha=.35,neb=('#F0B890',60,500,.5)); n=40; r=np.linspace(-1,1,n); r=np.sign(r)*np.abs(r)**2.2*600; X,Y=np.meshgrid(r,r); V=np.c_[X.ravel(),Y.ravel(),np.zeros(n*n)]; I=np.arange(n*n).reshape(n,n); F=np.stack([I[:-1,:-1],I[:-1,1:],I[1:,1:],I[1:,:-1]],-1).reshape(-1,4); malha('chao',V,F,m,V[F.ravel()][:,:2],liso=True)
     g=rg(3); P=np.c_[g.uniform(-14,14,420),g.uniform(-1,34,420),np.zeros(420)]; VD.capim(P,g.uniform(.15,.34,420),5,('#C9A650','#A8964A','#DCC070','#8A9450'),(14,24),.012,.06); P=np.c_[g.uniform(-9,9,260),g.uniform(-1.5,24,260),np.zeros(260)]; pedras('krk',P,g.uniform(.02,.11,260),3,1,pal=['#B85A34','#8A3A20','#D88A5A'])
-    mt=L.estrato('uluru','estratos_fogo',(.06,.06),neb=('#F0B890',60,500,.35)); [L.mesa((x,y),rr,h,mt,s,rx=q) for x,y,rr,h,s,q in ((-46,150,34,20,2,2.1),(62,210,30,26,5,1.6))]
+    mt=L.estrato('uluru','estratos_fogo',(.06,.06),neb=('#F0B890',60,500,.35)); [L.mesa((x,y,-2),rr,h,mt,s,rx=q) for x,y,rr,h,s,q in ((-46,150,34,20,2,2.1),(62,210,30,26,5,1.6))]
     bilik(0.,7.4,buka=1.9,ventil=True); luz((-.05,7.75,1.5),26,'#FFF0D0',.2); k=kloset3(-.05,7.72,tangki=False); k.scale=(1.1,)*3
 s34b=s34a
 def s36a():
-    halaman(); bilik(buka=.95); luz((.76,1.8,1.3),16,'#FFE0B0',.2); bunga(1.65,1.15,4,16); bunga(-1.6,1.4,7,14); [tubo('tiangpita',[(x,.95,0),(x,.95,.86)],.022,mat('kuning','#F0C040',rug=.25,met=.6)) for x in (.18,1.50)]
+    halaman(); bilik(buka=1.9); luz((.76,1.8,1.3),16,'#FFE0B0',.2); bunga(1.65,1.15,4,16); bunga(-1.6,1.4,7,14); [tubo('tiangpita',[(x,.95,0),(x,.95,.86)],.022,mat('kuning','#F0C040',rug=.25,met=.6)) for x in (.18,1.50)]
 def s37a(): ruang(tangki=True,tutup=True)
 s39a=s37a
 def s38a():

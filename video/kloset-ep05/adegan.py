@@ -208,25 +208,25 @@ def _mangkuk(Q,q,n,riak=(),tuang=None):
     """bibir mangkuk mengelilingi gambar + air di depan lensa"""
     k=q-O[n]
     def f(c):
-        o=skia.Path(); o.addRect(skia.Rect.MakeLTRB(-10,-10,1090,1930)); o.addOval(skia.Rect.MakeLTRB(70,40,1010,1260)); o.setFillType(skia.PathFillType.kEvenOdd); c.drawPath(o,F('#F4F4FA',1,gr((540,650),1250,['#9AAAC8','#D4DCEC','#FFFFFF','#E4E8F4'],[.38,.46,.62,1]))); e=el(540,650,470,610); c.drawPath(e,S(16)); c.drawPath(el(540,650,505,648),S(7,'#B8C4DC',.9)); c.drawPath(cur([(150,1420),(330,1640),(600,1740)]),S(30,'#FFFFFF',.9))
+        o=skia.Path(); o.addRect(skia.Rect.MakeLTRB(-10,-10,1090,1930)); o.addOval(skia.Rect.MakeLTRB(70,40,1010,1260)); o.setFillType(skia.PathFillType.kEvenOdd); c.drawPath(o,F('#F4F4FA',1,gr((540,650),1250,['#9AAAC8','#D4DCEC','#FFFFFF','#A8BCDC'],[.38,.46,.60,1]))); e=el(540,650,470,610); c.drawPath(e,S(16)); c.drawPath(el(540,650,505,648),S(7,'#B8C4DC',.9)); c.drawPath(cur([(150,1420),(330,1640),(600,1740)]),S(30,'#FFFFFF',.9))
         c.save(); c.clipPath(e,doAntiAlias=True); m=1010+10*math.sin(k*.12); w=pol([(60+i*50,m+9*math.sin(i*.9+k*.21)) for i in range(20)]+[(1010,1300),(60,1300)]); c.drawPath(w,F('#7AD8FF',.50,gl((0,m),(0,1260),['#C8F4FF','#5AC4F4'],None))); c.drawPath(pol([(60+i*50,m+9*math.sin(i*.9+k*.21)) for i in range(20)],False),S(7,'#FFFFFF',.95))
         for q0,x in riak:
             t=k-q0
             if 0<=t<26: [c.drawPath(el(x,1110,(40+13*t)*(1-.28*j),(13+3.6*t)*(1-.28*j)),S(9,'#FFFFFF',max(0,1-t/26))) for j in range(3)]; t<9 and [gota(dorong(c,x+s*9*t,1100-26*t+2.9*t*t,0,120) or c,0,0,.5) or c.restore() for s in (-1,0,1)]
         if tuang and tuang[0]<=k<=tuang[1]:
-            a=halus(k,tuang[0],tuang[0]+5); b=halus(k,tuang[1]-6,tuang[1]); x=tuang[2]; y0=700+400*b; y1=700+420*a; c.drawLine(x,y0,x-20,y1,S(70,'#2E8CC8',reta=False)); c.drawLine(x,y0,x-20,y1,S(50,'#8ADCFF')); c.drawLine(x-10,y0,x-28,y1,S(12,'#FFFFFF',.9)); [gota(dorong(c,x-20+70*math.sin(i*2.3),y1-20-50*abs(math.sin(k*.7+i)),0,110) or c,0,0,.5) or c.restore() for i in range(6)]
+            a=halus(k,tuang[0],tuang[0]+5); b=halus(k,tuang[1]-6,tuang[1]); x=tuang[2]; y0=915+230*b; y1=915+215*a; c.drawLine(x,y0,x-20,y1,S(70,'#2E8CC8',reta=False)); c.drawLine(x,y0,x-20,y1,S(50,'#8ADCFF')); c.drawLine(x-10,y0,x-28,y1,S(12,'#FFFFFF',.9)); [gota(dorong(c,x-20+70*math.sin(i*2.3),y1-20-50*abs(math.sin(k*.7+i)),0,110) or c,0,0,.5) or c.restore() for i in range(6)]
         c.restore()
     Q.pinta(f)
 def _gy(r0,r1,a,b): return lambda c,s,k:gayung(c,s.J['D'][0]-.50,s.J['D'][1]+.16,IS(k,(a,r0),(a+6,r1),(b,r1),(b+6,r0)),.95,k<b-2)
 @uma
 def _a20(): return T(20,[(0,(0,1.0))],{0:dict(E=(-.42,.9),D=(.66,.10),fr=10,cab=-3),30:dict(D=(.58,.02),cab=3),49:dict(D=(.52,.02),cab=7,inc=4),72:dict(D=(.72,.55),inc=0,cab=-5,fr=18,ramp=6),92:dict(cab=6),104:dict(cab=-6)},[(0,'sorri'),(46,'foco'),(70,'harap')],[(0,(-.3,.5)),(46,(0,.9)),(72,(0,.8)),(88,(-.5,.8)),(100,(.5,.8))],frente=lambda c,s,k:(_gy(0,-62,48,66)(c,s,k),k>74 and tetesan(c,[(.03,.50)],k/30.,1,1.,.5)))
-def s20a(Q,q): pinta(Q,q,[_a20()]); _mangkuk(Q,q,20,[(66,520),(78,580),(96,500)],(50,68,640))
+def s20a(Q,q): pinta(Q,q,[_a20()]); _mangkuk(Q,q,20,[(66,520),(78,580),(96,500)],(50,68,490))
 @uma
 def _a21(): return T(21,[(0,(0,1.0))],{0:dict(E=(-.42,.9),D=(.72,.55),fr=18,cab=-5),54:dict(cab=0,fr=14,ramp=8)},[(0,'harap'),(26,'sorri'),(40,'waspada'),(60,'datar')],[(0,(0,.8)),(24,(.3,.8)),(40,(0,.9)),(64,(0,.15))],frente=lambda c,s,k:tetesan(c,[(.03,.50)],k/30.,1,1.,.5))
 def s21a(Q,q): pinta(Q,q,[_a21()]); _mangkuk(Q,q,21,[(57,540),(61,540)])
 @uma
 def _a22(): return T(22,[(0,(0,1.0))],{0:dict(E=(-.42,.9),D=(.52,.02),fr=14,cab=6),20:dict(D=(.12,.20),E=(-.12,.20),fr=18,cab=-6,ramp=4),30:dict(cab=5,ramp=4),38:dict(cab=-5,ramp=4),48:dict(cab=4,ramp=4),66:dict(cab=0,D=(.14,.34),E=(-.14,.34),ramp=8)},[(0,'foco'),(18,'harap'),(34,'iba'),(54,'harap'),(69,'datar')],[(0,(0,.9)),(22,(0,-.8)),(44,(0,.8)),(71,(0,.1))],frente=lambda c,s,k:k<19 and _gy(0,-62,0,13)(c,s,k))
-def s22a(Q,q): pinta(Q,q,[_a22()]); _mangkuk(Q,q,22,[(14,540),(67,540),(71,540)],(1,16,640))
+def s22a(Q,q): pinta(Q,q,[_a22()]); _mangkuk(Q,q,22,[(14,540),(67,540),(71,540)],(1,16,480))
 @uma
 def _a23(): return T(23,[(0,(1.30,.60))],{0:dict(r=-20,E=(-.66,-.35),D=(.30,-.60),cab=-8),44:dict(E=(-.72,.10),D=(.42,.8),cab=4,ag=.08,ramp=3),54:dict(E=(-.50,.62),ag=0)},[(0,'foco'),(20,'uau'),(46,'bangga')],[(0,(-.9,-.9)),(30,(-1.,-.3)),(46,(-1.,.3)),(58,(0,0))])
 def _yt(k): return -1.55*(1-halus(k,10,42)**1.6)+(.03*math.sin((k-42)*.9)*math.exp(-(k-42)*.2) if k>42 else 0)
@@ -238,7 +238,7 @@ def s23b(Q,q):
         if 96<k<142:   # pusaran di mangkuk
             a=halus(k,97,103); [c.drawPath(cur([(-.44+.06*j,-.38+.05*j+.02*math.sin(k*.7+j)),(-.20,-.33+.06*j+.025*math.cos(k*.9+j)),(.14-.07*j,-.38+.05*j)]),S(.030-.005*j,('#3CB4F0','#8ADCFF','#FFFFFF')[j],a)) for j in range(3)]
         if 84<k<112: tangan_tunjuk(c,.61,-1.075+d-.22*(1-halus(k,82,90))-.25*halus(k,106,112),0,.28)
-    _ptg(Q,q,f,(-.9,1.9,-2.1,1.1))
+    _ptg(Q,q,f,(-.9,1.9,-3.6,1.1))
 @uma
 def _a23c(): return T(23,[(0,(-.66,1.05))],{141:dict(E=(-.58,-.62),D=(.58,-.62),ag=.22,r=8),146:dict(pula=.34,ag=0,cab=-6,ramp=4),152:dict(pula=0,ag=.22,ramp=4),158:dict(pula=.30,ag=0,cab=7,ramp=4),164:dict(pula=0,ag=.2,ramp=4),171:dict(pula=.24,ag=0,cab=-6,ramp=4),178:dict(pula=0,ag=.1,ramp=4)},[(141,'feliz'),(156,'feliz'),(168,'uau')],[(141,(0,-.3))])
 def s23c(Q,q): pinta(Q,q,[_a23c()]); confete(Q,q,O[23]+142,(-.3,.9,1.0),80,(2.2,1.2),2.2,3)
@@ -283,7 +283,7 @@ def s26a(Q,q):
         if k<38: genggam(c,.20,-1.74+msk-.25*halus(k,30,38)+.0,180,.62)
         if k>52: p=halus(k,52,57)+.3*math.sin((k-57)*.9)*math.exp(-(k-57)*.2)*(k>57); tangan_tunjuk(c,.30+.02,yb-.13-.45*(1-p),0,.52)
         c.restore()
-    _tb(Q,q,f,(-1.5,2.2,-3.4,.6))
+    _tb(Q,q,f,(-1.5,2.4,-4.8,.6))
 def _air27(k): return IS(k,(0,.16),(104,.86))
 def s27a(Q,q): k=q-O[27]; _tb(Q,q,lambda c:tangki_besar(c,q/30.,_air27(k),keran=1.,goyang=3*math.sin(k*.2)))
 def s27b(Q,q):
@@ -337,7 +337,7 @@ def s31b(Q,q):
         if u>0: [gota(c,math.cos(j*.9+k*.2)*.47,math.sin(j*.9+k*.2)*.60,.8) for j in range(7)]
         a=halus(k,55,64); genggam(c,-.64-.5*(1-a),.52+.25*(1-a),28,.50); gelas(c,-.60-.5*(1-a),.34+.25*(1-a),1.15,.22)
         dorong(c,.62,-.40-.30*(1-a),8,.62); sempoa(c,0,0,0,1.,k/30.*1.6); c.restore(); dorong(c,.80,-.62-.3*(1-a),0); traco(c,[(.35,-.55),(.16,-.18),(.05,.08)],[.15,.13,.12],TR); traco(c,[(.35,-.55),(.16,-.18),(.05,.08)],[.10,.085,.08],'#F1E8DE'); isi(c,pol([(-.02,.06),(.12,.10),(.09,.20),(-.05,.17)]),'#4A3A3E',.022); c.restore()
-    _ptg(Q,q,f,(-1.4,1.4,-1.5,1.4),(0,0,1.52),.98)
+    _ptg(Q,q,f,(-1.7,1.7,-2.,3.),(0,0,1.52),.98)
 def s32a(Q,q):
     k=q-O[32]
     if 44<=k: [(lambda p:Q.estrela(float(p[0]),float(p[1]),r*math.sin(min(1,(k-44-i*2)/9)*math.pi) if k>44+i*2 else 0,'#FFFFFF',1.))(proj(q,(x,.48,1.06))[0]) for i,(x,r) in enumerate(((-.25,190),(.10,260)))]
@@ -351,16 +351,16 @@ def s33a(Q,q):
             n=7 if tb else 2
             if 0<ar<1: [c.drawPath(cur([(-.42+.04*j,-.36+.03*j+.02*math.sin(k*.8+j)),(-.18,-.30+.03*j),(.10-.04*j,-.36+.03*j)]),S(.018 if tb else .010,('#3CB4F0','#FFFFFF')[j%2],1.)) for j in range(n)]
             p=halus(k,a-8,a)*(1-halus(k,b-6,b)); d=.016*halus(k,a,a+3)*(1-halus(k,b-8,b-6)); p>0 and tangan_tunjuk(c,.645 if tb else .57,-1.07+d-.5*(1-p),0,.34)
-        _ptg(Q,q,f,(-.72,.86,-2.,1.1),(x,0,0),.62)
-    p0=proj(q,(.0,0,1.))[0]; Q.pinta(lambda c:(c.drawLine(540,0,540,1290,S(22)),c.drawLine(540,0,540,1290,S(10,'#FFFFFF'))))
+        _ptg(Q,q,f,(-.72,.86,-3.9,1.1),(x,0,0),.62)
+    p0=proj(q,(.0,0,1.))[0]; Q.pinta(lambda c:(c.drawLine(540,-20,540,1940,S(22)),c.drawLine(540,-20,540,1940,S(10,'#FFFFFF'))))
 def s34a(Q,q):
-    k=q-O[34]; f=(k/17.)%1; n=int(k/17.); x=-5.6+(n+halus(f,.12,.9)*1.)*1.9; z=.95*math.sin(math.pi*max(0,min(1,(f-.12)/.78)))
-    W2(Q,q,(x,15.,z),1.25,lambda c:kanguru(c,max(0,min(1,(f-.12)/.78))),(-1.5,1.,-2.2,.3),sombra=.4,chao=0); f<.25 and poeira(Q,q,(x,15.,.1),1.1,O[34]+n*17+1,n=5,seed=n) if n else None
+    k=q-O[34]; f=(k/17.)%1; n=int(k/17.); x=-5.6+(n+halus(f,.12,.9)*1.)*1.35; z=.95*math.sin(math.pi*max(0,min(1,(f-.12)/.78)))
+    W2(Q,q,(x,11.5,z),1.25,lambda c:kanguru(c,max(0,min(1,(f-.12)/.78))),(-1.5,1.,-2.2,.3),sombra=.4,chao=0); f<.25 and poeira(Q,q,(x,11.5,.1),1.1,O[34]+n*17+1,n=5,seed=n) if n else None
 def s34b(Q,q): s34a(Q,q); titulo(Q,q,O[34]+92,O[34]+plano.panjang(34)+9,'1980',xy=(540,455),t=230,cor='#FFE9A0')
 def s35a(Q,q):
     k=q-O[35]; x=IS(k,(0,.15),(7,-.22),(14,.15),(20,-.05)); h=.10+.02*math.sin(k*.4)
-    if k<21: W2(Q,q,(x+.0,.50,1.07+h),.34,lambda c:tangan_tunjuk(c,0,0,4*math.sin(k*.5),1.),(-1.,1.8,-3.,.3),sombra=.4,chao=1.0)
-    else: d=min(abs(k-24),abs(k-32),abs(k-40)); z=.34*halus(d,1,5)+.005; W2(Q,q,(-.03,.48,1.07+z),.62,lambda c:(c.scale(1.,1.),genggam(c,0,-.24,180,.88)),(-1.,1.,-2.,.4),sombra=.4,chao=1.0)
+    if k<21: W2(Q,q,(x+.0,.50,1.07+h),.34,lambda c:tangan_tunjuk(c,0,0,4*math.sin(k*.5),1.),(-1.,3.6,-6.,.3),sombra=.4,chao=1.0)
+    else: d=min(abs(k-24),abs(k-32),abs(k-40)); z=.34*halus(d,1,5)+.005; W2(Q,q,(-.03,.48,1.07+z),.62,lambda c:(c.scale(1.,1.),genggam(c,0,-.24,180,.88)),(-1.,1.2,-4.6,.4),sombra=.4,chao=1.0)
     if k in range(24,28) or k in range(32,36) or k in range(40,44):
         a=(k-24)%8; p=proj(q,(-.03,.45,1.05))[0]; Q.pinta(lambda c:[c.drawLine(float(p[0]+math.cos(t)*(250+20*a)),float(p[1]+math.sin(t)*(130+12*a)),float(p[0]+math.cos(t)*(330+26*a)),float(p[1]+math.sin(t)*(180+16*a)),S(16,'#FFFFFF',1-a/4)) for t in (.1,.6,2.5,3.04,-.3,3.5)])
 @uma
@@ -389,7 +389,7 @@ def _a37():
 def s37a(Q,q): k=q-O[37]; pinta(Q,q,[_a37()]); [W2(Q,q,(s*(.44+.16*((k*.013+i*.4)%1)),1.0,1.35+.75*((k*.013+i*.4)%1)),.40,lambda c,i=i:(c.rotate(12*math.sin(k*.15+i)),nada(c,0,0,.85,min(1,3*(1-((k*.013+i*.4)%1))),('#FFFFFF','#FFE14A')[i%2])),(-.5,.5,-.8,.4),vol=False) for i,s in enumerate((-1,1,-1,1))]
 def s38a(Q,q):
     k=q-O[38]; x=IS(k,(0,.16),(14,.16),(24,-.22)); z=IS(k,(0,.22),(24,.16),(36,.13),(45,.0),(56,0),(62,.12))
-    W2(Q,q,(x,.50,1.068+z-.02*(44<k<58)),.34,lambda c:tangan_tunjuk(c,0,0,3*math.sin(k*.3)*(k<40),1.),(-1.,1.8,-3.,.3),sombra=.4,chao=1.0)
+    W2(Q,q,(x,.50,1.068+z-.02*(44<k<58)),.34,lambda c:tangan_tunjuk(c,0,0,3*math.sin(k*.3)*(k<40),1.),(-1.,3.6,-6.,.3),sombra=.4,chao=1.0)
     if 46<=k<56: a=k-46; p=proj(q,(-.22,.45,1.05))[0]; Q.pinta(lambda c:[c.drawLine(float(p[0]+math.cos(t)*(170+14*a)),float(p[1]+math.sin(t)*(110+10*a)),float(p[0]+math.cos(t)*(230+20*a)),float(p[1]+math.sin(t)*(150+14*a)),S(12,'#FFFFFF',1-a/10)) for t in (.2,2.94,3.5,-.36)])
 @uma
 def _a39():
