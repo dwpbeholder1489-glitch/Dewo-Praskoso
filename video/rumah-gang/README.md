@@ -7,17 +7,29 @@ Sumber: dokumen pemilik "Rumah yang Dibelah Gang (Shot List Detail)", 45 shot. N
 | Tahap | Keadaan |
 |---|---|
 | Model bangunan sesuai tabel ukuran | selesai |
-| Gambar diam shot 1 | menunggu persetujuan pemilik |
-| Gambar uji shot 12, 37, 45 | belum |
+| Gambar diam shot 1 | disetujui pemilik 2 Jan 2027 |
+| Gambar uji shot 12, 37, 45 | dibuat, menunggu persetujuan (`gambar/`) |
 | Rekam narasi, sesuaikan waktu | belum (waktu sekarang masih perkiraan 150 kata/menit) |
 | Draf, lalu final | belum |
 
+## Keputusan pemilik (2 Jan 2027)
+- **Dikunci:** model bangunan, warna, cahaya siang, dan ukuran orang (`U_ = .74`, anak `.60`). Jangan diubah tanpa persetujuan.
+- **Shot 3:** taman atap dibuat transparan sebentar supaya kedua kontrakan terlihat jelas saat berkedip biru. Belum dikerjakan; bahan tembus pandang sudah ada (`bening`, `hantu` di `mundo.py`).
+- **Shot 36:** jembatan salah diberi tangga turun. Sudah ada di model (`jembatan_salah`), dipakai juga di shot 37.
+- **Lelucon dibaca dari gerak badan**, karena wajah kecil.
+- Jangan render video dan jangan merge dulu.
+
+## Perubahan dari dokumen
+- **Kamera shot 37** dipindah dari (1,8; -13; 11,7) ke (6,3; -13,6; 10,2), arah (7,1; 4,6; 1,5). Dari posisi asli, kolong jembatan tertutup atap warung. Menunggu persetujuan.
+- **Teks akhir** muncul 2,8 detik setelah shot 45 mulai, di bawah label. Di tempat subtitle kartunya menutupi papan harga dan calon pembeli.
+
 ## Berkas
+- `gambar/`: gambar diam ukuran penuh untuk persetujuan (shot 1, 12, 37, 45).
 - `shot.tsv`: waktu, kamera, arah, label, narasi tiap shot. `*kata*` = kata dalam kotak warna di subtitle.
-- `plano.py`: satu kamera menerus tanpa potongan, pindah 0,6 detik antar-shot.
+- `plano.py`: satu jalur kamera menerus tanpa potongan, pindah 0,6 detik antar-shot. Dibagi per adegan (A1 sampai A11) supaya keadaan bangunan bisa berganti; kamera di sambungan sama persis.
 - `mundo.py`: bangunan dan kampung. Tiap bagian satu induk di `GRUP` (warung, kontrakan1/2, deck, jembatan, rumah_lt1/2, dll.) supaya bisa digerakkan per shot.
 - `pemain.py`: warga, kucing, sepeda. `pemain_dasar.py` dan `alam.py`: salinan dari Eps 5 Kloset.
-- `cena2d.py`: pemain per shot (baru shot 1), label atas, subtitle bawah.
+- `cena2d.py`: pemain per shot (shot 1, 12, 37, 45), label atas, subtitle bawah.
 - `roteiro.tsv`: narasi satu kalimat per baris.
 
 ## Aturan dari dokumen
@@ -26,8 +38,8 @@ Sumber: dokumen pemilik "Rumah yang Dibelah Gang (Shot List Detail)", 45 shot. N
 - Desain sendiri; tidak meniru logo, merek, atau bangunan dari video acuan.
 
 ## Yang perlu diingat
-- Sebelum `smooth`/`final`: butuh perbaikan `short.py` untuk film satu klip tanpa `EMENDAS` (ada di PR #35).
-- Jembatan salah (bawah 2,2 m) lebih rendah dari pintu lantai 2 (3,5 m), jadi perlu anak tangga turun.
+- Sebelum `smooth`/`final`: butuh perbaikan `short.py` untuk film tanpa `EMENDAS` (ada di PR #35).
+- Adegan 11 malam hari sesuai dokumen; peralihan siang ke malam di shot 42 belum dibuat.
 
 ## Sumber aset
 Mesin gambar: "historias em codigo" oleh LABS (github.com/paullabs/historias-em-codigo), gratis termasuk video monetisasi, tidak boleh dijual, kredit dan lisensi wajib ikut.

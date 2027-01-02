@@ -1,4 +1,4 @@
-# plano.py : waktu dan kamera "Rumah yang Dibelah Gang" (30 fps). Satu klip G = satu gerakan kamera tanpa potongan.
+# plano.py : waktu dan kamera "Rumah yang Dibelah Gang" (30 fps). Satu gerakan kamera tanpa potongan dari awal sampai akhir.
 # Angka kamera & waktu dari shot.tsv (salinan shot list dokumen pemilik). Waktu masih perkiraan sampai narasi direkam.
 import json, math, os
 H = os.path.dirname(os.path.abspath(__file__))
@@ -25,5 +25,10 @@ def _kamera():
         a, b = s['q']; C, A = s['cam'], s['arah']; maju = tuple(c + (t - c) * .025 for c, t in zip(C, A))     # di dalam shot kamera tetap maju pelan
         K += [E(a + PINDAH if a else 0, C, A, LENSA), E(b - PINDAH, maju, A, LENSA)]
     return K
-CLIPES = dict(G=dict(q=(0, NQ - 1), cam=_kamera(), mac=4.5, viva=.25, ab=7., realce=.8))
+# Satu jalur kamera untuk seluruh film. Dibagi per adegan hanya supaya keadaan bangunan bisa berganti; posisi kamera di sambungan sama persis.
+ADEGAN = dict(A1=(1, 5), A2=(6, 10), A3=(11, 13), A4=(14, 17), A5=(18, 21), A6=(22, 24), A7=(25, 28), A8=(29, 33), A9=(34, 37), A10=(38, 41), A11=(42, 45))
+MALAM = dict(csombra='#1A1C40', esc='#3A3C78', luz='#FFD9A0', ar=('#26345E', 48, 150, .55), amb=(.74, .76, .98), florada=.34)
+KAM = _kamera()
+CLIPES = {n: dict(q=(SHOT[a - 1]['q'][0], SHOT[b - 1]['q'][1] - 1), cam=KAM, mac=4.5, viva=.25, ab=7., realce=.8) for n, (a, b) in ADEGAN.items()}
+CLIPES['A11']['tons'] = MALAM
 EMENDAS = []
