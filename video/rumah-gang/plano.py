@@ -1,5 +1,5 @@
 # plano.py : waktu dan kamera "Rumah yang Dibelah Gang" (30 fps). Satu gerakan kamera tanpa potongan dari awal sampai akhir.
-# Angka kamera & waktu dari shot.tsv (salinan shot list dokumen pemilik). Waktu masih perkiraan sampai narasi direkam.
+# Angka kamera & waktu dari shot.tsv (salinan shot list dokumen pemilik). Waktu mengikuti rekaman narasi (som/frasa.tsv).
 import json, math, os
 H = os.path.dirname(os.path.abspath(__file__))
 KUNCI = ('n', 't0', 't1', 'cam', 'arah', 'warna', 'label', 'narasi')

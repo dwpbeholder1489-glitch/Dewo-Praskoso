@@ -1,6 +1,6 @@
 # Rumah yang Dibelah Gang
 
-Video vertikal 1080×1920, 30 fps, ±118 detik. Bangunan 3D (Blender), warga kartun datar (skill `2-5d-skill`).
+Video vertikal 1080×1920, 30 fps, 124 detik. Bangunan 3D (Blender), warga kartun datar (skill `2-5d-skill`).
 Sumber: dokumen pemilik "Rumah yang Dibelah Gang (Shot List Detail)", 45 shot. Narasi sudah ACC.
 
 ## Status
@@ -9,7 +9,8 @@ Sumber: dokumen pemilik "Rumah yang Dibelah Gang (Shot List Detail)", 45 shot. N
 | Model bangunan sesuai tabel ukuran | selesai |
 | Gambar diam shot 1 | disetujui pemilik 2 Jan 2027 |
 | Gambar uji shot 12, 37, 45 | disetujui pemilik 2 Jan 2027 (`gambar/`) |
-| Narasi CapCut, sesuaikan waktu | naskah siap tempel di `naskah/rumah-gang/`, menunggu rekaman (waktu sekarang masih perkiraan 150 kata/menit) |
+| Narasi CapCut, sesuaikan waktu | selesai 2 Jan 2027: 45 kalimat dicocokkan lewat jeda suara (`som/frasa.tsv`), belum didengar orang |
+| Adegan shot lainnya (41 shot) | belum |
 | Draf, lalu final | belum |
 
 ## Keputusan pemilik (2 Jan 2027)
@@ -32,6 +33,11 @@ Sumber: dokumen pemilik "Rumah yang Dibelah Gang (Shot List Detail)", 45 shot. N
 - `pemain.py`: warga, kucing, sepeda. `pemain_dasar.py` dan `alam.py`: salinan dari Eps 5 Kloset.
 - `cena2d.py`: pemain per shot (shot 1, 12, 37, 45), label atas, subtitle bawah.
 - `roteiro.tsv`: narasi satu kalimat per baris.
+
+## Waktu
+- `som/narasi.m4a` = suara CapCut dari pemilik, 121,3 detik, kecepatan asli. Layar rekamannya tidak disimpan di repo.
+- Tiap shot mulai 0,2 detik sebelum kalimatnya. Film berakhir di 124 detik supaya teks akhir sempat dibaca.
+- Shot 37 memendek jadi 3 detik, jadi gerak tukang balon dimajukan 16 frame. Gambarnya tetap sama.
 
 ## Aturan dari dokumen
 - Papan harga hanya panah naik/turun, tanpa nominal rupiah.

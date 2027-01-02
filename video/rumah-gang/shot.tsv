@@ -1,46 +1,46 @@
 # no	mulai	selesai	kamera x y z	menghadap x y z	warna	label	narasi
-1	0	3	7.5 -28.3 35.3	7.5 7 3.5	biru	DILEWATI ORANG SEKAMPUNG	Rumah ini dilewati orang *sekampung* tiap hari.
-2	3	4.7	7 -14.9 33.1	7 7 1.8	kuning	TEPAT DI TENGAH	*Tepat* di tengahnya.
-3	4.7	7.9	-9.3 -19.4 28.3	3 7 2	putih	WARUNG + 2 KONTRAKAN	Di kiri ada *warung soto* sama dua kontrakan.
-4	7.9	9.7	25.6 -23.3 33.6	11.5 7 3.5	putih	RUMAHMU	Di kanan *rumahmu.*
-5	9.7	11.8	-0.9 -12.7 31.9	5 9.5 4.5	putih	JEMBATAN + TAMAN ATAP	Di atasnya, *jembatan* sama taman.
-6	11.8	14.4	7.5 -14.7 44.3	7.5 7 3.5	kuning	15 x 14 METER	Tanahnya *lima belas* kali empat belas.
-7	14.4	16.1	13.6 -17.7 24.5	7.5 5 1	putih	LUAS, TAPI MURAH	Luas, tapi *murah.*
-8	16.1	21.1	7 -17.1 30.5	7 7 1.8	kuning	GANG 2 METER	Soalnya di tengah ada *gang dua meter,* dipakai warga sejak zaman kakekmu.
-9	21.1	22.8	7.5 -8.6 46.5	7.5 7 3.5	putih	KAYAK ROTI TAWAR	Kayak *roti tawar.*
-10	22.8	24.9	7.5 -14.7 44.3	7.5 7 3.5	putih	BELUM ADA ISINYA	Sudah dibelah, *belum ada isinya.*
-11	24.9	27.1	11.8 -20.2 23.3	7 7 1.8	merah	SALAH: DITUTUP	Kamu kepikiran, '*Tutup saja* gangnya.'
-12	27.1	29.6	21.3 -12.6 27.6	11.5 8.5 1.8	merah	SEMUA LEWAT DAPUR	Besoknya, satu kampung muter lewat *dapurmu.*
-13	29.6	32.1	18.5 -2.1 13	11.5 10 1.3	merah	CICIP SAYUR	Ada yang sekalian *cicip sayur.*
-14	32.1	33.9	7 -18.8 27.6	7 7 1.8	hijau	JANGAN DILAWAN	Jadi, gangnya *jangan dilawan.*
-15	33.9	37.2	3.7 -14.2 17.4	7 4.5 1.5	hijau	PAVING + LAMPU + SELOKAN	Kamu pasang *paving,* kasih lampu, selokannya di pinggir.
-16	37.2	39	10.7 -10.8 11.3	7 3 1.2	hijau	ORANG LEWAT SENANG	Orang lewat jadi *senang.*
-17	39	41.1	-0.1 -13.8 15.3	6 3 1.2	putih	ORANG SENANG = LAPAR	Dan orang senang, biasanya *lapar.*
-18	41.1	44.1	-4.4 -13.4 15.7	3 2.5 2	putih	WARUNG SOTO	Makanya, pojok kiri depan jadi *warung soto.*
-19	44.1	45.9	3 -7.6 18.1	3 2.5 2	kuning	6 x 5 METER	*Enam kali lima.*
-20	45.9	49.2	13.2 -17.2 17.2	4 2.5 2	hijau	1 WARUNG, 2 MUKA	Satu sisi ngadep *jalan,* satu sisi ngadep *gang.*
-21	49.2	52.1	15.9 -13.1 12.7	5 2.5 1.8	hijau	MUKA DUA YANG UNTUNG	Ini satu-satunya *muka dua* yang menguntungkan.
-22	52.1	53.9	11.7 -9.2 22.4	3 9.5 1.8	kuning	2 KONTRAKAN, 6 x 4,5	Di belakangnya, *dua kontrakan.*
-23	53.9	58	20 -9.6 24.2	4 9.5 1.8	hijau	PINTU LANGSUNG KE GANG	Pintunya *langsung ke gang,* nggak lewat warung, nggak lewat rumahmu.
-24	58	62.2	19.9 -3.7 10.7	6.5 7.5 1.4	putih	TELAT BAYAR?	Kalau *telat bayar,* kamu tahu harus nunggu di mana.
-25	62.2	64	17.6 -15.7 35.1	11.5 7 1.5	kuning	SISI KANAN: 7 x 14	*Sisi kanan* buat kamu.
-26	64	66.5	16.1 -14.5 17.4	11.5 2.5 1.5	putih	1 MOBIL + 3 MOTOR	Depannya *parkir,* satu mobil tiga motor.
-27	66.5	69.5	21.7 -13.4 23.7	11.5 8.5 3.5	kuning	RUMAH 7 x 7, 2 LANTAI	Tengahnya rumah *tujuh kali tujuh,* dua lantai.
-28	69.5	71.2	14.5 1.4 19.9	11.5 12.5 1.5	kuning	TAMAN BELAKANG 7 x 2	Paling belakang, *taman kecil.*
-29	71.2	73.8	-1.8 -7.9 12.4	9 7.5 1.5	merah	SALAH: JENDELA RENDAH	Tapi *jendela* ruang makanmu ngadep gang.
-30	73.8	76.7	-2.6 -3.9 7.7	8.5 7.2 1.3	merah	'MARI, PAK.'	Tiap suap, ada yang bilang, '*Mari, Pak.*'
-31	76.7	79.8	-1.4 -1.5 7.4	9 7.2 1.1	merah	2 SENDOK, 1 JAM	Nasinya *dingin,* kamu baru makan dua sendok.
-32	79.8	81.5	-2.1 -8.4 12.1	9 7.5 1.8	hijau	NAIK KE 1,9 METER	Jadi, jendelanya kamu *naikkan.*
-33	81.5	83.3	2.9 -9.2 14.2	9 7.5 1.8	hijau	CAHAYA MASUK	*Cahaya* masuk, sapaannya lewat.
-34	83.3	85	-2.9 -6.8 28.8	3 9.5 4	kuning	ATAP 54 METER PERSEGI	Atap kontrakan masih *kosong.*
-35	85	89.2	4.1 -9.4 12.7	7 7.2 3	putih	JEMBATAN DI ATAS GANG	Jadi, kamu bikin *jembatan* dari lantai dua, lewat atas gang.
-36	89.2	91	5.4 -11.3 8	7 7.2 3	merah	SALAH: TERLALU RENDAH	Versi pertama *terlalu rendah.*
-37	91	94.8	6.3 -13.6 10.2	7.1 4.6 1.5	merah	TUKANG BALON LEWAT	*Tukang balon* lewat, pulangnya tinggal bawa tali.
-38	94.8	96.9	7 -10.9 7.9	7 7.2 3	hijau	NAIK KE 4 METER	Kamu naikkan jadi *empat meter.*
-39	96.9	98.7	11.4 -18.7 14.9	7 6.5 3	hijau	SEMUA LEWAT	*Balon* lewat, umbul-umbul lewat.
-40	98.7	101.6	-5.3 -11.6 30.6	4.5 9.5 4.8	kuning	TAMAN ATAP 6 x 9	Di ujungnya, *taman atap* enam kali sembilan.
-41	101.6	104.6	-9.5 -8.3 24.1	3 9.5 4.5	putih	JEMUR + CABAI + 2 KURSI	Ada jemuran, pohon *cabai,* sama dua kursi.
-42	104.6	106.3	7.5 -30.4 32.7	7.5 7 3.5	hijau	LAMPU GANG NYALA	Malamnya, *lampu gang* nyala.
-43	106.3	110.9	-6.7 -24.8 26.2	4.5 6 3.2	putih	BAWAH RAMAI, ATAS TENANG	Warga lewat di bawah, *sotonya masih ngebul,* kamu duduk di atas.
-44	110.9	113.8	7.5 -23.2 39.5	7.5 7 3.5	putih	DULU MURAH	Dulu tanah ini *murah* karena dilewati orang.
-45	113.8	118.2	7.5 -29.4 34	7.5 7 3.5	hijau	SEKARANG MAHAL. ALASANNYA SAMA.	Sekarang *mahal,* karena alasan yang sama.
+1	0	2.933	7.5 -28.3 35.3	7.5 7 3.5	biru	DILEWATI ORANG SEKAMPUNG	Rumah ini dilewati orang *sekampung* tiap hari.
+2	2.933	4.367	7 -14.9 33.1	7 7 1.8	kuning	TEPAT DI TENGAH	*Tepat* di tengahnya.
+3	4.367	7.433	-9.3 -19.4 28.3	3 7 2	putih	WARUNG + 2 KONTRAKAN	Di kiri ada *warung soto* sama dua kontrakan.
+4	7.433	8.867	25.6 -23.3 33.6	11.5 7 3.5	putih	RUMAHMU	Di kanan *rumahmu.*
+5	8.867	11.533	-0.9 -12.7 31.9	5 9.5 4.5	putih	JEMBATAN + TAMAN ATAP	Di atasnya, *jembatan* sama taman.
+6	11.533	14.167	7.5 -14.7 44.3	7.5 7 3.5	kuning	15 x 14 METER	Tanahnya *lima belas* kali empat belas.
+7	14.167	16	13.6 -17.7 24.5	7.5 5 1	putih	LUAS, TAPI MURAH	Luas, tapi *murah.*
+8	16	20.6	7 -17.1 30.5	7 7 1.8	kuning	GANG 2 METER	Soalnya di tengah ada *gang dua meter,* dipakai warga sejak zaman kakekmu.
+9	20.6	22.067	7.5 -8.6 46.5	7.5 7 3.5	putih	KAYAK ROTI TAWAR	Kayak *roti tawar.*
+10	22.067	24.667	7.5 -14.7 44.3	7.5 7 3.5	putih	BELUM ADA ISINYA	Sudah dibelah, *belum ada isinya.*
+11	24.667	27.267	11.8 -20.2 23.3	7 7 1.8	merah	SALAH: DITUTUP	Kamu kepikiran, '*Tutup saja* gangnya.'
+12	27.267	30.9	21.3 -12.6 27.6	11.5 8.5 1.8	merah	SEMUA LEWAT DAPUR	Besoknya, satu kampung muter lewat *dapurmu.*
+13	30.9	32.867	18.5 -2.1 13	11.5 10 1.3	merah	CICIP SAYUR	Ada yang sekalian *cicip sayur.*
+14	32.867	35.3	7 -18.8 27.6	7 7 1.8	hijau	JANGAN DILAWAN	Jadi, gangnya *jangan dilawan.*
+15	35.3	39.133	3.7 -14.2 17.4	7 4.5 1.5	hijau	PAVING + LAMPU + SELOKAN	Kamu pasang *paving,* kasih lampu, selokannya di pinggir.
+16	39.133	40.967	10.7 -10.8 11.3	7 3 1.2	hijau	ORANG LEWAT SENANG	Orang lewat jadi *senang.*
+17	40.967	43.4	-0.1 -13.8 15.3	6 3 1.2	putih	ORANG SENANG = LAPAR	Dan orang senang, biasanya *lapar.*
+18	43.4	46.433	-4.4 -13.4 15.7	3 2.5 2	putih	WARUNG SOTO	Makanya, pojok kiri depan jadi *warung soto.*
+19	46.433	47.867	3 -7.6 18.1	3 2.5 2	kuning	6 x 5 METER	*Enam kali lima.*
+20	47.867	51.067	13.2 -17.2 17.2	4 2.5 2	hijau	1 WARUNG, 2 MUKA	Satu sisi ngadep *jalan,* satu sisi ngadep *gang.*
+21	51.067	54.1	15.9 -13.1 12.7	5 2.5 1.8	hijau	MUKA DUA YANG UNTUNG	Ini satu-satunya *muka dua* yang menguntungkan.
+22	54.1	56.533	11.7 -9.2 22.4	3 9.5 1.8	kuning	2 KONTRAKAN, 6 x 4,5	Di belakangnya, *dua kontrakan.*
+23	56.533	60.567	20 -9.6 24.2	4 9.5 1.8	hijau	PINTU LANGSUNG KE GANG	Pintunya *langsung ke gang,* nggak lewat warung, nggak lewat rumahmu.
+24	60.567	63.733	19.9 -3.7 10.7	6.5 7.5 1.4	putih	TELAT BAYAR?	Kalau *telat bayar,* kamu tahu harus nunggu di mana.
+25	63.733	65.367	17.6 -15.7 35.1	11.5 7 1.5	kuning	SISI KANAN: 7 x 14	*Sisi kanan* buat kamu.
+26	65.367	68.2	16.1 -14.5 17.4	11.5 2.5 1.5	putih	1 MOBIL + 3 MOTOR	Depannya *parkir,* satu mobil tiga motor.
+27	68.2	71.4	21.7 -13.4 23.7	11.5 8.5 3.5	kuning	RUMAH 7 x 7, 2 LANTAI	Tengahnya rumah *tujuh kali tujuh,* dua lantai.
+28	71.4	73.667	14.5 1.4 19.9	11.5 12.5 1.5	kuning	TAMAN BELAKANG 7 x 2	Paling belakang, *taman kecil.*
+29	73.667	76.267	-1.8 -7.9 12.4	9 7.5 1.5	merah	SALAH: JENDELA RENDAH	Tapi *jendela* ruang makanmu ngadep gang.
+30	76.267	79.433	-2.6 -3.9 7.7	8.5 7.2 1.3	merah	'MARI, PAK.'	Tiap suap, ada yang bilang, '*Mari, Pak.*'
+31	79.433	82.333	-1.4 -1.5 7.4	9 7.2 1.1	merah	2 SENDOK, 1 JAM	Nasinya *dingin,* kamu baru makan dua sendok.
+32	82.333	85	-2.1 -8.4 12.1	9 7.5 1.8	hijau	NAIK KE 1,9 METER	Jadi, jendelanya kamu *naikkan.*
+33	85	87.4	2.9 -9.2 14.2	9 7.5 1.8	hijau	CAHAYA MASUK	*Cahaya* masuk, sapaannya lewat.
+34	87.4	89.367	-2.9 -6.8 28.8	3 9.5 4	kuning	ATAP 54 METER PERSEGI	Atap kontrakan masih *kosong.*
+35	89.367	93.4	4.1 -9.4 12.7	7 7.2 3	putih	JEMBATAN DI ATAS GANG	Jadi, kamu bikin *jembatan* dari lantai dua, lewat atas gang.
+36	93.4	95.4	5.4 -11.3 8	7 7.2 3	merah	SALAH: TERLALU RENDAH	Versi pertama *terlalu rendah.*
+37	95.4	98.4	6.3 -13.6 10.2	7.1 4.6 1.5	merah	TUKANG BALON LEWAT	*Tukang balon* lewat, pulangnya tinggal bawa tali.
+38	98.4	100.6	7 -10.9 7.9	7 7.2 3	hijau	NAIK KE 4 METER	Kamu naikkan jadi *empat meter.*
+39	100.6	102.867	11.4 -18.7 14.9	7 6.5 3	hijau	SEMUA LEWAT	*Balon* lewat, umbul-umbul lewat.
+40	102.867	106.067	-5.3 -11.6 30.6	4.5 9.5 4.8	kuning	TAMAN ATAP 6 x 9	Di ujungnya, *taman atap* enam kali sembilan.
+41	106.067	109.267	-9.5 -8.3 24.1	3 9.5 4.5	putih	JEMUR + CABAI + 2 KURSI	Ada jemuran, pohon *cabai,* sama dua kursi.
+42	109.267	111.3	7.5 -30.4 32.7	7.5 7 3.5	hijau	LAMPU GANG NYALA	Malamnya, *lampu gang* nyala.
+43	111.3	115.5	-6.7 -24.8 26.2	4.5 6 3.2	putih	BAWAH RAMAI, ATAS TENANG	Warga lewat di bawah, *sotonya masih ngebul,* kamu duduk di atas.
+44	115.5	118.567	7.5 -23.2 39.5	7.5 7 3.5	putih	DULU MURAH	Dulu tanah ini *murah* karena dilewati orang.
+45	118.567	124	7.5 -29.4 34	7.5 7 3.5	hijau	SEKARANG MAHAL. ALASANNYA SAMA.	Sekarang *mahal,* karena alasan yang sama.

@@ -42,18 +42,18 @@ def shot12(Q, q):
 # ------------------------------------------------------------ shot 37: tukang balon pulang bawa tali
 @uma
 def _s37():
-    q0, q1 = plano.SHOT[36]['q']; m = q0 + 88; f = lambda q: (6.82, 2.3 - (q - m) * .030, 0.); ke = [(q0, lambda q: (7.0, 2.3 - (q - m) * .030, 2.0))]
+    q0, q1 = plano.SHOT[36]['q']; m = q0 + 72; f = lambda q: (6.82, 2.3 - (q - m) * .030, 0.); ke = [(q0, lambda q: (7.0, 2.3 - (q - m) * .030, 2.0))]
     return [Ator('balon', f, {q0: dict(E=(-.44, .92), D=(1.02, .05, .12), r=0)}, [(q0, dict(o='lido', b='linha', s=(0, 0)))], q0, q1, U=U_, sem=3, tras=tali_balon, olhar=[(q0, lambda q: plano.SHOT[36]['cam'])], box=(-2.2, 2.2, -4.6, 1.7)),
             Ator('kamu', [(q0, (6.98, 6.95, 2.4))], {q0: dict(E=(-.44, .92), D=(.44, -.42), fr=24, cab=10, r=-6)}, [(q0, 'medo')], q0, q1, U=U_, sem=5, olhar=ke),
             Ator('anak', [(q0, (9.75, 3.6))], {q0: dict(E=(-.56, -.78), D=(.56, -.78), ag=.25, r=-40)}, [(q0, 'susto')], q0, q1, U=.60, sem=6, olhar=ke, treme=.3),
             Ator('ibu', [(q0, (8.75, 1.5))], {q0: dict(E=(-.16, .02, .40), D=(.50, .80), r=-60, inc=-8)}, [(q0, 'uau')], q0, q1, U=U_, sem=7, olhar=ke, frente=tas('D'))]
 def shot37(Q, q):
     k = q - plano.SHOT[36]['q'][0]; pinta(Q, q, _s37())
-    for i, (x, z, d) in enumerate(((6.45, 1.75, 70), (7.55, 1.55, 78), (7.0, 1.95, 84))):
+    for i, (x, z, d) in enumerate(((6.45, 1.75, 54), (7.55, 1.55, 62), (7.0, 1.95, 68))):
         u = (k - d) / 22.
         if 0 <= u < 1: sprite(Q, q, (x, 6.2, z), .74, lambda c, i=i, u=u: letus(c, WARNA_BALON[(i * 2) % 7], u, i + 1), (-1.4, 1.4, -1.4, 1.4), sombra=0, vol=False, alfa=min(1, (1 - u) * 3), frente=.6)
     for i in range(16):
-        r = np.random.default_rng(i); d = 40 + i * 3; h = max(.06, 2.1 - max(0, k - d) * r.uniform(.03, .05)) if k >= d else None
+        r = np.random.default_rng(i); d = 24 + i * 3; h = max(.06, 2.1 - max(0, k - d) * r.uniform(.03, .05)) if k >= d else None
         if h: sprite(Q, q, (r.uniform(6.2, 7.7), r.uniform(1.8, 5.9), h), .74, lambda c, i=i: serpih(c, i), (-.3, .3, -.3, .3), sombra=.3, chao=.05, frente=.3)
     sprite(Q, q, (6.28, 3.3, .05), .74, lambda c: kucing_duduk(c, q / 30., True, lihat=.7), (-.8, .9, -1.6, .15), chao=.05, frente=.3)
 # ------------------------------------------------------------ shot 45: penutup malam
