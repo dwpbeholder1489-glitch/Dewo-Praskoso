@@ -11,6 +11,10 @@ def _baca():
 SHOT = list(_baca())
 for s in SHOT: s['q'] = (round(s['t0'] * 30), round(s['t1'] * 30))
 NQ = SHOT[-1]['q'][1]
+FRASA = {}
+for _l in open(H + '/som/frasa.tsv', encoding='utf-8'):
+    if _l[0] != '#': _a = _l.split('\t'); FRASA[int(_a[0]), int(_a[1])] = round(float(_a[2]) * 30)
+kata = lambda n, f=1: FRASA[n, f]                    # frame saat frasa ke-f shot n mulai diucapkan
 shot_di = lambda q: next((s for s in SHOT if q < s['q'][1]), SHOT[-1])
 try: BOCA = json.load(open(H + '/som/tempo.json'))['boca'] or [0] * NQ
 except Exception: BOCA = [0] * NQ

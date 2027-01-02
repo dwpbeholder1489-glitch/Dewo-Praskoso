@@ -3,7 +3,7 @@
 # Tiap bagian bangunan punya induk sendiri (GRUP) supaya nanti bisa jatuh, terangkat, atau hilang per shot.
 from contextlib import contextmanager
 from kit import *
-import verde as VD, plano, alam as AL
+import verde as VD, plano, alam as AL, pecas3 as PC
 from refina import chao4
 def rg(s): return np.random.default_rng(s)
 GRUP = {}; B_KACA = [None]
@@ -113,8 +113,8 @@ def warung(B):
     with grup('warung'):
         kotak('lantai_w', 0, 6, 0, 5, -.05, .12, mtex('ubin_w', 'marmore_x', (.5, .5), rug=.4, tinta='#F4D8B0', cor_mul=1.1), 0)
         dinding('dw', 'y', 0, 5, .08, .12, 3.0, B['krem']); dinding('dw', 'x', 0, 6, 4.92, .12, 3.0, B['krem'])
-        [kotak('tiang_w', x - .11, x + .11, y - .11, y + .11, .12, 3.0, B['putih']) for x, y in ((.11, .11), (3, .11), (5.89, .11), (5.89, 2.6), (5.89, 4.89))]
-        kotak('balok', 0, 6, 0, .2, 2.72, 3.02, B['oranye']); kotak('balok', 5.8, 6, 0, 5, 2.72, 3.02, B['oranye'])
+        [kotak('tiang_w', x - .11, x + .11, y - .11, y + .11, .12, 2.72, B['putih']) for x, y in ((.11, .11), (3, .11), (5.89, .11), (5.89, 2.6), (5.89, 4.89))]
+        kotak('balok', 0, 6, 0, .2, 2.72, 3.02, B['oranye']); kotak('balok', 5.8, 6, .2, 5, 2.72, 3.02, B['oranye'])
         gerobak(1.6, .95, B)
         for i, (x, y) in enumerate(((4.4, 1.2), (2.2, 3.0), (4.4, 3.1), (4.4, 4.3))): meja(x, y, .12, 1.1, .68, B); [cil('bangku', .17, .45, (x + s * .32, y + t * .58, .34), B['plastik'] if (i + s) % 2 else B['merah'], n=16, r2=.14) for s in (-1, 1) for t in (-1, 1)]; [cil('mangkuk', .11, .06, (x + s * .28, y, .93), B['garis'], n=16) for s in (-1, 1)]
         kotak('dapur_w', .2, 1.3, 2.3, 4.8, .12, .95, B['toska']); cil('dandang', .30, .45, (.72, 3.0, 1.2), mat('panci', '#C8CCD4', met=.8, rug=.3)); cil('dandang', .24, .36, (.72, 3.9, 1.13), mat('panci', '#C8CCD4', met=.8, rug=.3))
@@ -177,13 +177,15 @@ def parkir(B):
             caixa('bdm', (.30, .85, .34), (0, .30, .62), c, bis=.09, pai=v); caixa('dek', (.28, .5, .10), (0, -.22, .36), c, bis=.03, pai=v); caixa('tameng', (.36, .10, .62), (0, -.52, .72), c, (.28, 0, 0), .04, pai=v); caixa('jok', (.28, .80, .11), (0, .30, .84), B['hitam'], bis=.05, pai=v)
             cil('setang', .025, .66, (0, -.48, 1.08), B['hitam'], (0, math.pi / 2, 0), 10, pai=v); caixa('lmpm', (.20, .10, .14), (0, -.62, 1.00), B['lampu'], pai=v)
 JENDELA_MAKAN = (1.9, 2.8)      # akhir cerita; awalnya (.8, 2.0)
-def rumah(B):
+def rumah(B, geser=False):
+    jm = (.8, 2.8) if geser else JENDELA_MAKAN
     x0, x1, y0, y1 = 8.0, 15.0, 5.0, 12.0
     with grup('rumah_lt1'):
         kotak('lantai_r', x0, x1, y0, y1, -.05, .15, mtex('ubin_r', 'marmore', (.5, .5), rug=.35, tinta='#F4E8D4'), 0)
         dinding('d1', 'x', x0, x1, y0 + .08, .15, 3.35, B['putih'], [(9.0, 10.05, .15, 2.35), (11.0, 14.2, .7, 2.5)]); dinding('d1', 'x', x0, x1, y1 - .08, .15, 3.35, B['putih'], [(12, 14, .15, 2.4)])
-        dinding('d1', 'y', y0, y1, x0 + .08, .15, 3.35, B['putih'], [(6.8, 8.2, *JENDELA_MAKAN)]); dinding('d1', 'y', y0, y1, x1 - .08, .15, 3.35, B['putih'])
-        kotak('pintu_r', 9.03, 10.02, y0 + .02, y0 + .10, .15, 2.33, B['kayu']); cil('gagang', .03, .3, (9.9, y0 - .02, 1.2), B['besi'], n=8); jendela('x', 11.0, 14.2, y0 + .08, .7, 2.5, B, 4); jendela('y', 6.8, 8.2, x0 + .08, *JENDELA_MAKAN, B, 2)
+        dinding('d1', 'y', y0, y1, x0 + .08, .15, 3.35, B['putih'], [(6.8, 8.2, *jm)]); dinding('d1', 'y', y0, y1, x1 - .08, .15, 3.35, B['putih'])
+        kotak('pintu_r', 9.03, 10.02, y0 + .02, y0 + .10, .15, 2.33, B['kayu']); cil('gagang', .03, .3, (9.9, y0 - .02, 1.2), B['besi'], n=8); jendela('x', 11.0, 14.2, y0 + .08, .7, 2.5, B, 4)
+        if not geser: jendela('y', 6.8, 8.2, x0 + .08, *jm, B, 2)
         kotak('teras', 8.5, 10.6, 4.4, 5.0, .0, .12, B['abu']); pot(8.5, 4.65, .05, 1.1, B, 40); pot(10.6, 4.65, .05, 1.1, B, 41, '#F4C430')
         kotak('kanopi', 8.3, 10.8, 3.9, 5.0, 2.62, 2.72, B['kayu'])
     with grup('rumah_lt2'):
@@ -251,13 +253,15 @@ def hantu():
     lama = set(bpy.data.objects); yield
     for o in set(bpy.data.objects) - lama: o['semz'] = 1; o.visible_shadow = False; o.visible_diffuse = False
 # ------------------------------------------------------------ keadaan khusus per adegan
-def tanah_kosong(B):
+def tanah_kosong(B, jalur=True):
     """tanah 15 x 14 sebelum dibangun: dua petak dan jalur tanah padat 2 meter"""
     pt = chao4('terra', ('#8A6440', '#A67C50', '#BE9464', '#D2AE7E'), 1.1, racha=0.)
-    with grup('tanah'):
-        kotak('petak', 0, 6, 0, 14, -.10, .04, pt, 0); kotak('petak', 8, 15, 0, 14, -.10, .04, pt, 0); kotak('jalur', 6, 8, -1.2, 62, -.10, .045, B['padat'], 0)
-        for x0, x1 in ((0, 6), (8, 15)):
+    for nama, x0, x1 in (('tanah_kiri', 0, 6), ('tanah_kanan', 8, 15)):
+        with grup(nama):
+            kotak('petak', x0, x1, 0, 14, -.10, .04, pt, 0)
             for a, b in (((x0, 0), (x1, 0)), ((x1, 0), (x1, 14)), ((x1, 14), (x0, 14)), ((x0, 14), (x0, 0))): caixa('tepi', (abs(b[0] - a[0]) + .12, abs(b[1] - a[1]) + (.12 if a[1] == b[1] else -.12), .10), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .05), B['batas'], bis=.01)
+    if jalur:
+        with grup('jalur'): kotak('jalur', 6, 8, -1.2, 62, -.10, .045, B['padat'], 0)
 def pagar_merah(B):
     """dua pagar yang menutup ujung gang"""
     for i, y in enumerate((.35, 13.65)):
@@ -304,10 +308,10 @@ def jembatan_salah(B):
             for x0, x1 in ((a - lg_ * (i + 1), a - lg_ * i), (b + lg_ * i, b + lg_ * (i + 1))): kotak('at_js', x0, x1, 6.5, 8.0, z - .20, z, B['deck'], .01); kotak('pipi_js', x0, x1, 6.46, 6.52, z - .30, z + .02, B['merah'], 0)
         for y in (6.53, 7.97):
             P = [(5.95, y, 4.45), (a, y, 3.35), (b, y, 3.35), (8.05, y, 4.45)]; tubo('rel_js', P, .045, B['oranye'], 10); [cil('tg_js', .03, .95, (x, y, zb + .475), B['oranye'], n=8) for x, zb in ((6.03, 3.45), (6.37, 2.95), (a, 2.4), (b, 2.4), (7.63, 2.95), (7.97, 3.45))]
-def papan_harga(x, y, naik, B):
+def papan_harga(x, y, naik, B, nama='papan_harga'):
     """papan tanah tanpa angka: hanya panah naik (hijau) atau turun (merah)"""
     w = mat('panah_naik', '#22B455', emi=.55) if naik else mat('panah_turun', '#E8382E', emi=.55); s = 1 if naik else -1; zc = 2.35; d = .75      # d: papan dinaikkan supaya tidak tertutup subtitle
-    with grup('papan_harga'):
+    with grup(nama):
         for a in (-.8, .8): kotak('kaki_ph', x + a - .06, x + a + .06, y - .05, y + .07, 0, 3.3 + d, B['kayu'], .01)
         kotak('bingkai', x - 1.32, x + 1.32, y - .12, y - .04, 1.25 + d, 3.55 + d, B['kayu'], .03); kotak('muka', x - 1.22, x + 1.22, y - .15, y - .11, 1.35 + d, 3.45 + d, mat('muka_papan', '#FFF8E6', emi=.25), .01); tulisan('HARGA', x, y - .17, 3.12 + d, .50, '#2A2230')
         for dx, k in ((-.42, 1.), (.38, .78), (.86, .55)):
@@ -321,8 +325,250 @@ def bangun(malam=False, salah=False):
     if salah: jembatan_salah(B); bpy.data.objects.remove(GRUP['tritis1'])      # tritis pintu bertabrakan dengan jembatan rendah
     else: taman_atap(B); jembatan(B)
     malam and lampu_malam(); return B
-def A1(): bangun()
-def A3():
-    B = bahan(); dasar(); B['padat'] = B['paving'] = chao4('padat', ('#7A5638', '#8C6644', '#9C7652', '#B08A62'), 1.6, racha=0.); kampung(B); tanah_kosong(B); pagar_merah(B); rumah_bayangan(B); dapur(B); garis_merah(JALUR_DAPUR)
-def A9(): bangun(salah=True)
-def A11(): B = bangun(malam=True); papan_harga(12.9, -.55, True, B); luz((12.9, -2.6, 4.0), 45, '#FFE8C0', .15, True); meja_trotoar(B)
+# ============================================================ gerak per adegan
+# Mesin memanggil PC.EXTRA(q) sebelum tiap frame. Satu grup = satu pengatur: atur(nama, f), f(q) -> dict keadaan.
+S0 = lambda n: plano.SHOT[n - 1]['q'][0]
+S1 = lambda n: plano.SHOT[n - 1]['q'][1]
+W = plano.kata
+def halus(q, a, d): t = min(max((q - a) / d, 0), 1); return t * t * (3 - 2 * t)
+def jatuh(q, a, h=5., d=9):
+    """muncul di frame a, jatuh d frame, memantul kecil, lalu terkunci"""
+    if q < a: return dict(ada=False)
+    t = (q - a) / d; z = h * (1 - t * t) if t < 1 else .05 * h * abs(math.sin((t - 1) * 3.2)) * math.exp(-(t - 1) * 2.4); return dict(p=(0, 0, z))
+def kedip(q, a, n=2, d=11):
+    """berkedip n kali mulai frame a"""
+    t = (q - a) / d; return max(0., math.sin(math.pi * (t % 1))) ** .6 if 0 <= t < n else 0.
+def nyala(q, a, b, d=6): return halus(q, a, d) * (1 - halus(q, b - d, d))
+def _lapis(ms):
+    """salin bahan dan sisipkan transparansi + cahaya yang bisa diatur per frame"""
+    K = {}; A = []
+    for o in ms:
+        for sl in o.material_slots:
+            m = sl.material
+            if not m: continue
+            if m.name not in K:
+                c = m.copy(); K[m.name] = c; n, l = c.node_tree.nodes, c.node_tree.links; out = next(x for x in n if x.type == 'OUTPUT_MATERIAL' and x.is_active_output); src = out.inputs['Surface'].links[0].from_socket
+                e = n.new('ShaderNodeEmission'); ad = n.new('ShaderNodeAddShader'); tr = n.new('ShaderNodeBsdfTransparent'); mx = n.new('ShaderNodeMixShader'); l.new(src, ad.inputs[0]); l.new(e.outputs[0], ad.inputs[1]); l.new(tr.outputs[0], mx.inputs[1]); l.new(ad.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], out.inputs['Surface']); A.append((mx.inputs[0], e.inputs['Color'], e.inputs['Strength']))
+            sl.link = 'OBJECT'; sl.material = K[m.name]
+    return A
+def _terap(ms, s, st):
+    z = bpy.context.scene.view_settings.view_transform == 'Raw'; al = s.get('alfa', 1.); w, k = s.get('sinar', ('#FFFFFF', 0.))
+    if (al < 1 or k > 0) and 'bhn' not in st: st['bhn'] = _lapis(ms); bpy.context.scene.cycles.transparent_max_bounces = 40
+    for a, c, e in st.get('bhn', ()): a.default_value = al; c.default_value = (*lin(w), 1); e.default_value = k
+    for o in ms: o.hide_render = not s.get('ada', True) or al < .01 or (z and (bool(o.get('semz')) or al < .6))
+def atur(g, f):
+    st = {}
+    def cb(q):
+        v = GRUP[g]; s = f(q) or {}
+        if 'ms' not in st: st['ms'] = [o for o in v.children_recursive if o.type != 'EMPTY']
+        k = [max(x, .002) for x in s.get('s', (1, 1, 1))]; p = s.get('p', (0, 0, 0)); c = s.get('pusat', (0, 0, 0)); v.scale = k; v.location = [p[i] + c[i] * (1 - k[i]) for i in range(3)]; _terap(st['ms'], s, st)
+    PC.EXTRA.append(cb)
+def atur_benda(L, f):
+    """benda satu per satu: f(q, i) -> dict(ada, p, s, putar=(sudut, poros x, poros y), alfa, sinar)"""
+    L = list(L); dasar_ = [o.location.copy() for o in L]; rot = [o.rotation_euler.z for o in L]; sk = [o.scale.copy() for o in L]; st = [{} for _ in L]
+    def cb(q):
+        for i, o in enumerate(L):
+            s = f(q, i) or {}; p = s.get('p', (0, 0, 0)); b = dasar_[i]; x, y = b.x, b.y
+            if 'putar' in s: a, hx, hy = s['putar']; c_, s_ = math.cos(a), math.sin(a); x, y = hx + c_ * (b.x - hx) - s_ * (b.y - hy), hy + s_ * (b.x - hx) + c_ * (b.y - hy); o.rotation_euler.z = rot[i] + a
+            o.location = (x + p[0], y + p[1], b.z + p[2]); k = s.get('s', (1, 1, 1)); o.scale = [max(k[j], .002) * sk[i][j] for j in range(3)]; ms = st[i].setdefault('ms', ([o] if o.type != 'EMPTY' else []) + [c for c in o.children_recursive if c.type != 'EMPTY']); _terap(ms, s, st[i])
+    PC.EXTRA.append(cb)
+def isi(g, *awal): return [o for o in GRUP[g].children if not awal or o.name.split('.')[0] in awal]
+def lepas(g, baru, *awal):
+    """pindahkan sebagian isi grup ke grup baru supaya diatur sendiri"""
+    v = vazio('grup_' + baru); GRUP[baru] = v
+    for o in isi(g, *awal): o.parent = v
+def lembar(nama, x0, x1, y0, y1, z, cor, alfa=.5, emi=.7):
+    """bidang bercahaya tembus pandang di atas lantai"""
+    with grup(nama), hantu(): kotak('lembar', x0, x1, y0, y1, z, z + .02, bening('lbr_' + nama, cor, alfa, emi), 0)
+def ukur(nama, P, cor='#F7A400', r=.07):
+    """garis ukur dengan tanda di kedua ujung. P = daftar (a, b, arah tanda)"""
+    m = mat('ukur_' + cor, cor, emi=.75)
+    with grup(nama), hantu():
+        for a, b, t in P: a, b, t = (np.array(v, float) for v in (a, b, t)); tubo('ukr', [tuple(a), tuple(b)], r, m, 8); [tubo('ukr', [tuple(p - t * .38), tuple(p + t * .38)], r, m, 8) for p in (a, b)]
+def paving_luar(B):
+    with grup('paving_luar'):
+        for x0, x1, y0, y1 in ((5.9, 8.1, -1.2, 0), (6, 8, 14, 62), (-40, 6, 24.2, 26.0), (8, 55, 24.2, 26.0)): kotak('pvl', x0, x1, y0, y1, -.03, .052, B['paving'], 0)
+def padat(): return chao4('padat', ('#7A5638', '#8C6644', '#9C7652', '#B08A62'), 1.6, racha=0.)
+# ------------------------------------------------------------ isi ruangan
+def perabot_kontrakan(B):
+    for i, (y0, w) in enumerate(((5, 'merah'), (9.5, 'plastik'))):
+        with grup(f'perabot_k{i+1}'):
+            z = .12; kotak('ranjang', .25, 1.45, y0 + 2.5, y0 + 4.3, z, z + .42, B['kayu']); kotak('kasur', .28, 1.42, y0 + 2.53, y0 + 4.27, z + .42, z + .60, B['garis'], .05); kotak('selimut', .26, 1.44, y0 + 2.5, y0 + 3.6, z + .58, z + .66, B[w], .03); kotak('bantal', .45, 1.25, y0 + 3.8, y0 + 4.2, z + .60, z + .74, B['kain'], .05); kotak('lemari', 2.1, 2.75, y0 + 3.6, y0 + 4.3, z, z + 1.7, B['oranye'])
+            kotak('bakm', .25, 1.1, y0 + .3, y0 + 1.1, z, z + .7, B['plastik']); kotak('air', .33, 1.02, y0 + .38, y0 + 1.02, z + .66, z + .72, mat('air', '#8ADCF0', rug=.1), 0); kotak('kloset', 1.8, 2.3, y0 + .3, y0 + 1.0, z, z + .42, B['garis'], .06)
+            kotak('dapurk', 3.2, 5.5, y0 + 3.75, y0 + 4.3, z, z + .85, B['toska']); kotak('dapurka', 3.15, 5.55, y0 + 3.7, y0 + 4.32, z + .85, z + .92, B['putih']); kotak('komporp', 3.5, 4.2, y0 + 3.8, y0 + 4.2, z + .92, z + 1.0, B['hitam']); cil('pancik', .17, .2, (3.85, y0 + 4.0, z + 1.1), mat('panci', '#C8CCD4', met=.8, rug=.3)); kotak('karpetk', 3.4, 5.3, y0 + 1.2, y0 + 3.0, z, z + .02, B[w], 0)
+def perabot_rumah(B):
+    z = .15
+    with grup('perabot_lt1'):
+        kotak('sofa', 11.6, 13.8, 7.0, 7.75, z, z + .42, B['plastik'], .06); kotak('sandar', 11.6, 13.8, 7.65, 7.95, z, z + .95, B['plastik'], .06); kotak('karpet_r', 11.4, 14.0, 5.8, 6.9, z, z + .02, B['kain'], 0); kotak('mejatv', 14.2, 14.7, 5.7, 7.0, z, z + .5, B['kayu']); kotak('tv', 14.5, 14.58, 5.75, 6.95, z + .6, z + 1.35, B['hitam'])
+        kotak('dapurr', 11.0, 14.7, 11.2, 11.8, z, z + .9, B['oranye']); kotak('dapurra', 10.95, 14.75, 11.15, 11.82, z + .9, z + .97, B['putih']); kotak('kulkasr', 10.0, 10.75, 11.1, 11.8, z, z + 1.9, mat('kulkas', '#8CD0E8', rug=.3, esp=.6), .05); kotak('komporr', 12.2, 13.0, 11.25, 11.7, z + .97, z + 1.04, B['hitam'])
+    with grup('meja_makan'):
+        meja(8.95, 7.6, z, .8, 1.3, B, .72); kotak('taplak', 8.62, 9.28, 7.05, 8.15, z + .75, z + .765, B['kain'], 0); cil('piring', .19, .03, (8.85, 7.25, z + .79), B['garis'], n=24); cil('mangkukl', .15, .09, (8.80, 7.95, z + .82), B['oranye'], n=20); cil('bangkur', .19, .46, (9.72, 7.6, z + .23), B['plastik'], n=16); cil('bangkur', .19, .46, (8.95, 8.55, z + .23), B['plastik'], n=16)
+    z = 3.5
+    with grup('perabot_lt2'):
+        for n, (x, y, w) in enumerate(((8.5, 6.2, 'merah'), (13.3, 6.2, 'plastik'), (13.3, 9.6, 'hijau'))): kotak('ranjangr', x, x + 1.3, y, y + 2.0, z, z + .42, B['kayu']); kotak('kasurr', x + .04, x + 1.26, y + .04, y + 1.96, z + .42, z + .62, B['kain'], .05); kotak('selimutr', x + .02, x + 1.28, y, y + 1.2, z + .60, z + .68, B[w], .03); kotak('bantalr', x + .2, x + 1.1, y + 1.45, y + 1.9, z + .62, z + .78, B['kain'], .05)
+        kotak('sekat2', 11.1, 11.24, 5.2, 8.5, z, z + 1.9, B['krem'], 0); kotak('sekat2', 8.2, 14.8, 8.6, 8.74, z, z + 1.9, B['krem'], 0); kotak('karpet2r', 9.0, 11.8, 9.4, 11.2, z, z + .02, B['oranye'], 0)
+def roti(x0, x1):
+    """selembar roti tawar rebah: kulit cokelat, isi krem, punggung membulat di belakang"""
+    w = x1 - x0; xm = (x0 + x1) / 2; P = [(x0 + .25, .15), (x1 - .25, .15), (x1 - .05, .5), (x1 - .05, 9.2)]; P += [(xm + w * .56 * math.cos(a), 10.6 + 3.1 * math.sin(a)) for a in np.linspace(-.35, math.pi + .35, 22)]; P += [(x0 + .05, 9.2), (x0 + .05, .5)]; P = np.array(P); P[:, 0] = np.clip(P[:, 0], x0, x1); c = P.mean(0)
+    def plat(n, Q, a, b, m):
+        k = len(Q); V = [(*p, a) for p in Q] + [(*p, b) for p in Q]; o = malha(n, V, [tuple(range(k, 2 * k)), tuple(range(k - 1, -1, -1))] + [(i, (i + 1) % k, k + (i + 1) % k, k + i) for i in range(k)], m); bv = o.modifiers.new('b', 'BEVEL'); bv.width = .10; bv.segments = 3; return o
+    plat('kulit', P, .02, 1.05, mat('kulit_roti', '#C47A34', rug=.8)); D_ = c - P; plat('isi', P + D_ / np.linalg.norm(D_, axis=1)[:, None] * .42, .9, 1.13, chao4('remah', ('#C89A5C', '#D8B076', '#E2C08A', '#EACB9A'), 1.4, racha=0.))
+# ------------------------------------------------------------ 11 adegan
+def A1():      # hasil dulu: menyala satu per satu
+    B = bangun(); perabot_kontrakan(B); lembar('garis_gang', 6.1, 7.6, -1.1, 61, .085, '#F7A400', .72, .45)
+    atur('garis_gang', lambda q: dict(ada=S0(2) - 2 <= q < S0(3) + 8, s=(1, halus(q, S0(2), 14), 1), pusat=(0, -1.1, 0), alfa=1 - halus(q, S0(3), 8)))
+    a, k = W(3) + 16, W(3) + 46; T = lambda q: 1 - .93 * nyala(q, S0(3) + 2, S1(3) + 4, 9)
+    for g in ('warung', 'atap_warung'): atur(g, lambda q: dict(sinar=('#FF8A1C', .75 * kedip(q, a, 2, 13))))
+    for g in ('kontrakan1', 'kontrakan2', 'perabot_k1', 'perabot_k2'): atur(g, lambda q: dict(sinar=('#2A8CFF', .85 * kedip(q, k, 2, 15))))
+    atur('dak', lambda q: dict(alfa=T(q)))
+    ku = lambda q: .8 * kedip(q, W(5, 2), 2, 17)
+    for g in ('deck', 'jemuran', 'cabai', 'santai'): atur(g, lambda q: dict(alfa=T(q), sinar=('#FFD21E', .7 * ku(q))))
+    atur('jembatan', lambda q: dict(sinar=('#FFD21E', ku(q))))
+    for g in ('rumah_lt1', 'rumah_lt2', 'atap_rumah'): atur(g, lambda q: dict(sinar=('#35D060', .5 * kedip(q, W(4), 2, 16))))
+GEDUNG = ('gang', 'lampu_gang', 'pot_gang', 'warung', 'atap_warung', 'kontrakan1', 'kontrakan2', 'dak', 'deck', 'jemuran', 'cabai', 'santai', 'jembatan', 'parkir', 'mobil', 'motor1', 'motor2', 'motor3', 'rumah_lt1', 'rumah_lt2', 'atap_rumah', 'taman', 'pagar_tanah')
+def A2():      # tersedot jadi tanah kosong, papan harga, gang muncul, roti, kotak kosong
+    B = bahan(); T = dict(B, paving=padat(), padat=padat()); dasar(); kampung(T); paving_luar(B); [f(B) for f in (gang, warung, kontrakan, parkir, rumah, taman_belakang, taman_atap, jembatan)]; tanah_kosong(T); a = S0(6) + 4
+    for g in GEDUNG: atur(g, lambda q: dict(ada=q < a + 15, s=(1, 1, 1 - halus(q, a, 15))))
+    atur('paving_luar', lambda q: dict(ada=q < a + 15, alfa=1 - halus(q, a, 15)))
+    pt = chao4('terra', ('#8A6440', '#A67C50', '#BE9464', '#D2AE7E'), 1.1, racha=0.); g8 = W(8) + 14
+    with grup('petak_utuh'):
+        kotak('petaku', 0, 15, 0, 14, -.10, .06, pt, 0)
+        for x0, x1, y0, y1 in ((-.06, 15.06, -.06, .06), (-.06, 15.06, 13.94, 14.06), (-.06, .06, .06, 13.94), (14.94, 15.06, .06, 13.94)): kotak('tepiu', x0, x1, y0, y1, 0, .12, B['batas'], .01)
+    ada_kecil = lambda q: q >= g8 + 20
+    atur('petak_utuh', lambda q: dict(ada=q < g8 + 20))
+    for g in ('tanah_kiri', 'tanah_kanan', 'jalur'): atur(g, lambda q: dict(ada=ada_kecil(q)))
+    with grup('jalur_baru'): kotak('jlb', 6, 8, 0, 14, .0, .075, T['padat'], 0); [kotak('jlt', x - .05, x + .05, 0, 14, 0, .13, B['batas'], .01) for x in (6, 8)]
+    atur('jalur_baru', lambda q: dict(ada=g8 <= q < g8 + 20, s=(1, halus(q, g8, 18), 1)))
+    z = .22; ukur('ukur_tanah', [((0, 14.75, z), (15, 14.75, z), (0, 1, 0)), ((-.75, 0, z), (-.75, 14, z), (1, 0, 0))]); atur('ukur_tanah', lambda q: dict(ada=a + 10 <= q < S0(7) + 8, s=(halus(q, a + 10, 14),) * 2 + (1,), pusat=(0, 14, 0)))
+    ukur('ukur_gang', [((6, 8, z), (8, 8, z), (0, 1, 0))], '#E23B34', .085); ukur('ukur_sisi', [((.1, 8, z), (5.75, 8, z), (0, 1, 0)), ((8.25, 8, z), (14.9, 8, z), (0, 1, 0))], '#FFFFFF', .05); [atur(n, lambda q, d=d: dict(ada=W(8) + 30 + d <= q < S0(9) + 4)) for n, d in (('ukur_gang', 0), ('ukur_sisi', 12))]
+    lembar('gang_kuning', 6.05, 7.95, -1.1, 14, .14, '#F7A400', .38, .6); atur('gang_kuning', lambda q: dict(ada=W(8) + 30 <= q < S0(9), alfa=nyala(q, W(8) + 30, S0(9), 8)))
+    papan_harga(12.9, -.55, False, B, 'papan_murah'); ph = isi('papan_murah', 'panah_ph')
+    for o in ph: o.parent = None
+    p0 = S0(7) + 2; turun = lambda q: 5.5 * halus(q, S0(8), 10)
+    atur('papan_murah', lambda q: dict(jatuh(q, p0, 6, 8), **(dict(p=(0, 0, -turun(q))) if q >= S0(8) else {})) if q < S0(8) + 12 else dict(ada=False))
+    atur_benda(ph, lambda q, i: dict(ada=p0 + 12 + 9 * i <= q < S0(8) + 12, p=(0, 0, 1.0 * (1 - halus(q, p0 + 12 + 9 * i, 7)) - turun(q))))
+    for n, x0, x1 in (('roti_kiri', .0, 6.0), ('roti_kanan', 8.0, 15.0)):
+        with grup(n): roti(x0, x1)
+        b = S0(9) + (3 if n == 'roti_kiri' else 9); atur(n, lambda q, b=b, x0=x0, x1=x1: dict(ada=b <= q < S0(10) + 16, s=(1, 1, halus(q, b, 7) * (1 + .35 * math.exp(-max(0, q - b - 7) * .22) * math.sin(max(0, q - b - 7) * .9))), alfa=1 - halus(q, S0(10) + 3, 12)))
+    m = mat('kotak_isi', '#F7A400', emi=.8); k = W(10, 2)
+    for n, x0, x1 in (('isi_kiri', .35, 5.65), ('isi_kanan', 8.35, 14.65)):
+        with grup(n), hantu():
+            y0, y1, h = .4, 13.6, 3.2; C = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+            for a_, b_ in zip(C, C[1:] + C[:1]):
+                for zz in (.16, h): L_ = math.dist(a_, b_); nn = int(L_ / 1.1); [tubo('putus2', [tuple(a_[j] + (b_[j] - a_[j]) * (i + e) / nn for j in (0, 1)) + (zz,) for e in (.12, .78)], .06, m, 8) for i in range(nn)]
+                [tubo('putus2', [(*a_, .16 + (h - .16) * (i + .1) / 3), (*a_, .16 + (h - .16) * (i + .75) / 3)], .06, m, 8) for i in range(3)]
+        atur(n, lambda q: dict(ada=S0(10) + 12 <= q < S1(10) - 3 and ((q - k) // 8) % 4 != 3))
+def A3():      # pagar jatuh, lalu satu kampung memutar lewat dapur
+    B = bahan(); dasar(); B['padat'] = B['paving'] = padat(); kampung(B); tanah_kosong(B); pagar_merah(B); rumah_bayangan(B); dapur(B); garis_merah(JALUR_DAPUR); b = W(11, 2)
+    for i in (1, 2): atur(f'pagar_merah{i}', lambda q, i=i: jatuh(q, b + 5 * (i - 1), 9, 8))
+    atur('rumah_bayangan', lambda q: dict(ada=q >= S0(12), s=(1, 1, halus(q, S0(12), 12)))); atur('dapur', lambda q: dict(ada=q >= S0(12) + 3, s=(1, 1, halus(q, S0(12) + 3, 10))))
+    gm = isi('garis_merah'); atur_benda(gm, lambda q, i: dict(ada=q >= S0(12) + 6 + (i * 4 if i < 7 else (i - 7) * 7 + 4)))
+def A4():      # pagar diangkat; paving, lampu, selokan, pot; pojok menyala
+    B = bahan(); T = dict(B, paving=padat(), padat=padat()); dasar(); kampung(T); tanah_kosong(T); pagar_merah(B); rumah_bayangan(B); dapur(B); gang(B); paving_luar(B); a = S0(14); g = W(14, 2)
+    for i in (1, 2): atur(f'pagar_merah{i}', lambda q: dict(ada=q < g + 16, p=(0, 0, 10 * halus(q, g - 3, 16) ** 1.5)))
+    for n in ('rumah_bayangan', 'dapur'): atur(n, lambda q: dict(ada=q < a + 12, s=(1, 1, 1 - halus(q, a, 12))))
+    p = W(15); baris = lambda i: p + 2 + i * 1.3
+    with grup('baris'): [kotak('brs', 6.0, 7.66, i * .5, i * .5 + .5, -.03, .05, B['paving'], 0) for i in range(28)]
+    atur_benda(isi('baris'), lambda q, i: dict(jatuh(q, baris(i), 1.6, 6), **({} if q < p + 52 else dict(ada=False)))); lepas('gang', 'paving_jadi', 'paving', 'tepi'); atur('paving_jadi', lambda q: dict(ada=q >= p + 52)); atur('paving_luar', lambda q: dict(ada=q >= p, alfa=halus(q, p, 30)))
+    sl = W(15, 3); tt = isi('gang', 'tutup'); cl = isi('gang', 'celah'); atur_benda(tt, lambda q, i: jatuh(q, sl + i * .9, 1.6, 6)); atur_benda(cl, lambda q, i: dict(ada=q >= sl + (i // 4) * .9 + 8))
+    lg_ = isi('lampu_gang'); n = len(lg_) // 4; atur_benda(lg_, lambda q, i: dict(ada=q >= W(15, 2) + 5 * (i // n), p=(0, 0, -3.0 * (1 - halus(q, W(15, 2) + 5 * (i // n), 10)))))
+    pg = GRUP['pot_gang']; atur('pot_gang', lambda q: jatuh(q, S0(16) + 4, 3, 8))
+    lembar('pojok', 0, 6, 0, 5, .12, '#F09A00', .6, .55); atur('pojok', lambda q: dict(ada=q >= S0(17) + 8, alfa=.55 + .45 * math.sin((q - S0(17)) * .35) ** 2))
+def _tenda():
+    T = isi('atap_warung', 'tenda')
+    for o in T: o.parent = None
+    return T
+def A5():      # warung soto
+    B = bahan(); dasar(); kampung(B); tanah_kosong(B, False); gang(B); warung(B); a = S0(18); T = _tenda(); TB = [o for o in T]
+    lt = isi('warung', 'lantai_w'); dd = isi('warung', 'dw', 'tiang_w', 'balok'); gr = isi('warung', 'gerobak'); pr = [o for o in isi('warung') if o not in lt + dd + gr]
+    atur_benda(lt, lambda q, i: jatuh(q, a + 5, 4, 8)); atur_benda(dd, lambda q, i: jatuh(q, a + 18 + (i % 3) * 3, 6, 8)); atur_benda(pr, lambda q, i: jatuh(q, a + 32 + i % 7, 4, 7)); atur_benda(gr, lambda q, i: dict(ada=q >= a + 62, p=(0, -7 * (1 - halus(q, a + 62, 20)), 0)))
+    b = S0(19); t2 = lambda q: 1 - .9 * halus(q, b + 2, 10)
+    atur('atap_warung', lambda q: dict(jatuh(q, a + 46, 7, 12), **(dict(p=(0, 0, 2.4 * halus(q, b, 12) * (1 - halus(q, S0(20), 12))), alfa=t2(q) + .9 * halus(q, S1(21) - 12, 9)) if q >= b else {})))
+    c1, c2 = W(20) + 6, W(20, 2) + 4
+    def td(q, i): t = halus(q, c1 if i == 0 else c2, 10); return dict(ada=t > 0, s=(1, t, 1) if i == 0 else (t, 1, 1), p=(0, 0, 0) if i == 0 else (6.0 * (1 - t), 0, 0), alfa=.55)
+    atur_benda(TB, td)
+    ukur('ukur_warung', [((.15, 2.35, .3), (5.85, 2.35, .3), (0, 1, 0)), ((5.4, .15, .3), (5.4, 4.85, .3), (1, 0, 0))]); atur('ukur_warung', lambda q: dict(ada=b + 8 <= q < S0(20) + 3, s=(halus(q, b + 8, 14), halus(q, b + 8, 14), 1)))
+    lembar('muka_jalan', 0, 6, -1.08, -.02, .10, '#F06000', .8, .6); lembar('muka_gang', 6.02, 7.6, -.02, 5, .10, '#2A8CFF', .7, 1.1); atur('muka_jalan', lambda q: dict(ada=q >= c1, s=(halus(q, c1, 10), 1, 1))); atur('muka_gang', lambda q: dict(ada=q >= c2, s=(1, halus(q, c2, 10), 1)))
+    with grup('kursi_kucing'): cil('bangku', .19, .45, (4.7, -.62, .295), B['plastik'], n=16, r2=.15)
+def A6():      # dua kontrakan
+    B = bahan(); dasar(); kampung(B); tanah_kosong(B, False); gang(B); warung(B); kontrakan(B); perabot_kontrakan(B); a = S0(22) + 4; geser = lambda q, i: dict(ada=q >= a + 7 * i, p=(0, 24 * (1 - halus(q, a + 7 * i, 24)) ** 1.4, 0)); b = S0(23); pt = []
+    for i in (1, 2):
+        pt += isi(f'kontrakan{i}', 'pintu_k'); [setattr(o, 'parent', None) for o in isi(f'kontrakan{i}', 'pintu_k')]; [atur(g, lambda q, i=i: geser(q, i - 1)) for g in (f'kontrakan{i}', f'perabot_k{i}')]
+    atur('dak', lambda q: dict(geser(q, 1), alfa=1 - .94 * nyala(q, b + 2, S0(24) + 10, 10)))
+    bk = S0(22) + 44
+    def pintu(q, i): t = halus(q, bk, 7) * (1 - .0); y = (6.0, 10.5)[i] + .87; return dict(geser(q, i), putar=(1.75 * t * (1 - halus(q, S0(24), 10)), 5.97, y), sinar=('#35D060', .9 * nyala(q, W(23), S0(24), 8) * (.6 + .4 * math.sin(q * .4))))
+    atur_benda(pt, pintu); m = mat('jalur_hijau', '#22B455', emi=.9); g = W(23) + 20
+    with grup('panah_hijau'):
+        for y in (6.45, 10.95):
+            kotak('ph1', 6.1, 7.1, y - .13, y + .13, .09, .13, m, 0); kotak('ph1', 6.97, 7.23, -2.6 if y < 8 else 6.3, y + .13, .09, .131, m, 0)
+        for x, y, r in ((7.1, 3.2, 180), (7.1, -2.6, 180), (7.1, 8.6, 180)): malha('panah', [(x + dx * .42, y - dy * .42, .15) for dx, dy in ((-1, -.6), (1, -.6), (0, 1.1))], [(2, 1, 0)], m)
+    for o in isi('panah_hijau'): o['semz'] = 1
+    atur('panah_hijau', lambda q: dict(ada=g <= q < S0(24) + 4, s=(1, 1, 1), alfa=halus(q, g, 10)))
+    with grup('kursi_tunggu'): kursi(6.72, 7.15, .05, .4, B, 'plastik', .95)
+    atur('kursi_tunggu', lambda q: jatuh(q, S0(24) + 5, 5, 9))
+def kanan(B):
+    rumah(B, True); perabot_rumah(B); z0 = .8
+    with grup('jendela_makan'): jendela('y', 6.8, 8.2, 8.08, 0, 1.2, dict(B, kaca=bening('kaca_makan', '#BFE4FF', .12)), 2)
+    for o in isi('jendela_makan', 'kaca'): o['semz'] = 1
+    with grup('isi_dinding'): kotak('isb', 8.0, 8.16, 6.8, 8.2, 0, 1, B['putih'], 0); kotak('isa', 8.0, 8.16, 6.8, 8.2, 0, 1, B['putih'], 0)
+def atur_jendela(f, sinar=lambda q: 0., alfa=lambda q: 1.):
+    """f(q) 0 = jendela rendah (.8-2,0), 1 = tinggi (1,9-2,8)"""
+    lo = lambda q: .8 + 1.1 * f(q); hi = lambda q: 2.0 + .8 * f(q)
+    atur('jendela_makan', lambda q: dict(p=(0, 0, lo(q)), s=(1, 1, (hi(q) - lo(q)) / 1.2), sinar=('#FF3A30', sinar(q))))
+    L = isi('isi_dinding', 'isb', 'isa')
+    for o in L: o.location.z = 0
+    atur_benda(L, lambda q, i: dict(ada=(lo(q) - .8 if i == 0 else 2.8 - hi(q)) > .01, p=(0, 0, (.8 + lo(q)) / 2 if i == 0 else (hi(q) + 2.8) / 2), s=(1, 1, lo(q) - .8 if i == 0 else 2.8 - hi(q)), alfa=alfa(q)))
+def kiri_jadi(B): gang(B); warung(B); kontrakan(B)
+def A7():      # rumah utama
+    B = bahan(); dasar(); kampung(B); kiri_jadi(B); tanah_kosong(B, False); parkir(B); kanan(B); taman_belakang(B); a = S0(25); pk = S0(26); rm = S0(27); tm = S0(28); atur('pagar_tanah', lambda q: dict(ada=q >= a + 4, s=(1, 1, halus(q, a + 4, 12)))); atur('tanah_kanan', lambda q: dict(ada=q < S0(26) + 6))
+    for n, y0, y1, w, al, ak in (('zona1', .12, 4.9, '#2FC45A', .62, pk + 8), ('zona2', 5.1, 11.9, '#1FA84A', .72, rm + 4), ('zona3', 12.1, 13.9, '#7ADB4E', .7, tm + 8)):
+        lembar(n, 8.12, 14.88, y0, y1, .13, w, al, .8); d = {'zona1': 0, 'zona2': 7, 'zona3': 14}[n]; atur(n, lambda q, d=d, ak=ak: dict(ada=a + 6 + d <= q < ak + 8, s=(halus(q, a + 6 + d, 9), 1, 1), pusat=(8.12, 0, 0), alfa=1 - halus(q, ak, 8)))
+    gr = isi('parkir', 'grs'); lt = isi('parkir', 'lantai_p'); atur_benda(lt, lambda q, i: dict(ada=q >= pk + 2, alfa=1.)); atur_benda(gr, lambda q, i: dict(ada=q >= pk + 6 + i * 3, s=(1, halus(q, pk + 6 + i * 3, 7), 1)))
+    atur('mobil', lambda q: dict(ada=q >= pk + 10, p=(0, -11 * (1 - halus(q, pk + 10, 26)), 0)))
+    for i in (1, 2, 3): d, L_ = ((26, 16), (33, 16), (38, 40))[i - 1]; atur(f'motor{i}', lambda q, d=d, L_=L_: dict(ada=q >= pk + d, p=(0, -8 * (1 - halus(q, pk + d, L_)), 0)))
+    hl = lambda q: 1 - halus(q, tm + 1, 10); tr = lambda q: .12 + .88 * hl(q)
+    atur('rumah_lt1', lambda q: dict(ada=q >= rm + 2, s=(1, 1, halus(q, rm + 2, 12)), alfa=tr(q))); [atur(g, lambda q: dict(ada=q >= rm + 8, s=(1, 1, halus(q, rm + 8, 9)), alfa=.4 + .6 * hl(q))) for g in ('perabot_lt1', 'meja_makan')]
+    [setattr(o, 'hide_render', True) for o in isi('rumah_lt2', 'ruang_gelap')]; gl_ = isi('rumah_lt2', 'ruang_gelap'); [bpy.data.objects.remove(o) for o in gl_]
+    atur('rumah_lt2', lambda q: dict(jatuh(q, rm + 34, 8, 10), alfa=min(hl(q), .42 + .58 * halus(q, rm + 72, 12)))); atur('perabot_lt2', lambda q: dict(jatuh(q, rm + 34, 8, 10), alfa=hl(q)))
+    atur('atap_rumah', lambda q: dict(ada=q >= rm + 66, p=(0, 0, 8 * (1 - halus(q, rm + 66, 22))), alfa=min(hl(q), halus(q, rm + 66, 8)))); atur_jendela(lambda q: 0., alfa=lambda q: tr(q) if q >= rm + 12 else 0.)
+    _jm = GRUP['jendela_makan']; PC.EXTRA.append(lambda q: [setattr(o, 'hide_render', True) for o in _jm.children_recursive if q < rm + 12 or q > tm + 4])
+    atur('taman', lambda q: dict(ada=q >= tm + 4, s=(1, 1, halus(q, tm + 4, 12))))
+def A8():      # jendela ruang makan
+    B = bahan(); dasar(); kampung(B); kiri_jadi(B); parkir(B); kanan(B); taman_belakang(B); a = S0(29); z = S1(33); t = lambda q: 1 - .95 * nyala(q, a, z, 9)
+    [bpy.data.objects.remove(o) for o in isi('rumah_lt2', 'ruang_gelap')]
+    [lepas(g, 'lantai_' + g, 'lantai_w', 'lantai_k') for g in ('warung', 'kontrakan1', 'kontrakan2')]
+    for g in ('warung', 'atap_warung', 'kontrakan1', 'kontrakan2', 'dak'): atur(g, lambda q: dict(alfa=t(q)))
+    D1 = isi('rumah_lt1', 'd1'); L = [o for o in D1 if o.location.x < 8.3]; L2 = [o for o in D1 if o not in L and o.location.y < 5.3 and o.location.x < 11.5]; [setattr(o, 'parent', None) for o in L + L2]; w = lambda q: 1 - .66 * nyala(q, a, z, 9); atur_benda(L, lambda q, i: dict(alfa=w(q))); atur_benda(L2, lambda q, i: dict(alfa=1 - .7 * nyala(q, a, z, 9)))
+    kn = isi('rumah_lt1', 'kanopi'); kn[0].parent = None; atur_benda(kn, lambda q, i: dict(alfa=1 - .88 * nyala(q, S0(33), z, 9))); lp = isi('lampu_gang')[5:10]; [setattr(o, 'parent', None) for o in lp]; atur_benda(lp, lambda q, i: dict(alfa=1 - .9 * nyala(q, a, z, 9)))
+    n = W(32, 2); atur_jendela(lambda q: halus(q, n, 22), lambda q: .9 * nyala(q, a + 8, S0(30) + 20, 8) * (.55 + .45 * math.sin(q * .35)), w)
+    luz((10.2, 7.5, 2.9), 90, '#FFE2B0', .3, False); m = bening('sinar_mt', '#FFE070', .26, .9)
+    with grup('sinar'), hantu(): malha('snr', [(8.1, 6.85, 2.75), (8.1, 8.15, 2.75), (8.1, 8.15, 1.95), (8.1, 6.85, 1.95), (9.7, 6.95, .93), (9.7, 8.25, .93), (8.6, 8.25, .93), (8.6, 6.95, .93)], [(0, 1, 5, 4), (3, 7, 6, 2), (0, 4, 7, 3), (1, 2, 6, 5)], m); kotak('tk', 8.6, 9.3, 7.0, 8.2, .925, .935, bening('tkk', '#FFF0A0', .6, 1.0), 0)
+    atur('sinar', lambda q: dict(ada=q >= W(33) - 4, alfa=halus(q, W(33) - 4, 12)))
+def A9():      # jembatan salah tumbuh dari rumah ke kontrakan
+    B = bangun(salah=True); b = W(35) + 26; bpy.context.view_layer.update(); L = isi('jembatan_salah'); ps = sorted(L, key=lambda o: -max((o.matrix_world @ Vector(c)).x for c in o.bound_box)); u = {o: (8 - max((o.matrix_world @ Vector(c)).x for c in o.bound_box)) for o in L}
+    mr = lambda q: .85 * nyala(q, S0(36) + 4, S0(37) + 6, 7) * (.55 + .45 * math.sin(q * .4))
+    atur_benda(ps, lambda q, i: dict(jatuh(q, b + max(0, u[ps[i]]) * 26, 1.6, 7), sinar=('#FF2A20', mr(q))))
+    ukur('ukur_rendah', [((7.55, 6.3, .1), (7.55, 6.3, 2.15), (1, 0, 0))], '#FF3A30', .05); atur('ukur_rendah', lambda q: dict(ada=S0(36) + 6 <= q < S0(37) + 4, s=(1, 1, halus(q, S0(36) + 6, 9))))
+    lembar('kolong', 6.05, 7.6, 6.45, 8.05, .08, '#FF3A30', .6, 1.1); atur('kolong', lambda q: dict(ada=S0(36) + 4 <= q < S0(37) + 4))
+def A10():     # jembatan naik, taman atap jadi
+    B = bahan(); dasar(); kampung(B); kiri_jadi(B); parkir(B); rumah(B); taman_belakang(B); jembatan_salah(B); taman_atap(B); jembatan(B); bpy.data.objects.remove(GRUP['tritis1']); a = S0(38) + 8; t = lambda q: halus(q, a, 24)
+    atur('jembatan_salah', lambda q: dict(ada=q < a + 10, p=(0, 0, 1.8 * t(q)), alfa=1 - halus(q, a + 2, 8))); hj = lambda q: .5 * nyala(q, a + 20, S0(39) + 6, 8); atur('jembatan', lambda q: dict(ada=q >= a + 2, p=(0, 0, -1.8 * (1 - t(q))), alfa=halus(q, a + 2, 8), sinar=('#35E070', hj(q))))
+    ukur('ukur_tinggi', [((6.2, 6.2, .1), (6.2, 6.2, 3.95), (1, 0, 0))], '#22D060', .055); atur('ukur_tinggi', lambda q: dict(ada=S0(38) + 4 <= q < S0(39) + 4, s=(1, 1, (2.15 + 1.8 * t(q)) / 3.95)))
+    d = W(40, 2) - 6; dk = isi('deck', 'deck'); lain = [o for o in isi('deck') if o not in dk]; atur_benda(dk, lambda q, i: dict(ada=q >= d, s=(halus(q, d, 20), 1, 1), p=(3.0 * (1 - halus(q, d, 20)), 0, 0))); ux = [o.location.x for o in lain]
+    atur_benda(lain, lambda q, i: jatuh(q, d + 12 + (6 - ux[i]) * 3, 2, 7))
+    for g, w in (('jemuran', W(41) + 2), ('cabai', W(41) + 24), ('santai', W(41, 3) + 2)): atur(g, lambda q, w=w: jatuh(q, w, 4, 9))
+def A11():     # malam
+    B = bangun(malam=True); papan_harga(12.9, -.55, True, B); papan_harga(12.9, -.55, False, B, 'papan_murah'); LP = luz((12.9, -2.6, 4.0), 45, '#FFE8C0', .15, True); meja_trotoar(B); a = S0(42); sc = bpy.context.scene; wm = sc.world; mundo('ceu_limpo', amb='#A8C4F4', forca=.78, rot=20, chao='#C4B49A'); ws = sc.world; sc.world = wm
+    N = [(x, tuple(x.default_value) if hasattr(x.default_value, '__len__') else x.default_value, tuple(y.default_value) if hasattr(y.default_value, '__len__') else y.default_value) for n_, m_ in zip(wm.node_tree.nodes, ws.node_tree.nodes) for x, y in zip(n_.inputs, m_.inputs) if hasattr(x, 'default_value') and n_.type not in ('MAPPING',)]
+    M_ = sc.objects['sol'].data; c0, c1 = np.array(lin('#FFEDD0')), np.array(lin('#A8BCFF')); PT = [o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'POINT' and o is not LP]; en = [o.data.energy for o in PT]; tg = sorted(range(len(PT)), key=lambda i: PT[i].location.y); w = W(42, 2)
+    em = [(m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'], e) for m, e in ((bpy.data.materials.get(n), e) for n, e in (('kaca_malam', 1.5), ('lampu_malam', 2.4))) if m]
+    def cb(q):
+        t = halus(q, a, 26); M_.energy = 4.3 + (1.0 - 4.3) * t; M_.color = tuple(c0 + (c1 - c0) * t)[:3]
+        for x, m, s in N: x.default_value = tuple(s_ + (m_ - s_) * t for m_, s_ in zip(m, s)) if isinstance(m, tuple) else s + (m - s) * t
+        for i, o in enumerate(PT): x, y = o.location.x, o.location.y; gg = 7.1 < x < 7.7; o.data.energy = en[i] * (halus(q, w + max(0, y) * 1.1, 4) if gg else halus(q, a + 16, 12))
+        for s, e in em: s.default_value = .31 + (e - .31) * halus(q, a + 12, 14)
+        LP.data.energy = 45 * halus(q, S0(44) + 4, 8)
+    PC.EXTRA.append(cb); f0 = S0(45) + 6; c = lambda q: math.cos(math.pi * halus(q, f0, 16))
+    atur('papan_murah', lambda q: dict(jatuh(q, S0(44) + 4, 6, 9), **(dict(ada=q >= S0(44) + 4 and c(q) > 0, s=(max(c(q), .02), 1, 1), pusat=(12.9, 0, 0))))); atur('papan_harga', lambda q: dict(ada=q > f0 and c(q) <= 0, s=(max(-c(q), .02), 1, 1), pusat=(12.9, 0, 0)))
+    lembar('garis_gang', 6.1, 7.6, -1.1, 61, .085, '#F7A400', .5, .9); atur('garis_gang', lambda q: dict(ada=S0(44) + 6 <= q < S0(45) + 12, s=(1, halus(q, S0(44) + 6, 18), 1), pusat=(0, -1.1, 0), alfa=1 - halus(q, S0(45) + 2, 9)))
+    atur('atap_warung', lambda q: dict(alfa=1 - .72 * nyala(q, S0(43) + 4, S0(44) + 8, 10)))

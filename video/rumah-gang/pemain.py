@@ -101,3 +101,90 @@ def asap(c, t, sem=0, a=.8):
     """uap soto"""
     for i in range(4):
         u = (t * .45 + i / 4 + sem * .13) % 1; x = .16 * math.sin(u * 6 + sem + i); y = -1.7 * u; r = .10 + .20 * u; k = a * math.sin(math.pi * min(1, u * 1.05 + .05)); c.drawCircle(x, y, r, F('#FFFFFF', .55 * k)); c.drawCircle(x + r * .6, y + r * .4, r * .62, F('#FFFFFF', .45 * k))
+# ------------------------------------------------------------ tambahan shot 2-44
+warga('penyewa1', UNGU, '#4A4C58', w=(.255, .32), h=.94); warga('penyewa2', KUNING, '#2E5288', w=(.27, .35), h=.92); warga('pemuda', ('#F8E8C4', '#E4C890', '#BC9A60', '#7E6234'), '#5E5A70', w=(.25, .32), h=1.0)
+def _celemek(c, w, h, t, costas):    # penjual soto: kaus hijau + celemek putih
+    kaos(c, w, h, t, costas, HIJAU); b = w[1]
+    if not costas: q = pol([(-b * .55 + t * .5, .16), (b * .55 + t * .5, .16), (b * .95, h * 1.05), (-b * .95, h * 1.05)]); c.drawPath(q, F('#FFFFFF')); c.drawPath(q, S(.020, '#8C9AB0')); c.drawPath(ret(-.13 + t * .5, h * .56, .13 + t * .5, h * .82, .03), S(.018, '#8C9AB0'))
+def _topi_putih(c, p):
+    q = cur([(-.38, .02), (-.44, -.26), (-.24, -.42), (0, -.38), (.24, -.42), (.44, -.26), (.38, .02)], False, .9); q.close(); c.drawPath(q, S(E)); c.drawPath(q, F('#FFFFFF')); c.drawPath(ret(-.38, -.07, .38, .06, .03), F('#DCE4EE')); c.drawPath(ret(-.38, -.07, .38, .06, .03), S(.022))
+B.HAT['koki'] = _topi_putih; B.YH['koki'] = -.28
+EL['penjual'] = D(EL['kamu'], chapeu='koki', roupa=_celemek, lengan=HIJAU[1], celana='#3E4A6A', w=(.285, .38), h=.92)
+def gabung(*F_): return lambda c, s, q: [f(c, s, q) for f in F_]
+def tongkat(tangan='D'):
+    def g(c, s, q): x, y = s.J[tangan]; P = [(x - .10, y - .06), (x, y - .14), (x + .06, y - .04), (x + .08, y + .98)]; traco(c, P, [.11, .11, .11, .10], TR); traco(c, P, [.065, .065, .065, .055], '#A8703C')
+    return g
+def buku(tangan='E'):
+    """buku tagihan terbuka di satu tangan, pena di tangan lain"""
+    def g(c, s, q):
+        x, y = s.J[tangan]; c.save(); c.translate(x, y); c.rotate(-8); c.drawPath(ret(-.24, -.26, .24, .12, .03), S(E)); c.drawPath(ret(-.24, -.26, .24, .12, .03), F('#E0483C')); c.drawPath(ret(-.21, -.23, -.01, .09, .01), F('#FFFFFF')); c.drawPath(ret(.01, -.23, .21, .09, .01), F('#FFFFFF')); [c.drawLine(a, v, a + .13, v, S(.014, '#7A90B8')) for a in (-.18, .04) for v in (-.16, -.09, -.02)]; c.restore()
+        x, y = s.J['D' if tangan == 'E' else 'E']; traco(c, [(x - .02, y + .06), (x + .10, y - .22)], [.07, .06], TR); traco(c, [(x - .02, y + .06), (x + .10, y - .22)], [.035, .03], '#FFC928')
+    return g
+def sendok(tangan='D', isi=True):
+    def g(c, s, q):
+        x, y = s.J[tangan]; sg = 1 if x < 0 else -1; P = [(x - sg * .02, y + .02), (x + sg * .20, y - .16)]; traco(c, P, [.075, .07], TR); traco(c, P, [.04, .035], '#DCE2EC'); e = el(x + sg * .26, y - .20, .10, .065); c.drawPath(e, S(.03)); c.drawPath(e, F('#DCE2EC'))
+        if isi: e = el(x + sg * .26, y - .235, .085, .055); c.drawPath(e, S(.018, '#B8A888')); c.drawPath(e, F('#FFFFFF'))
+    return g
+def nampan(tangan='D'):
+    """dua mangkuk soto di tangan penjual"""
+    def g(c, s, q):
+        x, y = s.J[tangan]; r = ret(x - .36, y - .10, x + .36, y - .03, .03); c.drawPath(r, S(E)); c.drawPath(r, F('#B4743C'))
+        for a in (-.18, .18): q_ = cur([(x + a - .15, y - .24), (x + a - .11, y - .12), (x + a + .11, y - .12), (x + a + .15, y - .24)], False, .9); q_.close(); c.drawPath(q_, S(.03)); c.drawPath(q_, F('#FFFFFF')); e = el(x + a, y - .24, .15, .04); c.drawPath(e, S(.02)); c.drawPath(e, F('#F2A92A'))
+    return g
+def garam(c, s, q):
+    """ibu menabur garam dari botol kecil"""
+    x, y = s.J['E']; c.save(); c.translate(x, y); c.rotate(150); c.drawPath(ret(-.08, -.26, .08, .04, .03), S(.03)); c.drawPath(ret(-.08, -.26, .08, .04, .03), F('#FFFFFF')); c.drawPath(ret(-.08, -.26, .08, -.18, .02), F('#E0483C')); c.restore()
+    for i in range(7): u = ((q * .06) + i / 7) % 1; c.drawCircle(x - .12 + .05 * math.sin(i * 2.3), y + .28 + u * .55, .022, F('#FFFFFF')); c.drawCircle(x - .12 + .05 * math.sin(i * 2.3), y + .28 + u * .55, .022, S(.010, '#8C9AB0'))
+def umbul(w1='#E8382E', w2='#FFFFFF', tangan='D', L=2.6):
+    """umbul-umbul di tongkat tinggi"""
+    def g(c, s, q):
+        x, y = s.J[tangan]; X = x + .04; traco(c, [(X, y + .45), (X + .02, y - L)], [.085, .075], TR); traco(c, [(X, y + .45), (X + .02, y - L)], [.05, .045], '#C89A5C'); n = 7; l = []; r = []
+        for i in range(n + 1): u = i / n; v = y - L + .05 + u * (L - .35); g_ = .07 * math.sin(q * .22 - u * 5) * u; l.append((X + .03, v)); r.append((X + .03 + .50 * (1 - .55 * u) + g_, v + .04 * math.sin(q * .2 + u * 4)))
+        q_ = pol(l + r[::-1]); c.drawPath(q_, S(.040)); [c.drawPath(pol([l[i], r[i], r[i + 1], l[i + 1]]), F(w1 if i % 2 == 0 else w2)) for i in range(n)]
+    return g
+def seikat(n=12, tangan='D', tinggi=1.0):
+    """seikat balon utuh di tangan"""
+    def g(c, s, q):
+        x, y = s.J[tangan]; r = np.random.default_rng(7); P = []
+        for i in range(n): a = i * 2.4; d = .17 * math.sqrt(i + .3) * (1 if n > 1 else 0); P.append((x + d * math.cos(a) * 1.05 + .03 * math.sin(q * .15 + i), y - tinggi - .45 - d * math.sin(a) * .9, i))
+        for u, v, i in P: c.drawPath(cur([(x, y), (x + (u - x) * .3, y - tinggi * .4), (u, v + .28)], False, .8), S(.022, '#3A3440'))
+        for u, v, i in sorted(P, key=lambda p: p[1]): c.save(); c.translate(u, v); balon(c, WARNA_BALON[i % 7], .27); c.restore()
+    return g
+def jempol(tangan='E'):
+    def g(c, s, q): x, y = s.J[tangan]; traco(c, [(x, y), (x + .01, y - .20)], [.13, .12], TR); traco(c, [(x, y), (x + .01, y - .20)], [.085, .075], KULIT[1])
+    return g
+def kucing_tidur(c, t, c0=('#FFC07A', '#F0943C', '#B8641C')):
+    """kucing oranye melingkar tidur"""
+    b = 1 + .025 * math.sin(t * 2.2); q = el(0, -.20 * b, .46, .22 * b); c.drawPath(q, S(E)); c.drawPath(q, F(c0[1], 1, gl((0, -.42), (0, 0), list(c0), [0, .5, 1]))); [traco(c, [(x, -.40), (x + .03, -.24)], [.05, .02], c0[2]) for x in (.02, .16, .30)]
+    P = [(.40, -.12), (.20, -.01), (-.10, -.02), (-.28, -.06)]; traco(c, P, [.15, .15, .14, .12], TR); traco(c, P, [.10, .10, .09, .07], c0[1]); c.translate(-.30, -.24)
+    for s in (-1, 1): q = pol([(s * .20, -.08), (s * .20, -.32), (s * .04, -.19)]); c.drawPath(q, S(E)); c.drawPath(q, F(c0[1]))
+    q = el(0, 0, .25, .20); c.drawPath(q, S(E)); c.drawPath(q, F(c0[1])); c.drawPath(el(0, .07, .12, .08), F('#FFF4E4')); [c.drawPath(cur([(s * .10 - .05, -.01), (s * .10, .025), (s * .10 + .05, -.01)], False, .9), S(.022)) for s in (-1, 1)]; c.drawPath(el(0, .045, .022, .016), F('#C0505A'))
+def zzz(c, t):
+    f = B.skia.Font(B.skia.Typeface('DejaVu Sans', B.skia.FontStyle.Bold()), 1.)
+    for i in range(3): u = (t * .35 + i / 3) % 1; k = .22 + .22 * u; f.setSize(k); a = min(1, 4 * u, 4 * (1 - u)); x, y = .2 * math.sin(u * 5) + u * .3, -1.1 * u; p = S(.07, '#1A1420', a); c.drawString('Z', x, y, f, p); c.drawString('Z', x, y, f, F('#FFFFFF', a))
+def jam(c, k):
+    """jam dinding. k = jumlah putaran jarum panjang"""
+    c.drawCircle(0, 0, .52, S(.14)); c.drawCircle(0, 0, .52, F('#E0483C')); c.drawCircle(0, 0, .43, F('#FFFFFF')); [c.drawLine(.34 * math.sin(a), -.34 * math.cos(a), .39 * math.sin(a), -.39 * math.cos(a), S(.030)) for a in np.arange(12) * math.pi / 6]
+    for d in range(1, 9): a = k * 2 * math.pi - d * .16; c.drawLine(0, 0, .33 * math.sin(a), -.33 * math.cos(a), S(.05, '#E0483C', .30 * (1 - d / 9)))
+    for a, L, w in ((k * 2 * math.pi / 12 + 3.3, .20, .055), (k * 2 * math.pi, .33, .040)): c.drawLine(0, 0, L * math.sin(a), -L * math.cos(a), S(w))
+    c.drawCircle(0, 0, .04, F(TR))
+def tanda(c, j, w='#FFC928'):
+    """tanda seru / tanya / bintang kecil di atas kepala"""
+    f = B.skia.Font(B.skia.Typeface('DejaVu Sans', B.skia.FontStyle.Bold()), .8); x = -f.measureText(j) / 2; c.drawString(j, x, 0, f, S(.16)); c.drawString(j, x, 0, f, F(w))
+def kilau(c, t, w='#FFE24A'):
+    for i, (x, y, r) in enumerate(((-.38, -.10, .16), (.34, -.26, .20), (.08, -.52, .13), (-.14, .06, .11))):
+        k = .45 + .55 * abs(math.sin(t * 5 + i * 1.7)); P = [(x + r * k * (1 if j % 2 == 0 else .32) * math.cos(j * math.pi / 4), y + r * k * (1 if j % 2 == 0 else .32) * math.sin(j * math.pi / 4)) for j in range(8)]; c.drawPath(pol(P), S(.035)); c.drawPath(pol(P), F(w))
+def lumpur(c, sem=0):
+    """bekas sandal berlumpur di tanah"""
+    r = np.random.default_rng(sem); q = el(0, -.03, .17, .07); c.drawPath(q, F('#4A2E1A', .85)); [c.drawCircle(r.uniform(-.28, .28), r.uniform(-.10, .03), r.uniform(.02, .04), F('#4A2E1A', .8)) for _ in range(5)]
+def piring(c, dingin=False):
+    e = el(0, 0, .30, .12); c.drawPath(e, S(E)); c.drawPath(e, F('#FFFFFF')); q = cur([(-.20, -.02), (-.14, -.17), (0, -.22), (.14, -.17), (.20, -.02)], True, .9); c.drawPath(q, S(.02, '#B8A888')); c.drawPath(q, F('#FFFDF4')); c.drawPath(el(.05, -.18, .06, .03), F('#52AE48'))
+def keranjang(c, w='#C88A44'):
+    c.drawPath(cur([(-.20, -.24), (-.14, -.50), (.14, -.50), (.20, -.24)], False, .9), S(.035, '#7E4E22')); q = pol([(-.25, -.26), (.25, -.26), (.19, .04), (-.19, .04)]); c.drawPath(q, S(E)); c.drawPath(q, F(w)); [c.drawLine(-.22, y, .22, y, S(.016, '#7E4E22')) for y in (-.16, -.07)]
+    for x, a in ((-.13, -18), (-.02, 8), (.10, 22)): c.save(); c.translate(x, -.28); c.rotate(a); q = cur([(-.035, .04), (-.04, -.10), (.02, -.22), (.045, -.06), (.035, .04)], True, .8); c.drawPath(q, S(.022)); c.drawPath(q, F('#E8302A')); c.restore()
+def tirai(c, k):
+    """tirai tipis yang tersibak sedikit, sepasang mata mengintip. k 0..1"""
+    c.drawPath(ret(-.72, -1.30, .72, .0), F('#3A3048')); g = .10 + .22 * k
+    if k > .25: [(c.drawPath(el(x, -.62, .075, .09), F('#FFFFFF')), c.drawCircle(x + .02, -.60, .036, F('#1E1216'))) for x in (-.09, .11)]
+    for s in (-1, 1):
+        q = cur([(s * .74, -1.32), (s * .02, -1.32), (s * g, -.66), (s * .04, .02), (s * .74, .02)], True, .35); c.drawPath(q, F('#F4B8C8')); c.drawPath(q, S(.025, '#A85A74')); [c.drawLine(s * x, -1.28, s * (x + .04), -.04, S(.022, '#D88AA4')) for x in (.44, .60)]
