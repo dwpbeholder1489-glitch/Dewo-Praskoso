@@ -8,8 +8,8 @@ Sumber: dokumen pemilik "Rumah yang Dibelah Gang (Shot List Detail)", 45 shot. N
 |---|---|
 | Model bangunan sesuai tabel ukuran | selesai |
 | Gambar diam shot 1 | disetujui pemilik 2 Jan 2027 |
-| Gambar uji shot 12, 37, 45 | dibuat, menunggu persetujuan (`gambar/`) |
-| Rekam narasi, sesuaikan waktu | belum (waktu sekarang masih perkiraan 150 kata/menit) |
+| Gambar uji shot 12, 37, 45 | disetujui pemilik 2 Jan 2027 (`gambar/`) |
+| Narasi CapCut, sesuaikan waktu | naskah siap tempel di `naskah/rumah-gang/`, menunggu rekaman (waktu sekarang masih perkiraan 150 kata/menit) |
 | Draf, lalu final | belum |
 
 ## Keputusan pemilik (2 Jan 2027)
@@ -17,10 +17,11 @@ Sumber: dokumen pemilik "Rumah yang Dibelah Gang (Shot List Detail)", 45 shot. N
 - **Shot 3:** taman atap dibuat transparan sebentar supaya kedua kontrakan terlihat jelas saat berkedip biru. Belum dikerjakan; bahan tembus pandang sudah ada (`bening`, `hantu` di `mundo.py`).
 - **Shot 36:** jembatan salah diberi tangga turun. Sudah ada di model (`jembatan_salah`), dipakai juga di shot 37.
 - **Lelucon dibaca dari gerak badan**, karena wajah kecil.
+- **Suara:** CapCut, kecepatan 1x. Saat posting wajib label "Konten yang dihasilkan AI".
 - Jangan render video dan jangan merge dulu.
 
 ## Perubahan dari dokumen
-- **Kamera shot 37** dipindah dari (1,8; -13; 11,7) ke (6,3; -13,6; 10,2), arah (7,1; 4,6; 1,5). Dari posisi asli, kolong jembatan tertutup atap warung. Menunggu persetujuan.
+- **Kamera shot 37** dipindah dari (1,8; -13; 11,7) ke (6,3; -13,6; 10,2), arah (7,1; 4,6; 1,5). Dari posisi asli, kolong jembatan tertutup atap warung. Disetujui pemilik 2 Jan 2027.
 - **Teks akhir** muncul 2,8 detik setelah shot 45 mulai, di bawah label. Di tempat subtitle kartunya menutupi papan harga dan calon pembeli.
 
 ## Berkas
