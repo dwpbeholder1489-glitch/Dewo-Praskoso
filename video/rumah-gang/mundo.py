@@ -373,6 +373,10 @@ def atur_benda(L, f):
             o.location = (x + p[0], y + p[1], b.z + p[2]); k = s.get('s', (1, 1, 1)); o.scale = [max(k[j], .002) * sk[i][j] for j in range(3)]; ms = st[i].setdefault('ms', ([o] if o.type != 'EMPTY' else []) + [c for c in o.children_recursive if c.type != 'EMPTY']); _terap(ms, s, st[i])
     PC.EXTRA.append(cb)
 def isi(g, *awal): return [o for o in GRUP[g].children if not awal or o.name.split('.')[0] in awal]
+def lampu_ke():
+    """lampu gang per tiang, dari depan ke belakang (isi grup terurut nama, bukan per tiang)"""
+    bpy.context.view_layer.update(); L = isi('lampu_gang'); ty = lambda o: sum((o.matrix_world @ Vector(c)).y for c in o.bound_box) / 8
+    return [[o for o in L if abs(ty(o) - y) < .6] for y in (.45, 5.6, 9.6, 13.6)]
 def lepas(g, baru, *awal):
     """pindahkan sebagian isi grup ke grup baru supaya diatur sendiri"""
     v = vazio('grup_' + baru); GRUP[baru] = v
@@ -471,7 +475,7 @@ def A4():      # pagar diangkat; paving, lampu, selokan, pot; pojok menyala
     with grup('baris'): [kotak('brs', 6.0, 7.66, i * .5, i * .5 + .5, -.03, .05, B['paving'], 0) for i in range(28)]
     atur_benda(isi('baris'), lambda q, i: dict(jatuh(q, baris(i), 1.6, 6), **({} if q < p + 52 else dict(ada=False)))); lepas('gang', 'paving_jadi', 'paving', 'tepi'); atur('paving_jadi', lambda q: dict(ada=q >= p + 52)); atur('paving_luar', lambda q: dict(ada=q >= p, alfa=halus(q, p, 30)))
     sl = W(15, 3); tt = isi('gang', 'tutup'); cl = isi('gang', 'celah'); atur_benda(tt, lambda q, i: jatuh(q, sl + i * .9, 1.6, 6)); atur_benda(cl, lambda q, i: dict(ada=q >= sl + (i // 4) * .9 + 8))
-    lg_ = isi('lampu_gang'); n = len(lg_) // 4; atur_benda(lg_, lambda q, i: dict(ada=q >= W(15, 2) + 5 * (i // n), p=(0, 0, -3.0 * (1 - halus(q, W(15, 2) + 5 * (i // n), 10)))))
+    lk_ = lampu_ke(); lg_ = sum(lk_, []); n = len(lk_[0]); assert all(len(x) == n for x in lk_); atur_benda(lg_, lambda q, i: dict(ada=q >= W(15, 2) + 5 * (i // n), p=(0, 0, -3.0 * (1 - halus(q, W(15, 2) + 5 * (i // n), 10)))))
     pg = GRUP['pot_gang']; atur('pot_gang', lambda q: jatuh(q, S0(16) + 4, 3, 8))
     lembar('pojok', 0, 6, 0, 5, .12, '#F09A00', .6, .55); atur('pojok', lambda q: dict(ada=q >= S0(17) + 8, alfa=.55 + .45 * math.sin((q - S0(17)) * .35) ** 2))
 def _tenda():
@@ -539,7 +543,7 @@ def A8():      # jendela ruang makan
     [lepas(g, 'lantai_' + g, 'lantai_w', 'lantai_k') for g in ('warung', 'kontrakan1', 'kontrakan2')]
     for g in ('warung', 'atap_warung', 'kontrakan1', 'kontrakan2', 'dak'): atur(g, lambda q: dict(alfa=t(q)))
     D1 = isi('rumah_lt1', 'd1'); L = [o for o in D1 if o.location.x < 8.3]; L2 = [o for o in D1 if o not in L and o.location.y < 5.3 and o.location.x < 11.5]; [setattr(o, 'parent', None) for o in L + L2]; w = lambda q: 1 - .66 * nyala(q, a, z, 9); atur_benda(L, lambda q, i: dict(alfa=w(q))); atur_benda(L2, lambda q, i: dict(alfa=1 - .7 * nyala(q, a, z, 9)))
-    kn = isi('rumah_lt1', 'kanopi'); kn[0].parent = None; atur_benda(kn, lambda q, i: dict(alfa=1 - .88 * nyala(q, S0(33), z, 9))); lp = isi('lampu_gang')[5:10]; [setattr(o, 'parent', None) for o in lp]; atur_benda(lp, lambda q, i: dict(alfa=1 - .9 * nyala(q, a, z, 9)))
+    kn = isi('rumah_lt1', 'kanopi'); kn[0].parent = None; atur_benda(kn, lambda q, i: dict(alfa=1 - .88 * nyala(q, S0(33), z, 9))); lp = lampu_ke()[1]; assert len(lp) == 5; [setattr(o, 'parent', None) for o in lp]; atur_benda(lp, lambda q, i: dict(alfa=1 - .9 * nyala(q, a, z, 9)))
     n = W(32, 2); atur_jendela(lambda q: halus(q, n, 22), lambda q: .9 * nyala(q, a + 8, S0(30) + 20, 8) * (.55 + .45 * math.sin(q * .35)), w)
     luz((10.2, 7.5, 2.9), 90, '#FFE2B0', .3, False); m = bening('sinar_mt', '#FFE070', .26, .9)
     with grup('sinar'), hantu(): malha('snr', [(8.1, 6.85, 2.75), (8.1, 8.15, 2.75), (8.1, 8.15, 1.95), (8.1, 6.85, 1.95), (9.7, 6.95, .93), (9.7, 8.25, .93), (8.6, 8.25, .93), (8.6, 6.95, .93)], [(0, 1, 5, 4), (3, 7, 6, 2), (0, 4, 7, 3), (1, 2, 6, 5)], m); kotak('tk', 8.6, 9.3, 7.0, 8.2, .925, .935, bening('tkk', '#FFF0A0', .6, 1.0), 0)
